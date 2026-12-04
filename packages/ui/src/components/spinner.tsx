@@ -14,8 +14,9 @@ import { splitProps, type ComponentProps, type JSX } from "solid-js"
  * 1 FPS with 20 subagents (#65634). This is the third time the cost has been removed: a baked APNG (#42952) was
  * replaced by per-dot CSS when a new design shipped (#58010, #58578, #61562), then by one mask strip (#65634).
  *
- * To change the look, change the dots in `spinner-radar.ts` and run `bun run generate:spinner` in packages/ui. The
- * frames come from those dots, and `spinner-radar.test.ts` fails if the committed frames no longer match them.
+ * To change the look, change the dots in `spinner-radar.ts` (or `spinner-orbit.ts` for the orbit variant) and run
+ * `bun run generate:spinner` in packages/ui. The frames come from those dots, and `spinner-radar.test.ts` and
+ * `spinner-orbit.test.ts` fail if the committed frames no longer match them.
  */
 export function Spinner(
   props: Omit<ComponentProps<"span">, "style"> & {
@@ -23,15 +24,18 @@ export function Spinner(
     width?: number
     height?: number
     style?: JSX.CSSProperties
+    /** Soft Radar by default. Orbit is for tool and thinking rows: see `spinner-orbit.ts`. */
+    variant?: "radar" | "orbit"
   },
 ) {
-  const [local, rest] = splitProps(props, ["class", "classList", "data-component", "width", "height", "style"])
+  const [local, rest] = splitProps(props, ["class", "classList", "data-component", "width", "height", "style", "variant"])
 
   return (
     <span
       {...rest}
       data-component={local["data-component"] ?? "spinner"}
       data-slot="spinner-dots"
+      data-variant={local.variant}
       classList={{ ...local.classList, [local.class ?? ""]: !!local.class }}
       style={{
         ...local.style,

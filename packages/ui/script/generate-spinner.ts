@@ -1,5 +1,12 @@
 import { deflateSync } from "node:zlib"
 import { radarDots, radarFps, radarFrameCount, radarOpacity } from "../src/components/spinner-radar"
+import {
+  orbitCoverage,
+  orbitFps,
+  orbitFrameCount,
+  orbitStillPhase,
+  orbitTexels,
+} from "../src/components/spinner-orbit"
 
 // Bakes Soft Radar (src/components/spinner-radar.ts) into the masks `Spinner` paints, written to
 // src/components/spinner-frames.css. Run `bun run generate:spinner` after changing the radar and commit the result.
@@ -41,33 +48,46 @@ export function spinnerCss() {
     `  --spinner-frames: url("data:image/png;base64,${apng().toString("base64")}");`,
     `  --spinner-grid: url("${svg(rects(() => ""))}");`,
     `  --spinner-still: url("${svg(rects((dot) => ` fill-opacity='${dot.still}'`))}");`,
+    `  --spinner-orbit-frames: url("data:image/png;base64,${orbitApng(orbitFrameCount).toString("base64")}");`,
+    `  --spinner-orbit-still: url("data:image/png;base64,${orbitApng(1).toString("base64")}");`,
     "}",
     "",
   ].join("\n")
 }
 
 function apng() {
+  return animation(texels, radarFrameCount, radarFps, (frame) => pixels(frame / radarFrameCount, texels, radarPixel))
+}
+
+// A single frame is the reduced-motion pose, a still image of the loop `orbitStillPhase` of the way in.
+function orbitApng(count: number) {
+  return animation(orbitTexels, count, orbitFps, (frame) =>
+    pixels(count === 1 ? orbitStillPhase : frame / count, orbitTexels, orbitPixel),
+  )
+}
+
+function animation(size: number, count: number, fps: number, frameData: (frame: number) => Buffer) {
   const header = Buffer.alloc(13)
-  header.writeUInt32BE(texels, 0)
-  header.writeUInt32BE(texels, 4)
+  header.writeUInt32BE(size, 0)
+  header.writeUInt32BE(size, 4)
   // 8-bit grey and alpha: the mask only reads alpha.
   header[8] = 8
   header[9] = 4
 
-  const animation = Buffer.alloc(8)
-  animation.writeUInt32BE(radarFrameCount, 0)
-  animation.writeUInt32BE(0, 4)
+  const animationControl = Buffer.alloc(8)
+  animationControl.writeUInt32BE(count, 0)
+  animationControl.writeUInt32BE(0, 4)
 
-  const frames = Array.from({ length: radarFrameCount }, (_, frame) => {
+  const frames = Array.from({ length: count }, (_, frame) => {
     const control = Buffer.alloc(26)
     // Sequence numbers count every fcTL and fdAT in file order: 0, then 1 and 2 for frame 1, and so on.
     control.writeUInt32BE(frame === 0 ? 0 : frame * 2 - 1, 0)
-    control.writeUInt32BE(texels, 4)
-    control.writeUInt32BE(texels, 8)
+    control.writeUInt32BE(size, 4)
+    control.writeUInt32BE(size, 8)
     control.writeUInt16BE(1, 20)
-    control.writeUInt16BE(radarFps, 22)
+    control.writeUInt16BE(fps, 22)
 
-    const data = deflateSync(pixels(frame / radarFrameCount), { level: 9 })
+    const data = deflateSync(frameData(frame), { level: 9 })
 
     if (frame === 0) return [chunk("fcTL", control), chunk("IDAT", data)]
 
@@ -81,22 +101,32 @@ function apng() {
   return Buffer.concat([
     Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
     chunk("IHDR", header),
-    chunk("acTL", animation),
+    chunk("acTL", animationControl),
     ...frames,
     chunk("IEND", Buffer.alloc(0)),
   ])
 }
 
-function pixels(phase: number) {
-  const stride = 1 + texels * 2
-  const rows = Buffer.alloc(stride * texels)
+// Radar texels carry each dot's level: every dot owns a block of `cell` texels.
+function radarPixel(x: number, y: number, phase: number) {
+  const dot = dots[Math.floor(y / cell) * 5 + Math.floor(x / cell)]!
 
-  Array.from({ length: texels }, (_, y) =>
-    Array.from({ length: texels }, (_, x) => {
-      const dot = dots[Math.floor(y / cell) * 5 + Math.floor(x / cell)]!
+  return radarOpacity(dot, phase)
+}
+
+function orbitPixel(x: number, y: number, phase: number) {
+  return orbitCoverage(x, y, phase)
+}
+
+function pixels(phase: number, size: number, level: (x: number, y: number, phase: number) => number) {
+  const stride = 1 + size * 2
+  const rows = Buffer.alloc(stride * size)
+
+  Array.from({ length: size }, (_, y) =>
+    Array.from({ length: size }, (_, x) => {
       const offset = y * stride + 1 + x * 2
       rows[offset] = 255
-      rows[offset + 1] = Math.round(radarOpacity(dot, phase) * 255)
+      rows[offset + 1] = Math.round(level(x, y, phase) * 255)
     }),
   )
 
