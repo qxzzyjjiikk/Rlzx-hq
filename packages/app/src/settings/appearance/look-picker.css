@@ -1,0 +1,109 @@
+[data-component="look-picker"] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+
+  @media (max-width: 767px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  > button {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 10px;
+    border: 1.5px solid var(--v2-border-border-muted);
+    border-radius: 16px;
+    background: var(--v2-background-bg-layer-02);
+    color: var(--v2-text-text-base);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+
+    &:hover {
+      border-color: var(--v2-border-border-strong);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--v2-border-border-focus);
+      outline-offset: 2px;
+    }
+
+    &[data-selected] {
+      border-color: var(--v2-border-border-focus);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--v2-border-border-focus) 25%, transparent);
+    }
+  }
+
+  [data-slot="look-title"] {
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  [data-slot="look-description"] {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--v2-text-text-muted);
+  }
+
+  /* A miniature chat in the look's own colors, so each card shows what picking it does. */
+  [data-slot="look-preview"] {
+    position: relative;
+    display: block;
+    height: 76px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--look-background);
+    color: var(--look-text);
+  }
+
+  [data-slot="look-bubble"] {
+    position: absolute;
+    inset-block-start: 10px;
+    inset-inline-end: 10px;
+    width: 38%;
+    height: 16px;
+    border-radius: 8px;
+    background: var(--look-surface);
+  }
+
+  [data-slot="look-line"] {
+    position: absolute;
+    inset-inline-start: 10px;
+    inset-block-start: 38px;
+    width: 56%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--look-text);
+    opacity: 0.55;
+
+    &[data-short] {
+      inset-block-start: 50px;
+      width: 34%;
+    }
+  }
+
+  [data-slot="look-dot"] {
+    position: absolute;
+    inset-inline-end: 10px;
+    inset-block-end: 10px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--look-accent);
+  }
+
+  [data-look="rlzx"] [data-slot="look-preview"] {
+    background-image:
+      radial-gradient(1.2px 1.2px at 18% 22%, #fff, transparent), radial-gradient(1px 1px at 72% 62%, #c6ff4d, transparent),
+      radial-gradient(1.2px 1.2px at 88% 78%, #fff, transparent), radial-gradient(1px 1px at 40% 80%, #7cf7e4, transparent);
+  }
+
+  [data-look="rlzx"] [data-slot="look-dot"] {
+    box-shadow: 0 0 10px color-mix(in srgb, var(--look-accent) 70%, transparent);
+  }
+}

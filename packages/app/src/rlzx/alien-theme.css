@@ -1,0 +1,21 @@
+/* Decoration for the RLZX Alien theme: a faint starfield and a green glow on the brand mark. Colors and surfaces come
+   from the theme's tokens (packages/ui/src/theme/themes/rlzx-alien.json); only what a token cannot carry lives here. */
+
+:root[data-theme="rlzx-alien"] .rlzx-mark {
+  box-shadow: 0 0 18px color-mix(in srgb, var(--v2-text-text-accent) 55%, transparent);
+}
+
+/* One fixed, static layer of stars: sparse and tiny so it never competes with text, and it takes no input. */
+:root[data-theme="rlzx-alien"][data-color-scheme="dark"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-size: 640px 640px;
+  background-image:
+    radial-gradient(1.4px 1.4px at 48px 40px, #fff, transparent), radial-gradient(1px 1px at 410px 96px, #c6ff4d, transparent),
+    radial-gradient(1.2px 1.2px at 560px 360px, #fff, transparent), radial-gradient(1px 1px at 190px 300px, #7cf7e4, transparent),
+    radial-gradient(1px 1px at 330px 520px, #fff, transparent), radial-gradient(1.3px 1.3px at 90px 590px, #fff, transparent);
+}
