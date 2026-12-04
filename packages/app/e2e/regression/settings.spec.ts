@@ -219,7 +219,7 @@ test("request events use real Questions settings without disabling Permissions a
 
   await transport.waitForConnection()
   await page.getByRole("button", { name: "Home", exact: true }).click()
-  await page.getByRole("button", { name: "Settings", exact: true }).click()
+  await page.getByRole("main").getByRole("button", { name: "Settings", exact: true }).click()
   const settings = page.getByTestId("settings-screen")
 
   await settings.getByRole("tab", { name: "Notifications", exact: true }).click()
