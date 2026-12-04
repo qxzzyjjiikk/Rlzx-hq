@@ -76,7 +76,7 @@ export function NewSessionView(props: {
         />
         <div class="rlzx-welcome-stage">
           <div class={NEW_SESSION_CONTENT_WIDTH}>
-            <RlzxWelcome />
+            <RlzxWelcome typing={!!props.composer.value().trim()} />
             <div class="mt-8 flex flex-col gap-3">
               <RlzxStarters composer={props.composer} />
               <div data-slot="new-session-composer" class="flex flex-col gap-1">
