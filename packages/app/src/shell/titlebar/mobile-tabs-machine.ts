@@ -31,7 +31,7 @@ export type MobileTabsEffect =
   | { readonly type: "settings.open" }
   | { readonly type: "action.open"; readonly action: MobileTabsAction }
 
-export type MobileTabsAction = "server" | "tools" | "skills" | "mcp" | "agents"
+export type MobileTabsAction = "server" | "tools" | "skills" | "mcp" | "agents" | "code"
 
 export type MobileTabsTransition = {
   readonly state: MobileTabsState

@@ -4,6 +4,8 @@ import { timelinePresets } from "@opencode/session-ui/timeline/detail"
 import { draftHref, expectPath, holdRoute, NO_PROVIDER, project, provider, seed, sessionHref, T0 } from "../utils/app"
 import { mockOpenCodeServer } from "../utils/mock-server"
 import {
+  fileNode,
+  mockWorkspace,
   newSessionBaseBranch,
   newSessionLocation,
   newSessionWorktree,
@@ -1651,3 +1653,31 @@ async function expectToken(element: Locator, property: string, token: string) {
 
   await expect(element).toHaveCSS(property, color)
 }
+
+test("Code IDE creates a session for the chosen folder and opens its file tree and terminal", async ({ page }) => {
+  const folder = "C:/OpenCode/CodeIde"
+  const created: unknown[] = []
+
+  await mockWorkspace(page, {
+    name: "CodeIde",
+    seed: { tabs: [] },
+    sessions: [],
+    fileList: (path) => (path === folder ? [fileNode(folder, "src", "directory")] : []),
+    onSessionCreate: (payload) => {
+      created.push(payload)
+
+      return undefined
+    },
+  })
+  await page.goto("/")
+
+  await page.getByRole("button", { name: "Code IDE", exact: true }).click()
+  const picker = page.getByRole("dialog", { name: "Choose a folder to code in", exact: true })
+  await expect(picker.getByRole("button", { name: "Select folder", exact: true })).toBeEnabled()
+  await picker.getByRole("button", { name: "Select folder", exact: true }).click()
+
+  await expect.poll(() => created.length).toBe(1)
+  await expect(page).toHaveURL(/\/session\/ses_/)
+  await expect(page.getByRole("tab", { name: "Open file", exact: true })).toBeVisible()
+  await expect(page.getByRole("tab", { name: /^Terminal/ })).toBeVisible()
+})

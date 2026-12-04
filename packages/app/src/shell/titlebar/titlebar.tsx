@@ -123,6 +123,7 @@ export function Titlebar(props: { verticalTabs?: { mount?: HTMLElement } }) {
   const openModels = useSettingsDialog("models")
   const workspaceActions = useRlzxSidebarActions()
   const mobileTools = [
+    { action: "code", icon: "code", label: "rlzx.nav.code" },
     { action: "server", icon: "server", label: "rlzx.nav.server" },
     { action: "mcp", icon: "extensions", label: "rlzx.nav.mcp" },
     { action: "tools", icon: "terminal", label: "rlzx.nav.tools" },
@@ -1015,6 +1016,13 @@ export function Titlebar(props: { verticalTabs?: { mount?: HTMLElement } }) {
                                       </Show>
                                     </div>
                                     <nav class="rlzx-sidebar-tools" aria-label={language.t("rlzx.nav.workspace")}>
+                                      <SidebarAction
+                                        action="vertical-tabs-code"
+                                        icon="code"
+                                        label={language.t("rlzx.nav.code")}
+                                        keybind={[]}
+                                        onClick={workspaceActions.code}
+                                      />
                                       <SidebarAction
                                         action="vertical-tabs-server"
                                         icon="server"
