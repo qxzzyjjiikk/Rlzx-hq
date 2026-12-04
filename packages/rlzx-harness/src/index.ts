@@ -6,6 +6,7 @@ import { createEvidence } from "./evidence"
 import { inspect, listPaths } from "./repository"
 import { attachLoopWarning, attachLoopWarningToError, createLoopDetector } from "./loop"
 import { readFlags } from "./flags"
+import { shapeShellResult } from "./shape"
 import { buildGuidance } from "./guidance"
 import {
   descriptions,
@@ -387,6 +388,9 @@ export default Plugin.define({
         })
       // Evidence for shell checks is recorded from the original result first; the warning is attached last.
       await recordShellEvidence(event)
+      // Only the text the model reads is shaped; Code Mode programs and failed commands keep the raw result.
+      if (flags.RLZX_SHAPE_OUTPUT && !event.codemode && event.tool === "shell" && event.status === "completed")
+        event.result = shapeShellResult(event.result)
       if (looping)
         if (event.status === "completed") event.result = attachLoopWarning(event.result)
         else event.error = attachLoopWarningToError(event.error)

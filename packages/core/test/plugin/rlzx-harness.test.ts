@@ -1075,3 +1075,57 @@ it.live("RLZX loop notice also reaches repeated identical errors without replaci
     expect(scripted.map((event) => event.result.content)).toEqual(["same", "same", "same", "same"])
   }),
 )
+
+const shellAfter = (flag: string | undefined, codemode = false) =>
+  Effect.gen(function* () {
+    const previous = process.env.RLZX_SHAPE_OUTPUT
+    if (flag === undefined) delete process.env.RLZX_SHAPE_OUTPUT
+    else process.env.RLZX_SHAPE_OUTPUT = flag
+    try {
+      const plugins = yield* Plugin.Service
+      const hooks = yield* PluginHooks.Service
+      yield* PluginPromise.fromPromise(harness).effect(yield* PluginHost.make(plugins, "rlzx.harness"))
+      const output = Array.from({ length: 1000 }, (_, index) => (index === 500 ? "FAIL src/a.test.ts" : `ok line number ${index}`)).join("\n")
+      const event = {
+        tool: "shell",
+        codemode,
+        sessionID: Session.ID.make("ses_rlzx_shape"),
+        agent: Agent.ID.make("build"),
+        messageID: SessionMessage.ID.make("msg_rlzx_shape"),
+        id: Tool.CallID.make("call_rlzx_shape"),
+        input: { command: "bun test" },
+        status: "completed",
+        result: {
+          output: { output, exitCode: 1, outputPath: "/tmp/full.txt", wallTimeSeconds: 1 },
+          content: [{ type: "text", text: output }],
+          metadata: { status: "completed", exitCode: 1 },
+        },
+      } as const
+      yield* hooks.trigger("tool", "execute.after", event as never)
+      return { event, output }
+    } finally {
+      if (previous === undefined) delete process.env.RLZX_SHAPE_OUTPUT
+      else process.env.RLZX_SHAPE_OUTPUT = previous
+    }
+  })
+
+it.live("RLZX shapes long completed shell text by default and keeps failures, output and metadata", () =>
+  Effect.gen(function* () {
+    const { event, output } = yield* shellAfter(undefined)
+    const text = (event.result.content as ReadonlyArray<{ text: string }>)[0]!.text
+    expect(text).toContain("FAIL src/a.test.ts")
+    expect(text).toContain("[RLZX:")
+    expect(text.length).toBeLessThan(output.length)
+    expect(event.result.output.output).toBe(output)
+    expect(event.result.metadata).toEqual({ status: "completed", exitCode: 1 })
+  }),
+)
+
+it.live("RLZX_SHAPE_OUTPUT=0 and Code Mode leave shell results untouched", () =>
+  Effect.gen(function* () {
+    for (const [flag, codemode] of [["0", false], [undefined, true]] as const) {
+      const { event, output } = yield* shellAfter(flag, codemode)
+      expect((event.result.content as ReadonlyArray<{ text: string }>)[0]!.text).toBe(output)
+    }
+  }),
+)
