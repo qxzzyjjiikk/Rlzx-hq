@@ -6,6 +6,7 @@ import { createEvidence } from "./evidence"
 import { inspect, listPaths } from "./repository"
 import { attachLoopWarning, attachLoopWarningToError, createLoopDetector } from "./loop"
 import { readFlags } from "./flags"
+import { addShellDescription } from "./describe"
 import { requestedThinkLanguage, thaiThinking } from "./language"
 import { shapeShellResult, shapesCommand } from "./shape"
 import { createReadDedup } from "./dedup"
@@ -439,6 +440,9 @@ export default Plugin.define({
         !event.system.some((part) => part.text === thaiThinking)
       )
         event.system.push({ type: "text", text: thaiThinking })
+      // The app labels each command with this sentence; without it the app guesses a label from the command text.
+      if (flags.RLZX_STEP_DESCRIPTIONS)
+        addShellDescription(event.tools, flags.RLZX_THINK_LANGUAGE && requestedThinkLanguage(event.messages) === "th")
     })
     return async () => {
       controller.abort()
