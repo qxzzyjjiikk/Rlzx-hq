@@ -1129,3 +1129,193 @@ it.live("RLZX_SHAPE_OUTPUT=0 and Code Mode leave shell results untouched", () =>
     }
   }),
 )
+
+// RLZX_READ_DEDUP: a repeated identical read becomes a pointer only while the earlier result is still in context.
+const readDedup = (flag: string | undefined, run: (api: {
+  read: (id: string, text: string, path?: string) => ReturnType<typeof readEvent>
+  verify: (history: ReadonlyArray<{ id: string; text: string }>) => Effect.Effect<void, any, any>
+  after: (event: ReturnType<typeof readEvent>) => Effect.Effect<void, any, any>
+}) => Effect.Effect<void, any, any>) =>
+  Effect.gen(function* () {
+    const previous = process.env.RLZX_READ_DEDUP
+    const previousLoop = process.env.RLZX_LOOP_WARNING
+    if (flag === undefined) delete process.env.RLZX_READ_DEDUP
+    else process.env.RLZX_READ_DEDUP = flag
+    // Isolate the feature: the loop notice would otherwise change the third identical result.
+    process.env.RLZX_LOOP_WARNING = "0"
+    try {
+      const plugins = yield* Plugin.Service
+      const hooks = yield* PluginHooks.Service
+      yield* PluginPromise.fromPromise(harness).effect(yield* PluginHost.make(plugins, "rlzx.harness"))
+      const sessionID = Session.ID.make(`ses_rlzx_dedup_${Math.random().toString(36).slice(2)}`)
+      const ref = Model.Ref.make({ providerID: Provider.ID.make("test"), id: Model.ID.make("test") })
+      const created = DateTime.makeUnsafe(0)
+      const readEvent = (id: string, text: string, path = "src/big.ts") =>
+        ({
+          tool: "read",
+          codemode: false,
+          sessionID,
+          agent: Agent.ID.make("build"),
+          messageID: SessionMessage.ID.make("msg_rlzx_dedup"),
+          id: Tool.CallID.make(id),
+          input: { path },
+          status: "completed",
+          result: { output: { type: "text", content: text }, content: [{ type: "text", text }], metadata: { truncated: false } },
+        }) as { result: { content: ReadonlyArray<{ type: "text"; text: string }> } } & Record<string, unknown>
+      yield* run({
+        read: readEvent,
+        after: (event) => hooks.trigger("tool", "execute.after", event as never),
+        // Messages are built by Core's own history conversion, so the fingerprint is matched against the stored form.
+        verify: (history) =>
+          hooks.trigger("session", "context", {
+            sessionID,
+            agent: Agent.ID.make("build"),
+            model: ref,
+            system: [],
+            messages: toLLMMessages(
+              history.map((entry) =>
+                SessionMessage.Assistant.make({
+                  id: SessionMessage.ID.make(`msg_${entry.id}`),
+                  type: "assistant",
+                  agent: AgentService.defaultID,
+                  model: { id: Model.ID.make("test"), providerID: Provider.ID.make("test") },
+                  content: [
+                    SessionMessage.AssistantTool.make({
+                      type: "tool",
+                      id: entry.id,
+                      name: "read",
+                      state: SessionMessage.ToolStateCompleted.make({
+                        status: "completed",
+                        input: { path: "src/big.ts" },
+                        content: [{ type: "text", text: entry.text }],
+                      }),
+                      time: { created, completed: created, ran: created },
+                    }),
+                  ],
+                  finish: "stop",
+                  time: { created, completed: created },
+                }),
+              ),
+              ref,
+            ) as never,
+            options: {},
+            tools: {},
+          } as never),
+      })
+    } finally {
+      if (previous === undefined) delete process.env.RLZX_READ_DEDUP
+      else process.env.RLZX_READ_DEDUP = previous
+      if (previousLoop === undefined) delete process.env.RLZX_LOOP_WARNING
+      else process.env.RLZX_LOOP_WARNING = previousLoop
+    }
+  })
+
+const body = (label: string) => Array.from({ length: 200 }, (_, index) => `${index + 1}: ${label} line ${index}`).join("\n")
+const textOf = (event: { result: { content: ReadonlyArray<{ text: string }> } }) => event.result.content[0]!.text
+
+it.live("RLZX_READ_DEDUP replaces a repeated identical read only while the earlier result is in context", () =>
+  readDedup("1", ({ read, verify, after }) =>
+    Effect.gen(function* () {
+      const text = body("same")
+      const first = read("call_a", text)
+      yield* after(first)
+      expect(textOf(first)).toBe(text)
+
+      // Same step, before the first result has been seen in context: never a source.
+      const sameStep = read("call_same_step", text)
+      yield* after(sameStep)
+      expect(textOf(sameStep)).toBe(text)
+
+      yield* verify([{ id: "call_same_step", text }])
+      const repeated = read("call_b", text)
+      yield* after(repeated)
+      expect(textOf(repeated)).toContain("unchanged since tool call call_same_step")
+      expect(textOf(repeated).length).toBeLessThan(text.length / 4)
+      expect(repeated.result.content).toHaveLength(1)
+
+      // A different range of the same file is a different read.
+      const other = read("call_range", text)
+      ;(other.input as { offset?: number }).offset = 50
+      yield* after(other)
+      expect(textOf(other)).toBe(text)
+    }),
+  ),
+)
+
+it.live("RLZX_READ_DEDUP gives up a source once compaction removed, shortened or rewrote its result", () =>
+  readDedup("1", ({ read, verify, after }) =>
+    Effect.gen(function* () {
+      const text = body("kept")
+      yield* after(read("call_src", text))
+
+      // Compaction replaced the history: the source result is not in the messages any more.
+      yield* verify([])
+      const compacted = read("call_after_compaction", text)
+      yield* after(compacted)
+      expect(textOf(compacted)).toBe(text)
+
+      // Pruned to a placeholder: present, but no longer the recorded content.
+      yield* verify([{ id: "call_after_compaction", text: "[output pruned]" }])
+      const pruned = read("call_after_prune", text)
+      yield* after(pruned)
+      expect(textOf(pruned)).toBe(text)
+
+      // Still intact: dedup applies again.
+      yield* verify([{ id: "call_after_prune", text }])
+      const intact = read("call_intact", text)
+      yield* after(intact)
+      expect(textOf(intact)).toContain("unchanged since tool call call_after_prune")
+    }),
+  ),
+)
+
+it.live("RLZX_READ_DEDUP never matches a changed file", () =>
+  readDedup("1", ({ read, verify, after }) =>
+    Effect.gen(function* () {
+      const text = body("before")
+      yield* after(read("call_old", text))
+      yield* verify([{ id: "call_old", text }])
+      const edited = read("call_new", body("after"))
+      yield* after(edited)
+      expect(textOf(edited)).toBe(body("after"))
+      // The new content is the next source; an unchanged repeat of it dedups.
+      yield* verify([{ id: "call_old", text }, { id: "call_new", text: body("after") }])
+      const repeat = read("call_repeat", body("after"))
+      yield* after(repeat)
+      expect(textOf(repeat)).toContain("unchanged since tool call call_new")
+    }),
+  ),
+)
+
+it.live("RLZX_READ_DEDUP is off by default and with 0, and leaves small reads and Code Mode alone", () =>
+  Effect.gen(function* () {
+    for (const flag of [undefined, "0"])
+      yield* readDedup(flag, ({ read, verify, after }) =>
+        Effect.gen(function* () {
+          const text = body("off")
+          yield* after(read("call_x", text))
+          yield* verify([{ id: "call_x", text }])
+          const repeated = read("call_y", text)
+          yield* after(repeated)
+          expect(textOf(repeated)).toBe(text)
+        }),
+      )
+    yield* readDedup("1", ({ read, verify, after }) =>
+      Effect.gen(function* () {
+        const small = "1: tiny"
+        yield* after(read("call_s1", small))
+        yield* verify([{ id: "call_s1", text: small }])
+        const smallAgain = read("call_s2", small)
+        yield* after(smallAgain)
+        expect(textOf(smallAgain)).toBe(small)
+
+        const text = body("code")
+        yield* after(read("call_c1", text))
+        yield* verify([{ id: "call_c1", text }])
+        const scripted = read("call_c2", text)
+        yield* after({ ...scripted, codemode: true } as never)
+        expect(textOf(scripted)).toBe(text)
+      }),
+    )
+  }),
+)

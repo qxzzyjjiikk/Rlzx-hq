@@ -7,6 +7,7 @@ import { inspect, listPaths } from "./repository"
 import { attachLoopWarning, attachLoopWarningToError, createLoopDetector } from "./loop"
 import { readFlags } from "./flags"
 import { shapeShellResult } from "./shape"
+import { createReadDedup } from "./dedup"
 import { buildGuidance } from "./guidance"
 import {
   descriptions,
@@ -100,6 +101,7 @@ export default Plugin.define({
       const info = await modelInfo(session)
       return contextBudget(mode, info.model, explicit)
     }
+    const reads = createReadDedup()
     const unhealthy = new Set<string>()
     const exited = new Map<string, { exit?: number; status: string }>()
     const controller = new AbortController()
@@ -125,6 +127,7 @@ export default Plugin.define({
       for await (const event of ctx.event.subscribe({ types: ["session.deleted"], signal: controller.signal })) {
         await memory.clear(event.data.sessionID)
         active.delete(event.data.sessionID)
+        reads.clear(event.data.sessionID)
         await ctx.storage.remove(modeKey(event.data.sessionID))
         await (await experienceInbox()).clear(event.data.sessionID)
       }
@@ -391,6 +394,21 @@ export default Plugin.define({
       // Only the text the model reads is shaped; Code Mode programs and failed commands keep the raw result.
       if (flags.RLZX_SHAPE_OUTPUT && !event.codemode && event.tool === "shell" && event.status === "completed")
         event.result = shapeShellResult(event.result)
+      // A repeated identical read becomes a pointer only while the earlier result is verifiably still in context.
+      if (flags.RLZX_READ_DEDUP && !event.codemode && event.tool === "read" && event.status === "completed") {
+        const input = event.input as { path?: unknown; offset?: unknown; limit?: unknown }
+        if (typeof input.path === "string") {
+          const text = reads.record({
+            session: event.sessionID,
+            id: event.id,
+            path: input.path,
+            offset: input.offset,
+            limit: input.limit,
+            content: event.result.content,
+          })
+          if (text) event.result = { ...event.result, content: [{ type: "text", text }] }
+        }
+      }
       if (looping)
         if (event.status === "completed") event.result = attachLoopWarning(event.result)
         else event.error = attachLoopWarningToError(event.error)
@@ -400,6 +418,7 @@ export default Plugin.define({
       active.set(event.sessionID, { user: user?.id, model: event.model })
       if (active.size > 256) active.delete(active.keys().next().value!)
       loops.begin(event.sessionID, user?.id)
+      if (flags.RLZX_READ_DEDUP) reads.verify(event.sessionID, event.messages)
       if (!event.system.some((part) => part.text === guidance)) event.system.push({ type: "text", text: guidance })
     })
     return async () => {
