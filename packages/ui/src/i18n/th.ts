@@ -410,6 +410,8 @@ export const dict = {
   "ui.message.usage.column.input": "เข้า",
   "ui.message.usage.column.output": "ออก",
   "ui.message.usage.column.total": "รวม",
+  "ui.message.usage.action.edit": "แก้ไฟล์",
+  "ui.message.usage.action.write": "เขียนไฟล์",
   "ui.message.usage.kind.thinking": "คิด",
   "ui.message.usage.kind.tool": "เครื่องมือ",
   "ui.message.usage.kind.reply": "ตอบ",

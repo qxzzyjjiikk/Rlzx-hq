@@ -2,7 +2,8 @@ import type { SessionMessageAssistant } from "@opencode/client/promise"
 import { useI18n } from "@opencode/ui/context/i18n"
 import { createMemo, For, Show } from "solid-js"
 import { useTokenUsage } from "../context/token-usage"
-import { stepUsage, type StepKind, type TurnUsage } from "./token-usage"
+import { shellDescription, shellPurposeKey } from "../tools/shell-purpose"
+import { stepUsage, type StepKind, type TurnStep, type TurnUsage } from "./token-usage"
 import "./token-usage.css"
 
 const kindKey = {
@@ -10,6 +11,34 @@ const kindKey = {
   tool: "ui.message.usage.kind.tool",
   reply: "ui.message.usage.kind.reply",
 } as const satisfies Record<StepKind, string>
+
+const toolKey = {
+  read: "ui.tool.read",
+  list: "ui.tool.list",
+  glob: "ui.tool.glob",
+  grep: "ui.tool.grep",
+  webfetch: "ui.tool.webfetch",
+  websearch: "ui.tool.websearch",
+  patch: "ui.tool.patch",
+  edit: "ui.message.usage.action.edit",
+  write: "ui.message.usage.action.write",
+} as const
+
+/** What the step did, in words: the agent's own description of a command, else what the command is for, else the tool. */
+function useStepLabel() {
+  const i18n = useI18n()
+
+  return (step: TurnStep) => {
+    const action = step.action
+
+    if (step.kind !== "tool" || !action) return i18n.t(kindKey[step.kind])
+
+    if (action.tool === "shell")
+      return shellDescription(action.description) ?? i18n.t(shellPurposeKey(action.command ?? ""))
+
+    return action.tool in toolKey ? i18n.t(toolKey[action.tool as keyof typeof toolKey]) : action.tool
+  }
+}
 
 function useCompact() {
   const i18n = useI18n()
@@ -61,6 +90,7 @@ export function TurnUsageChip(props: { usage: TurnUsage; open: boolean; onToggle
 export function TurnUsageTable(props: { usage: TurnUsage }) {
   const i18n = useI18n()
   const compact = useCompact()
+  const label = useStepLabel()
 
   return (
     <table data-component="turn-usage-table">
@@ -76,8 +106,8 @@ export function TurnUsageTable(props: { usage: TurnUsage }) {
         <For each={props.usage.steps}>
           {(step) => (
             <tr>
-              <th scope="row">
-                {step.index} · {i18n.t(kindKey[step.kind])}
+              <th scope="row" data-kind={step.kind}>
+                {step.index} · {label(step)}
               </th>
               <td>{compact(step.input)}</td>
               <td>{compact(step.output)}</td>

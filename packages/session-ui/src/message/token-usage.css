@@ -57,6 +57,24 @@
     text-align: start;
   }
 
+  tbody th[data-kind]::before {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-inline-end: 6px;
+    border-radius: 50%;
+    background: var(--v2-text-text-faint);
+    content: "";
+  }
+
+  tbody th[data-kind="thinking"]::before {
+    background: var(--v2-text-text-accent);
+  }
+
+  tbody th[data-kind="tool"]::before {
+    background: var(--v2-state-fg-success);
+  }
+
   tfoot th,
   tfoot td {
     border-top: 1px solid var(--v2-border-border-muted);

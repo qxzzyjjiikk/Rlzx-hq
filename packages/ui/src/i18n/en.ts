@@ -396,6 +396,8 @@ const source = {
   "ui.message.usage.column.input": "In",
   "ui.message.usage.column.output": "Out",
   "ui.message.usage.column.total": "Total",
+  "ui.message.usage.action.edit": "Editing a file",
+  "ui.message.usage.action.write": "Writing a file",
   "ui.message.usage.kind.thinking": "Thinking",
   "ui.message.usage.kind.tool": "Tool",
   "ui.message.usage.kind.reply": "Reply",

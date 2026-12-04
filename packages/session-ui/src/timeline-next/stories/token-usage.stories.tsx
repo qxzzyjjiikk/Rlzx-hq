@@ -42,7 +42,7 @@ const document: SessionDocument = {
       type: "assistant",
       agent: "build",
       model: STORY_MODEL,
-      content: [storyTool("call_usage_test", "shell", "completed", { command: "bun test", workdir: "packages/rlzx-harness" })],
+      content: [storyTool("call_usage_test", "shell", "completed", { command: "bun test", workdir: "packages/rlzx-harness", description: "Run the harness package tests" })],
       tokens: tokens(300, 120, 0, 8_800),
       time: step(5_000),
     },

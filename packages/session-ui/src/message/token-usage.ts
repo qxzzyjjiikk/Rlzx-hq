@@ -8,11 +8,15 @@ export type StepUsage = {
 
 export type StepKind = "thinking" | "tool" | "reply"
 
+/** What a tool step did: the first tool the step called, with the parts of its input the table names it by. */
+export type StepAction = { tool: string; command?: string; description?: string }
+
 export type TurnStep = StepUsage & {
   id: string
   /** 1-based position among the turn's steps that report usage. */
   index: number
   kind: StepKind
+  action?: StepAction
 }
 
 export type TurnUsage = {
@@ -45,12 +49,24 @@ export function stepKind(message: Pick<SessionMessageAssistant, "content">): Ste
   return "thinking"
 }
 
+/** The first tool a step called. Its input is the model's raw arguments, so only text fields are read from it. */
+export function stepAction(message: Pick<SessionMessageAssistant, "content">): StepAction | undefined {
+  const part = message.content.find((item) => item.type === "tool")
+
+  if (part?.type !== "tool") return undefined
+  // A step still streaming its call holds the arguments as unparsed text.
+  const input = typeof part.state.input === "string" ? {} : part.state.input
+  const text = (value: unknown) => (typeof value === "string" ? value : undefined)
+
+  return { tool: part.name, command: text(input.command), description: text(input.description) }
+}
+
 /** Every step of a turn with its usage, and their sum. Tool results are counted in the next step's input. */
 export function turnUsage(messages: readonly SessionMessageAssistant[]): TurnUsage | undefined {
   const steps = messages.flatMap((message) => {
     const usage = stepUsage(message)
 
-    return usage ? [{ id: message.id, kind: stepKind(message), ...usage }] : []
+    return usage ? [{ id: message.id, kind: stepKind(message), action: stepAction(message), ...usage }] : []
   })
 
   if (steps.length === 0) return undefined

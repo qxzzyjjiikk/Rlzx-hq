@@ -1,6 +1,6 @@
 import type { SessionMessageAssistant, SessionMessageAssistantTool } from "@opencode/client/promise"
 import { describe, expect, test } from "bun:test"
-import { stepKind, stepUsage, turnUsage } from "./token-usage"
+import { stepAction, stepKind, stepUsage, turnUsage } from "./token-usage"
 
 const model = { id: "claude-sonnet-4", providerID: "anthropic" }
 
@@ -53,6 +53,28 @@ describe("stepKind", () => {
   })
 })
 
+describe("stepAction", () => {
+  const shell = (input: Record<string, string | number | null>) =>
+    ({ ...tool, name: "shell", state: { ...tool.state, input } }) satisfies SessionMessageAssistantTool
+
+  test("names the first tool a step called by its command and description", () => {
+    expect(stepAction(assistant("a", [shell({ command: "bun test", description: "Run tests", timeout: 5 }), tool]))).toEqual({
+      tool: "shell",
+      command: "bun test",
+      description: "Run tests",
+    })
+  })
+
+  test("reads only text from raw input, and has none for a step that called no tool", () => {
+    expect(stepAction(assistant("a", [shell({ command: 5, description: null })]))).toEqual({
+      tool: "shell",
+      command: undefined,
+      description: undefined,
+    })
+    expect(stepAction(assistant("a", [{ type: "text", text: "done" }]))).toBeUndefined()
+  })
+})
+
 describe("turnUsage", () => {
   test("lists steps in order and sums them", () => {
     const value = turnUsage([
@@ -61,6 +83,7 @@ describe("turnUsage", () => {
       assistant("c", [{ type: "text", text: "ok" }], { tokens: tokens(300, 400, 100, 700) }),
     ])
 
+    expect(value?.steps.map((step) => step.action?.tool)).toEqual([undefined, "read", undefined])
     expect(value?.steps.map((step) => [step.index, step.id, step.kind, step.input, step.output])).toEqual([
       [1, "a", "thinking", 1000, 100],
       [2, "b", "tool", 1000, 50],
