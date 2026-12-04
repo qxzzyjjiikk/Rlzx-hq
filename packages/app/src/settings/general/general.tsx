@@ -384,6 +384,28 @@ export const SettingsGeneral: Component = () => {
               </div>
             </SettingsRow>
             <SettingsRow
+              title={language.t("settings.timeline.row.tokenUsage.title")}
+              description={language.t("settings.timeline.row.tokenUsage.description")}
+            >
+              <div data-action="settings-show-token-usage">
+                <Switch
+                  checked={settings.general.showTokenUsage()}
+                  onChange={(checked) => settings.general.setShowTokenUsage(checked)}
+                />
+              </div>
+            </SettingsRow>
+            <SettingsRow
+              title={language.t("settings.timeline.row.thinkInThai.title")}
+              description={language.t("settings.timeline.row.thinkInThai.description")}
+            >
+              <div data-action="settings-think-in-thai">
+                <Switch
+                  checked={settings.general.thinkInThai()}
+                  onChange={(checked) => settings.general.setThinkInThai(checked)}
+                />
+              </div>
+            </SettingsRow>
+            <SettingsRow
               title={language.t("settings.timeline.row.wrapCodeBlocks.title")}
               description={language.t("settings.timeline.row.wrapCodeBlocks.description")}
             >

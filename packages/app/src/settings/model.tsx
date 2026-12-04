@@ -139,6 +139,10 @@ const generalSchema = Persistence.struct({
   }),
   showCustomAgents: Schema.Boolean,
   showTurnDiffs: Schema.Boolean,
+  // Token counts on each finished step and a per-turn total that opens a breakdown.
+  showTokenUsage: Persistence.optional(Schema.Boolean),
+  // Stamp prompts so the RLZX harness asks the model to reason in Thai.
+  thinkInThai: Persistence.optional(Schema.Boolean),
   backgroundActivity: Schema.Literals(["off", "left", "center", "right"]),
   timelineWidth: Schema.Literals(["focused", "comfortable", "wide"]),
   foldUserMessages: Schema.Boolean,
@@ -457,6 +461,14 @@ export const { use: useSettings, provider: SettingsProvider } = createSimpleCont
         showCustomAgents,
         setShowCustomAgents(value: boolean) {
           setStore("general", "showCustomAgents", value)
+        },
+        showTokenUsage: withFallback(() => store.general?.showTokenUsage, false),
+        setShowTokenUsage(value: boolean) {
+          setStore("general", "showTokenUsage", value)
+        },
+        thinkInThai: withFallback(() => store.general?.thinkInThai, false),
+        setThinkInThai(value: boolean) {
+          setStore("general", "thinkInThai", value)
         },
         showTurnDiffs: withFallback(() => store.general?.showTurnDiffs, defaultSettings.general.showTurnDiffs),
         setShowTurnDiffs(value: boolean) {

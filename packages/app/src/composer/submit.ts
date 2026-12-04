@@ -104,6 +104,8 @@ type ComposerSubmitInput = {
    * session's next step. It never rejects and is bounded by the plugin host.
    */
   ready?: (sessionID: string) => Promise<void>
+  /** Extra metadata stored with each prompt, read when it is sent (e.g. the "think in Thai" setting). */
+  metadata?: () => Record<string, unknown> | undefined
   notify: {
     missingSelection: () => void
     unqueueable: () => void
@@ -679,7 +681,13 @@ function dispatchPrompt(
 
   updateStatus(session, { type: "dispatched", id: value.id, working })
 
-  const sending = sendPrompt(session, value, input.adapter.controls().model.selection.trackSessionCommit, gate).then(
+  const sending = sendPrompt(
+    session,
+    value,
+    input.adapter.controls().model.selection.trackSessionCommit,
+    gate,
+    untrack(() => input.metadata?.()),
+  ).then(
     () => ({ ok: true as const }),
     (error) => ({ ok: false as const, error }),
   )
@@ -937,8 +945,9 @@ function sendPrompt(
   value: ComposerSubmission,
   track: ModelSelection["trackSessionCommit"] | undefined,
   gate: Gate | undefined,
+  extra: Record<string, unknown> | undefined,
 ) {
-  return inTurn(session.id, (turn) => admitPrompt(session, value, track, gate, turn))
+  return inTurn(session.id, (turn) => admitPrompt(session, value, track, gate, turn, extra))
 }
 
 async function admitPrompt(
@@ -947,6 +956,7 @@ async function admitPrompt(
   track: ModelSelection["trackSessionCommit"] | undefined,
   gate: Gate | undefined,
   turn: Turn,
+  extra: Record<string, unknown> | undefined,
 ) {
   const request = await buildSubmissionRequest(session, value)
 
@@ -992,6 +1002,7 @@ async function admitPrompt(
     agents: request.agents,
     skills: request.skills,
     metadata: {
+      ...extra,
       displayText: request.displayText,
       comments: request.comments,
       attachments: request.attachments,

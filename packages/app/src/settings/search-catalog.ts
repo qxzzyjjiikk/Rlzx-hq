@@ -122,6 +122,22 @@ export const clientSettings: Entry<SettingsRootTab>[] = [
   },
   {
     tab: "general",
+    label: "settings.timeline.row.tokenUsage.title",
+    description: "settings.timeline.row.tokenUsage.description",
+    target: "settings-show-token-usage",
+    section: "settings.timeline.title",
+    keywords: "tokens usage cost count step turn โทเคน",
+  },
+  {
+    tab: "general",
+    label: "settings.timeline.row.thinkInThai.title",
+    description: "settings.timeline.row.thinkInThai.description",
+    target: "settings-think-in-thai",
+    section: "settings.timeline.title",
+    keywords: "thai language reasoning thinking ภาษาไทย คิด",
+  },
+  {
+    tab: "general",
     label: "settings.general.row.showCustomAgents.title",
     target: "settings-show-custom-agents",
     section: "settings.general.section.general",

@@ -7,6 +7,7 @@ const defaults = {
   RLZX_COMPACT_GUIDANCE: true,
   RLZX_SHAPE_OUTPUT: true,
   RLZX_READ_DEDUP: false,
+  RLZX_THINK_LANGUAGE: true,
 } as const
 
 export function readFlags(env: Record<string, string | undefined> = process.env, warn: (message: string) => void = console.warn) {

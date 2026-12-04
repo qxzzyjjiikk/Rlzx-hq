@@ -1234,6 +1234,10 @@ export const dict = {
   "settings.timeline.row.foldUserMessages.description": "Show the first few lines. Expand to read your full message.",
   "settings.timeline.row.turnDiffs.title": "Changed files",
   "settings.timeline.row.turnDiffs.description": "List the files each turn changed when it finishes",
+  "settings.timeline.row.tokenUsage.title": "Token usage",
+  "settings.timeline.row.tokenUsage.description": "Show tokens used by each step, with a total for the turn you can open for details",
+  "settings.timeline.row.thinkInThai.title": "Think in Thai",
+  "settings.timeline.row.thinkInThai.description": "Ask the model to write its reasoning in Thai. Applies from the next message",
   "settings.timeline.row.wrapCodeBlocks.title": "Wrap code blocks",
   "settings.timeline.row.wrapCodeBlocks.description":
     "Wrap long lines in code blocks instead of scrolling. Each block can still switch on hover",

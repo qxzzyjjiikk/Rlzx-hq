@@ -6,6 +6,7 @@ import { createEvidence } from "./evidence"
 import { inspect, listPaths } from "./repository"
 import { attachLoopWarning, attachLoopWarningToError, createLoopDetector } from "./loop"
 import { readFlags } from "./flags"
+import { requestedThinkLanguage, thaiThinking } from "./language"
 import { shapeShellResult, shapesCommand } from "./shape"
 import { createReadDedup } from "./dedup"
 import { buildGuidance } from "./guidance"
@@ -431,6 +432,13 @@ export default Plugin.define({
       loops.begin(event.sessionID, user?.id)
       if (flags.RLZX_READ_DEDUP) reads.verify(event.sessionID, event.messages)
       if (!event.system.some((part) => part.text === guidance)) event.system.push({ type: "text", text: guidance })
+      // The app's "think in Thai" setting rides on the prompt's metadata; it never reaches the model as user text.
+      if (
+        flags.RLZX_THINK_LANGUAGE &&
+        requestedThinkLanguage(event.messages) === "th" &&
+        !event.system.some((part) => part.text === thaiThinking)
+      )
+        event.system.push({ type: "text", text: thaiThinking })
     })
     return async () => {
       controller.abort()
