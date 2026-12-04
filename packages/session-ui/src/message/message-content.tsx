@@ -29,6 +29,9 @@ import {
 } from "../components/markdown-session-links"
 import { useMarkdown } from "../context/markdown"
 import { useSources } from "../context/sources"
+import { useTokenUsage } from "../context/token-usage"
+import { TurnUsageChip, TurnUsageTable } from "./token-usage-view"
+import type { TurnUsage } from "./token-usage"
 import { SourcesChip } from "../sources/sources-chip"
 import type { TurnSources } from "../sources/sources"
 import { ImagePreview } from "@opencode/ui/image-preview"
@@ -1161,10 +1164,15 @@ export function AssistantTextContent(props: {
   /** The finished turn's web searches and fetches, shown as a chip in its footer. */
   sources?: TurnSources
   onOpenSources?: () => void
+  /** The finished turn's token usage, shown as a chip in its footer while the setting is on. */
+  turnUsage?: TurnUsage
 }) {
   const data = useData()
   const i18n = useI18n()
   const sourcesHost = useSources()
+  const usageHost = useTokenUsage()
+  const [usageOpen, setUsageOpen] = createSignal(false)
+  const usage = () => (props.showCopy && usageHost?.enabled ? props.turnUsage : undefined)
   const numfmt = createMemo(() => new Intl.NumberFormat(i18n.locale()))
   // A footer that arrives after the reply rendered belongs to a turn that just finished, so its chip fades in.
   let rendered = false
@@ -1231,19 +1239,27 @@ export function AssistantTextContent(props: {
         <div data-slot="text-part-body">
           <PacedMarkdown text={props.text} cacheKey={props.id} streaming={props.message.time.completed === undefined} />
         </div>
-        <Show when={sources()} fallback={<Show when={props.showCopy}>{copyFooter()}</Show>}>
-          {(value) => (
-            <div data-slot="text-part-footer">
-              <SourcesChip
-                sources={value()}
-                icons={sourcesHost?.icons ?? "letters"}
-                appear={rendered}
-                onOpen={() => props.onOpenSources?.()}
-              />
-              {copyFooter()}
-            </div>
-          )}
+        <Show when={sources() || usage()} fallback={<Show when={props.showCopy}>{copyFooter()}</Show>}>
+          <div data-slot="text-part-footer">
+            <Show when={sources()}>
+              {(value) => (
+                <SourcesChip
+                  sources={value()}
+                  icons={sourcesHost?.icons ?? "letters"}
+                  appear={rendered}
+                  onOpen={() => props.onOpenSources?.()}
+                />
+              )}
+            </Show>
+            <Show when={usage()}>
+              {(value) => (
+                <TurnUsageChip usage={value()} open={usageOpen()} onToggle={() => setUsageOpen((open) => !open)} />
+              )}
+            </Show>
+            {copyFooter()}
+          </div>
         </Show>
+        <Show when={usageOpen() ? usage() : undefined}>{(value) => <TurnUsageTable usage={value()} />}</Show>
       </div>
     </Show>
   )
