@@ -1,4 +1,5 @@
 import type { SessionMessageAssistant } from "@opencode/client/promise"
+import { harnessSavings, type HarnessSavings } from "./harness-savings"
 
 /** What one step shows: prompt side (fresh + cached input) and answer side (output + reasoning). */
 export type StepUsage = {
@@ -22,6 +23,8 @@ export type TurnStep = StepUsage & {
 export type TurnUsage = {
   steps: TurnStep[]
   total: StepUsage
+  /** What the RLZX harness trimmed from the turn's tool results, when it trimmed anything. */
+  savings?: HarnessSavings
 }
 
 /**
@@ -72,6 +75,7 @@ export function turnUsage(messages: readonly SessionMessageAssistant[]): TurnUsa
   if (steps.length === 0) return undefined
 
   return {
+    savings: harnessSavings(messages),
     steps: steps.map((step, index) => ({ ...step, index: index + 1 })),
     total: steps.reduce((sum, step) => ({ input: sum.input + step.input, output: sum.output + step.output }), {
       input: 0,

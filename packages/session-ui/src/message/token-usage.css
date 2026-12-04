@@ -81,3 +81,10 @@
     color: var(--v2-text-text-base);
   }
 }
+
+/* What the RLZX harness trimmed, as plain notes under the steps rather than numbers in the In/Out columns. */
+[data-component="turn-usage-table"] [data-slot="harness-savings"] td {
+  padding-block-start: 6px;
+  text-align: start;
+  color: var(--v2-text-text-muted);
+}

@@ -411,6 +411,8 @@ export const dict = {
   "ui.message.usage.column.step": "ขั้น",
   "ui.message.usage.column.input": "เข้า",
   "ui.message.usage.column.output": "ออก",
+  "ui.message.usage.saved.lines.other": "RLZX ย่อผลลัพธ์แล้ว {{count}} บรรทัด",
+  "ui.message.usage.saved.reads.other": "RLZX ข้ามการอ่านไฟล์ซ้ำ {{count}} ครั้ง",
   "ui.message.usage.column.total": "รวม",
   "ui.message.usage.action.edit": "แก้ไฟล์",
   "ui.message.usage.action.write": "เขียนไฟล์",

@@ -122,6 +122,28 @@ export function TurnUsageTable(props: { usage: TurnUsage }) {
           <td>{compact(props.usage.total.output)}</td>
         </tr>
       </tfoot>
+      <Show when={props.usage.savings}>
+        {(savings) => (
+          <tbody data-slot="harness-savings">
+            <Show when={savings().omittedLines > 0}>
+              <tr>
+                <td colspan="3">
+                  {i18n.plural("ui.message.usage.saved.lines", savings().omittedLines, {
+                    count: new Intl.NumberFormat(i18n.locale()).format(savings().omittedLines),
+                  })}
+                </td>
+              </tr>
+            </Show>
+            <Show when={savings().unchangedReads > 0}>
+              <tr>
+                <td colspan="3">
+                  {i18n.plural("ui.message.usage.saved.reads", savings().unchangedReads)}
+                </td>
+              </tr>
+            </Show>
+          </tbody>
+        )}
+      </Show>
     </table>
   )
 }
