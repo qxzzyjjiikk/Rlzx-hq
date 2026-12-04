@@ -12,7 +12,7 @@ import { mkdtemp, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { definition } from "../../core/src/tool/runtime"
-import harness, { guidance } from "../src/index"
+import harness from "../src/index"
 
 const bytes = (value: string) => Buffer.byteLength(value, "utf8")
 const compact = (value: unknown) => JSON.stringify(value)
@@ -23,6 +23,7 @@ export async function measure() {
   const directory = await mkdtemp(join(tmpdir(), "rlzx-overhead-"))
   const controller = new AbortController()
   const captured: Captured[] = []
+  const contextHooks: ((event: any) => unknown)[] = []
   const store = new Map<string, unknown>()
   const noop = async () => undefined
   const ctx: any = {
@@ -44,13 +45,22 @@ export async function measure() {
         callback({ add: (tool) => void captured.push(tool) }),
       hook: noop,
     },
-    session: { hook: noop, get: noop },
+    session: {
+      hook: async (name: string, callback: (event: any) => unknown) => {
+        if (name === "context") contextHooks.push(callback)
+      },
+      get: noop,
+    },
     permission: { assert: noop },
     model: { list: async () => ({ data: [] }) },
     skill: { list: async () => ({ data: [] }) },
   }
   try {
     const cleanup = await harness.setup(ctx)
+    // Guidance depends on the active switches, so measure what the context hook really appends to an empty system.
+    const event = { sessionID: "overhead", agent: "build", model: { providerID: "p", id: "m" }, system: [] as { text: string }[], messages: [], options: {}, tools: {} }
+    for (const hook of contextHooks) await hook(event)
+    const guidance = event.system.map((part) => part.text).join("\n")
     const tools = captured.map((tool) => {
       const advertised = definition(tool as never)
       const schema = compact(advertised.inputSchema)

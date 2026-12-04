@@ -27,9 +27,27 @@ import { LayerNode } from "@opencode/util/effect/layer-node"
 import { join } from "node:path"
 import { Effect, Exit, Layer } from "effect"
 import harness, { guidance } from "../../../rlzx-harness/src/index"
+import { buildGuidance } from "../../../rlzx-harness/src/guidance"
+import { toLLMMessages } from "@opencode/core/session/runner/to-llm-message"
+import { DateTime } from "effect"
 import { testEffect } from "../lib/effect"
 import { makePluginTestLayer, PluginTestLayer } from "./fixture"
 import { disabledPersistentPtyLayer } from "../fixture/persistent-pty"
+
+// Default switches register four focused tools; each action lives in exactly one of them.
+const toolByAction: Record<string, string> = {
+  ...Object.fromEntries(["inspect", "paths", "symbols", "relations", "map", "clear-index", "retrieve"].map((action) => [action, "rlzx_explore"])),
+  ...Object.fromEntries(
+    ["remember", "recall", "forget", "clear-memory", "propose-experience", "experiences", "forget-experience"].map((action) => [action, "rlzx_memory"]),
+  ),
+  ...Object.fromEntries(["prepare", "report", "status"].map((action) => [action, "rlzx_verify"])),
+  ...Object.fromEntries(["assess", "model-profile", "skill-search"].map((action) => [action, "rlzx_plan"])),
+}
+const toolFor = (action: unknown) => {
+  const name = toolByAction[String(action)]
+  if (!name) throw new Error(`No RLZX tool for action ${String(action)}`)
+  return name
+}
 
 const it = testEffect(PluginTestLayer)
 const permissionIt = testEffect(makePluginTestLayer(null))
@@ -74,7 +92,7 @@ permissionIt.live("RLZX cached AST and source honor real native relative and abs
         sessionID,
         agent: Agent.ID.make("build"),
         messageID: SessionMessage.ID.make("msg_real_read_policy"),
-        call: { type: "tool-call", id: `policy_${sequence++}`, name: "rlzx", input },
+        call: { type: "tool-call", id: `policy_${sequence++}`, name: toolFor(input.action), input },
       })
     const requests = [
       { action: "map", budget: 16000 },
@@ -109,7 +127,7 @@ it.live("RLZX refuses host filesystem setup for sandbox workspace placements", (
       })
       .pipe(Effect.exit)
     expect(Exit.isFailure(result)).toBe(true)
-    expect((yield* tools.snapshot()).definitions.some((tool) => tool.name === "rlzx")).toBe(false)
+    expect((yield* tools.snapshot()).definitions.some((tool) => tool.name.startsWith("rlzx"))).toBe(false)
   }),
 )
 
@@ -128,7 +146,7 @@ it.live("RLZX derived AST index survives plugin scope reconstruction in the real
             sessionID: Session.ID.make("ses_persisted_code_index"),
             agent: Agent.ID.make("build"),
             messageID: SessionMessage.ID.make("msg_persisted_index"),
-            call: { type: "tool-call", id, name: "rlzx", input: { action: "map", budget: 16000 } },
+            call: { type: "tool-call", id, name: toolFor("map"), input: { action: "map", budget: 16000 } },
           })
           const text =
             typeof result.content === "string"
@@ -187,7 +205,7 @@ testEffect(Layer.empty).live("RLZX code map and symbol caches obey native canoni
         sessionID: Session.ID.make("ses_code_index"),
         agent: Agent.ID.make("build"),
         messageID: SessionMessage.ID.make("msg_code_index"),
-        call: { type: "tool-call", id, name: "rlzx", input },
+        call: { type: "tool-call", id, name: toolFor(input.action), input },
       })
     const first = yield* invoke("map", { action: "map", budget: 16000 })
     const text =
@@ -242,7 +260,7 @@ it.live("RLZX assesses declared work and scopes adaptive response budgets to the
           sessionID,
           agent: Agent.ID.make("build"),
           messageID: SessionMessage.ID.make(`msg_${id}`),
-          call: { type: "tool-call", id, name: "rlzx", input },
+          call: { type: "tool-call", id, name: toolFor(input.action), input },
         })
         .pipe(
           Effect.map((result) => {
@@ -331,10 +349,10 @@ shellIt.live("RLZX records a real native shell verification and detects a subseq
         messageID: SessionMessage.ID.make("msg_rlzx_native_shell"),
         call: { type: "tool-call", id, name, input },
       })
-    yield* invoke("rlzx_prepare", "rlzx", { action: "prepare" })
+    yield* invoke("rlzx_prepare", toolFor("prepare"), { action: "prepare" })
     const executed = yield* invoke("rlzx_check", "shell", { command: "bun run check", workdir: location.directory })
     expect(executed.metadata?.exit).toBe(0)
-    const reported = yield* invoke("rlzx_report", "rlzx", { action: "report" })
+    const reported = yield* invoke("rlzx_report", toolFor("report"), { action: "report" })
     const content =
       typeof reported.content === "string"
         ? reported.content
@@ -342,7 +360,7 @@ shellIt.live("RLZX records a real native shell verification and detects a subseq
     const result = JSON.parse(content!)
     expect(result.status).toBe("passed")
     expect(result.checks[0].command).toBe("bun run check")
-    const proposal = yield* invoke("rlzx_propose", "rlzx", {
+    const proposal = yield* invoke("rlzx_propose", toolFor("propose-experience"), {
       action: "propose-experience",
       path: "package.json",
       text: "Verify this package through its declared check script",
@@ -355,16 +373,16 @@ shellIt.live("RLZX records a real native shell verification and detects a subseq
       state: "pending-review",
       evidence: { outcome: "passed" },
     })
-    const inbox = yield* invoke("rlzx_experiences", "rlzx", { action: "experiences" })
+    const inbox = yield* invoke("rlzx_experiences", toolFor("experiences"), { action: "experiences" })
     const inboxContent =
       typeof inbox.content === "string" ? inbox.content : inbox.content?.find((part) => part.type === "text")?.text
     expect(JSON.parse(inboxContent!).proposals).toMatchObject([{ stale: false }])
     yield* Effect.promise(() => Bun.write(join(location.directory, "new.ts"), "export const changed = true"))
-    const edited = yield* invoke("rlzx_report_edited", "rlzx", { action: "report" })
+    const edited = yield* invoke("rlzx_report_edited", toolFor("report"), { action: "report" })
     const text =
       typeof edited.content === "string" ? edited.content : edited.content?.find((part) => part.type === "text")?.text
     expect(JSON.parse(text!).status).toBe("stale")
-    const stale = yield* invoke("rlzx_stale_experiences", "rlzx", { action: "experiences" })
+    const stale = yield* invoke("rlzx_stale_experiences", toolFor("experiences"), { action: "experiences" })
     const staleContent =
       typeof stale.content === "string" ? stale.content : stale.content?.find((part) => part.type === "text")?.text
     expect(JSON.parse(staleContent!).proposals).toMatchObject([{ stale: true }])
@@ -383,7 +401,7 @@ it.live("RLZX registers and executes through the native tool registry", () =>
       sessionID: Session.ID.make("ses_rlzx_inspect"),
       agent: Agent.ID.make("build"),
       messageID: SessionMessage.ID.make("msg_rlzx_inspect"),
-      call: { type: "tool-call", id: "call_rlzx_inspect", name: "rlzx", input: { action: "inspect", limit: 2 } },
+      call: { type: "tool-call", id: "call_rlzx_inspect", name: toolFor("inspect"), input: { action: "inspect", limit: 2 } },
     })
     const text =
       typeof result.content === "string" ? result.content : result.content?.find((part) => part.type === "text")?.text
@@ -396,7 +414,7 @@ it.live("RLZX registers and executes through the native tool registry", () =>
       sessionID: Session.ID.make("ses_rlzx_inspect"),
       agent: Agent.ID.make("build"),
       messageID: SessionMessage.ID.make("msg_rlzx_paths"),
-      call: { type: "tool-call", id: "call_rlzx_paths", name: "rlzx", input: { action: "paths", offset: 2, limit: 2 } },
+      call: { type: "tool-call", id: "call_rlzx_paths", name: toolFor("paths"), input: { action: "paths", offset: 2, limit: 2 } },
     })
     const pathContent =
       typeof pathPage.content === "string"
@@ -412,7 +430,7 @@ it.live("RLZX registers and executes through the native tool registry", () =>
       call: {
         type: "tool-call",
         id: "call_rlzx_remember",
-        name: "rlzx",
+        name: toolFor("remember"),
         input: { action: "remember", text: "Keep the user acceptance criteria" },
       },
     })
@@ -425,7 +443,7 @@ it.live("RLZX registers and executes through the native tool registry", () =>
       sessionID: Session.ID.make("ses_rlzx_inspect"),
       agent: Agent.ID.make("build"),
       messageID: SessionMessage.ID.make("msg_rlzx_recall"),
-      call: { type: "tool-call", id: "call_rlzx_recall", name: "rlzx", input: { action: "recall" } },
+      call: { type: "tool-call", id: "call_rlzx_recall", name: toolFor("recall"), input: { action: "recall" } },
     })
     const recalledText =
       typeof recalled.content === "string"
@@ -447,7 +465,7 @@ it.live("RLZX registers and executes through the native tool registry", () =>
       sessionID: Session.ID.make("ses_rlzx_inspect"),
       agent: Agent.ID.make("build"),
       messageID: SessionMessage.ID.make("msg_rlzx_forget"),
-      call: { type: "tool-call", id: "call_rlzx_forget", name: "rlzx", input: { action: "forget", id: note.id } },
+      call: { type: "tool-call", id: "call_rlzx_forget", name: toolFor("forget"), input: { action: "forget", id: note.id } },
     })
     const forgottenText =
       typeof forgotten.content === "string"
@@ -458,7 +476,7 @@ it.live("RLZX registers and executes through the native tool registry", () =>
       sessionID: Session.ID.make("ses_rlzx_inspect"),
       agent: Agent.ID.make("build"),
       messageID: SessionMessage.ID.make("msg_rlzx_clear_memory"),
-      call: { type: "tool-call", id: "call_rlzx_clear_memory", name: "rlzx", input: { action: "clear-memory" } },
+      call: { type: "tool-call", id: "call_rlzx_clear_memory", name: toolFor("clear-memory"), input: { action: "clear-memory" } },
     })
     const clearedText =
       typeof cleared.content === "string"
@@ -478,7 +496,7 @@ it.live("RLZX registers and executes through the native tool registry", () =>
       call: {
         type: "tool-call",
         id: "call_rlzx_symbols",
-        name: "rlzx",
+        name: toolFor("symbols"),
         input: { action: "symbols", path: "symbols.ts" },
       },
     })
@@ -503,7 +521,7 @@ it.live("RLZX registers and executes through the native tool registry", () =>
       call: {
         type: "tool-call",
         id: "call_rlzx_relations",
-        name: "rlzx",
+        name: toolFor("relations"),
         input: { action: "relations", path: "symbols.ts", related: ["dependency.ts"] },
       },
     })
@@ -520,7 +538,7 @@ it.live("RLZX registers and executes through the native tool registry", () =>
       call: {
         type: "tool-call",
         id: "call_rlzx_relations_cached",
-        name: "rlzx",
+        name: toolFor("relations"),
         input: { action: "relations", path: "symbols.ts", related: ["dependency.ts"] },
       },
     })
@@ -536,7 +554,7 @@ it.live("RLZX registers and executes through the native tool registry", () =>
         call: {
           type: "tool-call",
           id: `call_rlzx_relations_${suffix}`,
-          name: "rlzx",
+          name: toolFor("relations"),
           input: { action: "relations", path: "symbols.ts", related: ["dependency.ts"] },
         },
       })
@@ -613,7 +631,7 @@ it.live("RLZX retrieves real source and reuses source-linked project notes acros
           sessionID: Session.ID.make(session),
           agent: Agent.ID.make("build"),
           messageID: SessionMessage.ID.make(`msg_${id}`),
-          call: { type: "tool-call", id, name: "rlzx", input },
+          call: { type: "tool-call", id, name: toolFor(input.action), input },
         })
         .pipe(
           Effect.map((result) => {
@@ -713,7 +731,7 @@ it.live("RLZX inspector uses native usage and skill discovery without returning 
           sessionID: session.id,
           agent: Agent.ID.make("build"),
           messageID: SessionMessage.ID.make(`msg_${id}`),
-          call: { type: "tool-call", id, name: "rlzx", input },
+          call: { type: "tool-call", id, name: toolFor(input.action), input },
         })
         .pipe(
           Effect.map((result) => {
@@ -754,7 +772,7 @@ const repeatedPaths = (flag: string | undefined) =>
           sessionID: Session.ID.make("ses_rlzx_flag"),
           agent: Agent.ID.make("build"),
           messageID: SessionMessage.ID.make(`msg_rlzx_flag_${index}`),
-          call: { type: "tool-call", id: `call_rlzx_flag_${index}`, name: "rlzx", input: { action: "paths" } },
+          call: { type: "tool-call", id: `call_rlzx_flag_${index}`, name: toolFor("paths"), input: { action: "paths" } },
         })
         results.push(
           typeof result.content === "string"
@@ -780,5 +798,239 @@ it.live("RLZX_LOOP_WARNING=0 never adds the notice", () =>
   Effect.gen(function* () {
     const results = yield* repeatedPaths("0")
     expect(results.some((text) => text.includes("same result three times"))).toBe(false)
+  }),
+)
+
+const withEnv = <A, E, R>(vars: Record<string, string | undefined>, effect: Effect.Effect<A, E, R>) =>
+  Effect.acquireUseRelease(
+    Effect.sync(() => {
+      const previous = Object.fromEntries(Object.keys(vars).map((key) => [key, process.env[key]]))
+      for (const [key, value] of Object.entries(vars)) {
+        if (value === undefined) delete process.env[key]
+        else process.env[key] = value
+      }
+      return previous
+    }),
+    () => effect,
+    (previous) =>
+      Effect.sync(() => {
+        for (const [key, value] of Object.entries(previous)) {
+          if (value === undefined) delete process.env[key]
+          else process.env[key] = value
+        }
+      }),
+  )
+const bytes = (value: unknown) => Buffer.byteLength(typeof value === "string" ? value : JSON.stringify(value))
+const rlzxActionsOf = (definition: { inputSchema: unknown }) =>
+  ((definition.inputSchema as { properties?: { action?: { enum?: string[] } } }).properties?.action?.enum ?? []) as string[]
+
+it.live("RLZX registers four focused tools that cover all 20 actions once and shrink the prompt overhead", () =>
+  Effect.gen(function* () {
+    const plugins = yield* Plugin.Service
+    const tools = yield* Tool.Service
+    yield* PluginPromise.fromPromise(harness).effect(yield* PluginHost.make(plugins, "rlzx.harness"))
+    const definitions = (yield* tools.snapshot()).definitions.filter((tool) => tool.name.startsWith("rlzx"))
+    expect(definitions.map((tool) => tool.name).sort()).toEqual(["rlzx_explore", "rlzx_memory", "rlzx_plan", "rlzx_verify"])
+    for (const definition of definitions) expect(bytes(definition.description)).toBeLessThanOrEqual(450)
+    const actions = definitions.flatMap(rlzxActionsOf)
+    expect(actions).toHaveLength(20)
+    expect(new Set(actions).size).toBe(20)
+    expect(bytes(guidance)).toBeLessThanOrEqual(600)
+    // Baseline at 74d5153: guidance 1,534 + single tool definition 3,192 = 4,726 bytes.
+    expect(bytes(guidance) + definitions.reduce((sum, definition) => sum + bytes(definition), 0)).toBeLessThan(4726)
+  }),
+)
+
+it.live("RLZX_SPLIT_TOOLS=0 keeps the single rlzx tool, with matching guidance, on the same handlers", () =>
+  withEnv(
+    { RLZX_SPLIT_TOOLS: "0" },
+    Effect.gen(function* () {
+      const plugins = yield* Plugin.Service
+      const tools = yield* Tool.Service
+      const hooks = yield* PluginHooks.Service
+      const sessions = yield* Session.Service
+      const location = yield* Location.Service
+      yield* sessions.create({
+        id: Session.ID.make("ses_rlzx_legacy"),
+        title: "Legacy single tool",
+        location: Location.Ref.make({ directory: location.directory }),
+      })
+      yield* PluginPromise.fromPromise(harness).effect(yield* PluginHost.make(plugins, "rlzx.harness"))
+      const registry = yield* tools.snapshot()
+      const definitions = registry.definitions.filter((tool) => tool.name.startsWith("rlzx"))
+      expect(definitions.map((tool) => tool.name)).toEqual(["rlzx"])
+      expect(rlzxActionsOf(definitions[0]!)).toHaveLength(20)
+      const text = (result: { content?: string | ReadonlyArray<{ type: string; text?: string }> }) =>
+        typeof result.content === "string" ? result.content : (result.content ?? []).map((part) => part.text ?? "").join("")
+      let sequence = 0
+      for (const action of ["inspect", "recall", "report", "model-profile"]) {
+        const result = yield* registry.execute({
+          sessionID: Session.ID.make("ses_rlzx_legacy"),
+          agent: Agent.ID.make("build"),
+          messageID: SessionMessage.ID.make("msg_rlzx_legacy"),
+          call: { type: "tool-call", id: `legacy_${sequence++}`, name: "rlzx", input: { action } },
+        })
+        expect(() => JSON.parse(text(result))).not.toThrow()
+      }
+      const event: SessionHooks["context"] = {
+        sessionID: Session.ID.make("ses_rlzx_legacy"),
+        agent: Agent.ID.make("build"),
+        model: Model.Ref.make({ providerID: Provider.ID.make("test"), id: Model.ID.make("test") }),
+        system: [{ type: "text", text: "Original upstream prompt" }],
+        messages: [],
+        options: {},
+        tools: {},
+      }
+      yield* hooks.trigger("session", "context", event)
+      const appended = event.system.at(-1)!.text
+      expect(appended).toBe(buildGuidance({ split: false, compact: true }))
+      expect(appended).not.toContain("rlzx_")
+    }),
+  ),
+)
+
+it.live("RLZX_COMPACT_GUIDANCE=0 restores the original guidance with tool names matching the split tools", () =>
+  withEnv(
+    { RLZX_COMPACT_GUIDANCE: "0" },
+    Effect.gen(function* () {
+      const plugins = yield* Plugin.Service
+      const hooks = yield* PluginHooks.Service
+      yield* PluginPromise.fromPromise(harness).effect(yield* PluginHost.make(plugins, "rlzx.harness"))
+      const event: SessionHooks["context"] = {
+        sessionID: Session.ID.make("ses_rlzx_long_guidance"),
+        agent: Agent.ID.make("build"),
+        model: Model.Ref.make({ providerID: Provider.ID.make("test"), id: Model.ID.make("test") }),
+        system: [],
+        messages: [],
+        options: {},
+        tools: {},
+      }
+      yield* hooks.trigger("session", "context", event)
+      yield* hooks.trigger("session", "context", event)
+      expect(event.system.map((part) => part.text)).toEqual([buildGuidance({ split: true, compact: false })])
+      expect(event.system[0]!.text).toContain("rlzx_explore inspect")
+      expect(event.system[0]!.text).toContain("rlzx_verify prepare")
+    }),
+  ),
+)
+
+it.live("a session whose history calls the old single `rlzx` tool still replays and continues under split tools", () =>
+  Effect.gen(function* () {
+    const plugins = yield* Plugin.Service
+    const hooks = yield* PluginHooks.Service
+    yield* PluginPromise.fromPromise(harness).effect(yield* PluginHost.make(plugins, "rlzx.harness"))
+    const created = DateTime.makeUnsafe(0)
+    const history = [
+      SessionMessage.Assistant.make({
+        id: SessionMessage.ID.make("msg_legacy_history"),
+        type: "assistant",
+        agent: AgentService.defaultID,
+        model: { id: Model.ID.make("test"), providerID: Provider.ID.make("test") },
+        content: [
+          SessionMessage.AssistantTool.make({
+            type: "tool",
+            id: "old_call",
+            name: "rlzx",
+            state: SessionMessage.ToolStateCompleted.make({
+              status: "completed",
+              input: { action: "inspect" },
+              content: [{ type: "text", text: "{}" }],
+            }),
+            time: { created, completed: created, ran: created },
+          }),
+        ],
+        finish: "stop",
+        time: { created, completed: created },
+      }),
+    ]
+    // History replay never consults the tool registry, so the old name stays valid text in the transcript.
+    const replayed = toLLMMessages(history, Model.Ref.make({ providerID: Provider.ID.make("test"), id: Model.ID.make("test") }))
+    expect(JSON.stringify(replayed)).toContain('"name":"rlzx"')
+    const event: SessionHooks["context"] = {
+      sessionID: Session.ID.make("ses_rlzx_old_history"),
+      agent: Agent.ID.make("build"),
+      model: Model.Ref.make({ providerID: Provider.ID.make("test"), id: Model.ID.make("test") }),
+      system: [{ type: "text", text: "Original upstream prompt" }],
+      messages: [{ id: "user-1", role: "user", content: [{ type: "text", text: "continue" }] }],
+      options: {},
+      tools: {},
+    }
+    yield* hooks.trigger("session", "context", event)
+    expect(event.system.map((part) => part.text)).toEqual(["Original upstream prompt", guidance])
+  }),
+)
+
+permissionIt.live("every RLZX action runs under allow and is refused before any work under a native read deny", () =>
+  Effect.gen(function* () {
+    const plugins = yield* Plugin.Service
+    const tools = yield* Tool.Service
+    const location = yield* Location.Service
+    const agents = yield* AgentService.Service
+    const sessions = yield* Session.Service
+    const sessionID = Session.ID.make("ses_rlzx_matrix")
+    yield* sessions.create({
+      id: sessionID,
+      title: "Action matrix",
+      location: Location.Ref.make({ directory: location.directory }),
+    })
+    yield* Effect.promise(() => Bun.write(join(location.directory, "a.ts"), "export const a = 1\n"))
+    const policy = (deny: boolean) =>
+      agents.transform((editor) =>
+        editor.update(Agent.ID.make("build"), (agent) => {
+          agent.permissions = [
+            { action: "*", resource: "*", effect: "allow" },
+            ...(deny ? [{ action: "read", resource: "*", effect: "deny" as const }] : []),
+          ]
+        }),
+      )
+    yield* policy(false)
+    yield* PluginPromise.fromPromise(harness).effect(yield* PluginHost.make(plugins, "rlzx.harness"))
+    const registry = yield* tools.snapshot()
+    const inputs: Record<string, unknown>[] = [
+      { action: "inspect" },
+      { action: "paths" },
+      { action: "symbols", path: "a.ts" },
+      { action: "relations", path: "a.ts" },
+      { action: "map" },
+      { action: "clear-index" },
+      { action: "retrieve", query: "a" },
+      { action: "remember", text: "note" },
+      { action: "recall" },
+      { action: "forget", id: "missing" },
+      { action: "clear-memory" },
+      { action: "experiences" },
+      { action: "forget-experience", id: "missing" },
+      { action: "prepare" },
+      { action: "report" },
+      { action: "status" },
+      { action: "assess", task: { objective: "Fix a typo" } },
+      { action: "model-profile" },
+      { action: "skill-search", query: "test" },
+      { action: "propose-experience", text: "claim", path: "a.ts" },
+    ]
+    expect(new Set(inputs.map((input) => input.action)).size).toBe(20)
+    let sequence = 0
+    const run = (input: Record<string, unknown>) =>
+      registry
+        .execute({
+          sessionID,
+          agent: Agent.ID.make("build"),
+          messageID: SessionMessage.ID.make("msg_rlzx_matrix"),
+          call: { type: "tool-call", id: `matrix_${sequence++}`, name: toolFor(input.action), input },
+        })
+        .pipe(Effect.exit)
+    // These legitimately refuse their placeholder input (unknown id, no fresh observed check outcomes): the handler ran
+    // and said no. Their reachability is covered by the deny half below and by the dedicated tests above.
+    const refusedByHandler = new Set(["propose-experience", "forget", "forget-experience"])
+    const failedUnderAllow: string[] = []
+    for (const input of inputs) {
+      const exit = yield* run(input)
+      if (!refusedByHandler.has(String(input.action)) && !Exit.isSuccess(exit)) failedUnderAllow.push(String(input.action))
+    }
+    expect(failedUnderAllow).toEqual([])
+    yield* policy(true)
+    const allowedUnderDeny: string[] = []
+    for (const input of inputs) if (!Exit.isFailure(yield* run(input))) allowedUnderDeny.push(String(input.action))
+    expect(allowedUnderDeny).toEqual([])
   }),
 )

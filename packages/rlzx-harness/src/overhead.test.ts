@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { measure } from "../script/overhead"
-import { guidance } from "./index"
+import { guidance } from "./guidance"
 
 test("overhead is measured from the registered tool definitions and sums consistently", async () => {
   const result = await measure()
