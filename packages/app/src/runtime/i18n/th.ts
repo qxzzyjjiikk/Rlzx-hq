@@ -1,5 +1,12 @@
 export const dict = {
   "rlzx.nav.open": "เปิดเมนู",
+  "rlzx.home.start.title": "อยากทำอะไร",
+  "rlzx.home.start.description": "เลือกวิธีเริ่มงาน",
+  "rlzx.home.start.project": "เปิดโปรเจกต์",
+  "rlzx.home.start.project.description": "เลือกโฟลเดอร์บนเซิร์ฟเวอร์นี้",
+  "rlzx.home.start.code.description": "เลือกโฟลเดอร์ แล้วเขียนโค้ดพร้อมไฟล์และเทอร์มินัล",
+  "rlzx.home.start.ask": "ถาม AI",
+  "rlzx.home.start.ask.description": "เริ่มเซสชันใหม่",
   "rlzx.nav.recent": "เซสชันล่าสุด",
   "rlzx.nav.workspace": "เครื่องมือเวิร์กสเปซ",
   "rlzx.nav.code": "Code IDE",

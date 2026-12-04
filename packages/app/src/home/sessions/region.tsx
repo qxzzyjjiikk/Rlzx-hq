@@ -1,7 +1,7 @@
 import type { HomeScrollController } from "../scroll"
 import type { HomeSessionSearchController } from "./search"
 import type { HomeSessionsController } from "./controller"
-import { HomeSessionsView } from "./view"
+import { HomeSessionsView, type HomeStarters } from "./view"
 import { Show, type JSX } from "solid-js"
 
 export function HomeSessions(props: {
@@ -10,6 +10,7 @@ export function HomeSessions(props: {
   scroll: HomeScrollController
   searchScope?: JSX.Element
   searchInline?: boolean
+  starters?: HomeStarters
 }) {
   return (
     <Show when={props.sessions.session.server()}>
@@ -36,6 +37,7 @@ export function HomeSessions(props: {
           titleOpacity={props.scroll.header.titleOpacity}
           isOpenTab={props.sessions.tab.isOpen}
           onCreateSession={props.sessions.session.create}
+          starters={props.starters}
           onOpenSession={props.sessions.session.open}
           onArchiveSession={props.sessions.session.archive}
           onRenameSession={props.sessions.session.rename}

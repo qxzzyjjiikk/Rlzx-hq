@@ -16,6 +16,9 @@ import { createHomeScrollController } from "./scroll"
 import { createHomeSessionSearchController } from "./sessions/search"
 import { createHomeSessionsController } from "./sessions/controller"
 import { HomeSessions } from "./sessions/region"
+import type { HomeStarters } from "./sessions/view"
+import { useProjectStart } from "./projects/start"
+import { useRlzxSidebarActions } from "@/rlzx/sidebar-actions"
 import { RlzxBrand } from "@/rlzx/brand"
 import { useLanguage } from "@/runtime/i18n/language"
 import { useCommand } from "@/shell/commands/command"
@@ -41,6 +44,17 @@ function HomeOverview() {
   const projects = createHomeProjectsController(home)
   const sessions = createHomeSessionsController(home)
   const search = createHomeSessionSearchController(home, sessions, settings.appearance.navigationPrototype)
+  const start = useProjectStart()
+  const workspace = useRlzxSidebarActions()
+
+  const starters: HomeStarters = {
+    project: () => {
+      const target = start.target()
+
+      if (target.type !== "loading") projects.project.choose(target.connection)
+    },
+    code: workspace.code,
+  }
 
   onMount(() => {
     // The navigation prototype has no search dialog, so Home's search field starts focused.
@@ -57,6 +71,7 @@ function HomeOverview() {
       // the project from the search field instead. Top tabs have no sidebar and keep Home's column.
       projectScope={settings.appearance.navigationPrototype() && settings.appearance.tabLayout() === "vertical"}
       providerTip
+      starters={starters}
     />
   )
 }
@@ -70,6 +85,8 @@ export function HomeView(props: {
   /** Search filters the list in place rather than opening a results panel. */
   searchInline?: boolean
   providerTip?: boolean
+  /** Shown instead of the empty list: open a project, or start the Code IDE. */
+  starters?: HomeStarters
 }) {
   const mobile = createMediaQuery("(max-width: 767px)")
   const language = useLanguage()
@@ -137,6 +154,7 @@ export function HomeView(props: {
                 ) : undefined
               }
               searchInline={props.searchInline}
+              starters={props.starters}
             />
           </div>
         </ScrollView>
