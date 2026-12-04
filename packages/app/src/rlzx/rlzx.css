@@ -444,3 +444,62 @@
     padding: 16px 16px 10px;
   }
 }
+
+.rlzx-server-badge {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: var(--v2-text-text-faint);
+  font-size: 12px;
+  line-height: var(--line-height-compact);
+  text-align: start;
+}
+
+.rlzx-server-badge:hover {
+  color: var(--v2-text-text-base);
+  background: var(--v2-overlay-simple-overlay-hover);
+}
+
+.rlzx-server-badge:focus-visible {
+  outline: 2px solid var(--v2-border-border-focus);
+  outline-offset: -2px;
+}
+
+.rlzx-server-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--v2-text-text-faint);
+}
+
+.rlzx-server-badge[data-status="healthy"] .rlzx-server-dot {
+  background: var(--v2-state-fg-success);
+}
+
+.rlzx-server-badge[data-status="failed"] .rlzx-server-dot {
+  background: var(--v2-state-fg-danger);
+}
+
+.rlzx-server-badge[data-status="checking"] .rlzx-server-dot {
+  background: var(--v2-state-fg-warning);
+}
+
+.rlzx-server-name {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rlzx-server-state {
+  flex-shrink: 0;
+  color: var(--v2-text-text-muted);
+  font-size: 11px;
+}

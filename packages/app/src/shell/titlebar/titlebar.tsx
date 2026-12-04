@@ -40,6 +40,7 @@ import { ActivityRing } from "@opencode/ui/activity-ring"
 import { RecentlyClosedTabsMenu } from "./recently-closed-tabs-menu"
 import { useSettingsCommand, useSettingsDialog } from "@/settings/command"
 import { RlzxBrand } from "@/rlzx/brand"
+import { ServerBadge } from "@/rlzx/server-badge"
 import { useRlzxSidebarActions } from "@/rlzx/sidebar-actions"
 import { TitlebarItems, useTitlebarItems } from "@/runtime/plugin/titlebar-items"
 import { createRouteTabSync } from "./route-sync"
@@ -119,16 +120,12 @@ export function Titlebar(props: { verticalTabs?: { mount?: HTMLElement } }) {
   const settings = useSettings()
 
   const openSettings = useSettingsDialog()
-  const openProjects = useSettingsDialog("projects")
-  const openModels = useSettingsDialog("models")
   const workspaceActions = useRlzxSidebarActions()
   const mobileTools = [
     { action: "code", icon: "code", label: "rlzx.nav.code" },
-    { action: "server", icon: "server", label: "rlzx.nav.server" },
-    { action: "mcp", icon: "extensions", label: "rlzx.nav.mcp" },
-    { action: "tools", icon: "terminal", label: "rlzx.nav.tools" },
-    { action: "skills", icon: "brain", label: "rlzx.nav.skills" },
-    { action: "agents", icon: "folder-add-left", label: "rlzx.nav.agents" },
+    { action: "projects", icon: "folder", label: "settings.tab.projects" },
+    { action: "models", icon: "models", label: "settings.models.title" },
+    { action: "extensions", icon: "extensions", label: "rlzx.nav.extensions" },
   ] as const
   const openAbout = useSettingsDialog("about")
   const dialog = useDialog()
@@ -864,6 +861,9 @@ export function Titlebar(props: { verticalTabs?: { mount?: HTMLElement } }) {
                                       {language.t("command.session.new")}
                                     </button>
                                     <div class="flex shrink-0 flex-col gap-1 border-t border-v2-border-border-muted pt-2">
+                                      <ServerBadge
+                                        onClick={() => dispatchMobileTabs({ type: "action.requested", action: "server" })}
+                                      />
                                       <button
                                         type="button"
                                         data-action="mobile-tabs-home"
@@ -1024,53 +1024,25 @@ export function Titlebar(props: { verticalTabs?: { mount?: HTMLElement } }) {
                                         onClick={workspaceActions.code}
                                       />
                                       <SidebarAction
-                                        action="vertical-tabs-server"
-                                        icon="server"
-                                        label={language.t("rlzx.nav.server")}
-                                        keybind={[]}
-                                        onClick={workspaceActions.server}
-                                      />
-                                      <SidebarAction
                                         action="vertical-tabs-projects"
                                         icon="folder"
                                         label={language.t("settings.tab.projects")}
                                         keybind={[]}
-                                        onClick={openProjects}
+                                        onClick={workspaceActions.projects}
                                       />
                                       <SidebarAction
                                         action="vertical-tabs-models"
                                         icon="models"
                                         label={language.t("settings.models.title")}
                                         keybind={[]}
-                                        onClick={openModels}
+                                        onClick={workspaceActions.models}
                                       />
                                       <SidebarAction
                                         action="vertical-tabs-extensions"
                                         icon="extensions"
-                                        label={language.t("rlzx.nav.mcp")}
+                                        label={language.t("rlzx.nav.extensions")}
                                         keybind={[]}
-                                        onClick={workspaceActions.mcp}
-                                      />
-                                      <SidebarAction
-                                        action="vertical-tabs-tools"
-                                        icon="terminal"
-                                        label={language.t("rlzx.nav.tools")}
-                                        keybind={[]}
-                                        onClick={workspaceActions.tools}
-                                      />
-                                      <SidebarAction
-                                        action="vertical-tabs-skills"
-                                        icon="brain"
-                                        label={language.t("rlzx.nav.skills")}
-                                        keybind={[]}
-                                        onClick={workspaceActions.skills}
-                                      />
-                                      <SidebarAction
-                                        action="vertical-tabs-agents"
-                                        icon="folder-add-left"
-                                        label={language.t("rlzx.nav.agents")}
-                                        keybind={[]}
-                                        onClick={workspaceActions.agents}
+                                        onClick={workspaceActions.extensions}
                                       />
                                     </nav>
                                     <Show
@@ -1105,6 +1077,7 @@ export function Titlebar(props: { verticalTabs?: { mount?: HTMLElement } }) {
                                         </Match>
                                       </Switch>
                                     </div>
+                                    <ServerBadge onClick={workspaceActions.server} />
                                     <div class="rlzx-sidebar-settings">{settingsButton()}</div>
                                     <button
                                       type="button"
