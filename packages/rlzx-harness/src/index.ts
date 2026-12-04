@@ -4,7 +4,7 @@ import { realpath } from "node:fs/promises"
 import { relative, resolve } from "node:path"
 import { createEvidence } from "./evidence"
 import { inspect, listPaths } from "./repository"
-import { attachLoopWarning, createLoopDetector } from "./loop"
+import { attachLoopWarning, attachLoopWarningToError, createLoopDetector } from "./loop"
 import { readFlags } from "./flags"
 import { buildGuidance } from "./guidance"
 import {
@@ -373,8 +373,10 @@ export default Plugin.define({
     await ctx.tool.hook("execute.after", async (event) => {
       // Best-effort diagnostic: never change native tool success or permissions.
       // The signal is computed from the untouched result, so the warning can never alter its own signature.
+      // Code Mode programs consume raw tool results, so they are neither observed nor annotated.
       const looping =
         flags.RLZX_LOOP_WARNING &&
+        !event.codemode &&
         loops.observe({
           session: event.sessionID,
           id: event.id,
@@ -385,7 +387,9 @@ export default Plugin.define({
         })
       // Evidence for shell checks is recorded from the original result first; the warning is attached last.
       await recordShellEvidence(event)
-      if (looping && event.status === "completed") event.result = attachLoopWarning(event.result)
+      if (looping)
+        if (event.status === "completed") event.result = attachLoopWarning(event.result)
+        else event.error = attachLoopWarningToError(event.error)
     })
     await ctx.session.hook("context", (event) => {
       const user = event.messages.filter((message) => message.role === "user").at(-1)

@@ -76,3 +76,21 @@ export const attachLoopWarning = <Result extends { readonly content?: string | R
   if (Array.isArray(content)) return { ...result, content: [...content, { type: "text", text: loopWarning }] }
   return result
 }
+
+/**
+ * Append the loop notice to a failed call's message. The original message stays intact as the prefix; the error
+ * is rebuilt through its own constructor so it remains the same kind of error. Returns the input unchanged if that
+ * is not possible.
+ */
+export const attachLoopWarningToError = <E extends { readonly message: string }>(error: E): E => {
+  // Only real errors are rebuilt; anything else is returned as it came.
+  if (!(error instanceof Error)) return error
+  try {
+    const Constructor = (error as unknown as { constructor: new (fields: Record<string, unknown>) => E }).constructor
+    const fields = { ...(error as object), message: `${error.message}\n\n${loopWarning}` }
+    const rebuilt = new Constructor(fields)
+    return rebuilt.message.startsWith(error.message) ? rebuilt : error
+  } catch {
+    return error
+  }
+}

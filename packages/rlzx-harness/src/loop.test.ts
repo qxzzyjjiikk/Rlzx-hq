@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { attachLoopWarning, createLoopDetector, loopWarning } from "./loop"
+import { attachLoopWarning, attachLoopWarningToError, createLoopDetector, loopWarning } from "./loop"
 
 type Event = Parameters<ReturnType<typeof createLoopDetector>["observe"]>[0]
 const call = (overrides: Partial<Event> & { id: string }): Event => ({
@@ -99,4 +99,22 @@ test("the notice is appended to string and block content and leaves other fields
   // Nothing to append to: unchanged rather than inventing content that would hide structured output.
   const bare: { output: unknown; content?: string } = { output: { ok: true } }
   expect(attachLoopWarning(bare)).toBe(bare)
+})
+
+test("a failed call keeps its original message and kind, with the notice appended", () => {
+  class ToolFailure extends Error {
+    constructor(readonly fields: { message: string; metadata?: Record<string, unknown> }) {
+      super(fields.message)
+      this.metadata = fields.metadata
+    }
+    metadata?: Record<string, unknown>
+  }
+  const original = new ToolFailure({ message: "boom", metadata: { status: 500 } })
+  const annotated = attachLoopWarningToError(original)
+  expect(annotated).toBeInstanceOf(ToolFailure)
+  expect(annotated.message).toBe(`boom\n\n${loopWarning}`)
+  expect(annotated.metadata).toEqual({ status: 500 })
+  // A value that cannot be rebuilt is returned untouched rather than turned into something else.
+  const plain = Object.freeze({ message: "plain" })
+  expect(attachLoopWarningToError(plain)).toBe(plain)
 })

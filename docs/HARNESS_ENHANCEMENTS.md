@@ -86,15 +86,15 @@ The extension is not yet bundled into a rebuilt portable Windows installer. Free
 
 `bun packages/rlzx-harness/script/overhead.ts` reports the static bytes the plugin adds to every request (guidance, tool descriptions, Core-converted input schemas) from the real registered tools; it runs no action and calls no provider. Bytes are not tokens and say nothing about prompt-cache hit rate. Baseline at `74d5153`: guidance 1,534 + description 1,788 + schema 1,343 = 4,665 bytes; guidance + full tool definition 4,726 bytes.
 
-Behavior changes are switchable for ablation. Switches are read once at plugin setup (`1` on, `0` off; any other value turns that feature off and logs its name), so a change needs a plugin reload.
+Behavior changes are switchable for ablation. Switches are read once at plugin setup (`1` on, `0` off, empty or unset means the default; any other value turns that feature off and logs its name), so a change needs a plugin reload.
 
 | Switch | Default | Effect |
 | --- | --- | --- |
 | `RLZX_LOOP_WARNING` | 1 | Notice after the third identical tool outcome in a row |
 | `RLZX_SPLIT_TOOLS` | 1 | Four focused tools (`rlzx_explore`, `rlzx_memory`, `rlzx_verify`, `rlzx_plan`) instead of the single `rlzx` tool |
-| `RLZX_COMPACT_GUIDANCE` | 1 | Constant system guidance of at most 600 bytes instead of the original ~1.5 KB |
+| `RLZX_COMPACT_GUIDANCE` | 1 | Constant system guidance of at most 600 bytes instead of the original ~1.5 KB; keeps the safety and verification clauses (preserve user edits and permissions, investigate repeated failures, report untested work, re-report after compaction) and drops the per-action usage notes |
 
-**Loop notice moved out of the system prompt.** The notice used to be pushed into `system` on later turns, so the system prompt changed mid-session and invalidated the provider's prompt cache for the whole conversation. It is now appended to the result of the third identical completed call, and `system` carries only the constant guidance. The notice is reported once per streak; a call that ended in `error` keeps its original error; the signal is computed from the original result before the notice is appended.
+**Loop notice moved out of the system prompt.** The notice used to be pushed into `system` on later turns, so the system prompt changed mid-session and invalidated the provider's prompt cache for the whole conversation. It is now appended to the result of the third identical completed call, and `system` carries only the constant guidance. The notice is reported once per streak, on the third identical outcome. A failed call keeps its original message as the prefix of the notice-bearing error. Code Mode calls are neither counted nor annotated. The signal is computed from the original result before the notice is appended.
 
 **Split tools and compact guidance.** The 20 actions of the single `rlzx` tool are grouped into four tools; each declares only the fields its actions read, and every call still asserts project read permission first. Defaults, bounds, errors and handlers are the original ones (`RLZX_SPLIT_TOOLS=0` registers the original single tool on the same handlers). Guidance always names the tools that are actually registered. A session whose history already contains calls to `rlzx` replays normally; a model that still calls the old name under split tools gets Core's unknown-tool error and must use the new names. Permission policies that name the `rlzx` tool need the new names.
 
@@ -102,8 +102,8 @@ Measured with `script/overhead.ts` (bytes of guidance + complete tool definition
 
 | Configuration | Guidance | Tool definitions | Total | vs baseline |
 | --- | ---: | ---: | ---: | ---: |
-| Default (split + compact) | 486 | 3,865 | 4,351 | -375 (-7.9%) |
-| `RLZX_SPLIT_TOOLS=0` (single tool, compact) | 459 | 3,192 | 3,651 | -1,075 (-22.7%) |
+| Default (split + compact) | 594 | 3,865 | 4,459 | -267 (-5.6%) |
+| `RLZX_SPLIT_TOOLS=0` (single tool, compact) | 567 | 3,192 | 3,759 | -967 (-20.5%) |
 | `RLZX_COMPACT_GUIDANCE=0` (split, original guidance) | 1,585 | 3,865 | 5,450 | +724 |
 | Both off | 1,534 | 3,192 | 4,726 | 0 |
 

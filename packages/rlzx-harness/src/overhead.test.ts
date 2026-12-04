@@ -1,6 +1,15 @@
-import { expect, test } from "bun:test"
+import { afterAll, beforeAll, expect, test } from "bun:test"
 import { measure } from "../script/overhead"
 import { guidance } from "./guidance"
+
+// The plugin reads its switches from the environment; pin the defaults so ambient RLZX_* values cannot skew the checks.
+const ambient = Object.fromEntries(Object.entries(process.env).filter(([key]) => key.startsWith("RLZX_")))
+beforeAll(() => {
+  for (const key of Object.keys(ambient)) delete process.env[key]
+})
+afterAll(() => {
+  Object.assign(process.env, ambient)
+})
 
 test("overhead is measured from the registered tool definitions and sums consistently", async () => {
   const result = await measure()

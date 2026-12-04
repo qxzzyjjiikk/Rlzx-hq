@@ -1,4 +1,4 @@
-import { expect } from "bun:test"
+import { afterAll, beforeAll, expect } from "bun:test"
 import { Agent } from "@opencode/schema/agent"
 import { Agent as AgentService } from "@opencode/core/agent"
 import { Model } from "@opencode/schema/model"
@@ -48,6 +48,15 @@ const toolFor = (action: unknown) => {
   if (!name) throw new Error(`No RLZX tool for action ${String(action)}`)
   return name
 }
+
+// Ablation switches are read at plugin setup; ambient RLZX_* values must not change what these tests measure.
+const ambientSwitches = Object.fromEntries(Object.entries(process.env).filter(([key]) => key.startsWith("RLZX_")))
+beforeAll(() => {
+  for (const key of Object.keys(ambientSwitches)) delete process.env[key]
+})
+afterAll(() => {
+  Object.assign(process.env, ambientSwitches)
+})
 
 const it = testEffect(PluginTestLayer)
 const permissionIt = testEffect(makePluginTestLayer(null))
@@ -1032,5 +1041,37 @@ permissionIt.live("every RLZX action runs under allow and is refused before any 
     const allowedUnderDeny: string[] = []
     for (const input of inputs) if (!Exit.isFailure(yield* run(input))) allowedUnderDeny.push(String(input.action))
     expect(allowedUnderDeny).toEqual([])
+  }),
+)
+
+it.live("RLZX loop notice also reaches repeated identical errors without replacing them, and skips Code Mode", () =>
+  Effect.gen(function* () {
+    const plugins = yield* Plugin.Service
+    const hooks = yield* PluginHooks.Service
+    yield* PluginPromise.fromPromise(harness).effect(yield* PluginHost.make(plugins, "rlzx.harness"))
+    const after = (id: string, codemode: boolean, failed: boolean) => {
+      const base = {
+        tool: "read",
+        codemode,
+        sessionID: Session.ID.make("ses_rlzx_error_loop"),
+        agent: Agent.ID.make("build"),
+        messageID: SessionMessage.ID.make("msg_rlzx_error_loop"),
+        id: Tool.CallID.make(id),
+        input: { path: "missing.ts" },
+      }
+      return failed
+        ? ({ ...base, status: "error", error: new Tool.Error({ message: "ENOENT: missing.ts" }) } as const)
+        : ({ ...base, status: "completed", result: { content: "same" } } as const)
+    }
+    const errors = [0, 1, 2, 3].map((index) => after(`err_${index}`, false, true))
+    for (const event of errors) yield* hooks.trigger("tool", "execute.after", event as never)
+    expect(errors.map((event) => event.error.message.includes("same result three times"))).toEqual([false, false, true, false])
+    expect(errors[2]!.error.message.startsWith("ENOENT: missing.ts")).toBe(true)
+    expect(errors[2]!.error).toBeInstanceOf(Tool.Error)
+
+    // Code Mode programs read raw results: they are never annotated and never counted.
+    const scripted = [0, 1, 2, 3].map((index) => after(`code_${index}`, true, false))
+    for (const event of scripted) yield* hooks.trigger("tool", "execute.after", event as never)
+    expect(scripted.map((event) => event.result.content)).toEqual(["same", "same", "same", "same"])
   }),
 )
