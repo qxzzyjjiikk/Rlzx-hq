@@ -1215,9 +1215,12 @@ export function AssistantTextContent(props: {
 
   const meta = createMemo<MetaItem[]>(() => [
     ...(mobile() ? [] : labels()),
-    ...[duration(), interrupted() ? i18n.t("ui.message.interrupted") : ""].flatMap((label) =>
-      label ? [{ label }] : [],
-    ),
+    ...[
+      duration(),
+      interrupted() ? i18n.t("ui.message.interrupted") : "",
+      // Only the newest reply carries the reminder, so it does not repeat down the whole history.
+      props.keepCopyVisible && !interrupted() ? i18n.t("ui.message.disclaimer") : "",
+    ].flatMap((label) => (label ? [{ label }] : [])),
   ])
 
   const speed = createMemo(() => {

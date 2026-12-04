@@ -44,7 +44,6 @@ export const dict = {
   "rlzx.server.settings": "Manage servers",
   "rlzx.server.refresh": "Refresh addresses",
   "rlzx.welcome.title": "What are we building?",
-  "rlzx.welcome.description": "Bring a question, a problem, or an idea. Start with your project and make it real.",
   "rlzx.starter.label": "Start with a task",
   "rlzx.starter.explore": "Explore this project",
   "rlzx.starter.explore.prompt": "Inspect this project and explain its architecture, key entry points, and how to run it. Do not change any files yet.",

@@ -78,6 +78,7 @@ export function NewSessionView(props: {
           <div class={NEW_SESSION_CONTENT_WIDTH}>
             <RlzxWelcome />
             <div class="mt-8 flex flex-col gap-3">
+              <RlzxStarters composer={props.composer} />
               <div data-slot="new-session-composer" class="flex flex-col gap-1">
                 <div class="relative z-10">
                   <Composer model={props.composer} />
@@ -98,7 +99,6 @@ export function NewSessionView(props: {
               <Show when={props.project.empty()}>
                 <PromptProjectAddButton controller={props.project} />
               </Show>
-              <RlzxStarters composer={props.composer} />
             </div>
           </div>
         </div>

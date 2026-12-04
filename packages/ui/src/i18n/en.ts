@@ -378,6 +378,7 @@ const source = {
   "ui.message.pending": "Pending",
   "ui.message.voice": "Voice",
   "ui.message.deletePending": "Delete",
+  "ui.message.disclaimer": "RLZX HQ is AI and can make mistakes",
   "ui.message.copyResponse": "Copy response",
   "ui.message.copyOutput": "Copy output",
   "ui.message.copied": "Copied",
