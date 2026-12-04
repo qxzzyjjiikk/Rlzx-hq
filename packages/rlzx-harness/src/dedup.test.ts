@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { createReadDedup, pointer, resultTexts } from "./dedup"
+import { createReadDedup, orphaned, pointer, resultTexts } from "./dedup"
 
 const text = (label: string) => `${label}\n`.repeat(2000)
 const stored = (id: string, value: string) => ({
@@ -96,5 +96,51 @@ describe("createReadDedup", () => {
     for (let index = 0; index < 300; index++) read(dedup, "x", body, "a.ts", `session${index}`)
     dedup.verify("session0", [stored("x", body)])
     expect(read(dedup, "y", body, "a.ts", "session0")).toBeUndefined()
+  })
+
+  test("a pointer whose source is gone is rewritten on every request until the pointer leaves the history", () => {
+    const dedup = createReadDedup()
+    const body = text("x")
+    read(dedup, "src", body)
+    dedup.verify("s", [stored("src", body)])
+    expect(read(dedup, "ptr", body)).toBe(pointer("src", "a.ts"))
+    const pointerMessage = stored("ptr", pointer("src", "a.ts"))
+
+    // Source still present: the pointer is left as it is.
+    const intact = [stored("src", body), pointerMessage]
+    dedup.verify("s", intact)
+    expect(intact[1]).toBe(pointerMessage)
+
+    // Source pruned or compacted away while the newer pointer stays: the pointer now says so.
+    for (const history of [[stored("ptr", pointer("src", "a.ts"))], [stored("src", "[pruned]"), stored("ptr", pointer("src", "a.ts"))]]) {
+      dedup.verify("s", history)
+      const repaired = history.at(-1)!.content[0]!.result
+      expect(repaired).toEqual({ type: "text", value: orphaned("src", "a.ts") })
+    }
+
+    // Later requests still carry the stored pointer, so the repair repeats; once the pointer is gone nothing is left to fix.
+    const again = [stored("ptr", pointer("src", "a.ts"))]
+    dedup.verify("s", again)
+    expect(again[0]!.content[0]!.result).toEqual({ type: "text", value: orphaned("src", "a.ts") })
+    expect(() => dedup.verify("s", [])).not.toThrow()
+    const gone = [stored("other", "x")]
+    dedup.verify("s", gone)
+    expect(gone).toEqual([stored("other", "x")])
+  })
+
+  test("stops issuing pointers at the bound instead of issuing ones that could not be repaired", () => {
+    const dedup = createReadDedup()
+    const body = text("x")
+    let pointers = 0
+    const history: ReturnType<typeof stored>[] = []
+    for (let index = 0; index < 160; index++) {
+      read(dedup, `src${index}`, body, `f${index}.ts`)
+      history.push(stored(`src${index}`, body))
+      dedup.verify("s", history)
+      const text = read(dedup, `ptr${index}`, body, `f${index}.ts`)
+      if (text) pointers++
+      history.push(stored(`ptr${index}`, text ?? body))
+    }
+    expect(pointers).toBeLessThanOrEqual(128)
   })
 })

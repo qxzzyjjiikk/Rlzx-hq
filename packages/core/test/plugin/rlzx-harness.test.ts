@@ -1133,7 +1133,7 @@ it.live("RLZX_SHAPE_OUTPUT=0 and Code Mode leave shell results untouched", () =>
 // RLZX_READ_DEDUP: a repeated identical read becomes a pointer only while the earlier result is still in context.
 const readDedup = (flag: string | undefined, run: (api: {
   read: (id: string, text: string, path?: string) => ReturnType<typeof readEvent>
-  verify: (history: ReadonlyArray<{ id: string; text: string }>) => Effect.Effect<void, any, any>
+  verify: (history: ReadonlyArray<{ id: string; text: string }>) => Effect.Effect<any, any, any>
   after: (event: ReturnType<typeof readEvent>) => Effect.Effect<void, any, any>
 }) => Effect.Effect<void, any, any>) =>
   Effect.gen(function* () {
@@ -1167,7 +1167,8 @@ const readDedup = (flag: string | undefined, run: (api: {
         after: (event) => hooks.trigger("tool", "execute.after", event as never),
         // Messages are built by Core's own history conversion, so the fingerprint is matched against the stored form.
         verify: (history) =>
-          hooks.trigger("session", "context", {
+          Effect.gen(function* () {
+          const event = {
             sessionID,
             agent: Agent.ID.make("build"),
             model: ref,
@@ -1200,7 +1201,10 @@ const readDedup = (flag: string | undefined, run: (api: {
             ) as never,
             options: {},
             tools: {},
-          } as never),
+          } as never
+          yield* hooks.trigger("session", "context", event)
+          return (event as { messages: unknown }).messages
+          }),
       })
     } finally {
       if (previous === undefined) delete process.env.RLZX_READ_DEDUP
@@ -1318,4 +1322,26 @@ it.live("RLZX_READ_DEDUP is off by default and with 0, and leaves small reads an
       }),
     )
   }),
+)
+
+it.live("RLZX_READ_DEDUP tells the model when the source of an earlier pointer is gone", () =>
+  readDedup("1", ({ read, verify, after }) =>
+    Effect.gen(function* () {
+      const text = body("pointed")
+      yield* after(read("call_src", text))
+      yield* verify([{ id: "call_src", text }])
+      const repeated = read("call_ptr", text)
+      yield* after(repeated)
+      const pointerText = textOf(repeated)
+      expect(pointerText).toContain("unchanged since tool call call_src")
+
+      const intact = yield* verify([{ id: "call_src", text }, { id: "call_ptr", text: pointerText }])
+      expect(JSON.stringify(intact)).toContain("unchanged since tool call call_src")
+
+      // The source was compacted or pruned away but the newer pointer is still in the history.
+      const orphaned = yield* verify([{ id: "call_ptr", text: pointerText }])
+      expect(JSON.stringify(orphaned)).toContain("no longer in this conversation")
+      expect(JSON.stringify(orphaned)).not.toContain("unchanged since tool call")
+    }),
+  ),
 )

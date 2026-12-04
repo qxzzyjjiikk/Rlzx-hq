@@ -96,9 +96,12 @@ test("the notice is appended to string and block content and leaves other fields
   const blocks = attachLoopWarning({ content: [{ type: "text", text: "a" }, { type: "image", url: "x" }], output: 1 })
   expect(blocks.content).toEqual([{ type: "text", text: "a" }, { type: "image", url: "x" }, { type: "text", text: loopWarning }])
   expect(blocks.output).toBe(1)
-  // Nothing to append to: unchanged rather than inventing content that would hide structured output.
-  const bare: { output: unknown; content?: string } = { output: { ok: true } }
-  expect(attachLoopWarning(bare)).toBe(bare)
+  // No content: Core shows the stringified output, so that text stays visible and the notice follows it.
+  const bare: { output: unknown; content?: string | ReadonlyArray<unknown> } = { output: { ok: true } }
+  expect(attachLoopWarning(bare).content).toEqual([{ type: "text", text: '{"ok":true}' }, { type: "text", text: loopWarning }])
+  // Nothing at all to show: unchanged.
+  const empty: { output?: unknown; content?: string } = {}
+  expect(attachLoopWarning(empty)).toBe(empty)
 })
 
 test("a failed call keeps its original message and kind, with the notice appended", () => {

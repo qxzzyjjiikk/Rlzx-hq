@@ -94,6 +94,12 @@ export function shapeText(input: string): { text: string; omitted: number; chang
   return { text, omitted, changed: true }
 }
 
+// Commands whose job is to show content (files, diffs, search hits, listings). Their middle is what the model asked
+// for, and Core saves no full copy below its own 50 KiB limit, so they are never shaped.
+const viewing = /^\s*(cat|head|tail|less|more|bat|nl|sed|awk|grep|rg|ag|find|ls|tree|git\b[^|;&]*?\b(diff|show|log|blame|grep))\b/
+
+export const shapesCommand = (command: unknown) => typeof command !== "string" || !viewing.test(command)
+
 type Part = { readonly type: string; readonly text?: string }
 type ShellResult = {
   readonly output?: unknown

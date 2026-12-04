@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { shapeShellResult, shapeText, thresholdBytes } from "./shape"
+import { shapeShellResult, shapeText, shapesCommand, thresholdBytes } from "./shape"
 
 const filler = (count: number, label = "ok line") => Array.from({ length: count }, (_, index) => `${label} ${index}`)
 const big = (lines: string[]) => lines.join("\n") + "\n"
@@ -133,5 +133,27 @@ describe("shapeShellResult", () => {
     expect(shapeShellResult(result({ content: mixed })).content as unknown).toBe(mixed)
     const other = [{ type: "text", text: "something else" }]
     expect(shapeShellResult(result({ content: other })).content as unknown).toBe(other)
+  })
+})
+
+describe("shapesCommand", () => {
+  test("never shapes commands that exist to show content", () => {
+    for (const command of [
+      "cat src/big.ts",
+      "git diff",
+      "git -C repo show HEAD",
+      "grep -rn foo .",
+      "rg foo | head -500",
+      "sed -n '1,400p' a.ts",
+      "ls -R",
+      "find . -name '*.ts'",
+    ])
+      expect(shapesCommand(command)).toBe(false)
+  })
+
+  test("shapes test, build and other run output", () => {
+    for (const command of ["bun test", "pytest -x", "bun run typecheck 2>&1 | tail -300", "cargo build", "echo cat"])
+      expect(shapesCommand(command)).toBe(true)
+    expect(shapesCommand(undefined)).toBe(true)
   })
 })

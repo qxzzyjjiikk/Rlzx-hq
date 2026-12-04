@@ -6,7 +6,7 @@ import { createEvidence } from "./evidence"
 import { inspect, listPaths } from "./repository"
 import { attachLoopWarning, attachLoopWarningToError, createLoopDetector } from "./loop"
 import { readFlags } from "./flags"
-import { shapeShellResult } from "./shape"
+import { shapeShellResult, shapesCommand } from "./shape"
 import { createReadDedup } from "./dedup"
 import { buildGuidance } from "./guidance"
 import {
@@ -387,27 +387,38 @@ export default Plugin.define({
           tool: event.tool,
           input: event.input,
           status: event.status,
-          output: event.status === "error" ? event.error.message : event.result.content,
+          output: event.status === "error" ? event.error.message : (event.result.content ?? event.result.output),
         })
       // Evidence for shell checks is recorded from the original result first; the warning is attached last.
       await recordShellEvidence(event)
-      // Only the text the model reads is shaped; Code Mode programs and failed commands keep the raw result.
-      if (flags.RLZX_SHAPE_OUTPUT && !event.codemode && event.tool === "shell" && event.status === "completed")
-        event.result = shapeShellResult(event.result)
-      // A repeated identical read becomes a pointer only while the earlier result is verifiably still in context.
-      if (flags.RLZX_READ_DEDUP && !event.codemode && event.tool === "read" && event.status === "completed") {
-        const input = event.input as { path?: unknown; offset?: unknown; limit?: unknown }
-        if (typeof input.path === "string") {
-          const text = reads.record({
-            session: event.sessionID,
-            id: event.id,
-            path: input.path,
-            offset: input.offset,
-            limit: input.limit,
-            content: event.result.content,
-          })
-          if (text) event.result = { ...event.result, content: [{ type: "text", text }] }
+      // Shaping and dedup are optimizations: if one throws, the executed tool call must still return its result.
+      try {
+        // Only the text the model reads is shaped; Code Mode programs, failed commands and content viewers keep the raw result.
+        if (
+          flags.RLZX_SHAPE_OUTPUT &&
+          !event.codemode &&
+          event.tool === "shell" &&
+          event.status === "completed" &&
+          shapesCommand((event.input as { command?: unknown }).command)
+        )
+          event.result = shapeShellResult(event.result)
+        // A repeated identical read becomes a pointer only while the earlier result is verifiably still in context.
+        if (flags.RLZX_READ_DEDUP && !event.codemode && event.tool === "read" && event.status === "completed") {
+          const input = event.input as { path?: unknown; offset?: unknown; limit?: unknown }
+          if (typeof input.path === "string") {
+            const text = reads.record({
+              session: event.sessionID,
+              id: event.id,
+              path: input.path,
+              offset: input.offset,
+              limit: input.limit,
+              content: event.result.content,
+            })
+            if (text) event.result = { ...event.result, content: [{ type: "text", text }] }
+          }
         }
+      } catch {
+        console.warn("[RLZX] Output optimization skipped for one result; native tool output is unchanged")
       }
       if (looping)
         if (event.status === "completed") event.result = attachLoopWarning(event.result)

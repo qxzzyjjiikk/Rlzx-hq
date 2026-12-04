@@ -67,14 +67,22 @@ export function createLoopDetector() {
   }
 }
 
-/** Append the loop notice to a completed result, leaving its other fields untouched. Never used on the system prompt. */
-export const attachLoopWarning = <Result extends { readonly content?: string | ReadonlyArray<unknown> }>(
+/**
+ * Append the loop notice to a completed result, leaving its other fields untouched. Never used on the system prompt.
+ * A result without content is shown to the model as its stringified `output`, so that text is made explicit first.
+ */
+export const attachLoopWarning = <
+  Result extends { readonly content?: string | ReadonlyArray<unknown>; readonly output?: unknown },
+>(
   result: Result,
 ): Result => {
   const content = result.content
   if (typeof content === "string") return { ...result, content: `${content}\n\n${loopWarning}` }
-  if (Array.isArray(content)) return { ...result, content: [...content, { type: "text", text: loopWarning }] }
-  return result
+  if (Array.isArray(content) && content.length > 0)
+    return { ...result, content: [...content, { type: "text", text: loopWarning }] }
+  if (result.output === undefined) return result
+  const shown = typeof result.output === "string" ? result.output : (JSON.stringify(result.output) ?? String(result.output))
+  return { ...result, content: [{ type: "text", text: shown }, { type: "text", text: loopWarning }] }
 }
 
 /**
