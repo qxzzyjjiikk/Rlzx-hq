@@ -1,0 +1,29 @@
+"""Manual portability proof: test only current bundle files, without original grammar assets."""
+from pathlib import Path
+import json, shutil, subprocess
+root=Path('/workspace/rlzx-hq')
+evidence=root/'docs/harness-evidence/2026-12-03-code-intelligence'
+dist=root/'packages/rlzx-harness/dist'
+stage=Path('/dev/shm/rlzx-code-index-portable-final')
+(stage/'harness').mkdir(parents=True, exist_ok=True)
+for name in [*json.loads((dist/'bundle-files.json').read_text()), 'bundle-files.json']:
+    destination=stage/'harness'/name
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(dist/name,destination)
+peers=stage/'node_modules'
+if not peers.exists(): peers.symlink_to(root/'packages/rlzx-harness/node_modules',target_is_directory=True)
+source=(evidence/'bundle-lazy.verify.ts.txt').read_text().replace(str(dist/'index.js'),str(stage/'harness/index.js'))
+source=source.replace('bundle-payload.json','relocated-bundle-payload.json')
+test=Path('/dev/shm/rlzx-code-index-portable-final.test.ts')
+test.write_text(source)
+grammars=Path('/dev/shm/rlzx-parser-review/package/wasm')
+hidden=grammars.with_name('wasm-portability-proof-hidden')
+assert grammars.is_dir() and not hidden.exists()
+grammars.rename(hidden)
+try:
+    with (evidence/'relocated-bundle-tests.txt').open('w') as log:
+        result=subprocess.run(['bun','run','script/test.ts',str(test)],cwd=root/'packages/core',stdout=log,stderr=subprocess.STDOUT,timeout=60)
+    assert result.returncode==0, 'Relocated bundle failed; see retained test log'
+finally:
+    hidden.rename(grammars)
+print('Portable bundle passed all lazy parser checks with original grammar directory unavailable; original assets restored.')

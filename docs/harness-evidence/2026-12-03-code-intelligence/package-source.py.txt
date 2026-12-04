@@ -1,0 +1,55 @@
+"""Build source-only ZIP from actual tracked/eligible untracked source; no external upload."""
+from pathlib import Path,PurePosixPath
+import hashlib,json,re,shutil,subprocess,zipfile
+root=Path('/workspace/rlzx-hq')
+output=Path('/dev/shm/RLZX-HQ-code-intelligence-source-20261203.zip')
+secret=re.compile(rb"(?<![A-Za-z0-9_-])(?:ccsk-[a-f0-9]{64}|sk-(?:proj-)?[A-Za-z0-9_-]{40,}|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{50,})")
+names=subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z'],cwd=root).decode().split('\0')
+entries={}; symlinks=[]; excluded=[]
+for name in sorted(set(names)-{''}):
+    parts=PurePosixPath(name).parts
+    private=parts[0] in {'.opencode','.agents','.claude','.tokenop','.git'} or parts[0].startswith('opencode.json') or parts[0] in {'skills-lock.json','auth.json','credentials.json'}
+    generated=any(x in {'node_modules','.git','.turbo','.cache','__pycache__','.pytest_cache','.venv'} for x in parts) or (len(parts)>2 and parts[0]=='packages' and parts[2] in {'dist','build','coverage','test-results','playwright-report'})
+    generated=generated or (parts[0] in {'dist','coverage','test-results','playwright-report'})
+    sensitive=re.search(r'\.(?:db|sqlite|sqlite3)(?:-(?:wal|shm))?$',name) or (parts[-1].startswith('.env') and not parts[-1].endswith(('.example','.sample')))
+    if private or generated or sensitive:
+        excluded.append(name);continue
+    path=root/name
+    if not path.is_file():continue
+    if path.is_symlink():
+        target=path.resolve()
+        if not target.is_relative_to(root) or any(x in {'.opencode','.agents','.claude','node_modules'} for x in target.relative_to(root).parts):
+            excluded.append(name);continue
+        symlinks.append(name)
+    content=path.read_bytes()
+    if secret.search(content): raise RuntimeError('Credential-like pattern found; review source path: '+name)
+    entries[name]={'bytes':len(content),'sha256':hashlib.sha256(content).hexdigest()}
+assert 'packages/app/src/custom-elements.d.ts' in entries and len(symlinks)==29
+assert 'packages/rlzx-harness/src/code-index.ts' in entries
+assert 'packages/rlzx-harness/resources/tree-sitter/LICENSE.microsoft.txt' in entries
+assert 'packages/cli-rs/parity/scenarios/C.5/credentials.json' in entries
+manifest={'kind':'RLZX HQ source snapshot, Code Intelligence increment','files':entries,'materializedInternalSymlinks':symlinks,'exclusions':['installed project Skills','dependencies/build/cache','user config/credentials','private runtime data','Git history'],'testFixtureCredentialsRetained':True,'scope':'Verified development snapshot; full P0-P6 main plan remains incomplete'}
+with zipfile.ZipFile(output,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as archive:
+    for name,record in entries.items():
+        content=(root/name).read_bytes()
+        assert len(content)==record['bytes'] and hashlib.sha256(content).hexdigest()==record['sha256'], 'Source changed during packaging: '+name
+        archive.writestr('RLZX-HQ/'+name,content)
+    archive.writestr('RLZX-HQ/SOURCE-MANIFEST.json',json.dumps(manifest,indent=2)+'\n')
+with zipfile.ZipFile(output) as archive:
+    assert archive.testzip() is None
+    assert len(archive.namelist())==len(entries)+1
+    for name,record in entries.items():
+        content=archive.read('RLZX-HQ/'+name)
+        assert len(content)==record['bytes'] and hashlib.sha256(content).hexdigest()==record['sha256'],name
+    assert json.loads(archive.read('RLZX-HQ/SOURCE-MANIFEST.json'))==manifest
+checksum=hashlib.sha256(output.read_bytes()).hexdigest()
+target=Path('/workspace/RLZX-HQ-source-2026-12-03.zip')
+backup=Path('/dev/shm/RLZX-HQ-source-before-code-intelligence-20261203.zip')
+if target.exists() and not backup.exists():shutil.copyfile(target,backup)
+shutil.copyfile(output,target)
+assert hashlib.sha256(target.read_bytes()).hexdigest()==checksum
+target.with_name(target.name+'.sha256').write_text(checksum+'  '+target.name+'\n')
+value={'archive':str(target),'bytes':target.stat().st_size,'sha256':checksum,'verifiedSourceFiles':len(entries),'allArchiveFilesVerified':True,'materializedInternalSymlinks':len(symlinks),'installedSkillsIncluded':False,'userCredentialsAndSessionsIncluded':False,'testFixtureCredentialsRetained':True,'sourceFullAlias':'/workspace/RLZX-HQ-source-full.zip','evidence':'docs/harness-evidence/2026-12-03-code-intelligence/manifest.json','commonCredentialPatternScan':'no matches in selected source files'}
+target.with_name(target.stem+'.manifest.json').write_text(json.dumps(value,indent=2)+'\n')
+assert Path(value['sourceFullAlias']).resolve()==target
+print(json.dumps(value,indent=2))

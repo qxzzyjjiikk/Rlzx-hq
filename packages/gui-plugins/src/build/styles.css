@@ -1,0 +1,72 @@
+.rlzx-build {
+  color: var(--v2-text-text-base);
+  padding: 16px;
+  overflow: auto;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  font-size: 13px;
+}
+.rlzx-build header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.rlzx-build h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+.rlzx-build h3 {
+  margin: 20px 0 8px;
+  font-weight: 600;
+}
+.rlzx-build p {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+  opacity: 0.8;
+}
+.rlzx-build select {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin: 8px 0;
+  background: var(--v2-surface-surface-base);
+  color: inherit;
+  border: 1px solid var(--v2-border-border-base);
+  border-radius: 6px;
+}
+.rlzx-build pre {
+  padding: 12px;
+  margin: 12px 0;
+  border: 1px solid var(--v2-border-border-base);
+  border-radius: 6px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-family-code);
+}
+.rlzx-build .rlzx-build-log {
+  max-height: 420px;
+}
+.rlzx-build-trust {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.rlzx-build-artifact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--v2-border-border-base);
+}
+.rlzx-build-artifact span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rlzx-build [role="alert"] {
+  color: var(--v2-text-text-danger);
+}

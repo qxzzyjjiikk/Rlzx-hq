@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-harness-core-types",
+  "cwd": "/workspace/rlzx-hq/packages/core",
+  "command": [
+    "bun",
+    "run",
+    "typecheck:tsc"
+  ],
+  "started_at_utc": "2026-11-24T18:12:43.238922+00:00",
+  "finished_at_utc": "2026-11-24T18:12:48.978476+00:00",
+  "duration_seconds": 5.74,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-harness-core-types.log",
+  "provider_credentials_removed": true
+}

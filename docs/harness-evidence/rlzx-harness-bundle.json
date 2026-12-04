@@ -1,0 +1,23 @@
+{
+  "name": "rlzx-harness-bundle",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bun",
+    "build",
+    "packages/rlzx-harness/src/index.ts",
+    "--target=bun",
+    "--external",
+    "@opencode/plugin",
+    "--external",
+    "effect",
+    "--outfile",
+    "/dev/shm/rlzx-harness-build/index.js"
+  ],
+  "started_at_utc": "2026-11-24T18:00:22.612533+00:00",
+  "finished_at_utc": "2026-11-24T18:00:22.652426+00:00",
+  "duration_seconds": 0.04,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-harness-bundle.log",
+  "provider_credentials_removed": true
+}

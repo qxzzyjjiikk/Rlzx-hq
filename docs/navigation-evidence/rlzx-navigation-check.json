@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-navigation-check",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bun",
+    "run",
+    "check"
+  ],
+  "started_at_utc": "2026-11-24T19:39:17.612711+00:00",
+  "finished_at_utc": "2026-11-24T19:39:47.492434+00:00",
+  "duration_seconds": 29.88,
+  "exit_code": 1,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-navigation-check.log",
+  "provider_credentials_removed": true
+}

@@ -1,0 +1,10 @@
+bun test v1.4.4 (38afee6c8)
+
+test/build-project.test.ts:
+(pass) build discovery pins lifecycle scripts and lockfiles without executing them [52.36ms]
+(pass) source evidence detects same-size edits and output inventory excludes symlink escape [3.47ms]
+
+ 2 pass
+ 0 fail
+ 8 expect() calls
+Ran 2 tests across 1 file. [526.00ms]

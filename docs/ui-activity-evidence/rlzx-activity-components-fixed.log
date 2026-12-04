@@ -1,0 +1,51 @@
+$ playwright test --config playwright.components.config.ts --config /workspace/rlzx-evidence/activity-playwright.config.ts component-tests/basic-tool.spec.ts component-tests/read-group.spec.ts component-tests/session-shell.spec.ts component-tests/session-timeline-reasoning.spec.ts
+[1A[2K[2m[WebServer] [22m[0m[2m[35m$[0m [2m[1mvite --port 6006 --port "6006" --strictPort[0m
+
+[1A[2K[2m[WebServer] [22m(node:40954) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22m
+[2m[WebServer] [22m  VITE v7.3.7  ready in 495 ms
+[2m[WebServer] [22m
+[2m[WebServer] [22m  ➜  Local:   http://127.0.0.1:6006/
+
+
+Running 28 tests using 1 worker
+
+[1A[2K(node:40973) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:40973) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/28] [components] › component-tests/basic-tool.spec.ts:5:1 › activity glyphs move only while running and respect reduced motion
+[1A[2K[2/28] [components] › component-tests/basic-tool.spec.ts:33:1 › does not render completed reasoning until it is opened
+[1A[2K[3/28] [components] › component-tests/basic-tool.spec.ts:58:1 › constructs declared tool details lazily and keeps trigger contracts reactive
+[1A[2K[4/28] [components] › component-tests/read-group.spec.ts:10:1 › collapses each run of reads inside a Used group into one row
+[1A[2K[5/28] [components] › component-tests/read-group.spec.ts:41:1 › truncates long read rows and expands them in place
+[1A[2K[6/28] [components] › component-tests/read-group.spec.ts:64:1 › merges adjacent reads when tools render outside a Used group
+[1A[2K[7/28] [components] › component-tests/session-shell.spec.ts:3:1 › requests live output only when the shell is expanded
+[1A[2K[8/28] [components] › component-tests/session-shell.spec.ts:21:1 › streams user shell output and retains the saved completion
+[1A[2K[9/28] [components] › component-tests/session-shell.spec.ts:39:3 › shows a direct shell nonzero outcome even without output
+[1A[2K[10/28] [components] › component-tests/session-shell.spec.ts:39:3 › shows a direct shell timeout outcome even without output
+[1A[2K[11/28] [components] › component-tests/session-shell.spec.ts:39:3 › shows a direct shell killed outcome even without output
+[1A[2K[12/28] [components] › component-tests/session-shell.spec.ts:53:3 › keeps captured output without a live reader: running-a-user-command
+[1A[2K[13/28] [components] › component-tests/session-shell.spec.ts:53:3 › keeps captured output without a live reader: user-command-completed
+[1A[2K[14/28] [components] › component-tests/session-shell.spec.ts:59:1 › copies the shell command and its output separately
+[1A[2K[15/28] [components] › component-tests/session-shell.spec.ts:76:1 › keeps Copied for two seconds after the latest click
+[1A[2K[16/28] [components] › component-tests/session-timeline-reasoning.spec.ts:5:5 › projects hidden mode with blank active reasoning
+[1A[2K[17/28] [components] › component-tests/session-timeline-reasoning.spec.ts:5:5 › projects hidden mode with heading active reasoning
+[1A[2K[18/28] [components] › component-tests/session-timeline-reasoning.spec.ts:45:5 › stops Thinking before tool in hidden mode
+[1A[2K[19/28] [components] › component-tests/session-timeline-reasoning.spec.ts:45:5 › stops Thinking before text in hidden mode
+[1A[2K[20/28] [components] › component-tests/session-timeline-reasoning.spec.ts:5:5 › projects compact mode with blank active reasoning
+[1A[2K[21/28] [components] › component-tests/session-timeline-reasoning.spec.ts:5:5 › projects compact mode with heading active reasoning
+[1A[2K[22/28] [components] › component-tests/session-timeline-reasoning.spec.ts:45:5 › stops Thinking before tool in compact mode
+[1A[2K[23/28] [components] › component-tests/session-timeline-reasoning.spec.ts:45:5 › stops Thinking before text in compact mode
+[1A[2K[24/28] [components] › component-tests/session-timeline-reasoning.spec.ts:5:5 › projects full mode with blank active reasoning
+[1A[2K[25/28] [components] › component-tests/session-timeline-reasoning.spec.ts:5:5 › projects full mode with heading active reasoning
+[1A[2K[26/28] [components] › component-tests/session-timeline-reasoning.spec.ts:45:5 › stops Thinking before tool in full mode
+[1A[2K[27/28] [components] › component-tests/session-timeline-reasoning.spec.ts:45:5 › stops Thinking before text in full mode
+[1A[2K[28/28] [components] › component-tests/session-timeline-reasoning.spec.ts:99:1 › does not infer reasoning visibility from provider identity
+[1A[2K  28 passed (1.1m)

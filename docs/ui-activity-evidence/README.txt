@@ -1,0 +1,1 @@
+Preview of actual production tool-row components driven by explicit test statuses. No files were read, commands executed, model thoughts generated or searches submitted by this animation. 3 seconds running, 1 second completed; the same UI binds to runtime state in the application.

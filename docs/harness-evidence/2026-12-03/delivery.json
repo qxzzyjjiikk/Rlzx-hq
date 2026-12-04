@@ -1,0 +1,11 @@
+{
+  "archive": "/workspace/RLZX-Harness-linux-x64-preview-2026-12-03.tar.gz",
+  "bytes": 139195727,
+  "sha256": "edddf6c2dafc2f63681d93e75de784dea95195d26329d51e2fbc54f0aec24752",
+  "verifiedFiles": 16,
+  "allArchiveFilesVerified": true,
+  "platform": "linux-x64",
+  "kind": "development-preview",
+  "commonCredentialPatternScan": "no matches in uncompressed payloads",
+  "supersedesGeneratedPreview": "2026-12-02; its binary and package retained in RAM for startup comparison, historical SHA remains in prior evidence"
+}

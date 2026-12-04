@@ -1,0 +1,130 @@
+{
+  "recorded_at_utc": "2026-11-24T12:56:18.310499+00:00",
+  "upstream_sha": "f25b09005e1b1559146e1bd164284c6ec8599959",
+  "source_files": [
+    {
+      "path": "README.md",
+      "sha256": "7263c0ca8481b134e9662a93c29ba170fe82654cdff1afa52016f3d622bb8145"
+    },
+    {
+      "path": "packages/app/index.html",
+      "sha256": "96b6e3f20bd8831be090947ffebbd8739f9c3aa3cb499355a3784fb853b7e007"
+    },
+    {
+      "path": "packages/app/manifest.json",
+      "sha256": "7961051130a612d39788df2a340a0bdc3f7cc786e510ff9321e7fb7d3dea902a"
+    },
+    {
+      "path": "packages/app/public/oc-theme-preload.js",
+      "sha256": "5b7add3cfda0e90337536c6ffd3a5a222ae46a2ee95566b26fc05ee35609085b"
+    },
+    {
+      "path": "packages/app/src/app.tsx",
+      "sha256": "0867483df0c975cea8c2bda5130a22442495e725482a285b9c63db4b2fa450f7"
+    },
+    {
+      "path": "packages/app/src/home/route.tsx",
+      "sha256": "a49064193e64be675a73af6d0665f4779290e7db1a13da3609b4c478999ec098"
+    },
+    {
+      "path": "packages/app/src/index.css",
+      "sha256": "91a0bb6d8b8247f11e50887cd1ad27e46fb4889f39612d55e54330f0e274e0e9"
+    },
+    {
+      "path": "packages/app/src/new-session/layout.ts",
+      "sha256": "f7cca5e6cbfaea9bbd36a1e2bd02c14f9a132b8ff01b6719666c7c74cd64d063"
+    },
+    {
+      "path": "packages/app/src/new-session/view.tsx",
+      "sha256": "5f75c52ad69d93c86264ca0e349a94260e05c52ab5c208b83b755599d0ffdc44"
+    },
+    {
+      "path": "packages/app/src/runtime/i18n/en.ts",
+      "sha256": "8eec6a9017ce4481a0aa03f9592b0d977f11b9235f2bda5d92e253209751baea"
+    },
+    {
+      "path": "packages/app/src/settings/model.test.ts",
+      "sha256": "5ccf7bceac5732bf243d7f3ae86b486306a2828b4be4bb312ab70eac3fc213c8"
+    },
+    {
+      "path": "packages/app/src/settings/model.tsx",
+      "sha256": "93eec9ae2f49ecb22c5c8207d7cfbe3b2f734ad8bcea03190a2ba3d02e015531"
+    },
+    {
+      "path": "packages/app/src/shell/shell.tsx",
+      "sha256": "64727caca9896a4212948db9a7b1b5d89015c321578aa6b0bae909243f6aed39"
+    },
+    {
+      "path": "packages/app/src/shell/titlebar/titlebar.tsx",
+      "sha256": "537390bda7c55c9f6b3c6d6440163568fa0b460034ad405b9d409f5f46db8f97"
+    },
+    {
+      "path": "packages/app/src/shell/titlebar/windows-menu.tsx",
+      "sha256": "67bf730ef4df0c913cbfafa91eefb5167323fd6ae1c7541a26738b57f24f132c"
+    },
+    {
+      "path": "packages/app/src/theme-preload.test.ts",
+      "sha256": "07df8e374e0d6e0c2088a819cf7f39121768d91be89e31e82456640ae839e39b"
+    },
+    {
+      "path": "packages/app/vite.icons.test.ts",
+      "sha256": "25b27649719b900cde8df48fed662577363c5929cf7774ac9379299ae66e6900"
+    },
+    {
+      "path": "packages/app/vite.icons.ts",
+      "sha256": "d6ce051a71cfeb3689ddaaccc74564745bafb9467dc574de350b058dd5d2de75"
+    },
+    {
+      "path": "README.RLZX.md",
+      "sha256": "9f5e0d8e1b044ba83f6b4a099221542c60718139a22f2dfeb5aca74c0ad7c17a"
+    },
+    {
+      "path": "packages/app/public/rlzx/apple-touch-icon.png",
+      "sha256": "ae16959230b9ac543f1cd28579b3e7a8b22728bb0ec0f822df807c4f63639a74"
+    },
+    {
+      "path": "packages/app/public/rlzx/icon-192.png",
+      "sha256": "ef52e45b575dd2e89f58a6b6ba49c923db1cf408f72ee5a10fac7aa79ca8f588"
+    },
+    {
+      "path": "packages/app/public/rlzx/icon.ico",
+      "sha256": "6a508fd14fa88cc2a0f5a67dc2982813a3c56f5ef472e56f75bce001ca985cc0"
+    },
+    {
+      "path": "packages/app/public/rlzx/icon.png",
+      "sha256": "a0dba505db5edcaafff4313613c5bdc638fb3e5af2c267b72d1e7fe33fd3fc5a"
+    },
+    {
+      "path": "packages/app/public/rlzx/icon.svg",
+      "sha256": "768da92735ba811ef5053ac2183be79da0b63ca991e7bb98c8235d338cb345e3"
+    },
+    {
+      "path": "packages/app/src/rlzx/brand.tsx",
+      "sha256": "b280548d6d14212b478f8c907a2f2b49105a0b3cc5376a7dd45d67a909512179"
+    },
+    {
+      "path": "packages/app/src/rlzx/rlzx.css",
+      "sha256": "8414c87e0e178cdee90bf9a7799687649dae6d7eea1511adaecfab3158273ff5"
+    },
+    {
+      "path": "packages/app/src/rlzx/welcome.tsx",
+      "sha256": "d7f792829ab7f9544dfc3477cad122f2f9ed5931de0eb36ac1c30ff858a01d0c"
+    },
+    {
+      "path": "packages/ui/src/theme/rlzx-hq.test.ts",
+      "sha256": "7d72fda2c9bdc5883b3cbe468ceb80c593e0a1a14e468e3fc2591e0b75a73d06"
+    },
+    {
+      "path": "packages/ui/src/theme/themes/rlzx-hq.json",
+      "sha256": "ae571bb9544eed479a58f94e0ff6079069b40711380d3ac9adfdadeb769490af"
+    }
+  ],
+  "local_references_checked": 46,
+  "engine_core_protocol_server_unchanged": true,
+  "license_unchanged": true,
+  "validation_limits": [
+    "No browser visual QA",
+    "No Windows installer/GUI validation",
+    "Known upstream baseline failures remain"
+  ]
+}

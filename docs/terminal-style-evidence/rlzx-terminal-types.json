@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-terminal-types",
+  "cwd": "/workspace/rlzx-hq/packages/app",
+  "command": [
+    "bun",
+    "run",
+    "typecheck:tsc"
+  ],
+  "started_at_utc": "2026-11-24T18:23:07.910599+00:00",
+  "finished_at_utc": "2026-11-24T18:24:16.637109+00:00",
+  "duration_seconds": 68.727,
+  "exit_code": -9,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-terminal-types.log",
+  "provider_credentials_removed": true
+}

@@ -1,0 +1,18 @@
+{
+  "name": "rlzx-reasoning-build",
+  "cwd": "/workspace/rlzx-hq/packages/app",
+  "command": [
+    "env",
+    "RAYON_NUM_THREADS=2",
+    "bun",
+    "run",
+    "build"
+  ],
+  "started_at_utc": "2026-11-25T11:36:16.964451+00:00",
+  "finished_at_utc": "2026-11-25T11:36:48.126948+00:00",
+  "duration_seconds": 31.163,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-reasoning-build.log",
+  "provider_credentials_removed": true
+}

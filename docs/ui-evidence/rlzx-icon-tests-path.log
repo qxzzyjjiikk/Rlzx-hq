@@ -1,0 +1,16 @@
+bun test v1.4.4 (38afee6c8)
+
+vite.icons.test.ts:
+(pass) bundles dev app icons [74.22ms]
+(pass) bundles beta app icons [31.60ms]
+(pass) bundles prod app icons [26.52ms]
+(pass) bundles local app icons [27.86ms]
+(pass) bundles app icons under a base path [15.46ms]
+(pass) serves dev app icons [38.98ms]
+(pass) serves beta app icons [13.70ms]
+(pass) serves prod app icons [9.69ms]
+
+ 8 pass
+ 0 fail
+ 158 expect() calls
+Ran 8 tests across 1 file. [538.00ms]

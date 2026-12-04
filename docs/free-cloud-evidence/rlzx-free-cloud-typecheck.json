@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-free-cloud-typecheck",
+  "cwd": "/workspace/rlzx-hq/packages/cli",
+  "command": [
+    "bun",
+    "run",
+    "typecheck:tsc"
+  ],
+  "started_at_utc": "2026-11-24T14:54:11.414439+00:00",
+  "finished_at_utc": "2026-11-24T14:54:35.006581+00:00",
+  "duration_seconds": 23.592,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-free-cloud-typecheck.log",
+  "provider_credentials_removed": true
+}

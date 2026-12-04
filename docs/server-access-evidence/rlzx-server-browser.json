@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-server-browser",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bun",
+    "run",
+    "/workspace/rlzx-evidence/server-button-smoke.ts"
+  ],
+  "started_at_utc": "2026-11-24T18:47:35.496730+00:00",
+  "finished_at_utc": "2026-11-24T18:47:42.950563+00:00",
+  "duration_seconds": 7.454,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-server-browser.log",
+  "provider_credentials_removed": true
+}

@@ -1,0 +1,24 @@
+{
+  "name": "rlzx-terminal-components",
+  "cwd": "/workspace/rlzx-hq/packages/session-ui",
+  "command": [
+    "env",
+    "PLAYWRIGHT_STORIES_URL=http://127.0.0.1:6219",
+    "PLAYWRIGHT_STORIES_PORT=6219",
+    "bun",
+    "run",
+    "test:components",
+    "--config",
+    "/workspace/rlzx-evidence/activity-playwright.config.ts",
+    "component-tests/session-shell.spec.ts",
+    "--workers",
+    "1"
+  ],
+  "started_at_utc": "2026-11-24T18:23:07.897179+00:00",
+  "finished_at_utc": "2026-11-24T18:24:34.342421+00:00",
+  "duration_seconds": 86.445,
+  "exit_code": 1,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-terminal-components.log",
+  "provider_credentials_removed": true
+}

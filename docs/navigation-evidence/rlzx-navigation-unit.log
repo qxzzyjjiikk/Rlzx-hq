@@ -1,0 +1,31 @@
+bun test v1.4.4 (38afee6c8)
+
+src/rlzx/server-machine.test.ts:
+(pass) server URLs come from actual endpoints, deduplicate and exclude credentials and wildcard binds [0.74ms]
+(pass) labels loopback http://localhost:1 as this computer only [0.12ms]
+(pass) labels loopback http://sub.localhost:2 as this computer only
+(pass) labels loopback http://127.0.0.2:3 as this computer only [0.02ms]
+(pass) labels loopback http://[::1]:4 as this computer only
+(pass) retains network address http://192.168.1.8:4096 [0.02ms]
+(pass) retains network address https://team.example.test
+(pass) retains network address http://100.64.0.1:4096
+(pass) loading failures, refresh and disposal settle or reject obsolete work [0.47ms]
+(pass) pairing uses the selected real address and expires without exposing a saved password [0.18ms]
+(pass) pending pairing is not duplicated, and stale or invalid completions cannot create links [0.14ms]
+
+src/shell/titlebar/mobile-tabs-machine.test.ts:
+(pass) mobile tabs drawer > workspace actions wait for the navigation drawer to close and open exactly once [0.36ms]
+(pass) mobile tabs drawer > reopening or disposal cancels a pending workspace action [0.09ms]
+(pass) mobile tabs drawer > Settings opens once the drawer has slid out [0.08ms]
+(pass) mobile tabs drawer > reopening the drawer mid-close cancels Settings [0.04ms]
+(pass) mobile tabs drawer > picking a tab or navigating mid-close cancels Settings [0.11ms]
+(pass) mobile tabs drawer > leaving the phone layout mid-close opens Settings at once [0.07ms]
+(pass) mobile tabs drawer > an exit that never ends opens Settings after the timeout, once [0.08ms]
+(pass) mobile tabs drawer > a timeout from an earlier Settings request is ignored [0.19ms]
+(pass) mobile tabs drawer > route and viewport changes close an open drawer [0.13ms]
+(pass) mobile tabs drawer > disposing mid-close clears the timer and ignores later events [0.14ms]
+
+ 21 pass
+ 0 fail
+ 54 expect() calls
+Ran 21 tests across 2 files. [484.00ms]

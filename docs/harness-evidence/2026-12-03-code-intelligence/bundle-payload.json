@@ -1,0 +1,6 @@
+{
+  "toolDefinitionUtf8Bytes": 3192,
+  "source": "Actual native registry definition from the built bundle; not a tokenizer or savings benchmark",
+  "staticGuidanceUtf8Bytes": 1534,
+  "measurement": "UTF-8 bytes, not tokens; no inferred quality/cost saving"
+}

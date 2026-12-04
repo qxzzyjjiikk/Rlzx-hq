@@ -1,0 +1,55 @@
+$ bun run script/test.ts test/mcp.test.ts test/process/process.test.ts -t "terminates MCP descendants|captures stdout and exit code zero|carries existing Command options like cwd"
+bun test v1.4.4 (38afee6c8)
+
+test/mcp.test.ts:
+[08:34:05.210] ERROR (#1): 1695 | /** @internal */
+1696 | export const delay = /*#__PURE__*/dual(2, (self, duration) => andThen(sleep(duration), self));
+1697 | /** @internal */
+1698 | export const timeoutOrElse = /*#__PURE__*/dual(2, (self, options) => flatMap(timeoutOption(self, options.duration), option => Option.isNone(option) ? options.orElse() : succeed(option.value)));
+1699 | /** @internal */
+1700 | const timeoutErrorFromDuration = duration => new TimeoutError(`Operation timed out after '${Duration.format(duration)}'`);
+                                                        ^
+TimeoutError: Operation timed out after '2s'
+       _tag: "TimeoutError",
+ ~effect/Cause/TimeoutError: "~effect/Cause/TimeoutError",
+
+      at timeoutErrorFromDuration (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:1700:50)
+      at orElse (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:1706:24)
+      at runLoop (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:476:88)
+      at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:425:23)
+      at runInAsyncScope (node:async_hooks:207:23)
+      at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:414:29)
+      at /workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:836:17
+      at /workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:1175:9
+      at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:446:19)
+      at runInAsyncScope (node:async_hooks:207:23)
+
+1695 | /** @internal */
+1696 | export const delay = /*#__PURE__*/dual(2, (self, duration) => andThen(sleep(duration), self));
+1697 | /** @internal */
+1698 | export const timeoutOrElse = /*#__PURE__*/dual(2, (self, options) => flatMap(timeoutOption(self, options.duration), option => Option.isNone(option) ? options.orElse() : succeed(option.value)));
+1699 | /** @internal */
+1700 | const timeoutErrorFromDuration = duration => new TimeoutError(`Operation timed out after '${Duration.format(duration)}'`);
+                                                        ^
+error: Operation timed out after '2s'
+       _tag: "TimeoutError",
+ ~effect/Cause/TimeoutError: "~effect/Cause/TimeoutError",
+
+      at timeoutErrorFromDuration (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:1700:50)
+      at orElse (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:1706:24)
+      at runLoop (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:476:88)
+      at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:425:23)
+      at runInAsyncScope (node:async_hooks:207:23)
+      at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:414:29)
+      at /workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:836:17
+      at /workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:1175:9
+      at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:446:19)
+      at runInAsyncScope (node:async_hooks:207:23)
+(fail) terminates MCP descendants after the wrapper exits successfully [5342.11ms]
+
+ 2 pass
+ 138 filtered out
+ 1 fail
+ 7 expect() calls
+Ran 3 tests across 2 files. [6.80s]
+error: script "test" exited with code 1

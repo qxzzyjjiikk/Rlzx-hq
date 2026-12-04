@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-free-cloud-installed",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bun",
+    "packages/cli/script/free-cloud-config.ts",
+    "--install"
+  ],
+  "started_at_utc": "2026-11-24T14:53:42.222878+00:00",
+  "finished_at_utc": "2026-11-24T14:53:42.738539+00:00",
+  "duration_seconds": 0.516,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-free-cloud-installed.log",
+  "provider_credentials_removed": true
+}

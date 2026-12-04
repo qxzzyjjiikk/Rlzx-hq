@@ -1,0 +1,13 @@
+bun test v1.4.4 (38afee6c8)
+
+src/file/editor-machine.test.ts:
+(pass) a save acknowledges only the submitted text, preserving edits typed in flight [0.26ms]
+(pass) conflict retains the draft and prevents subsequent writes [0.06ms]
+(pass) restoring a draft after an external change retains its original base revision [0.05ms]
+(pass) late loads and saves cannot acknowledge a newer request [0.04ms]
+(pass) connection errors keep unsaved text and permit a deliberate retry [0.19ms]
+
+ 5 pass
+ 0 fail
+ 13 expect() calls
+Ran 5 tests across 1 file. [382.00ms]

@@ -1,0 +1,14 @@
+bun test v1.4.4 (38afee6c8)
+
+../../../../dev/shm/rlzx-portable-index.test.ts:
+
+# Unhandled error between tests
+-------------------------------
+error: Cannot find package 'effect' from '/dev/shm/rlzx-portable-index/harness/index.js'
+-------------------------------
+
+
+ 0 pass
+ 1 fail
+ 1 error
+Ran 1 test across 1 file. [675.00ms]

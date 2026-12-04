@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-performance-lint",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bun",
+    "run",
+    "lint"
+  ],
+  "started_at_utc": "2026-11-25T08:24:45.715180+00:00",
+  "finished_at_utc": "2026-11-25T08:24:57.818885+00:00",
+  "duration_seconds": 12.104,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-performance-lint.log",
+  "provider_credentials_removed": true
+}

@@ -1,0 +1,127 @@
+{
+  "kind": "offline-retrieval-cache-ablation",
+  "measuredAt": "2026-12-02T21:27:37.657Z",
+  "files": 256,
+  "warmupReads": 256,
+  "alternatingOrder": true,
+  "samples": [
+    {
+      "query": "symbol_17",
+      "identicalResults": true,
+      "coldReads": 256,
+      "incrementalReads": 0,
+      "elapsedMs": {
+        "cold": 36.354352000000006,
+        "incremental": 8.289884
+      },
+      "responseBytes": 2080
+    },
+    {
+      "query": "symbol_18",
+      "identicalResults": true,
+      "coldReads": 256,
+      "incrementalReads": 0,
+      "elapsedMs": {
+        "incremental": 42.847909000000016,
+        "cold": 103.48012600000001
+      },
+      "responseBytes": 2080
+    },
+    {
+      "query": "symbol_19",
+      "identicalResults": true,
+      "coldReads": 256,
+      "incrementalReads": 0,
+      "elapsedMs": {
+        "cold": 62.79112700000002,
+        "incremental": 53.698852999999986
+      },
+      "responseBytes": 2080
+    },
+    {
+      "query": "symbol_20",
+      "identicalResults": true,
+      "coldReads": 256,
+      "incrementalReads": 0,
+      "elapsedMs": {
+        "incremental": 18.484599000000003,
+        "cold": 74.59009000000003
+      },
+      "responseBytes": 2080
+    },
+    {
+      "query": "symbol_21",
+      "identicalResults": true,
+      "coldReads": 256,
+      "incrementalReads": 0,
+      "elapsedMs": {
+        "cold": 45.33501800000005,
+        "incremental": 46.27457400000003
+      },
+      "responseBytes": 2080
+    },
+    {
+      "query": "symbol_22",
+      "identicalResults": true,
+      "coldReads": 256,
+      "incrementalReads": 0,
+      "elapsedMs": {
+        "incremental": 13.50644699999998,
+        "cold": 40.49737599999992
+      },
+      "responseBytes": 2080
+    },
+    {
+      "query": "symbol_23",
+      "identicalResults": true,
+      "coldReads": 256,
+      "incrementalReads": 0,
+      "elapsedMs": {
+        "cold": 89.28162299999997,
+        "incremental": 14.570951000000036
+      },
+      "responseBytes": 2080
+    },
+    {
+      "query": "symbol_24",
+      "identicalResults": true,
+      "coldReads": 256,
+      "incrementalReads": 0,
+      "elapsedMs": {
+        "incremental": 62.360296999999946,
+        "cold": 115.62894299999994
+      },
+      "responseBytes": 2080
+    },
+    {
+      "query": "symbol_25",
+      "identicalResults": true,
+      "coldReads": 256,
+      "incrementalReads": 0,
+      "elapsedMs": {
+        "cold": 86.96659599999998,
+        "incremental": 23.687321999999995
+      },
+      "responseBytes": 1895
+    },
+    {
+      "query": "symbol_26",
+      "identicalResults": true,
+      "coldReads": 256,
+      "incrementalReads": 0,
+      "elapsedMs": {
+        "incremental": 49.36578900000018,
+        "cold": 138.525897
+      },
+      "responseBytes": 779
+    }
+  ],
+  "afterOneEdit": {
+    "fileReads": 1,
+    "cacheHits": 255,
+    "changedHash": true
+  },
+  "measuredTokenSavings": null,
+  "liveModelBenchmark": "not run",
+  "upstreamComparison": "not run"
+}

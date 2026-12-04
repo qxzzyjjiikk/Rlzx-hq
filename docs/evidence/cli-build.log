@@ -1,0 +1,235 @@
+$ bun run script/build.ts --single --baseline --skip-install "--outdir=/dev/shm/rlzx-cli-dist"
+opencode script {
+  "channel": "beta",
+  "version": "0.0.0-rlzx-baseline-f25b090",
+  "preview": true,
+  "team": [
+    "adamdotdevin",
+    "arvsrn",
+    "Brendonovich",
+    "fwang",
+    "Hona",
+    "iamdavidhill",
+    "jayair",
+    "jlongster",
+    "kitlangton",
+    "kommander",
+    "ludvigrask",
+    "MrMushrooooom",
+    "neriousy",
+    "R44VC0RP",
+    "rekram1-node",
+    "thdxr",
+    "simonklee",
+    "Slickstef11",
+    "usrnk1",
+    "vimtor",
+    "Tarquinen",
+    "dc85",
+    "vaprdev",
+    "hearnadam",
+    "heimoshuiyu",
+    "actions-user",
+    "opencode",
+    "opencode-agent[bot]"
+  ]
+}
+$ vite build
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vite.icons" without a file extension (vite.config.ts:5:23). Add the file extension
+  - import "./vite.pwa" without a file extension (vite.config.ts:6:31). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.2.4 building client environment for production...
+transforming...
+Found 12 warnings while optimizing generated CSS:
+
+Issue #1:
+[2m│   }[22m
+[2m│   @supports selector(:host-context(*)) {[22m
+[2m│[22m     [data-slot="session-timeline-scroll"]::selection, :host::selection, :root::highlight(timeline-quote-source), :host::highlight(timeline-quote-source) {
+[2m┆[22m                                                                                          [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│       background-color: var(--timeline-quote-background);[22m
+[2m│       color: currentColor;[22m
+
+Issue #2:
+[2m│   }[22m
+[2m│   @supports selector(:host-context(*)) {[22m
+[2m│[22m     [data-slot="session-timeline-scroll"]::selection, :host::selection, :root::highlight(timeline-quote-source), :host::highlight(timeline-quote-source) {
+[2m┆[22m                                                                                                                                   [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│       background-color: var(--timeline-quote-background);[22m
+[2m│       color: currentColor;[22m
+
+Issue #3:
+[2m│   }[22m
+[2m│   @supports not selector(:host-context(*)) {[22m
+[2m│[22m     [data-slot="session-timeline-scroll"] ::selection, :host ::selection, ::highlight(timeline-quote-source) {
+[2m┆[22m                                                                                       [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│       background-color: var(--timeline-quote-background);[22m
+[2m│       color: currentColor;[22m
+
+Issue #4:
+[2m│   .timeline-quote-highlight-host {[22m
+[2m│     isolation: isolate;[22m
+[2m│[22m     &::highlight(timeline-quote-source) {
+[2m┆[22m                  [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│       background-color: transparent;[22m
+[2m│     }[22m
+
+Issue #5:
+[2m│     }[22m
+[2m│     @supports selector(:host-context(*)) {[22m
+[2m│[22m       [data-slot="tool-error-card-content"]::selection, [data-slot="tool-error-card-content"]::highlight(timeline-quote-source), [data-slot="tool-error-card-content"]::highlight(timeline-quote-source-active) {
+[2m┆[22m                                                                                                          [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│         background: var(--v2-state-bg-danger);[22m
+[2m│         color: var(--v2-text-text-base);[22m
+
+Issue #6:
+[2m│     }[22m
+[2m│     @supports selector(:host-context(*)) {[22m
+[2m│[22m       [data-slot="tool-error-card-content"]::selection, [data-slot="tool-error-card-content"]::highlight(timeline-quote-source), [data-slot="tool-error-card-content"]::highlight(timeline-quote-source-active) {
+[2m┆[22m                                                                                                                                                                                   [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│         background: var(--v2-state-bg-danger);[22m
+[2m│         color: var(--v2-text-text-base);[22m
+
+Issue #7:
+[2m│     }[22m
+[2m│     @supports not selector(:host-context(*)) {[22m
+[2m│[22m       [data-slot="tool-error-card-content"] :where(*)::selection, [data-slot="tool-error-card-content"] :where(*)::highlight(timeline-quote-source), [data-slot="tool-error-card-content"] :where(*)::highlight(timeline-quote-source-active) {
+[2m┆[22m                                                                                                                              [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│         background: var(--v2-state-bg-danger);[22m
+[2m│         color: var(--v2-text-text-base);[22m
+
+Issue #8:
+[2m│     }[22m
+[2m│     @supports not selector(:host-context(*)) {[22m
+[2m│[22m       [data-slot="tool-error-card-content"] :where(*)::selection, [data-slot="tool-error-card-content"] :where(*)::highlight(timeline-quote-source), [data-slot="tool-error-card-content"] :where(*)::highlight(timeline-quote-source-active) {
+[2m┆[22m                                                                                                                                                                                                                 [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│         background: var(--v2-state-bg-danger);[22m
+[2m│         color: var(--v2-text-text-base);[22m
+
+Issue #9:
+[2m│   }[22m
+[2m│   @supports selector(:host-context(*)) {[22m
+[2m│[22m     :root::highlight(timeline-search-hit) {
+[2m┆[22m                      [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│       background-color: var(--v2-icon-icon-accent);[22m
+[2m│       @supports (color: color-mix(in lab, red, red)) {[22m
+
+Issue #10:
+[2m│       }[22m
+[2m│     }[22m
+[2m│[22m     :root::highlight(timeline-search-hit-active) {
+[2m┆[22m                      [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│       background-color: var(--v2-icon-icon-accent);[22m
+[2m│       color: var(--v2-background-bg-deep);[22m
+
+Issue #11:
+[2m│   }[22m
+[2m│   @supports not selector(:host-context(*)) {[22m
+[2m│[22m     ::highlight(timeline-search-hit) {
+[2m┆[22m                 [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│       background-color: var(--v2-icon-icon-accent);[22m
+[2m│       @supports (color: color-mix(in lab, red, red)) {[22m
+
+Issue #12:
+[2m│       }[22m
+[2m│     }[22m
+[2m│[22m     ::highlight(timeline-search-hit-active) {
+[2m┆[22m                 [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│       background-color: var(--v2-icon-icon-accent);[22m
+[2m│       color: var(--v2-background-bg-deep);[22m
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent 49% of 18.9s inside plugin hooks (9.3s).
+Measured inside the callback, so queue time is excluded and time the callback itself awaited is not:
+  - vite:asset-import-meta-url transform (49%, 9.3s, 1 call)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent 24% of 10.9s inside plugin hooks (2.6s).
+Not measurable — 1 hook whose calls overlap, so elapsed time covers work other calls were doing. Profile with `node --cpu-prof`:
+  - vite:asset-import-meta-url transform (2 calls)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent 54% of 21.3s inside plugin hooks (11.6s).
+Not measurable — 1 hook whose calls overlap, so elapsed time covers work other calls were doing. Profile with `node --cpu-prof`:
+  - vite:asset-import-meta-url transform (2 calls)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent 55% of 22.0s inside plugin hooks (12.1s).
+Measured inside the callback, so queue time is excluded and time the callback itself awaited is not:
+  - vite:worker-import-meta-url transform (52%, 11.4s, 1 call)
+Those rows are 52% of the build; the rest of the 55% is below.
+Not measurable — 1 hook whose calls overlap, so elapsed time covers work other calls were doing. Profile with `node --cpu-prof`:
+  - vite:asset-import-meta-url transform (5 calls)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+✗ Build failed in 54.23s
+
+PWA v1.3.0
+mode      generateSW
+precache  2810 entries (41644.51 KiB)
+files generated
+  dist/sw.js
+error during build:
+Build failed with 1 error:
+
+[plugin vite-plugin-pwa:build]
+Error: Build failed with 3 errors:
+
+[31m[builtin:vite-transform] [0mplugin `builtin:vite-transform` threw an error
+
+Caused by:
+    Tsconfig not found @tsconfig/node22/tsconfig.json
+
+[31m[builtin:vite-transform] [0mplugin `builtin:vite-transform` threw an error
+
+Caused by:
+    Tsconfig not found @tsconfig/node22/tsconfig.json
+
+[31m[builtin:vite-transform] [0mplugin `builtin:vite-transform` threw an error
+
+Caused by:
+    Tsconfig not found @tsconfig/node22/tsconfig.json
+    at aggregateBindingErrorsIntoJsError (file:///workspace/rlzx-hq/node_modules/.bun/rolldown@1.2.5/node_modules/rolldown/dist/shared/error-NcRuXAVN.mjs:48:18)
+    at plugin (file:///workspace/rlzx-hq/node_modules/.bun/rolldown@1.2.5/node_modules/rolldown/dist/shared/bindingify-input-options-COG1sboO.mjs:1449:60)
+    at file:///workspace/rlzx-hq/node_modules/.bun/rolldown@1.2.5/node_modules/rolldown/dist/shared/bindingify-input-options-COG1sboO.mjs:1928:21
+    at plugin.<computed> (file:///workspace/rlzx-hq/node_modules/.bun/rolldown@1.2.5/node_modules/rolldown/dist/shared/bindingify-input-options-COG1sboO.mjs:2125:18)
+    at aggregateBindingErrorsIntoJsError (file:///workspace/rlzx-hq/node_modules/.bun/rolldown@1.2.5/node_modules/rolldown/dist/shared/error-NcRuXAVN.mjs:48:18)
+    at unwrapBindingResult (file:///workspace/rlzx-hq/node_modules/.bun/rolldown@1.2.5/node_modules/rolldown/dist/shared/error-NcRuXAVN.mjs:18:128)
+    at #build (file:///workspace/rlzx-hq/node_modules/.bun/rolldown@1.2.5/node_modules/rolldown/dist/shared/rolldown-vcii7mEa.mjs:132:34)
+    at async buildEnvironment (file:///workspace/rlzx-hq/node_modules/.bun/vite@8.2.4+5e0d06c480bb2af0/node_modules/vite/dist/node/chunks/node.js:33989:66)
+    at async Object.build (file:///workspace/rlzx-hq/node_modules/.bun/vite@8.2.4+5e0d06c480bb2af0/node_modules/vite/dist/node/chunks/node.js:34410:19)
+    at async Object.buildApp (file:///workspace/rlzx-hq/node_modules/.bun/vite@8.2.4+5e0d06c480bb2af0/node_modules/vite/dist/node/chunks/node.js:34407:153)
+    at async CAC.<anonymous> (file:///workspace/rlzx-hq/node_modules/.bun/vite@8.2.4+5e0d06c480bb2af0/node_modules/vite/dist/node/cli.js:776:3) {
+  errors: [Getter/Setter]
+}
+error: script "build" exited with code 1
+ 6 | import { collectFiles } from "./files"
+ 7 | 
+ 8 | export async function buildAppArchive(channel: string, version: string, options?: { skipBuild?: boolean }) {
+ 9 |   if (options?.skipBuild) return AppArchive.encode([])
+10 |   const root = path.resolve(import.meta.dirname, "../../app")
+11 |   await $`bun run build`.cwd(root).env({
+                    ^
+ShellError: Failed with exit code 1
+ exitCode: 1,
+   stdout: "vite v8.2.4 building client environment for production...\ntransforming...\n\nPWA v1.3.0\nmode      generateSW\nprecache  2810 entries (41644.51 KiB)\nfiles generated\n  dist/sw.js\n",
+   stderr: "$ vite build\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - import \"./vite.icons\" without a file extension (vite.config.ts:5:23). Add the file extension\n  - import \"./vite.pwa\" without a file extension (vite.config.ts:6:31). Add the file extension\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\nFound 12 warnings while optimizing generated CSS:\n\nIssue #1:\n\u001B[2m│   }\u001B[22m\n\u001B[2m│   @supports selector(:host-context(*)) {\u001B[22m\n\u001B[2m│\u001B[22m     [data-slot=\"session-timeline-scroll\"]::selection, :host::selection, :root::highlight(timeline-quote-source), :host::highlight(timeline-quote-source) {\n\u001B[2m┆\u001B[22m                                                                                          \u001B[33m\u001B[2m^--\u001B[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?\u001B[39m\n\u001B[2m┆\u001B[22m\n\u001B[2m│       background-color: var(--timeline-quote-background);\u001B[22m\n\u001B[2m│       color: currentColor;\u001B[22m\n\nIssue #2:\n\u001B[2m│   }\u001B[22m\n\u001B[2m│   @supports selector(:host-context(*)) {\u001B[22m\n\u001B[2m│\u001B[22m     [data-slot=\"session-timeline-scroll\"]::selection, :host::selection, :root::highlight(timeline-quote-source), :host::highlight(timeline-quote-source) {\n\u001B[2m┆\u001B[22m                                                                                                                                   \u001B[33m\u001B[2m^--\u001B[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?\u001B[39m\n\u001B[2m┆\u001B[22m\n\u001B[2m│       background-color: var(--timeline-quote-background);\u001B[22m\n\u001B[2m│       color: currentColor;\u001B[22m\n\nIssue #3:\n\u001B[2m│   }\u001B[22m\n\u001B[2m│   @supports not selector(:host-context(*)) {\u001B[22m\n\u001B[2m│\u001B[22m     [data-slot=\"session-timeline-scroll\"] ::selection, :host ::selection, ::highlight(timeline-quote-source) {\n\u001B[2m┆\u001B[22m                                                                                       \u001B[33m\u001B[2m^--\u001B[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?\u001B[39m\n\u001B[2m┆\u001B[22m\n\u001B[2m│       background-color: var(--timeline-quote-background);\u001B[22m\n\u001B[2m│       color: currentColor;\u001B[22m\n\nIssue #4:\n\u001B[2m│   .timeline-quote-highlight-host {\u001B[22m\n\u001B[2m│     isolation: isolate;\u001B[22m\n\u001B[2m│\u001B[22m     &::highlight(timeline-quote-source) {\n\u001B[2m┆\u001B[22m                  \u001B[33m\u001B[2m^--\u001B[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?\u001B[39m\n\u001B[2m┆\u001B[22m\n\u001B[2m│       background-color: transparent;\u001B[22m\n\u001B[2m│     }\u001B[22m\n\nIssue #5:\n\u001B[2m│     }\u001B[22m\n\u001B[2m│     @supports selector(:host-context(*)) {\u001B[22m\n\u001B[2m│\u001B[22m       [data-slot=\"tool-error-card-content\"]::selection, [data-slot=\"tool-error-card-content\"]::highlight(timeline-quote-source), [data-slot=\"tool-error-card-content\"]::highlight(timeline-quote-source-active) {\n\u001B[2m┆\u001B[22m                                                                                                          \u001B[33m\u001B[2m^--\u001B[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?\u001B[39m\n\u001B[2m┆\u001B[22m\n\u001B[2m│         background: var(--v2-state-bg-danger);\u001B[22m\n\u001B[2m│         color: var(--v2-text-text-base);\u001B[22m\n\nIssue #6:\n\u001B[2m│     }\u001B[22m\n\u001B[2m│     @supports selector(:host-context(*)) {\u001B[22m\n\u001B[2m│\u001B[22m       [data-slot=\"tool-error-card-content\"]::selection, [data-slot=\"tool-error-card-content\"]::highlight(timeline-quote-source), [data-slot=\"tool-error-card-content\"]::highlight(timeline-quote-source-active) {\n\u001B[2m┆\u001B[22m                                                                                                                                                                                   \u001B[33m\u001B[2m^--\u001B[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?\u001B[39m\n\u001B[2m┆\u001B[22m\n\u001B[2m│         background: var(--v2-state-bg-danger);\u001B[22m\n\u001B[2m│         color: var(--v2-text-text-base);\u001B[22m\n\nIssue #7:\n\u001B[2m│     }\u001B[22m\n\u001B[2m│     @supports not selector(:host-context(*)) {\u001B[22m\n\u001B[2m│\u001B[22m       [data-slot=\"tool-error-card-content\"] :where(*)::selection, [data-slot=\"tool-error-card-content\"] :where(*)::highlight(timeline-quote-source), [data-slot=\"tool-error-card-content\"] :where(*)::highlight(timeline-quote-source-active) {\n\u001B[2m┆\u001B[22m                                                                                                                              \u001B[33m\u001B[2m^--\u001B[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?\u001B[39m\n\u001B[2m┆\u001B[22m\n\u001B[2m│         background: var(--v2-state-bg-danger);\u001B[22m\n\u001B[2m│         color: var(--v2-text-text-base);\u001B[22m\n\nIssue #8:\n\u001B[2m│     }\u001B[22m\n\u001B[2m│     @supports not selector(:host-context(*)) {\u001B[22m\n\u001B[2m│\u001B[22m       [data-slot=\"tool-error-card-content\"] :where(*)::selection, [data-slot=\"tool-error-card-content\"] :where(*)::highlight(timeline-quote-source), [data-slot=\"tool-error-card-content\"] :where(*)::highlight(timeline-quote-source-active) {\n\u001B[2m┆\u001B[22m                                                                                                                                                                                                                 \u001B[33m\u001B[2m^--\u001B[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?\u001B[39m\n\u001B[2m┆\u001B[22m\n\u001B[2m│         background: var(--v2-state-bg-danger);\u001B[22m\n\u001B[2m│         color: var(--v2-text-text-base);\u001B[22m\n\nIssue #9:\n\u001B[2m│   }\u001B[22m\n\u001B[2m│   @supports selector(:host-context(*)) {\u001B[22m\n\u001B[2m│\u001B[22m     :root::highlight(timeline-search-hit) {\n\u001B[2m┆\u001B[22m                      \u001B[33m\u001B[2m^--\u001B[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?\u001B[39m\n\u001B[2m┆\u001B[22m\n\u001B[2m│       background-color: var(--v2-icon-icon-accent);\u001B[22m\n\u001B[2m│       @supports (color: color-mix(in lab, red, red)) {\u001B[22m\n\nIssue #10:\n\u001B[2m│       }\u001B[22m\n\u001B[2m│     }\u001B[22m\n\u001B[2m│\u001B[22m     :root::highlight(timeline-search-hit-active) {\n\u001B[2m┆\u001B[22m                      \u001B[33m\u001B[2m^--\u001B[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?\u001B[39m\n\u001B[2m┆\u001B[22m\n\u001B[2m│       background-color: var(--v2-icon-icon-accent);\u001B[22m\n\u001B[2m│       color: var(--v2-background-bg-deep);\u001B[22m\n\nIssue #11:\n\u001B[2m│   }\u001B[22m\n\u001B[2m│   @supports not selector(:host-context(*)) {\u001B[22m\n\u001B[2m│\u001B[22m     ::highlight(timeline-search-hit) {\n\u001B[2m┆\u001B[22m                 \u001B[33m\u001B[2m^--\u001B[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?\u001B[39m\n\u001B[2m┆\u001B[22m\n\u001B[2m│       background-color: var(--v2-icon-icon-accent);\u001B[22m\n\u001B[2m│       @supports (color: color-mix(in lab, red, red)) {\u001B[22m\n\nIssue #12:\n\u001B[2m│       }\u001B[22m\n\u001B[2m│     }\u001B[22m\n\u001B[2m│\u001B[22m     ::highlight(timeline-search-hit-active) {\n\u001B[2m┆\u001B[22m                 \u001B[33m\u001B[2m^--\u001B[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?\u001B[39m\n\u001B[2m┆\u001B[22m\n\u001B[2m│       background-color: var(--v2-icon-icon-accent);\u001B[22m\n\u001B[2m│       color: var(--v2-background-bg-deep);\u001B[22m\n\n\u001B[33m[PLUGIN_TIMINGS] \u001B[0mYour build spent 49% of 18.9s inside plugin hooks (9.3s).\nMeasured inside the callback, so queue time is excluded and time the callback itself awaited is not:\n  - vite:asset-import-meta-url transform (49%, 9.3s, 1 call)\nSee https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.\n\n\u001B[33m[PLUGIN_TIMINGS] \u001B[0mYour build spent 24% of 10.9s inside plugin hooks (2.6s).\nNot measurable — 1 hook whose calls overlap, so elapsed time covers work other calls were doing. Profile with `node --cpu-prof`:\n  - vite:asset-import-meta-url transform (2 calls)\nSee https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.\n\n\u001B[33m[PLUGIN_TIMINGS] \u001B[0mYour build spent 54% of 21.3s inside plugin hooks (11.6s).\nNot measurable — 1 hook whose calls overlap, so elapsed time covers work other calls were doing. Profile with `node --cpu-prof`:\n  - vite:asset-import-meta-url transform (2 calls)\nSee https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.\n\n\u001B[33m[PLUGIN_TIMINGS] \u001B[0mYour build spent 55% of 22.0s inside plugin hooks (12.1s).\nMeasured inside the callback, so queue time is excluded and time the callback itself awaited is not:\n  - vite:worker-import-meta-url transform (52%, 11.4s, 1 call)\nThose rows are 52% of the build; the rest of the 55% is below.\nNot measurable — 1 hook whose calls overlap, so elapsed time covers work other calls were doing. Profile with `node --cpu-prof`:\n  - vite:asset-import-meta-url transform (5 calls)\nSee https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.\n\n✗ Build failed in 54.23s\nerror during build:\nBuild failed with 1 error:\n\n[plugin vite-plugin-pwa:build]\nError: Build failed with 3 errors:\n\n\u001B[31m[builtin:vite-transform] \u001B[0mplugin `builtin:vite-transform` threw an error\n\nCaused by:\n    Tsconfig not found @tsconfig/node22/tsconfig.json\n\n\u001B[31m[builtin:vite-transform] \u001B[0mplugin `builtin:vite-transform` threw an error\n\nCaused by:\n    Tsconfig not found @tsconfig/node22/tsconfig.json\n\n\u001B[31m[builtin:vite-transform] \u001B[0mplugin `builtin:vite-transform` threw an error\n\nCaused by:\n    Tsconfig not found @tsconfig/node22/tsconfig.json\n    at aggregateBindingErrorsIntoJsError (file:///workspace/rlzx-hq/node_modules/.bun/rolldown@1.2.5/node_modules/rolldown/dist/shared/error-NcRuXAVN.mjs:48:18)\n    at plugin (file:///workspace/rlzx-hq/node_modules/.bun/rolldown@1.2.5/node_modules/rolldown/dist/shared/bindingify-input-options-COG1sboO.mjs:1449:60)\n    at file:///workspace/rlzx-hq/node_modules/.bun/rolldown@1.2.5/node_modules/rolldown/dist/shared/bindingify-input-options-COG1sboO.mjs:1928:21\n    at plugin.<computed> (file:///workspace/rlzx-hq/node_modules/.bun/rolldown@1.2.5/node_modules/rolldown/dist/shared/bindingify-input-options-COG1sboO.mjs:2125:18)\n    at aggregateBindingErrorsIntoJsError (file:///workspace/rlzx-hq/node_modules/.bun/rolldown@1.2.5/node_modules/rolldown/dist/shared/error-NcRuXAVN.mjs:48:18)\n    at unwrapBindingResult (file:///workspace/rlzx-hq/node_modules/.bun/rolldown@1.2.5/node_modules/rolldown/dist/shared/error-NcRuXAVN.mjs:18:128)\n    at #build (file:///workspace/rlzx-hq/node_modules/.bun/rolldown@1.2.5/node_modules/rolldown/dist/shared/rolldown-vcii7mEa.mjs:132:34)\n    at async buildEnvironment (file:///workspace/rlzx-hq/node_modules/.bun/vite@8.2.4+5e0d06c480bb2af0/node_modules/vite/dist/node/chunks/node.js:33989:66)\n    at async Object.build (file:///workspace/rlzx-hq/node_modules/.bun/vite@8.2.4+5e0d06c480bb2af0/node_modules/vite/dist/node/chunks/node.js:34410:19)\n    at async Object.buildApp (file:///workspace/rlzx-hq/node_modules/.bun/vite@8.2.4+5e0d06c480bb2af0/node_modules/vite/dist/node/chunks/node.js:34407:153)\n    at async CAC.<anonymous> (file:///workspace/rlzx-hq/node_modules/.bun/vite@8.2.4+5e0d06c480bb2af0/node_modules/vite/dist/node/cli.js:776:3) {\n  errors: [Getter/Setter]\n}\nerror: script \"build\" exited with code 1\n",
+
+      at new ShellPromise (native:75:16)
+      at BunShell (native:195:35)
+      at buildAppArchive (/workspace/rlzx-hq/packages/cli/script/app-assets.ts:11:9)
+
+Bun v1.4.4 (Linux x64)
+error: script "build" exited with code 1

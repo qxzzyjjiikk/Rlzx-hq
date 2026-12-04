@@ -1,0 +1,201 @@
+$ bun test --timeout 30000 --only-failures
+bun test v1.4.4 (38afee6c8)
+
+test/vite-refresh.test.ts:
+To use solid-refresh, you need to use the dev build of SolidJS. Make sure your build system supports package.json conditional exports and has the 'development' condition turned on.
+
+test/config.test.ts:
+[08:35:02.810] INFO (#783): migrated cli config {
+  from: [ "/tmp/opencode-cli-test-aO6FWO/tui.json", "/tmp/opencode-cli-test-aO6FWO/kv.json" ],
+  to: "/tmp/opencode-cli-test-aO6FWO/cli.json",
+}
+[08:35:02.822] INFO (#784): migrated cli config {
+  from: [ "/tmp/opencode-cli-test-erTrzM/tui.json" ],
+  to: "/tmp/opencode-cli-test-erTrzM/cli.json",
+}
+[08:35:02.903] INFO (#785): migrated cli config {
+  from: [ "/tmp/opencode-cli-test-t5Rzr2/tui.json" ],
+  to: "/tmp/opencode-cli-test-t5Rzr2/cli.json",
+}
+[08:35:02.961] WARN (#791): failed to persist migrated cli config {
+  cause: {
+    _id: "Cause",
+    reasons: [
+      [Object ...]
+    ],
+  },
+}
+
+test/flag.test.ts:
+USAGE
+  run [flags] [<message...>]
+
+ARGUMENTS
+  message... string     (optional)
+
+FLAGS
+  --worktree, -w [=name]    Start in a new git worktree
+  --model, -m string        
+  --fork                    
+
+GLOBAL FLAGS
+  --help, -h                                                          Show help information
+  --version, -v                                                       Show version information
+  --wizard                                                            Start wizard mode for a command
+  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)
+  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)
+USAGE
+  run [flags] [<message...>]
+
+ARGUMENTS
+  message... string     (optional)
+
+FLAGS
+  --worktree, -w [=name]    Start in a new git worktree
+  --model, -m string        
+  --fork                    
+
+GLOBAL FLAGS
+  --help, -h                                                          Show help information
+  --version, -v                                                       Show version information
+  --wizard                                                            Start wizard mode for a command
+  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)
+  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)
+USAGE
+  run [flags] [<message...>]
+
+ARGUMENTS
+  message... string     (optional)
+
+FLAGS
+  --worktree, -w [=name]    Start in a new git worktree
+  --model, -m string        
+  --fork                    
+
+GLOBAL FLAGS
+  --help, -h                                                          Show help information
+  --version, -v                                                       Show version information
+  --wizard                                                            Start wizard mode for a command
+  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)
+  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)
+USAGE
+  run [flags] [<message...>]
+
+ARGUMENTS
+  message... string     (optional)
+
+FLAGS
+  --worktree, -w [=name]    Start in a new git worktree
+  --model, -m string        
+  --fork                    
+
+GLOBAL FLAGS
+  --help, -h                                                          Show help information
+  --version, -v                                                       Show version information
+  --wizard                                                            Start wizard mode for a command
+  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)
+  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)
+
+test/standalone.test.ts:
+27 |     expect(running(pid)).toBe(true)
+28 | 
+29 |     owner.kill("SIGKILL")
+30 |     await owner.exited
+31 | 
+32 |     expect(await waitForExit(pid)).toBe(true)
+                                        ^
+error: expect(received).toBe(expected)
+
+Expected: true
+Received: false
+
+      at <anonymous> (/workspace/rlzx-hq/packages/cli/test/standalone.test.ts:32:36)
+(fail) standalone server exits when its owner is killed [7740.57ms]
+│
+▲  This will expose your OpenCode server to the internet.
+│  Traffic is end-to-end encrypted, and access requires your server password.
+│  To pair locally instead, run `opencode pair` without the --remote flag.
+│
+▲  This will expose your OpenCode server to the internet.
+│  Traffic is end-to-end encrypted, and access requires your server password.
+│  To pair locally instead, run `opencode pair` without the --remote flag.
+│
+●  Remote access was not enabled. To pair locally, run `opencode pair`.
+│
+▲  This will expose your OpenCode server to the internet.
+│  Traffic is end-to-end encrypted, and access requires your server password.
+│  To pair locally instead, run `opencode pair` without the --remote flag.
+│
+●  Remote access was not enabled. To pair locally, run `opencode pair`.
+This will expose your OpenCode server to the internet.
+Traffic is end-to-end encrypted, and access requires your server password.
+To pair locally instead, run `opencode pair` without the --remote flag.
+Run interactively or pass --yes to continue.
+│
+▲  This will expose your OpenCode server to the internet.
+│  Traffic is end-to-end encrypted, and access requires your server password.
+│  To pair locally instead, run `opencode pair` without the --remote flag.
+
+test/cors.test.ts:
+DESCRIPTION
+  Start the v2 API and web server
+
+USAGE
+  serve [flags]
+
+FLAGS
+  --hostname string    
+  --port integer       
+  --cors string        Additional allowed CORS origin (repeat for multiple origins)
+  --service            
+  --stdio              
+
+GLOBAL FLAGS
+  --help, -h                                                          Show help information
+  --version, -v                                                       Show version information
+  --wizard                                                            Start wizard mode for a command
+  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)
+  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)
+DESCRIPTION
+  Start the v2 API and web server
+
+USAGE
+  serve [flags]
+
+FLAGS
+  --hostname string    
+  --port integer       
+  --cors string        Additional allowed CORS origin (repeat for multiple origins)
+  --service            
+  --stdio              
+
+GLOBAL FLAGS
+  --help, -h                                                          Show help information
+  --version, -v                                                       Show version information
+  --wizard                                                            Start wizard mode for a command
+  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)
+  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)
+
+test/service-lifecycle.test.ts:
+174 | const stopped = Effect.fnUntraced(function* (pid: number) {
+175 |   const running = yield* Effect.try({ try: () => process.kill(pid, 0), catch: () => false }).pipe(
+176 |     Effect.orElseSucceed(() => false),
+177 |   )
+178 |   if (!running) return true
+179 |   return yield* Effect.fail(new Error(`Server process ${pid} is still running`))
+                                      ^
+error: Server process 27802 is still running
+      at <anonymous> (/workspace/rlzx-hq/packages/client/src/effect/service.ts:179:33)
+      at ~effect/Effect/successCont (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:1017:28)
+      at runLoop (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:476:88)
+      at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:425:23)
+      at runInAsyncScope (node:async_hooks:207:23)
+      at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:414:29)
+      at <anonymous> (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:836:17)
+(fail) racing restarts during concurrent starts leave one new server [24916.59ms]
+Background service cannot hand off persistent terminals; shutting them down before replacement ClientError: UnexpectedStatus: 404
+ reason: "UnexpectedStatus",
+
+      at <anonymous> (/workspace/rlzx-hq/packages/client/src/promise/generated/client.ts:414:11)
+
+error: script "test" was terminated by signal SIGTERM (Polite quit request)

@@ -1,0 +1,16 @@
+{
+  "name": "desktop-typecheck-sequential",
+  "cwd": "/workspace/rlzx-hq/packages/desktop",
+  "command": [
+    "bun",
+    "run",
+    "typecheck:tsc"
+  ],
+  "started_at_utc": "2026-11-24T08:32:34.573060+00:00",
+  "finished_at_utc": "2026-11-24T08:32:46.188855+00:00",
+  "duration_seconds": 11.616,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/desktop-typecheck-sequential.log",
+  "provider_credentials_removed": true
+}

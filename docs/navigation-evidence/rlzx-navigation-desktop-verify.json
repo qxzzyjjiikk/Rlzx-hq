@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-navigation-desktop-verify",
+  "cwd": "/workspace/rlzx-hq/packages/desktop",
+  "command": [
+    "bun",
+    "-e",
+    "import { verifyBundles } from \"./script/verify-bundles.ts\"; await verifyBundles(\"out\"); console.log(\"Desktop main/preload bundle syntax passed\")"
+  ],
+  "started_at_utc": "2026-11-24T19:42:29.569086+00:00",
+  "finished_at_utc": "2026-11-24T19:42:29.684344+00:00",
+  "duration_seconds": 0.115,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-navigation-desktop-verify.log",
+  "provider_credentials_removed": true
+}

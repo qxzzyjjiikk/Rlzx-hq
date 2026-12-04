@@ -1,0 +1,18 @@
+{
+  "name": "rlzx-sidebar-web-build",
+  "cwd": "/workspace/rlzx-hq/packages/app",
+  "command": [
+    "env",
+    "OPENCODE_CHANNEL=beta",
+    "bun",
+    "run",
+    "build"
+  ],
+  "started_at_utc": "2026-11-24T14:19:44.638031+00:00",
+  "finished_at_utc": "2026-11-24T14:20:29.181626+00:00",
+  "duration_seconds": 44.544,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-sidebar-web-build.log",
+  "provider_credentials_removed": true
+}

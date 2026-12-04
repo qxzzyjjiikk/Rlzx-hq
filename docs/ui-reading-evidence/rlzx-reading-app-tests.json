@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-reading-app-tests",
+  "cwd": "/workspace/rlzx-hq/packages/app",
+  "command": [
+    "bun",
+    "run",
+    "test"
+  ],
+  "started_at_utc": "2026-11-24T13:35:44.426319+00:00",
+  "finished_at_utc": "2026-11-24T13:36:43.134655+00:00",
+  "duration_seconds": 58.708,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-reading-app-tests.log",
+  "provider_credentials_removed": true
+}

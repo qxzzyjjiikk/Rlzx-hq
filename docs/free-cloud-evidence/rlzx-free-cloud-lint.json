@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-free-cloud-lint",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bun",
+    "run",
+    "lint"
+  ],
+  "started_at_utc": "2026-11-24T14:54:00.421377+00:00",
+  "finished_at_utc": "2026-11-24T14:54:21.043171+00:00",
+  "duration_seconds": 20.622,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-free-cloud-lint.log",
+  "provider_credentials_removed": true
+}

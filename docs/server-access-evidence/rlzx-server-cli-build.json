@@ -1,0 +1,22 @@
+{
+  "name": "rlzx-server-cli-build",
+  "cwd": "/workspace/rlzx-hq/packages/cli",
+  "command": [
+    "env",
+    "OPENCODE_CHANNEL=beta",
+    "OPENCODE_VERSION=0.0.0-rlzx-hq-server",
+    "OPENCODE_TARGET=linux-x64-baseline",
+    "bun",
+    "run",
+    "build",
+    "--skip-install",
+    "--outdir=/dev/shm/rlzx-server-cli-dist"
+  ],
+  "started_at_utc": "2026-11-24T18:48:15.466601+00:00",
+  "finished_at_utc": "2026-11-24T18:48:56.732675+00:00",
+  "duration_seconds": 41.266,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-server-cli-build.log",
+  "provider_credentials_removed": true
+}

@@ -1,0 +1,294 @@
+{
+  "upstream_commit": "f25b09005e1b1559146e1bd164284c6ec8599959",
+  "bun_version": "1.4.4",
+  "new_unique_tests": 26,
+  "existing_sdk_regression_tests": 10,
+  "repeated_new_tests": 260,
+  "provider_prompts_sent": 0,
+  "measured_token_savings": null,
+  "upstream_model_comparison": null,
+  "checks": [
+    {
+      "name": "rlzx-harness-unit",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 2.248
+    },
+    {
+      "name": "rlzx-harness-unit-stability",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 8.583
+    },
+    {
+      "name": "rlzx-harness-native-integration",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 1.58
+    },
+    {
+      "name": "rlzx-harness-native-stability",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 5.477
+    },
+    {
+      "name": "rlzx-harness-final-focused",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 2.639
+    },
+    {
+      "name": "rlzx-harness-sdk-regression",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 2.256
+    },
+    {
+      "name": "rlzx-harness-typecheck",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 3.814
+    },
+    {
+      "name": "rlzx-harness-core-types",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 5.74
+    },
+    {
+      "name": "rlzx-harness-final-cli-types",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 19.306
+    },
+    {
+      "name": "rlzx-harness-lint",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 13.425
+    },
+    {
+      "name": "rlzx-harness-root-check",
+      "exit_code": 1,
+      "timed_out": false,
+      "duration_seconds": 18.143
+    },
+    {
+      "name": "rlzx-harness-lockfile",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.166
+    },
+    {
+      "name": "rlzx-harness-bundle",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.04
+    },
+    {
+      "name": "rlzx-harness-engine-smoke",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 3.875
+    },
+    {
+      "name": "rlzx-harness-inspection-metrics",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.516
+    },
+    {
+      "name": "rlzx-harness-install",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.168
+    },
+    {
+      "name": "rlzx-harness-reinstall",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.165
+    },
+    {
+      "name": "rlzx-harness-setup-check",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.365
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "1e599b79b8691d98f8aa02a33cf19e0df7214d30585bf748bdf8ef3ddffac93f"
+    },
+    {
+      "path": "harness_setup_check.py",
+      "sha256": "a47cdfe4ebd41e7891f1f970b3ed8cca8986b6d100f18029e984628eb9f869fa"
+    },
+    {
+      "path": "harness_smoke.py",
+      "sha256": "00c8c58925a425bbb9277a9fc168af8e990c04ff5e1fd2555ba61dd55ee30492"
+    },
+    {
+      "path": "inspection-result.json",
+      "sha256": "1662fe2f354be7dafc0bd583b89c2c1fabdaf6816ff44d113c4e968e6238d104"
+    },
+    {
+      "path": "rlzx-harness-bundle.json",
+      "sha256": "6f478c6c4f0dc5fc3ff45f7cfbfbbb4defe17b2101354b4cab6f98d286e923e8"
+    },
+    {
+      "path": "rlzx-harness-bundle.log",
+      "sha256": "5d67b878bf9b7fb84ac2313c7992fe1f4585d995e4b27c5fd3d23cdf25019f7a"
+    },
+    {
+      "path": "rlzx-harness-core-types.json",
+      "sha256": "2ef394411612ed00bb6e931e5d68cf870d0caef0b46ac3ddaec92f62982fd23d"
+    },
+    {
+      "path": "rlzx-harness-core-types.log",
+      "sha256": "5959f9ec73f36829abfc9ec1d2017524576132777a152c85b8e9abc543a3e823"
+    },
+    {
+      "path": "rlzx-harness-engine-result.json",
+      "sha256": "da605fd21dad5e503c63e28dd9f9858e873944440de6a2b44fd95870fe26e592"
+    },
+    {
+      "path": "rlzx-harness-engine-smoke.json",
+      "sha256": "6992ea735e89330690fdf5c984ea2d0c6f98db06318cae53f59696700ccd4270"
+    },
+    {
+      "path": "rlzx-harness-engine-smoke.log",
+      "sha256": "da605fd21dad5e503c63e28dd9f9858e873944440de6a2b44fd95870fe26e592"
+    },
+    {
+      "path": "rlzx-harness-final-cli-types.json",
+      "sha256": "220636a17eebab8285d846e80d1aa888d4bf9e48696bbb07a1058120d22cade6"
+    },
+    {
+      "path": "rlzx-harness-final-cli-types.log",
+      "sha256": "faeaa94bcf7012d86f91ca647580449f56a263fb7eaf572c54789764f60a9b8f"
+    },
+    {
+      "path": "rlzx-harness-final-focused.json",
+      "sha256": "f19fb694574634cb83a90020ec2c5c19743eee67751fa71dec60716d9de705e2"
+    },
+    {
+      "path": "rlzx-harness-final-focused.log",
+      "sha256": "5c6433728b27e90b3766428d104fea7398a7a309e0a20dbb61fdac247ce0bff4"
+    },
+    {
+      "path": "rlzx-harness-inspection-metrics.json",
+      "sha256": "c0fa8e47ac877c242d1341ed74a55993a84f846e2f1cacecd13cfd320b16e729"
+    },
+    {
+      "path": "rlzx-harness-inspection-metrics.log",
+      "sha256": "1662fe2f354be7dafc0bd583b89c2c1fabdaf6816ff44d113c4e968e6238d104"
+    },
+    {
+      "path": "rlzx-harness-install.json",
+      "sha256": "d880433bda4dc0ce581b85f4e5e5a31be21577edb227826f275642138ecf0040"
+    },
+    {
+      "path": "rlzx-harness-install.log",
+      "sha256": "9787e4f970dcbe0ed12ab778ca59f16ce0d12288d8aa1d4fb537b73a15df2571"
+    },
+    {
+      "path": "rlzx-harness-lint.json",
+      "sha256": "eb9c3c3d03ec6d666da302cb6aebd80ca15359c8706443bf45eb3ddec520d54b"
+    },
+    {
+      "path": "rlzx-harness-lint.log",
+      "sha256": "8f5659dd5dd804ce3758d2940d8fd4e87448b512b650a71cb21677bf134225de"
+    },
+    {
+      "path": "rlzx-harness-lockfile.json",
+      "sha256": "4ba5cb37805e94d70d1fecb9d537f2b5174c703efcc7ed74e4263f5cffaa1e56"
+    },
+    {
+      "path": "rlzx-harness-lockfile.log",
+      "sha256": "fd1bccd7a87418da29668d696ba9cd904f81ec8cb0dafbe3344d14ec7f065469"
+    },
+    {
+      "path": "rlzx-harness-native-integration.json",
+      "sha256": "789d8cece4d3b0db32acd8d4a999eabc4d2e3c86557515d832cd6e80969b46a8"
+    },
+    {
+      "path": "rlzx-harness-native-integration.log",
+      "sha256": "ffaa0cc282fe1f039940dcbd98935921c8e53ce416bcb2963ae532cbf030496a"
+    },
+    {
+      "path": "rlzx-harness-native-stability.json",
+      "sha256": "5ef26deaa0ce4278b6e7bb07bf742d8fe7d7aac589687547d397bb6e38c4111d"
+    },
+    {
+      "path": "rlzx-harness-native-stability.log",
+      "sha256": "f6c1fd7e081672bdb84f964a771385dfaaf0de055111403353b06acc226585ee"
+    },
+    {
+      "path": "rlzx-harness-reinstall.json",
+      "sha256": "d9660755e28c7dbd655d934df409e74fa269fe90209fc3ae8afd845abe896ac6"
+    },
+    {
+      "path": "rlzx-harness-reinstall.log",
+      "sha256": "2c630e3af350b29f65e1cd26bf1b646a60f62a05534dfb905503a637fb7a8ebb"
+    },
+    {
+      "path": "rlzx-harness-root-check.json",
+      "sha256": "9feefed3dd85fea6c341cc00a8963044390b861c744771770aa57a49a8f3eb17"
+    },
+    {
+      "path": "rlzx-harness-root-check.log",
+      "sha256": "9e328ae1ea7c0453a4a8680cce2229dd9fc0cbac1d3e43cb09d7314b46bbbfd9"
+    },
+    {
+      "path": "rlzx-harness-sdk-regression.json",
+      "sha256": "97ce1c78c533ba3d931adef2499b1394a0e9af7f2d5f0e78ffd013d356bc9983"
+    },
+    {
+      "path": "rlzx-harness-sdk-regression.log",
+      "sha256": "76310067d65808945ded65345b02c77f982b7666c956119720b1addfe014c7bf"
+    },
+    {
+      "path": "rlzx-harness-server-redacted.log",
+      "sha256": "eb2eb7b17f7a5310266d5ebb8665e9fa5c3f255916c11877df7bf16167bd4b0b"
+    },
+    {
+      "path": "rlzx-harness-setup-check.json",
+      "sha256": "e44969f9f0bb327b3fbfad4d1227ce7272b21bb52635543cd9e005c601a56ce5"
+    },
+    {
+      "path": "rlzx-harness-setup-check.log",
+      "sha256": "100d15b7868e6fb24001ee31f246f7cd1684bae2c07a69596a772d39cb4220f5"
+    },
+    {
+      "path": "rlzx-harness-typecheck.json",
+      "sha256": "1f7bece09ee5a567cd932375f9ca9124143d4bee5c27461c17aadf2908c806cc"
+    },
+    {
+      "path": "rlzx-harness-typecheck.log",
+      "sha256": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92"
+    },
+    {
+      "path": "rlzx-harness-unit-stability.json",
+      "sha256": "1e9b20bf5ec6f2df1ab76a386d01d7fa785649b0daf75182357cb5b6ca83e217"
+    },
+    {
+      "path": "rlzx-harness-unit-stability.log",
+      "sha256": "db9f716c3f8ba6ffdbe5b58b9446493920932429b62c9d9f411315031d03d8fb"
+    },
+    {
+      "path": "rlzx-harness-unit.json",
+      "sha256": "860d6a6291d6d9ee3ea64284327e72390b25b6bed8c5dc99d68b0641fc4cb138"
+    },
+    {
+      "path": "rlzx-harness-unit.log",
+      "sha256": "02f00d4ceb6d63e41a552141ff106f226f509f4e098ac5c28d1c3cc9470a08c9"
+    },
+    {
+      "path": "run.py",
+      "sha256": "322a7a6b084f32485f3d095cf46d9a9f53bcf661535303704eb5a83695e08d6a"
+    }
+  ]
+}

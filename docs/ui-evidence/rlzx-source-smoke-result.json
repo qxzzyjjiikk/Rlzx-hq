@@ -1,0 +1,33 @@
+{
+  "command": [
+    "/dev/shm/rlzx-hq-cli-dist/cli-linux-x64-baseline/bin/opencode",
+    "serve",
+    "--hostname",
+    "127.0.0.1",
+    "--port",
+    "43643"
+  ],
+  "provider_prompts_sent": 0,
+  "private_runtime": true,
+  "authenticated_info_status": 200,
+  "server_info": {
+    "version": "0.0.0-rlzx-hq-ui",
+    "pid": 32200,
+    "hostname": "7227ba6c1787",
+    "urls": [
+      "http://127.0.0.1:43643"
+    ],
+    "paths": {
+      "tmp": "/tmp/opencode"
+    },
+    "capabilities": {
+      "persistentPty": true
+    }
+  },
+  "unauthenticated_info_status": 401,
+  "embedded_web_status": 200,
+  "rlzx_html_title": true,
+  "rlzx_manifest_name": "RLZX HQ",
+  "sse_connected_event": true,
+  "passed": true
+}

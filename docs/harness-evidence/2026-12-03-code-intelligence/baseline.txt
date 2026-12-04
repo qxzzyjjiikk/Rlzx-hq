@@ -1,0 +1,7 @@
+$ bun test src --only-failures
+bun test v1.4.4 (38afee6c8)
+
+ 58 pass
+ 0 fail
+ 276 expect() calls
+Ran 58 tests across 7 files. [1431.00ms]

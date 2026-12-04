@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" style="background-color: var(--background-base)">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- data-sm lets the MetaProvider replace this pre-load title with the app's <Title> tags. -->
+    <title data-sm>RLZX HQ</title>
+    <link rel="preload" href="./assets/rlzx-reading/SourceSerif4.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="./assets/rlzx-reading/NotoSerifThai.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="icon" type="image/png" href="./rlzx/icon.png" sizes="512x512" />
+    <link rel="shortcut icon" href="./rlzx/icon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./rlzx/apple-touch-icon.png" />
+    <meta name="theme-color" content="#F8F7F7" />
+    <meta property="og:image" content="./social-share.png" />
+    <meta property="twitter:image" content="./social-share.png" />
+    <script id="oc-theme-preload-script" src="./oc-theme-preload.js"></script>
+  </head>
+  <body class="antialiased overscroll-none text-12-regular overflow-hidden">
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root" class="flex flex-col h-dvh"></div>
+    <script src="./index.tsx" type="module"></script>
+  </body>
+</html>

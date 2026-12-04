@@ -1,0 +1,15 @@
+{
+  "name": "native-cli-version",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "/dev/shm/rlzx-cli-dist/cli-linux-x64-baseline/bin/opencode",
+    "--version"
+  ],
+  "started_at_utc": "2026-11-24T08:36:12.840331+00:00",
+  "finished_at_utc": "2026-11-24T08:36:13.015982+00:00",
+  "duration_seconds": 0.176,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/native-cli-version.log",
+  "provider_credentials_removed": true
+}

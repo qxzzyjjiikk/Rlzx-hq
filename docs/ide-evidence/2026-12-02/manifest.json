@@ -1,0 +1,250 @@
+{
+  "recordedAt": "2026-12-02T19:46:40.834234+00:00",
+  "baselineHead": "f25b09005e1b1559146e1bd164284c6ec8599959",
+  "workingTree": "Includes pre-existing RLZX/editor changes; not a clean release commit.",
+  "scope": "Build Center v1; Ultimate Harness plan remains incomplete.",
+  "source": [
+    {
+      "path": "packages/schema/src/build.ts",
+      "bytes": 1521,
+      "sha256": "0b66e3a1a950ccc2907a2ddf86ffea20d5adaf7d37dc4ef4b7db99cfc5ddb6de"
+    },
+    {
+      "path": "packages/schema/src/config/flag.ts",
+      "bytes": 3083,
+      "sha256": "d146730415d0bfb84ba5f542ee113a048881c6cfbb548182fb4d173c5f5b783b"
+    },
+    {
+      "path": "packages/core/src/build.ts",
+      "bytes": 12246,
+      "sha256": "17f2c22859d3240aee7e35b334f38d212347900e0deed75e199eae3c56bfe3bd"
+    },
+    {
+      "path": "packages/core/src/build/project.ts",
+      "bytes": 5309,
+      "sha256": "0ba4b28761c6404211fde702b1291d9486ffabb1f48f078f399abdebeb30943e"
+    },
+    {
+      "path": "packages/core/test/build-project.test.ts",
+      "bytes": 1967,
+      "sha256": "9e152fe6669ace85ad0720c8137fec6174dba5eefaeae7289fa4d74c40b5fa58"
+    },
+    {
+      "path": "packages/protocol/src/groups/build.ts",
+      "bytes": 3344,
+      "sha256": "9aa54c2b11174f6a5ad04f970691ffcec3ad4705e3aa321379d01f33b56774d8"
+    },
+    {
+      "path": "packages/protocol/src/api.ts",
+      "bytes": 10227,
+      "sha256": "e949da3d650f322b395a5d1a34fcea71b8e86af71ab5a6cfbf6f2f86720cd691"
+    },
+    {
+      "path": "packages/protocol/src/client.ts",
+      "bytes": 4206,
+      "sha256": "8e0a97f8fab93f4ffd5c19108c8835e894bab65464344368dae2f6a812231095"
+    },
+    {
+      "path": "packages/protocol/openapi.json",
+      "bytes": 989200,
+      "sha256": "b78cf79469ae65801837532a38abc1ebbadc563f048f55264278700269b49216"
+    },
+    {
+      "path": "packages/client/script/generate.ts",
+      "bytes": 8162,
+      "sha256": "d39af091cc5995215553077fa96daf84dccc6c1d7753f9f9adcb442c80823aa3"
+    },
+    {
+      "path": "packages/client/src/effect/api/api.ts",
+      "bytes": 146911,
+      "sha256": "30554a681bebbbb5e6d0830fab45be5d7810e51ca932634cca673079b89508da"
+    },
+    {
+      "path": "packages/client/src/effect/generated/client.ts",
+      "bytes": 90091,
+      "sha256": "77d64b7fe0fff5c598f207fd30f0d330cae89c38e63154a035aec9e720905a15"
+    },
+    {
+      "path": "packages/client/src/effect/service.ts",
+      "bytes": 9915,
+      "sha256": "17cb99993e723b1ca4288c1ace6da6b6d8f681f94e209e4518fdf8f344269990"
+    },
+    {
+      "path": "packages/client/src/promise/generated/client.ts",
+      "bytes": 113938,
+      "sha256": "426526d9bbb48141dbbbcaba7318ff9a0f5ff97712f02ebd5b51d8e24222ddf3"
+    },
+    {
+      "path": "packages/client/src/promise/generated/types.ts",
+      "bytes": 165215,
+      "sha256": "52e389cc06d1fd4865004bbbdd1b1f9cee38475971d7dc07c8ace43c8b525d84"
+    },
+    {
+      "path": "packages/server/src/handlers/build.ts",
+      "bytes": 3563,
+      "sha256": "7159692b19e5bc21d1f4323f4459658306145fb86b5755fa354a7479e208d44e"
+    },
+    {
+      "path": "packages/server/src/handlers.ts",
+      "bytes": 2422,
+      "sha256": "96ebf53fedfc6ac0989d9ba9f2d3e2ff2664b0ca8bb05342593ac0c8a8449f9b"
+    },
+    {
+      "path": "packages/server/test/build.test.ts",
+      "bytes": 13614,
+      "sha256": "508a3859b59aae28b40192cf264d50ff076813dd8410e18007181333313a91b1"
+    },
+    {
+      "path": "packages/gui-plugins/src/build/index.ts",
+      "bytes": 1157,
+      "sha256": "1e6bae8b899c988a0d50e9d9d58ce6af4467da199fdfbbbda4262b58d3c2a30e"
+    },
+    {
+      "path": "packages/gui-plugins/src/build/renderer.tsx",
+      "bytes": 1168,
+      "sha256": "5f95d021b825ab9c901feb405c4b38af1a313913e49136a0cec8c23e6039b3a3"
+    },
+    {
+      "path": "packages/gui-plugins/src/build/panel.tsx",
+      "bytes": 9150,
+      "sha256": "ae643b7c24aaf0522be85cf396589ceeb6421173fd102ec7963636ab662c9e3a"
+    },
+    {
+      "path": "packages/gui-plugins/src/build/machine.ts",
+      "bytes": 2705,
+      "sha256": "03ce41241806ae7bfe735ab900955e47e0213c147d7e29f73e7ceb7115c791d3"
+    },
+    {
+      "path": "packages/gui-plugins/src/build/machine.test.ts",
+      "bytes": 1660,
+      "sha256": "ad33375dde08f23160ccc765d67992f11d1c1a0e042718e499568ece5569e4fe"
+    },
+    {
+      "path": "packages/gui-plugins/src/build/styles.css",
+      "bytes": 1399,
+      "sha256": "79e526425e70a871ea978b91e0366f789fb5c2420f64505c146d50c1d73e6dfd"
+    },
+    {
+      "path": "packages/gui-plugins/src/renderer.ts",
+      "bytes": 2749,
+      "sha256": "87af88f2a89c07329005236d8c37c3570f80c19059ecabc046ea3142e6feefcc"
+    },
+    {
+      "path": "packages/gui-plugins/README.md",
+      "bytes": 67441,
+      "sha256": "41169137197d065db46baa6a9b42f699107d019303471fb5f11d6fba217e50f4"
+    },
+    {
+      "path": "script/verify-build-center.ts",
+      "bytes": 8006,
+      "sha256": "e95cad8564c4e4e2bfbea2b6dfc43bcc25c4084ab72336e7fca801b4dff375dd"
+    },
+    {
+      "path": "docs/PROGRESS.md",
+      "bytes": 36275,
+      "sha256": "a3fd2431cf844dc2a6c1449b62f9edefbacd18a4d3b8e7949945b1242fb8e059"
+    },
+    {
+      "path": "docs/VERIFIED_HARNESS_PROGRESS.md",
+      "bytes": 9479,
+      "sha256": "8fa2273e966d4828b2bf1f13de49e1c8ee7d5ee4d1e23dfab30597b80881d1fe"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/ide-evidence/2026-12-02/README.md",
+      "bytes": 3139,
+      "sha256": "bdf0a0d2c750ed91bec277f362695220d725cecfd60d1bd55ea6962f925817b2"
+    },
+    {
+      "path": "docs/ide-evidence/2026-12-02/browser-build.txt",
+      "bytes": 4587,
+      "sha256": "4991f742045145216959e3750f017f00b2f3b8bc2bbcde5a7d99f3e4b3ad0555"
+    },
+    {
+      "path": "docs/ide-evidence/2026-12-02/build-api.txt",
+      "bytes": 331,
+      "sha256": "c61e03ef9d44be020c2cf189fe46ca4dad0ef45f11dc1f801bced0f08f26af6b"
+    },
+    {
+      "path": "docs/ide-evidence/2026-12-02/build-desktop.png",
+      "bytes": 102213,
+      "sha256": "18da9105cd8df983a9356a82f59f438c0f0a045c64d052f2bfa2e23ddf077aa9"
+    },
+    {
+      "path": "docs/ide-evidence/2026-12-02/build-lint.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/ide-evidence/2026-12-02/build-machine.txt",
+      "bytes": 310,
+      "sha256": "58dda2ab6534793624ebf8bc4a778a1443d0eef601d37e9ae50bd1cff9ff8cce"
+    },
+    {
+      "path": "docs/ide-evidence/2026-12-02/build-mobile.png",
+      "bytes": 63131,
+      "sha256": "e97a9ab0c21eb797985d4847b35534bf967d28a43f9302bf6899530c26aa450d"
+    },
+    {
+      "path": "docs/ide-evidence/2026-12-02/build-project.txt",
+      "bytes": 324,
+      "sha256": "bdee69741cf85f4d0c47197f1e1f52cb9aa4de4113111795ce8a5f18dda87223"
+    },
+    {
+      "path": "docs/ide-evidence/2026-12-02/core-typecheck.txt",
+      "bytes": 43,
+      "sha256": "5959f9ec73f36829abfc9ec1d2017524576132777a152c85b8e9abc543a3e823"
+    },
+    {
+      "path": "docs/ide-evidence/2026-12-02/dependency-restore.txt",
+      "bytes": 514,
+      "sha256": "cd500f20c1790721d178a6af3e868bbfb3b1d838cc264a5dcee6d03972f9946b"
+    },
+    {
+      "path": "docs/ide-evidence/2026-12-02/diff-check.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/ide-evidence/2026-12-02/format.txt",
+      "bytes": 53,
+      "sha256": "8cd28a3501c8c082efa87b0b032e3f42f15bfdd4b414f65a7e3911d9dfc412e6"
+    },
+    {
+      "path": "docs/ide-evidence/2026-12-02/gui-typecheck.txt",
+      "bytes": 9,
+      "sha256": "faeaa94bcf7012d86f91ca647580449f56a263fb7eaf572c54789764f60a9b8f"
+    },
+    {
+      "path": "docs/ide-evidence/2026-12-02/harness-regression.txt",
+      "bytes": 3834,
+      "sha256": "45dc1c61b5b1f0ec3cba9d1d7bdaaa03fdd828b386e87f61d816772427b3add8"
+    },
+    {
+      "path": "docs/ide-evidence/2026-12-02/protocol-generate.txt",
+      "bytes": 120,
+      "sha256": "56314fe2cbddf9aac68253bcdc197a78bd76eedede6287c8e03f6e1dd982e0b1"
+    },
+    {
+      "path": "docs/ide-evidence/2026-12-02/protocol-test.txt",
+      "bytes": 238,
+      "sha256": "893c82c9833b53db06e513f0664f4211ed209eef2c2fd57edd1a4490162a06c3"
+    },
+    {
+      "path": "docs/ide-evidence/2026-12-02/server-typecheck.txt",
+      "bytes": 9,
+      "sha256": "faeaa94bcf7012d86f91ca647580449f56a263fb7eaf572c54789764f60a9b8f"
+    },
+    {
+      "path": "docs/ide-evidence/2026-12-02/web-build.txt",
+      "bytes": 346795,
+      "sha256": "b32bb23d27c1eda31f23f31c0ea02e7aed0352c065bb207a34d7a3e3edb9ac74"
+    },
+    {
+      "path": "docs/ide-evidence/2026-12-02/workspace-check.txt",
+      "bytes": 130027,
+      "sha256": "9ef7496cc42ba309427cc8869ab81d4b0308e784284fddf7e3650db7939e11d5"
+    }
+  ]
+}

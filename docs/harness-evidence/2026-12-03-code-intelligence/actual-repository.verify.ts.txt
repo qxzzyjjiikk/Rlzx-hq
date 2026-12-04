@@ -1,0 +1,16 @@
+import assert from "node:assert/strict"
+import { createCodeIndex } from "/workspace/rlzx-hq/packages/rlzx-harness/src/code-index.ts"
+import { memoryStorage } from "/workspace/rlzx-hq/packages/rlzx-harness/script/memory-storage.ts"
+const storage = memoryStorage()
+const values = []
+for (const stage of ["cold", "restored"]) {
+  const start = performance.now()
+  const result = await createCodeIndex("/workspace/rlzx-hq", storage).map({path:"packages/core/src/session", query:"retry", budget:6000})
+  values.push({stage, elapsedMs: performance.now()-start, ...result})
+}
+assert.deepEqual(values[0].results, values[1].results)
+assert.equal(values[0].fingerprint, values[1].fingerprint)
+assert.equal(values[1].stats.parserRuns,0)
+assert.equal(values[1].stats.fileReads,0)
+assert.equal(values[1].stats.cacheHits,64)
+console.log(JSON.stringify({kind:"actual-repository-current-offline-observation", identicalFacts:true, values, paidModelCalls:0, limitation:"JSON-cloning Map adapter for measurement; native SQLite and permission integration verified separately. No whole-task or token/cost improvement inferred."},null,2))

@@ -1,0 +1,30 @@
+bun test v1.4.4 (38afee6c8)
+
+electron-builder.config.test.ts:
+(pass) channel identity for dev [0.42ms]
+(pass) channel identity for beta [0.04ms]
+(pass) channel identity for prod [0.03ms]
+(pass) Electron fuses for dev [0.03ms]
+(pass) Electron fuses for beta [0.07ms]
+(pass) Electron fuses for prod [0.02ms]
+(pass) legacy Linux launcher stays hidden [0.41ms]
+(pass) macOS bundle for dev [0.12ms]
+(pass) macOS bundle for beta [0.01ms]
+(pass) macOS bundle for prod [0.01ms]
+(pass) the production Icon Composer package references its bundled artwork [0.41ms]
+(pass) shared packaging defaults [0.17ms]
+(pass) trims external dependencies without excluding runtime files [49.30ms]
+(pass) packaging darwin/arm64 requires its unpacked preview addon, darwin-arm64 the loader [35.78ms]
+(pass) packaging darwin/x64 requires its unpacked preview addon, darwin-x64 the loader [2.04ms]
+(pass) packaging win32/arm64 requires its unpacked preview addon, win32-arm64-msvc the loader [4.13ms]
+(pass) packaging win32/x64 requires its unpacked preview addon, win32-x64-msvc the loader [3.73ms]
+(pass) packaging win32/x64 requires its unpacked preview addon, win32-x64-msvc the loader [2.22ms]
+(pass) packaging darwin/arm64 requires its unpacked preview addon, darwin-arm64 the loader [3.60ms]
+(pass) packaging linux/arm64 needs no preview addon [0.52ms]
+(pass) packaging linux/x64 needs no preview addon [1.01ms]
+(pass) the trimmed Zip.js package can still export compressed logs [152.31ms]
+
+ 22 pass
+ 0 fail
+ 240 expect() calls
+Ran 22 tests across 1 file. [2.25s]

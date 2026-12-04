@@ -1,0 +1,21 @@
+{
+  "name": "rlzx-activity-before-fixed-runner",
+  "cwd": "/workspace/rlzx-hq/packages/session-ui",
+  "command": [
+    "bun",
+    "run",
+    "test:components",
+    "--",
+    "--config",
+    "/workspace/rlzx-evidence/activity-playwright.config.ts",
+    "--grep",
+    "activity glyphs"
+  ],
+  "started_at_utc": "2026-11-24T14:29:41.009904+00:00",
+  "finished_at_utc": "2026-11-24T14:29:48.336246+00:00",
+  "duration_seconds": 7.326,
+  "exit_code": 1,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-activity-before-fixed-runner.log",
+  "provider_credentials_removed": true
+}

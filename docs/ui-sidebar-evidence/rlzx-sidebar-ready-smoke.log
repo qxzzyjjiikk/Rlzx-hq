@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": [
+    "Four separate sidebar buttons are visible",
+    "Tools opens the real command search",
+    "Skills opens Extensions with the Skills tab selected",
+    "MCP opens Extensions with the MCPs tab selected",
+    "Agents opens the real directory picker; cancelling closes it",
+    "Choosing a real folder opens a new draft in that workspace"
+  ],
+  "provider_prompts_sent": 0,
+  "page_errors": [],
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "native_desktop_picker_tested": false
+}

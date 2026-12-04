@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "colors": [
+    "rgb(203, 50, 28)",
+    "rgb(199, 139, 5)",
+    "rgb(8, 155, 0)"
+  ],
+  "mobileWidth": 308,
+  "viewportWidth": 390,
+  "pageErrors": [],
+  "productionComponent": true,
+  "fixtureData": true,
+  "providerPromptsSent": 0
+}
+

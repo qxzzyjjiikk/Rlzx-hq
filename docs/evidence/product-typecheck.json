@@ -1,0 +1,27 @@
+{
+  "name": "product-typecheck",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bun",
+    "turbo",
+    "typecheck:tsc",
+    "--filter=@opencode/schema",
+    "--filter=@opencode/core",
+    "--filter=@opencode/protocol",
+    "--filter=@opencode/server",
+    "--filter=@opencode/client",
+    "--filter=@opencode/sdk",
+    "--filter=@opencode/app",
+    "--filter=@opencode/cli",
+    "--filter=@opencode/desktop",
+    "--concurrency=2",
+    "--continue"
+  ],
+  "started_at_utc": "2026-11-24T08:17:10.123919+00:00",
+  "finished_at_utc": "2026-11-24T08:20:30.132420+00:00",
+  "duration_seconds": 200.009,
+  "exit_code": 2,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/product-typecheck.log",
+  "provider_credentials_removed": true
+}

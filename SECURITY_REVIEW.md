@@ -1,0 +1,15 @@
+# Security review — 2026-11-28
+
+Status: Partial source review, not a penetration test or whole-product security certification.
+
+Session notes use the existing plugin KV, with keys namespaced by canonical workspace path hash and current session ID. Tool callers cannot supply a different session ID to retrieve another session's notes. Notes are limited to 64 entries of 2 KiB each, reject common credential patterns, and are never injected in full into every system prompt. Agent-authored notes are marked unverified and must not override current user instructions or source evidence. Individual and full deletion actions exist; a native session deletion event also requests cleanup. The credential check is not exhaustive, and cross-session/team memory is intentionally not enabled without member authorization.
+
+The loop diagnostic stores SHA-256 signatures and call IDs for at most 256 sessions within the plugin instance; it does not persist raw tool inputs or outputs. It skips oversized data and emits a fixed warning string, so retrieved file contents cannot be inserted into that warning. The warning does not grant permissions or stop a user-authorized tool. A stronger hard stop requires a policy that distinguishes deliberate repetition from no-progress loops; this increment does not claim that policy.
+
+The new `relations` action resolves only user-selected TS/JS files through `scopedPath` and an in-memory TypeScript compiler host. It caps 16 related paths, 256 KiB per file and 1 MiB total; the compiler host's `fileExists` and `readFile` serve only validated files. A symlink to an existing file outside the workspace is rejected by a regression test. Existing plugin read permission remains the access gate. This does not establish team-user authorization or protect against an already authorized reader selecting a secret-bearing source file.
+
+FS-001 is a confirmed verification-integrity defect, reproduced by local fixtures and repaired in `packages/rlzx-harness/src/evidence.ts`. Complete source fingerprints must match the prepared source at command start/completion; unknown outcomes remain unknown after duplicate background events. Legacy verification results must be prepared/rerun before they can count as fresh.
+
+Existing read permission, canonical workspace resolution, bounded/sensitive-path source handling, native shell approvals and native execution remain the integration boundary. Incomplete fingerprints cannot yield a trusted overall pass. The repair does not make source snapshots hermetic or sandbox arbitrary shell execution.
+
+Outstanding production risks: owner-server auth does not provide member identity, global credentials do not establish private per-user storage, cooperating process-local mutation locks do not isolate arbitrary shell writers, and rollback needs ownership conflict handling. These are recorded in `docs/TECHNICAL_DEBT.md`; team deployment remains blocked. No credential values were read or included in evidence. Dependency vulnerability scanning and prompt-injection adversarial tests were not performed in this increment.

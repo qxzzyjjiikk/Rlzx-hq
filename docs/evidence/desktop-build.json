@@ -1,0 +1,18 @@
+{
+  "name": "desktop-build",
+  "cwd": "/workspace/rlzx-hq/packages/desktop",
+  "command": [
+    "env",
+    "OPENCODE_CHANNEL=beta",
+    "bun",
+    "run",
+    "build"
+  ],
+  "started_at_utc": "2026-11-24T08:36:11.690933+00:00",
+  "finished_at_utc": "2026-11-24T08:36:12.208391+00:00",
+  "duration_seconds": 0.517,
+  "exit_code": 1,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/desktop-build.log",
+  "provider_credentials_removed": true
+}

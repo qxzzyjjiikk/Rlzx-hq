@@ -1,0 +1,6 @@
+packages/rlzx-harness/src/treesitter.ts 191ms (unchanged)
+packages/rlzx-harness/src/code-index.ts 122ms
+packages/rlzx-harness/src/index.ts 87ms
+packages/rlzx-harness/script/code-index-benchmark.ts 13ms
+packages/rlzx-harness/script/memory-storage.ts 21ms
+script/verify-harness-compatibility.ts 26ms (unchanged)

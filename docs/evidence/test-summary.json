@@ -1,0 +1,137 @@
+{
+  "schema": {
+    "initial_totals_in_order": [
+      {
+        "count": 95,
+        "kind": "pass"
+      },
+      {
+        "count": 0,
+        "kind": "fail"
+      }
+    ],
+    "raw_log": "schema-initial-tests.log",
+    "note": "Initial run; later rechecks do not erase these results."
+  },
+  "protocol": {
+    "initial_totals_in_order": [
+      {
+        "count": 17,
+        "kind": "pass"
+      },
+      {
+        "count": 0,
+        "kind": "fail"
+      }
+    ],
+    "raw_log": "protocol-initial-tests.log",
+    "note": "Initial run; later rechecks do not erase these results."
+  },
+  "client": {
+    "initial_totals_in_order": [
+      {
+        "count": 269,
+        "kind": "pass"
+      },
+      {
+        "count": 0,
+        "kind": "fail"
+      }
+    ],
+    "raw_log": "client-initial-tests.log",
+    "note": "Initial run; later rechecks do not erase these results."
+  },
+  "core": {
+    "initial_totals_in_order": [
+      {
+        "count": 8041,
+        "kind": "pass"
+      },
+      {
+        "count": 28,
+        "kind": "skip"
+      },
+      {
+        "count": 3,
+        "kind": "fail"
+      }
+    ],
+    "raw_log": "core-initial-tests.log",
+    "note": "Initial run; later rechecks do not erase these results."
+  },
+  "server": {
+    "initial_totals_in_order": [
+      {
+        "count": 165,
+        "kind": "pass"
+      },
+      {
+        "count": 1,
+        "kind": "skip"
+      },
+      {
+        "count": 0,
+        "kind": "fail"
+      }
+    ],
+    "raw_log": "server-initial-tests.log",
+    "note": "Initial run; later rechecks do not erase these results."
+  },
+  "sdk": {
+    "initial_totals_in_order": [
+      {
+        "count": 40,
+        "kind": "pass"
+      },
+      {
+        "count": 0,
+        "kind": "fail"
+      }
+    ],
+    "raw_log": "sdk-initial-tests.log",
+    "note": "Initial run; later rechecks do not erase these results."
+  },
+  "app": {
+    "initial_totals_in_order": [
+      {
+        "count": 2869,
+        "kind": "pass"
+      },
+      {
+        "count": 0,
+        "kind": "fail"
+      },
+      {
+        "count": 383,
+        "kind": "pass"
+      },
+      {
+        "count": 0,
+        "kind": "fail"
+      }
+    ],
+    "raw_log": "app-initial-tests.log",
+    "note": "Initial run; later rechecks do not erase these results."
+  },
+  "desktop_recheck": {
+    "pass": 590,
+    "skip": 5,
+    "fail": 0,
+    "raw_log": "desktop-tests-restored.log"
+  },
+  "core_failure_recheck": {
+    "pass": 2,
+    "filtered": 138,
+    "fail": 1,
+    "raw_log": "core-failure-recheck.log"
+  },
+  "cli": {
+    "status": "Timed out",
+    "suite_total_available": false,
+    "observed_failures": [
+      "standalone server exits when its owner is killed",
+      "racing restarts during concurrent starts leave one new server"
+    ],
+    "raw_log": "cli-tests-sequential.log"
+  }
+}

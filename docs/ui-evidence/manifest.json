@@ -1,0 +1,155 @@
+{
+  "source_version": "0.0.0-rlzx-hq-ui",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "2bb397d292d24d7411b29479a0721457558d2ce836458d10035a51a2222dc7c6",
+      "bytes": 1110
+    },
+    {
+      "path": "artifacts.json",
+      "sha256": "a285590bbe874cb183e49b5258b7ab212e9939a1a4ba33704db715dfb6b9526c",
+      "bytes": 454
+    },
+    {
+      "path": "rlzx-app-tests-final.json",
+      "sha256": "18c7ce5f2971a2090d483679cef4fb44825aac57ea979b586a91cd4e838dd8ac",
+      "bytes": 419
+    },
+    {
+      "path": "rlzx-app-tests-final.log",
+      "sha256": "88ab705ae51ca1c9e7eb4bbb32752ea935077e6a17a27a6c0cb09dbdb2383eea",
+      "bytes": 43113
+    },
+    {
+      "path": "rlzx-app-tests.json",
+      "sha256": "994822f7a19ddaa51b0cada494180d9946714eae774be3eb2e7f3152a9fce545",
+      "bytes": 406
+    },
+    {
+      "path": "rlzx-app-tests.log",
+      "sha256": "baa536502f41f7679cd309bd98b019beb0fae4779e7f4a278b09da4ac2b0fa5d",
+      "bytes": 6376
+    },
+    {
+      "path": "rlzx-app-typecheck-final.json",
+      "sha256": "8c3b59a99138ba471c956ab23e13db7e10ed948a4cf8fab0d4dc130cbf0a86a5",
+      "bytes": 435
+    },
+    {
+      "path": "rlzx-app-typecheck-final.log",
+      "sha256": "faeaa94bcf7012d86f91ca647580449f56a263fb7eaf572c54789764f60a9b8f",
+      "bytes": 9
+    },
+    {
+      "path": "rlzx-cli-build.json",
+      "sha256": "34b49b7a42e0d9455283d524280590696619605d905f84755a98aa820a2d252e",
+      "bytes": 595
+    },
+    {
+      "path": "rlzx-cli-build.log",
+      "sha256": "4fcd955a2603b812331be56b73407ee311fd8211adde1b428cc553bf7207f8bd",
+      "bytes": 391672
+    },
+    {
+      "path": "rlzx-desktop-build.json",
+      "sha256": "dd809312e51ffce5986d1db74320553df77ba4daa4aff18468ee8ed3b3f04252",
+      "bytes": 460
+    },
+    {
+      "path": "rlzx-desktop-build.log",
+      "sha256": "8f6be9a43c235da51f998164bd939477eddf2f0348cd2f576a208388aa3326c9",
+      "bytes": 374914
+    },
+    {
+      "path": "rlzx-engine-ui-smoke.json",
+      "sha256": "7c75b5466679bb06f017d45aadf81e7e9a1a04665d9f938be4bc25d5728eb894",
+      "bytes": 438
+    },
+    {
+      "path": "rlzx-engine-ui-smoke.log",
+      "sha256": "a274e36bcc4eba77882aa466fc89eb3cac58d9eebaf276f3f90b423d2be5be22",
+      "bytes": 706
+    },
+    {
+      "path": "rlzx-icon-tests-path.json",
+      "sha256": "2675711bdcfbf37f4e956c1fa1007a0426f7ef8e05cc6e83c30967dc956751ca",
+      "bytes": 435
+    },
+    {
+      "path": "rlzx-icon-tests-path.log",
+      "sha256": "ca100b60ca25a8947382bb400e0c42917c9731a22e13d2da7e3ecfaf16c291ee",
+      "bytes": 452
+    },
+    {
+      "path": "rlzx-icon-tests.json",
+      "sha256": "23e2e0ebec46c6af3ea89b9f1a8c6a1d0dbfea4cf5440c24208c07830eb5bf8f",
+      "bytes": 423
+    },
+    {
+      "path": "rlzx-icon-tests.log",
+      "sha256": "9842eaa53d77c439b81225f1972954cf71d321371a31e041925d4516694435b1",
+      "bytes": 381
+    },
+    {
+      "path": "rlzx-lint.json",
+      "sha256": "6a01940b021330de4d914c6b333b119f0421d3e5e073a8d441ac065e899acff2",
+      "bytes": 384
+    },
+    {
+      "path": "rlzx-lint.log",
+      "sha256": "c4cd76199b9233a108d82fef870342ec6c0bac86a2fced945dd16787cdb62931",
+      "bytes": 104223
+    },
+    {
+      "path": "rlzx-source-server-redacted.log",
+      "sha256": "bf66d207712663091fdaf766dbb315b149ba86e3b10250bff2990207a29b6b6b",
+      "bytes": 43
+    },
+    {
+      "path": "rlzx-source-smoke-result.json",
+      "sha256": "a274e36bcc4eba77882aa466fc89eb3cac58d9eebaf276f3f90b423d2be5be22",
+      "bytes": 706
+    },
+    {
+      "path": "rlzx-theme-tests.json",
+      "sha256": "9910d773962d19133a55dcb708184d45391f99f543e41aff9cdb1e5774e7c155",
+      "bytes": 467
+    },
+    {
+      "path": "rlzx-theme-tests.log",
+      "sha256": "20820ef7d29774bf00bc76a42af5569045028637879204bf5a0436260e3aaedd",
+      "bytes": 1933
+    },
+    {
+      "path": "rlzx-ui-typecheck.json",
+      "sha256": "465fdc92acb7dc20b53275c0d456b58a5f9dc8dbf10b566e93e2498a8a4529b9",
+      "bytes": 422
+    },
+    {
+      "path": "rlzx-ui-typecheck.log",
+      "sha256": "faeaa94bcf7012d86f91ca647580449f56a263fb7eaf572c54789764f60a9b8f",
+      "bytes": 9
+    },
+    {
+      "path": "rlzx-web-build.json",
+      "sha256": "6c74c07d9e0f39f73bffe69e5edc6d1250709f8ddfa2043b8dd1def1981b4d07",
+      "bytes": 408
+    },
+    {
+      "path": "rlzx-web-build.log",
+      "sha256": "472a1f07522db89fc17ccd26932a7e68c1fea8b2fe36a7955c0822541a24b18e",
+      "bytes": 340558
+    },
+    {
+      "path": "rlzx_source_smoke.py",
+      "sha256": "a6054bf2bd18c5cac0191c509071a1fe51f47cc0d052c1dd710137e9b77cc7b5",
+      "bytes": 4613
+    },
+    {
+      "path": "source-validation.json",
+      "sha256": "c0d351d718ddcbcac4dcc2d69ee594d44fc79c3b40a80818e56ded5d7c906cf8",
+      "bytes": 4659
+    }
+  ]
+}

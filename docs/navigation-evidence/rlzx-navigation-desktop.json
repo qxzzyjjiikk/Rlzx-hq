@@ -1,0 +1,17 @@
+{
+  "name": "rlzx-navigation-desktop",
+  "cwd": "/workspace/rlzx-hq/packages/desktop",
+  "command": [
+    "bunx",
+    "--no-install",
+    "electron-vite",
+    "build"
+  ],
+  "started_at_utc": "2026-11-24T19:40:18.476108+00:00",
+  "finished_at_utc": "2026-11-24T19:40:52.396724+00:00",
+  "duration_seconds": 33.921,
+  "exit_code": -9,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-navigation-desktop.log",
+  "provider_credentials_removed": true
+}

@@ -1,0 +1,2 @@
+$ tsc -b
+error: script "typecheck:tsc" was terminated by signal SIGKILL (Forced quit)

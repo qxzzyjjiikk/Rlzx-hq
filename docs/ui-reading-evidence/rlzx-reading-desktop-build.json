@@ -1,0 +1,18 @@
+{
+  "name": "rlzx-reading-desktop-build",
+  "cwd": "/workspace/rlzx-hq/packages/desktop",
+  "command": [
+    "env",
+    "OPENCODE_CHANNEL=beta",
+    "bun",
+    "run",
+    "build"
+  ],
+  "started_at_utc": "2026-11-24T13:39:41.269731+00:00",
+  "finished_at_utc": "2026-11-24T13:40:07.249701+00:00",
+  "duration_seconds": 25.98,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-reading-desktop-build.log",
+  "provider_credentials_removed": true
+}

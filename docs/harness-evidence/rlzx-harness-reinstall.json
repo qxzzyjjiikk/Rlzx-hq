@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-harness-reinstall",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bun",
+    "run",
+    "packages/cli/script/rlzx-harness-setup.ts"
+  ],
+  "started_at_utc": "2026-11-24T18:07:30.129595+00:00",
+  "finished_at_utc": "2026-11-24T18:07:30.294677+00:00",
+  "duration_seconds": 0.165,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-harness-reinstall.log",
+  "provider_credentials_removed": true
+}

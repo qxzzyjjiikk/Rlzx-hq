@@ -1,0 +1,83 @@
+# RLZX harness extension 0.1.0
+
+Status: **Completed for the bounded extension; overall intelligence/reliability roadmap Partial**. Installed in `/workspace/rlzx-hq/opencode.json`. Real source-built server loading passed. Real-model coding performance and token savings are **Blocked / unmeasured** pending a fixed connected model and budget.
+
+## Performance update — 2026-11-25
+
+The extension now avoids verification hashing during mapping, overlaps independent Git metadata reads and indexes dependency/history aggregation. Exact outputs and content-based freshness are retained. [Measurements, regression evidence and limits](PERFORMANCE.md) compare the archived preceding RLZX implementation with this version; model-task speed and token savings remain unmeasured.
+
+## What is available
+
+| Capability | Behavior | Status |
+| --- | --- | --- |
+| Project map | Scoped/paginated Git paths, package summaries, instruction locations and changed files; no source bodies returned. | Completed |
+| Declared change impact | Direct package ownership and transitive reverse dependencies, cycle-safe; root build-input changes conservatively affect all discovered packages. | Completed, manifest scope |
+| Check discovery | Real npm/Bun/pnpm/Yarn package scripts, with exact command and directory; duplicate typecheck/typecheck:tsc avoided. | Completed, Node projects |
+| Verification evidence | Actual native shell exits, background completion and error outcomes; freshness checked against source state. | Completed |
+| Recovery signal | Repeated identical foreground failure signatures and inconsistent success/failure history remain visible. No automatic retries added. | Completed |
+| Durable state | Native plugin KV, namespaced by canonical workspace hash and session; retrieval after compaction or reconstruction. | Completed |
+| Context efficiency | Compact metadata and paging support focused reading; no context/output limit reduction or lossy message removal. | Partial; savings unmeasured |
+| Semantic symbol index / full project memory | Not included in this version. | Not Started |
+| Proven superiority over upstream | No same-model trials have run. | Blocked |
+
+## Installation and use
+
+Use the pinned repository toolchain, Bun `1.4.4`. From the RLZX source root:
+
+```sh
+bun install --filter @rlzx/harness --frozen-lockfile
+bun run packages/cli/script/rlzx-harness-setup.ts
+```
+
+To enable it for another project chosen through Agents:
+
+```sh
+bun run packages/cli/script/rlzx-harness-setup.ts --workspace /absolute/path/to/project
+```
+
+This installs a local file-URL package reference in that project's `opencode.json`; keep the RLZX source directory available. Installation is per workspace, not automatic for every folder opened in the UI. It preserves existing model/provider settings and plugin entries. The original config backup is ignored by Git and readable only by its owner on Unix. Setup does not restart a running server; normal native configuration discovery/reload applies. The isolated smoke specifically verifies a newly started location. A packaged, portable all-project installation is a later release gate.
+
+The model receives one additional tool:
+
+```json
+{"action":"inspect","path":".","limit":60}
+```
+
+Narrow `path` to a relevant directory or request `offset` for another page. Inspection lists AGENTS.md/CLAUDE.md locations; the agent must still read relevant instructions and code with existing tools. Package summaries list script names rather than automatically treating repository script contents as instructions. Declared impact is a starting point for source analysis, not authority to omit required regression checks.
+
+Before relevant verification, call `{"action":"prepare","path":"packages/example"}`. Read the discovered script implementations, then run appropriate supplied command/workdir pairs through the existing shell tool. Multiple prepares on unchanged source retain earlier packages' checks and results. Call `{"action":"report"}` before delivery and after compaction when prior outcomes are needed. The tool never executes a test itself or makes an AI request.
+
+`passed` means every discovered prepared check has observed successful evidence for the unchanged inspected source. `partial` means some checks passed while others remain unrun; it does not prove the whole task. `stale`, `unknown`, `inconsistent`, `running`, `not_run`, `unprepared` and `no_checks_discovered` are not successful verification. A passing command does not prove its test suite is adequate. Report acceptance and untested areas separately.
+
+To disable, remove only the `rlzx-harness` local package entry from that workspace's config. Do not restore the full backup over later user changes. Existing upstream capabilities remain available.
+
+## Validation recorded on 2026-11-24
+
+| Check | Result |
+| --- | --- |
+| Extension unit contracts | 23 passed, 0 failed; ten-repeat run 230 passed. |
+| Native SDK integration | 3 passed, 0 failed; ten-repeat run 30 passed. Includes an actual `bun run check` shell process and source-edit invalidation. |
+| Source-built server | Plugin `rlzx.harness` active through production local-package loader; unauthenticated API 401. No model prompt. |
+| Setup preservation | Existing free profile/zero price ceilings and plugin preserved; repeat install unchanged; original owner-only backup retained. |
+| Official TypeScript | Extension, CLI and Core source/tests checks passed. |
+| Existing SDK regression tests | 10 passed, including cancellation and native Promise tool behavior. |
+| Extension bundle | Five modules built with SDK/Effect external. |
+| Frozen offline filtered install | Passed; existing filtered-graph patch warnings retained. |
+| Root lint | Passed, with existing warnings. |
+| Canonical `bun run check` | Blocked/non-green: excluded `services/legacy` dependencies `@cloudflare/workers-types` and `@tsconfig/node22` are missing from this filtered installation. No source checks were weakened. |
+
+Raw records and reproducer scripts are in [harness-evidence](harness-evidence/). Unit tests use a small in-memory storage fixture; native integration uses the actual host KV and shell. Neither fabricates AI-task completion.
+
+The local instrumentation inspected 14,320 paths at measurement time and returned 60 paths plus metadata in 16,324 UTF-8 JSON bytes. The complete path-name array alone was 745,849 bytes. The static instruction is 787 UTF-8 bytes, plus the tool definition. These are reproducible payload observations on this dirty worktree, **not** token counts, an equivalent-work upstream comparison, a cache benchmark or measured savings. Exact results/commit/time are in the raw instrumentation log. No inference calls were sent.
+
+## Compatibility, limits and changelog
+
+Version 0.1.0 adds `@rlzx/harness` through OpenCode's public server plugin interface. Runtime Core, Server, Protocol, generated clients, native shell, model adapter settings and permissions are unchanged. The original MIT license and copyright remain. Upstream synchronization should rerun native registry, hook, KV and shell-event contracts before enabling a new version.
+
+Git metadata calls are bounded, read-only argv operations. Paths are canonicalized against the selected workspace; symlink escapes are rejected. Non-Git traversal omits generated directories, stops at 100,000 paths, and flags incomplete snapshots. Content hashing is limited to 8 MiB per file / 64 MiB total; sensitive paths and symlinks cannot produce a complete verification snapshot. Git-backed freshness covers visible changed/untracked files and HEAD, not ignored dependencies, ignored credentials/environment files or external services. The inspector is not a sandbox for arbitrary native shell execution; native permissions remain responsible.
+
+Package graph parsing is limited to 200 manifests, 20 summaries and 40 reported affected packages, with omitted counts/completeness indicators. This version does not compute symbol references or runtime dependency relationships. Test commands whose meaningful output changes from run to run can vary failure signatures; these are signals, not automatic diagnoses.
+
+Evidence hook/storage errors preserve native execution and mark the session's evidence unhealthy; restart/reinitialize and rerun verification rather than trusting missing records. A background process whose exit event was missed across a server restart remains unverified. Same-source failures followed by passes are reported inconsistent until investigated; changing source and preparing again creates a new evidence generation. Record scans are bounded at 2,000 attempts and report incomplete history rather than a false pass. Durable evidence separation does not provide the requested multi-user authentication or workspace process isolation.
+
+The extension is not yet bundled into a rebuilt portable Windows installer. Free-cloud inference remains blocked on an OpenRouter key. Controlled coding/analysis/terminal-task trials, measured API cost and context efficiency, complete semantic indexing, task-budget enforcement and team isolation remain outstanding; see [upgrade plan](ENGINE_UPGRADE_PLAN.md) and [benchmark protocol](BENCHMARK_PLAN.md).

@@ -1,0 +1,15 @@
+{
+  "name": "rlzx-sidebar-browser-smoke",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bun",
+    "/workspace/rlzx-evidence/sidebar-smoke.ts"
+  ],
+  "started_at_utc": "2026-11-24T14:21:08.454095+00:00",
+  "finished_at_utc": "2026-11-24T14:21:15.785223+00:00",
+  "duration_seconds": 7.331,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-sidebar-browser-smoke.log",
+  "provider_credentials_removed": true
+}

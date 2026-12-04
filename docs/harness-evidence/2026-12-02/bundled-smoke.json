@@ -1,0 +1,12 @@
+{
+  "result": "passed",
+  "version": "0.0.0-rlzx-harness-20261202",
+  "unauthenticatedAPI": 401,
+  "authenticatedAPI": 200,
+  "embeddedWebUI": 200,
+  "harnessPlugin": "active",
+  "runtimeControl": true,
+  "buildProfile": "build",
+  "paidModelTrials": "not run",
+  "providerCredentials": "not inherited"
+}

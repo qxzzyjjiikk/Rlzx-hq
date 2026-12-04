@@ -1,0 +1,12 @@
+packages/rlzx-harness/src/source.ts 149ms (unchanged)
+packages/rlzx-harness/src/symbols.ts 34ms
+packages/rlzx-harness/src/relations.ts 100ms
+packages/rlzx-harness/src/syntax.ts 9ms
+packages/rlzx-harness/src/typescript.ts 25ms
+packages/rlzx-harness/src/treesitter.ts 30ms
+packages/rlzx-harness/src/code-index.ts 80ms
+packages/rlzx-harness/src/index.ts 95ms
+packages/rlzx-harness/src/syntax.test.ts 15ms
+packages/rlzx-harness/src/code-index.test.ts 34ms
+packages/rlzx-harness/script/build.ts 6ms (unchanged)
+script/verify-harness-compatibility.ts 18ms (unchanged)

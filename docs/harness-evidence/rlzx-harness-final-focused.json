@@ -1,0 +1,19 @@
+{
+  "name": "rlzx-harness-final-focused",
+  "cwd": "/workspace/rlzx-hq/packages/core",
+  "command": [
+    "bun",
+    "run",
+    "script/test.ts",
+    "test/plugin/rlzx-harness.test.ts",
+    "test/plugin/promise-tool.test.ts",
+    "test/plugin/promise-tool-cancel.test.ts"
+  ],
+  "started_at_utc": "2026-11-24T18:13:24.054417+00:00",
+  "finished_at_utc": "2026-11-24T18:13:26.693056+00:00",
+  "duration_seconds": 2.639,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-harness-final-focused.log",
+  "provider_credentials_removed": true
+}

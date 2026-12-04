@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "config_loaded": true,
+  "price_ceiling_zero": true,
+  "advertised_models_in_engine": 0,
+  "inference_tested": false,
+  "reason": "OpenRouter API key must be connected through Providers",
+  "provider_prompts_sent": 0
+}

@@ -1,0 +1,446 @@
+@import "./navigation.css";
+/* RLZX presentation uses the existing theme, controls and responsive state machines. */
+.rlzx-server-dialog {
+  width: min(560px, calc(100vw - 24px));
+}
+.rlzx-server-choice {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--v2-border-border-base);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.rlzx-server-choice:has(input:checked) {
+  border-color: var(--v2-border-border-focus);
+  background: var(--v2-background-bg-layer-01);
+}
+.rlzx-server-choice input {
+  accent-color: var(--v2-background-bg-accent);
+  flex: none;
+}
+.rlzx-server-address {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-family-mono);
+  font-size: 12px;
+  line-height: 20px;
+  background: transparent;
+  color: var(--v2-text-text-base);
+}
+.rlzx-server-hint {
+  display: block;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--v2-text-text-muted);
+}
+.rlzx-server-link {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--v2-background-bg-layer-01);
+}
+.rlzx-server-note {
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--v2-text-text-muted);
+}
+.rlzx-server-pairing {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  border-top: 1px solid var(--v2-border-border-muted);
+  padding-top: 16px;
+}
+
+.rlzx-shell {
+  --rlzx-accent: var(--v2-background-bg-accent);
+  --rlzx-hairline: var(--v2-border-border-muted);
+}
+
+.rlzx-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--v2-text-text-base);
+  text-align: start;
+}
+
+.rlzx-mark {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 26%;
+  object-fit: contain;
+}
+
+.rlzx-brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.rlzx-brand-copy strong {
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 24px;
+  letter-spacing: -0.025em;
+}
+
+.rlzx-brand-copy > span {
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 0.13em;
+  color: var(--v2-text-text-muted);
+}
+
+.rlzx-brand[data-compact] .rlzx-mark {
+  width: 29px;
+  height: 29px;
+}
+
+.rlzx-sidebar-brand {
+  padding: 12px 10px 22px;
+}
+
+.rlzx-sidebar-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--v2-border-border-muted);
+}
+
+.rlzx-sidebar-about {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 62px;
+  margin-top: 12px;
+  padding: 12px 10px 4px;
+  border-top: 1px solid var(--v2-border-border-muted);
+  text-align: start;
+  color: var(--v2-text-text-muted);
+}
+
+.rlzx-sidebar-about > span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rlzx-sidebar-about strong {
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--v2-text-text-base);
+}
+
+.rlzx-sidebar-about > span > span {
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.rlzx-home-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 1056px;
+  margin-inline: auto;
+  padding: 24px;
+}
+
+.rlzx-home-header > button {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--v2-border-border-base);
+  border-radius: 10px;
+  color: var(--v2-text-text-base);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.rlzx-home-header > button:hover {
+  background: var(--v2-overlay-simple-overlay-hover);
+}
+
+.rlzx-home-header > button:focus-visible,
+.rlzx-sidebar-about:focus-visible {
+  outline: 2px solid var(--v2-border-border-focus);
+  outline-offset: 2px;
+}
+
+.rlzx-shell [data-slot="vertical-tabs-mount"] {
+  border-inline-end: 1px solid var(--rlzx-hairline);
+}
+
+.rlzx-shell [data-slot="vertical-tabs-mount"] button[data-action^="vertical-tabs-"] {
+  min-height: 38px;
+  border-radius: 8px;
+}
+
+.rlzx-shell [data-component="new-session"] {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.rlzx-welcome-stage {
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 100%;
+  margin-block: auto;
+  padding: clamp(40px, 12dvh, 128px) 32px 88px;
+}
+
+.rlzx-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.rlzx-welcome h1 {
+  margin-top: 28px;
+  font-size: clamp(28px, 3.3vw, 42px);
+  font-weight: 450;
+  letter-spacing: -0.045em;
+  line-height: 1.25;
+  color: var(--v2-text-text-base);
+  text-wrap: balance;
+}
+
+.rlzx-welcome p {
+  max-width: 460px;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--v2-text-text-muted);
+  text-wrap: balance;
+}
+
+.rlzx-shell [data-component="composer"] {
+  border: 1px solid var(--v2-border-border-base);
+  border-radius: 18px;
+  background: var(--v2-background-bg-layer-02);
+  box-shadow: 0 4px 20px color-mix(in srgb, var(--v2-background-bg-inverse) 4%, transparent);
+}
+
+.rlzx-shell [data-component="composer"]:focus-within {
+  border-color: var(--v2-border-border-focus);
+}
+
+.rlzx-shell [data-component="composer-editor"] {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.rlzx-shell [data-slot="new-session-composer"] [data-component="composer-editor"] {
+  min-height: 100px;
+  padding: 20px 20px 12px;
+}
+
+[data-theme="rlzx-hq"] .rlzx-shell button[data-action="composer-submit"]:not(:disabled) {
+  color: white;
+  background: var(--rlzx-accent);
+  border-radius: 10px;
+}
+
+.rlzx-starters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.rlzx-starters button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 9px 15px;
+  border: 1px solid var(--v2-border-border-muted);
+  border-radius: 10px;
+  color: var(--v2-text-text-muted);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: start;
+}
+
+.rlzx-starters button:hover:not(:disabled) {
+  color: var(--v2-text-text-base);
+  background: var(--v2-overlay-simple-overlay-hover);
+  border-color: var(--v2-border-border-strong);
+}
+
+.rlzx-starters button:focus-visible {
+  outline: 2px solid var(--v2-border-border-focus);
+  outline-offset: 3px;
+}
+
+.rlzx-starters button:disabled {
+  opacity: 0.5;
+}
+
+/* Reading treatment from the supplied mobile reference. Tool chrome, editors,
+   inline code and terminal output retain their interface/code font roles. */
+.rlzx-shell [data-component="text-part"] [data-component="markdown"] {
+  font-family: var(--rlzx-font-reading, var(--rlzx-font-reading-default));
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: normal;
+}
+
+.rlzx-shell [data-component="text-part"] [data-component="markdown"] h1 {
+  font-size: 1.6em;
+  line-height: 1.4;
+}
+
+.rlzx-shell [data-component="text-part"] [data-component="markdown"] h2 {
+  font-size: 1.35em;
+  line-height: 1.45;
+}
+
+.rlzx-shell [data-component="text-part"] [data-component="markdown"] h3 {
+  font-size: 1.15em;
+  line-height: 1.5;
+}
+
+.rlzx-shell [data-component="text-part"] [data-component="markdown"] :is(button, input, select) {
+  font-family: var(--font-family-sans);
+}
+
+.rlzx-shell [data-component="text-part"] [data-component="markdown"] :is(code, pre, kbd, samp) {
+  font-family: var(--font-family-mono);
+}
+
+.rlzx-shell [data-component="text-part"] [data-component="markdown"] [data-component="markdown-table"] {
+  padding: 0;
+  margin-block: 20px;
+  border: 1px solid var(--v2-border-border-muted);
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.rlzx-shell [data-component="text-part"] [data-component="markdown"] table {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: normal;
+}
+
+.rlzx-shell [data-component="text-part"] [data-component="markdown"] tbody {
+  background: transparent;
+  box-shadow: none;
+}
+
+.rlzx-shell [data-component="text-part"] [data-component="markdown"] :is(th, td) {
+  min-width: 7rem;
+  padding: 13px 16px;
+  overflow-wrap: break-word;
+}
+
+.rlzx-shell [data-component="text-part"] [data-component="markdown"] th {
+  border-bottom: 1px solid var(--v2-border-border-muted);
+  color: var(--v2-text-text-base);
+  font-weight: 600;
+}
+
+.rlzx-shell [data-component="text-part"] [data-component="markdown"] tbody tr:not(:last-child) td {
+  border-bottom: 1px solid var(--v2-border-border-muted);
+}
+
+.rlzx-shell [data-component="text-part"] [data-component="markdown"] td:first-child {
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .rlzx-shell [data-component="text-part"] [data-component="markdown"] {
+    line-height: 1.8;
+  }
+
+  .rlzx-shell [data-component="text-part"] [data-component="markdown"] :is(th, td) {
+    padding: 12px;
+  }
+
+  .rlzx-shell [data-component="composer"] {
+    border-radius: 26px;
+  }
+
+  [data-theme="rlzx-hq"] .rlzx-shell button[data-action="composer-submit"]:not(:disabled) {
+    border-radius: 50%;
+    color: var(--v2-icon-icon-contrast);
+    background: var(--v2-background-bg-contrast);
+  }
+
+  .rlzx-home-header {
+    padding: 16px;
+  }
+
+  .rlzx-home-header > button {
+    min-height: 44px;
+  }
+
+  .rlzx-welcome-stage {
+    padding: 36px 20px 88px;
+  }
+
+  .rlzx-welcome {
+    margin-bottom: 24px;
+  }
+
+  .rlzx-welcome h1 {
+    margin-top: 24px;
+    font-size: 30px;
+    line-height: 1.3;
+  }
+
+  .rlzx-welcome p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .rlzx-starters {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .rlzx-starters button {
+    min-height: 44px;
+    justify-content: start;
+    padding-inline: 14px;
+    font-size: 14px;
+  }
+
+  .rlzx-shell [data-slot="mobile-tabs-drawer-list"] button {
+    min-height: 44px;
+  }
+
+  .rlzx-shell [data-slot="new-session-composer"] [data-component="composer-editor"] {
+    min-height: 104px;
+    padding: 16px 16px 10px;
+  }
+}

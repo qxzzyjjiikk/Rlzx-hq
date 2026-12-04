@@ -1,0 +1,20 @@
+{
+  "provider_prompts_sent": 0,
+  "isolated_state": true,
+  "bound_to_loopback": true,
+  "unauthenticated_status": 401,
+  "plugin": {
+    "id": "rlzx.harness",
+    "source": {
+      "type": "local",
+      "path": "/workspace/rlzx-hq/packages/rlzx-harness"
+    },
+    "features": {
+      "server": true
+    },
+    "state": {
+      "status": "active"
+    }
+  },
+  "passed": true
+}

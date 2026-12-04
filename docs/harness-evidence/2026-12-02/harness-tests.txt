@@ -1,0 +1,68 @@
+bun test v1.4.4 (38afee6c8)
+
+src/loop.test.ts:
+(pass) identical tool outcomes trigger a session-local warning without blocking calls [0.58ms]
+(pass) duplicate events do not advance loop count and cancellation remains isolated [0.11ms]
+(pass) large results reset the streak and old sessions are evicted [1.82ms]
+(pass) oversized structured outputs stop traversal before the unused tail [36.04ms]
+
+src/retrieval.test.ts:
+(pass) retrieval ranks real multilingual sources and reuses unchanged analysis within an output budget [19.80ms]
+(pass) incremental retrieval detects same-size edits with restored mtime, renames and deletions [57.64ms]
+(pass) retrieval excludes credentials, generated sources and escapes and respects current permissions [39.22ms]
+(pass) retrieval deduplicates identical source and bounds UTF-8 output and individual file reads [29.38ms]
+(pass) retrieval respects ignore rules before the first Git commit [14.14ms]
+(pass) bounded excerpts keep the match visible after oversized neighboring lines and long prefixes [8.55ms]
+
+src/memory.test.ts:
+(pass) session notes survive a new memory instance and remain isolated by workspace and session [2.06ms]
+(pass) notes are bounded, paginated, deduplicated and reject likely credentials [46.78ms]
+(pass) source-linked project notes survive sessions, stay workspace scoped and expose stale sources [12.21ms]
+(pass) project notes enforce source permissions, credential exclusions and whole-note budgets [6.44ms]
+
+src/intelligence.test.ts:
+(pass) skill search ranks native metadata, flags duplicate bodies/name conflicts and never returns bodies [0.85ms]
+(pass) failure categories use subsystem codes without inventing a root cause [0.05ms]
+
+src/harness.test.ts:
+(pass) inspection returns real scripts and paginated paths without source bodies [15.46ms]
+(pass) path-only page reuses current inventory without repeating the project summary [42.51ms]
+(pass) selected-file syntax index reports definitions and imports with bounded pagination [7.24ms]
+(pass) syntax index invalidates equal-sized edits with restored mtime and rejects outside files [1.87ms]
+(pass) relationships resolve explicit cross-file definitions and references, then observe fresh edits [89.99ms]
+(pass) relationship cache reuses unchanged results without retaining caller mutations or stale source [10.79ms]
+(pass) relationship cache evicts the least recently used file scope [32.65ms]
+(pass) parallel relationship reads share the completed result without coupling cancellation [3.27ms]
+(pass) relationships enforce selected workspace paths, size and cancellation [1.98ms]
+(pass) scoped maps observe fresh manifests and changes relative to a nested Git workspace [98.59ms]
+(pass) verification discovers exact package commands and avoids duplicate type checks [4.46ms]
+(pass) source state changes on equal-length edits even when mtime is restored [45.95ms]
+(pass) untracked source participates in freshness and secret files make it explicitly incomplete [22.55ms]
+(pass) inspection rejects outside paths and symlink escapes [3.35ms]
+(pass) aborted inspection exits cooperatively [0.35ms]
+(pass) non-Git projects remain inspectable without traversing generated trees [2.69ms]
+(pass) no prepared evidence never implies a pass [0.92ms]
+(pass) only exact prepared commands with actual zero exit results count as passed [131.42ms]
+(pass) success masking and unexecuted commands do not create evidence [41.85ms]
+(pass) a check started on different source cannot verify the prepared source after restoration [44.04ms]
+(pass) a check completed on different source remains unverified after restoration [79.44ms]
+(pass) background completion checks source freshness before accepting a zero exit [82.61ms]
+(pass) legacy verification generations require new checks [23.59ms]
+(pass) background shell evidence settles only on the real exit event [66.29ms]
+(pass) failed or interrupted process is not a success: exited [31.25ms]
+(pass) failed or interrupted process is not a success: timeout [31.29ms]
+(pass) failed or interrupted process is not a success: killed [62.70ms]
+(pass) failed or interrupted process is not a success: exited [21.39ms]
+(pass) failed or interrupted process is not a success: timeout [51.24ms]
+(pass) failed or interrupted process is not a success: killed [27.21ms]
+(pass) durable records survive service reconstruction but stay workspace/session scoped [73.74ms]
+(pass) identical preparation reuses evidence and keeps earlier failures visible [127.16ms]
+(pass) preparing another package retains results for the same source state [12.14ms]
+(pass) a selected ignored folder inside Git is inspected and fingerprinted [21.41ms]
+(pass) malformed manifests report an explicit error while retaining the source map [2.40ms]
+(pass) declared dependency impact traverses cycles and reports conservative global impact [0.83ms]
+
+ 52 pass
+ 0 fail
+ 223 expect() calls
+Ran 52 tests across 5 files. [2.22s]

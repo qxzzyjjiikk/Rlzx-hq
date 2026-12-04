@@ -1,0 +1,16 @@
+{
+  "name": "cli-tests-sequential",
+  "cwd": "/workspace/rlzx-hq/packages/cli",
+  "command": [
+    "bun",
+    "run",
+    "test"
+  ],
+  "started_at_utc": "2026-11-24T08:34:19.693654+00:00",
+  "finished_at_utc": "2026-11-24T08:38:19.728081+00:00",
+  "duration_seconds": 240.034,
+  "exit_code": -15,
+  "timed_out": true,
+  "log": "/workspace/rlzx-evidence/cli-tests-sequential.log",
+  "provider_credentials_removed": true
+}

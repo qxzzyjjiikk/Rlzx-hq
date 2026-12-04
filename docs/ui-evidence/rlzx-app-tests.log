@@ -1,0 +1,198 @@
+$ bun run test:unit && bun run test:browser
+$ bun test --conditions=solid --only-failures --isolate --preload ../ui/test/solid-jsx.ts --preload ./happydom.ts ./src
+bun test v1.4.4 (38afee6c8)
+
+src/settings/model.test.ts:
+90 |     })
+91 |     expect(() => Schema.decodeUnknownSync(settingsSchema)({})).toThrow()
+92 |   })
+93 | 
+94 |   test("supplies the existing defaults for an empty document", () => {
+95 |     expect(decode({})).toEqual({
+                            ^
+error: expect(received).toEqual(expected)
+
+  {
+    "appearance": {
+      "fontSize": 14,
+      "mono": "",
+      "reduceMotion": "system",
+      "sans": "",
+-     "tabLayout": "horizontal",
++     "tabLayout": "vertical",
+      "terminal": "",
+    },
+    "general": {
+      "backgroundActivity": "left",
+      "foldUserMessages": false,
+      "followUpBehavior": "steer",
+      "mobileTitlebarPosition": "top",
+      "newQuestionUI": false,
+      "showCustomAgents": true,
+      "showTurnDiffs": false,
+      "sidebarOrganize": "list",
+      "timelineDetail": {
+        "commentary": {
+          "placement": "separate",
+        },
+        "edit": {
+          "details": "collapsed",
+          "placement": "grouped",
+        },
+        "notices": {
+          "placement": "grouped",
+        },
+        "shell": {
+          "details": "collapsed",
+          "placement": "grouped",
+        },
+        "subagents": {
+          "placement": "separate",
+        },
+        "thinking": {
+          "details": "collapsed",
+          "placement": "grouped",
+        },
+        "tools": {
+          "placement": "grouped",
+        },
+      },
+      "timelineWidth": "comfortable",
+      "wrapCodeBlocks": false,
+    },
+    "keybinds": {},
+    "notifications": {
+      "agent": false,
+      "errors": false,
+      "permissions": true,
+      "questions": true,
+    },
+    "permissions": {
+      "autoApprove": false,
+      "autoApproveProjects": {},
+    },
+    "sounds": {
+      "agent": "staplebops-01",
+      "agentEnabled": true,
+      "errors": "nope-03",
+      "errorsEnabled": true,
+      "interfaceEnabled": true,
+      "permissions": "staplebops-02",
+      "permissionsEnabled": true,
+      "questions": "staplebops-05",
+      "questionsEnabled": true,
+    },
+    "workspaces": {
+      "defaultDestination": "last-used",
+      "lastUsed": {},
+    },
+  }
+
+- Expected  - 1
++ Received  + 1
+
+      at <anonymous> (/workspace/rlzx-hq/packages/app/src/settings/model.test.ts:95:24)
+(fail) settings schema > supplies the existing defaults for an empty document [4.01ms]
+
+src/runtime/plugin/ipc.test.ts:
+[plugin] fixture 74 | 
+75 | test("a subscribe main rejects fails the Ipc until main provides it again", async () => {
+76 |   const bridge = fakeBridge()
+77 |   const ipcs = createIpcClients(bridge.value)
+78 |   ipcs.client(token)
+79 |   bridge.fail(new Error("main is busy"))
+                       ^
+error: main is busy
+      at <anonymous> (/workspace/rlzx-hq/packages/app/src/runtime/plugin/ipc.test.ts:79:19)
+
+[plugin] fixture {
+  _id: "Cause",
+  reasons: [
+    {
+      _tag: "Fail",
+      error: [Object ...],
+    }
+  ],
+}
+
+src/runtime/persistence/namespace.test.ts:
+[persistence] flush failed for w 17 | 
+18 |   const update = async (name: string, insert: Record<string, string>, remove: string[]) => {
+19 |     calls.push({ kind: "update", name, insert, remove })
+20 |     await gate
+21 | 
+22 |     if (fail(insert)) throw new Error("disk full")
+                                     ^
+error: disk full
+      at <anonymous> (/workspace/rlzx-hq/packages/app/src/runtime/persistence/namespace.test.ts:22:33)
+
+[persistence] flush failed for w 17 | 
+18 |   const update = async (name: string, insert: Record<string, string>, remove: string[]) => {
+19 |     calls.push({ kind: "update", name, insert, remove })
+20 |     await gate
+21 | 
+22 |     if (fail(insert)) throw new Error("disk full")
+                                     ^
+error: disk full
+      at <anonymous> (/workspace/rlzx-hq/packages/app/src/runtime/persistence/namespace.test.ts:22:33)
+
+[persistence] flush failed for w 17 | 
+18 |   const update = async (name: string, insert: Record<string, string>, remove: string[]) => {
+19 |     calls.push({ kind: "update", name, insert, remove })
+20 |     await gate
+21 | 
+22 |     if (fail(insert)) throw new Error("disk full")
+                                     ^
+error: disk full
+      at <anonymous> (/workspace/rlzx-hq/packages/app/src/runtime/persistence/namespace.test.ts:22:33)
+      at <anonymous> (/workspace/rlzx-hq/packages/app/src/runtime/persistence/namespace.test.ts:277:8)
+
+[persistence] load failed for w 290 |     let attempt = 0
+291 | 
+292 |     const storage = createNamespaceStorage(
+293 |       {
+294 |         ...h.driver,
+295 |         items: (name) => (attempt++ === 0 ? Promise.reject(new Error("port closed")) : h.driver.items(name)),
+                                                                     ^
+error: port closed
+      at items (/workspace/rlzx-hq/packages/app/src/runtime/persistence/namespace.test.ts:295:64)
+      at execute (/workspace/rlzx-hq/packages/app/src/runtime/persistence/namespace.ts:59:21)
+      at forEach (1:11)
+      at dispatch (/workspace/rlzx-hq/packages/app/src/runtime/persistence/namespace.ts:40:18)
+      at <anonymous> (/workspace/rlzx-hq/packages/app/src/runtime/persistence/namespace.ts:87:5)
+      at <anonymous> (/workspace/rlzx-hq/packages/app/src/runtime/persistence/namespace.ts:94:13)
+      at <anonymous> (/workspace/rlzx-hq/packages/app/src/runtime/persistence/namespace.test.ts:301:26)
+
+
+src/runtime/server/global-sync/bootstrap.test.ts:
+error: write ECONNRESET
+   errno: -104,
+ syscall: "write",
+    code: "ECONNRESET"
+
+      at writeErrnoException (node:net:111:30)
+      at _write (node:net:1722:35)
+      at connect (node:net:1700:46)
+      at emit (node:events:118:23)
+      at afterConnect (node:net:1991:18)
+      at open (node:net:858:21)
+
+error: write ECONNRESET
+   errno: -104,
+ syscall: "write",
+    code: "ECONNRESET"
+
+      at writeErrnoException (node:net:111:30)
+      at _write (node:net:1722:35)
+      at connect (node:net:1700:46)
+      at emit (node:events:118:23)
+      at afterConnect (node:net:1991:18)
+      at open (node:net:858:21)
+
+
+ 2869 pass
+ 1 fail
+ 10098 expect() calls
+Ran 2870 tests across 289 files. [39.12s]
+error: script "test:unit" exited with code 1
+error: script "test" exited with code 1

@@ -1,0 +1,2 @@
+$ tsc -b
+../session-ui/src/tools/tool-activity.ts(11,42): error TS2339: Property 'tool' does not exist on type 'SessionMessageAssistantTool'.

@@ -1,0 +1,57 @@
+{
+  "package": "@vscode/tree-sitter-wasm",
+  "version": "0.3.1",
+  "npmIntegrity": "sha512-RJFoomET6FajjG511fmQxeBQfU6M24a0aFZPqpid+ttIxanWf1VGytBG0UmsGjt07qmIPJS8U31D+aecuCucsQ==",
+  "reviewedAt": "2026-12-03T11:30:06.289580+00:00",
+  "lifecycleScriptsExecuted": false,
+  "treeSitterCoreManifest": {
+    "registrations": [
+      {
+        "component": {
+          "type": "git",
+          "git": {
+            "name": "tree-sitter",
+            "repositoryUrl": "https://github.com/tree-sitter/tree-sitter",
+            "commitHash": "fc15f621334a262039ffaded5937e2844f88da61"
+          }
+        },
+        "license": "MIT",
+        "version": "0.25.1"
+      }
+    ]
+  },
+  "grammarLicenses": [
+    {
+      "language": "python",
+      "license": "MIT",
+      "source": "https://raw.githubusercontent.com/tree-sitter/tree-sitter-python/master/LICENSE",
+      "sha256": "d724405ce238a22c0d35769c5a36b386ad5958192efe8bbb304fb2896254575f"
+    },
+    {
+      "language": "go",
+      "license": "MIT",
+      "source": "https://raw.githubusercontent.com/tree-sitter/tree-sitter-go/master/LICENSE",
+      "sha256": "2e0110e07abef7c2548b26ec9d6969775617ca539a0dc8dbeeb14d6452c711d1"
+    },
+    {
+      "language": "rust",
+      "license": "MIT",
+      "source": "https://raw.githubusercontent.com/tree-sitter/tree-sitter-rust/master/LICENSE",
+      "sha256": "31d5b6f4243d5c7c6e1c4ebbbb9f6407bd1457a08bcc4f706521710341acba36"
+    },
+    {
+      "language": "java",
+      "license": "MIT",
+      "source": "https://raw.githubusercontent.com/tree-sitter/tree-sitter-java/master/LICENSE",
+      "sha256": "52ed137b039cd9c46409bc22e89938af911c95b157feae2d040b51e6084369a7"
+    }
+  ],
+  "wasm": {
+    "tree-sitter.wasm": "3a31af706ffdf4a7116b064cdd4988df6791823298615009fc5b6bccbd42909b",
+    "tree-sitter-python.wasm": "16108b50df4ee9a30168794252ab55e7c93bfc5765d7fa0aa3e335752c515f47",
+    "tree-sitter-go.wasm": "9504573f352b20be7f2f1911754d710622aedc15afff16d5ed8fb5645681aee7",
+    "tree-sitter-rust.wasm": "0dac14947cb04d94466e3df659f80a4e264c216a60b3eda175eae4cf12ed7a8d",
+    "tree-sitter-java.wasm": "4fdeac4ca6ca089f06c6f7e562abcac1733cd465728cc7031ebb73c2019122c4"
+  },
+  "provenanceLimit": "Published package pins binary hashes; its cgmanifest pins core but does not identify every grammar build commit. These retained upstream licenses are not a reproducible-build attestation."
+}

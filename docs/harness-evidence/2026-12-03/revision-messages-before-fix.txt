@@ -1,0 +1,123 @@
+$ bun run script/test.ts test/tool-write.test.ts test/tool-edit.test.ts test/tool-patch.test.ts -t "Harness control|validates all revisions"
+bun test v1.4.4 (38afee6c8)
+
+test/tool-patch.test.ts:
+[09:47:26.221] ERROR (#1): 170 |                 call(
+171 |                   "*** Begin Patch\n*** Update File: first.txt\n@@\n-before\n+after\n*** Add File: appeared.txt\n+agent replacement\n*** End Patch",
+172 |                 ),
+173 |               )
+174 |               expect(result.status).toBe("error")
+175 |           expect(result.error?.message).toContain("Revision conflict")
+      ^
+error: expect(received).toContain(expected)
+
+Expected to contain: "Revision conflict"
+Received: "Unable to apply patch"
+
+      at toContain (unknown:1:1)
+      at /workspace/rlzx-hq/packages/core/test/tool-patch.test.ts:175:41
+
+170 |                 call(
+171 |                   "*** Begin Patch\n*** Update File: first.txt\n@@\n-before\n+after\n*** Add File: appeared.txt\n+agent replacement\n*** End Patch",
+172 |                 ),
+173 |               )
+174 |               expect(result.status).toBe("error")
+175 |           expect(result.error?.message).toContain("Revision conflict")
+      ^
+error: expect(received).toContain(expected)
+
+Expected to contain: "Revision conflict"
+Received: "Unable to apply patch"
+
+      at toContain (unknown:1:1)
+      at /workspace/rlzx-hq/packages/core/test/tool-patch.test.ts:175:41
+      at ~effect/Effect/successCont (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:1017:28)
+      at runLoop (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:476:88)
+      at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:425:23)
+      at runInAsyncScope (node:async_hooks:207:23)
+      at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:414:29)
+      at /workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:836:17
+(fail) PatchTool > validates all revisions before applying any hunk when an add target appears during approval [88.09ms]
+
+test/tool-write.test.ts:
+[09:47:26.250] ERROR (#90): 124 |       fixture.afterApproval = () => Effect.promise(() => fs.writeFile(target, "user's newer content\n"))
+125 |       return withTool(tmp.path, fixture, (registry) =>
+126 |         Effect.gen(function* () {
+127 |           const result = yield* executeTool(registry, call({ path: "concurrent.txt", content: "agent overwrite\n" }))
+128 |           expect(result.status).toBe("error")
+129 |         expect(result.error?.message).toContain("Revision conflict")
+      ^
+error: expect(received).toContain(expected)
+
+Expected to contain: "Revision conflict"
+Received: "Unable to write concurrent.txt"
+
+      at toContain (unknown:1:1)
+      at /workspace/rlzx-hq/packages/core/test/tool-write.test.ts:129:39
+
+124 |       fixture.afterApproval = () => Effect.promise(() => fs.writeFile(target, "user's newer content\n"))
+125 |       return withTool(tmp.path, fixture, (registry) =>
+126 |         Effect.gen(function* () {
+127 |           const result = yield* executeTool(registry, call({ path: "concurrent.txt", content: "agent overwrite\n" }))
+128 |           expect(result.status).toBe("error")
+129 |         expect(result.error?.message).toContain("Revision conflict")
+      ^
+error: expect(received).toContain(expected)
+
+Expected to contain: "Revision conflict"
+Received: "Unable to write concurrent.txt"
+
+      at toContain (unknown:1:1)
+      at /workspace/rlzx-hq/packages/core/test/tool-write.test.ts:129:39
+      at ~effect/Effect/successCont (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:1017:28)
+      at runLoop (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:476:88)
+      at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:425:23)
+      at runInAsyncScope (node:async_hooks:207:23)
+      at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:414:29)
+      at /workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:836:17
+(fail) WriteTool > preserves a file created or changed during approval when Harness control is enabled [25.71ms]
+
+test/tool-edit.test.ts:
+[09:47:26.275] ERROR (#180): 886 |           ),
+887 |         ),
+888 |         Effect.andThen((result) =>
+889 |           Effect.gen(function* () {
+890 |             expect(result.status).toBe("error")
+891 |             expect(result.error?.message).toContain("Revision conflict")
+      ^
+error: expect(received).toContain(expected)
+
+Expected to contain: "Revision conflict"
+Received: "Unable to edit concurrent.txt"
+
+      at toContain (unknown:1:1)
+      at /workspace/rlzx-hq/packages/core/test/tool-edit.test.ts:891:43
+
+886 |           ),
+887 |         ),
+888 |         Effect.andThen((result) =>
+889 |           Effect.gen(function* () {
+890 |             expect(result.status).toBe("error")
+891 |             expect(result.error?.message).toContain("Revision conflict")
+      ^
+error: expect(received).toContain(expected)
+
+Expected to contain: "Revision conflict"
+Received: "Unable to edit concurrent.txt"
+
+      at toContain (unknown:1:1)
+      at /workspace/rlzx-hq/packages/core/test/tool-edit.test.ts:891:43
+      at ~effect/Effect/successCont (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:1017:28)
+      at runLoop (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:476:88)
+      at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:425:23)
+      at runInAsyncScope (node:async_hooks:207:23)
+      at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:414:29)
+      at /workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:836:17
+(fail) EditTool > preserves newer content instead of applying a stale match with Harness control enabled [22.84ms]
+
+ 0 pass
+ 76 filtered out
+ 3 fail
+ 6 expect() calls
+Ran 3 tests across 3 files. [1195.00ms]
+error: script "test" exited with code 1

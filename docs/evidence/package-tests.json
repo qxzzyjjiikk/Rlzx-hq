@@ -1,0 +1,27 @@
+{
+  "name": "package-tests",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bun",
+    "turbo",
+    "test",
+    "--filter=@opencode/schema",
+    "--filter=@opencode/protocol",
+    "--filter=@opencode/client",
+    "--filter=@opencode/core",
+    "--filter=@opencode/server",
+    "--filter=@opencode/sdk",
+    "--filter=@opencode/app",
+    "--filter=@opencode/cli",
+    "--filter=@opencode/desktop",
+    "--concurrency=2",
+    "--continue"
+  ],
+  "started_at_utc": "2026-11-24T08:16:31.484252+00:00",
+  "finished_at_utc": "2026-11-24T08:31:41.489107+00:00",
+  "duration_seconds": 910.005,
+  "exit_code": -9,
+  "timed_out": true,
+  "log": "/workspace/rlzx-evidence/package-tests.log",
+  "provider_credentials_removed": true
+}

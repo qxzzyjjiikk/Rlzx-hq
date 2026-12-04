@@ -1,0 +1,66 @@
+$ bun turbo typecheck:tsc --concurrency=3
+• turbo 2.10.2
+
+   • Packages in scope: @opencode/ai, @opencode/app, @opencode/cli, @opencode/cli-rs, @opencode/client, @opencode/codemode, @opencode/core, @opencode/data, @opencode/data-app, @opencode/data-core, @opencode/data-server, @opencode/desktop, @opencode/files, @opencode/gui-plugins, @opencode/http-recorder, @opencode/httpapi-codegen, @opencode/latex, @opencode/legacy, @opencode/merman, @opencode/nav-menus, @opencode/patchmark, @opencode/plugin, @opencode/plugin-browser, @opencode/plugin-figma, @opencode/protocol, @opencode/schema, @opencode/script, @opencode/sdk, @opencode/server, @opencode/session-ui, @opencode/simulation, @opencode/site, @opencode/stories, @opencode/theme, @opencode/tui, @opencode/ui, @opencode/update, @opencode/util, @rlzx/harness
+   • Running typecheck:tsc in 39 packages
+   • Remote caching disabled, using shared worktree cache
+
+@opencode/files:typecheck:tsc: cache miss, executing a3a09d65d9e0290e
+@opencode/httpapi-codegen:typecheck:tsc: cache miss, executing c38955077d97cebd
+@opencode/httpapi-codegen:typecheck:tsc: $ tsc --noEmit
+@opencode/legacy:typecheck:tsc: cache miss, executing 820cc6dbaf06de86
+@opencode/files:typecheck:tsc: $ tsc --noEmit
+@opencode/legacy:typecheck:tsc: $ tsc --noEmit
+@opencode/theme:typecheck:tsc: cache miss, executing 28530b6a48dd422b
+@opencode/theme:typecheck:tsc: $ tsc --noEmit
+@opencode/plugin-figma:typecheck:tsc: cache miss, executing 854595e3fbed5e82
+@opencode/plugin-figma:typecheck:tsc: $ tsc --noEmit
+@opencode/data-core:typecheck:tsc: cache miss, executing 8e7451b22033699b
+@opencode/data-core:typecheck:tsc: $ tsc --noEmit
+@opencode/util:typecheck:tsc: cache miss, executing 1245be3173d56498
+@opencode/util:typecheck:tsc: $ tsc --noEmit
+@opencode/schema:typecheck:tsc: cache miss, executing f2740ab66d6ae48f
+@opencode/schema:typecheck:tsc: $ tsc --noEmit
+@opencode/http-recorder:typecheck:tsc: cache miss, executing 9fbadda2c7e7f5dd
+@opencode/http-recorder:typecheck:tsc: $ tsc --noEmit && tsc -p test/tsconfig.json --noEmit
+@opencode/update:typecheck:tsc: cache miss, executing 290e1f3453f19fbe
+@opencode/update:typecheck:tsc: $ tsc --noEmit
+@opencode/codemode:typecheck:tsc: cache miss, executing 8377c76f72d7d4bb
+@opencode/codemode:typecheck:tsc: $ tsc --noEmit
+@opencode/data-server:typecheck:tsc: cache miss, executing 6db002a0cc64b668
+@opencode/data-server:typecheck:tsc: $ tsc --noEmit
+@opencode/ui:typecheck:tsc: cache miss, executing 4139fd5bddb876c7
+@opencode/ui:typecheck:tsc: $ tsc --noEmit
+@opencode/protocol:typecheck:tsc: cache miss, executing 09330afa18411f8e
+@opencode/protocol:typecheck:tsc: $ tsc --noEmit
+@opencode/ai:typecheck:tsc: cache miss, executing c6a15a67c5514140
+@opencode/ai:typecheck:tsc: $ tsc --noEmit && tsc --noEmit -p tsconfig.types.json
+@opencode/data-app:typecheck:tsc: cache miss, executing e50b9908a190df25
+@opencode/data-app:typecheck:tsc: $ tsc --noEmit
+@opencode/site:typecheck:tsc: cache miss, executing e1a41e3db45ccd91
+@opencode/site:typecheck:tsc: $ tsc --noEmit && tsc --noEmit -p textjs
+@opencode/client:typecheck:tsc: cache miss, executing eb6984dbe8a6a33d
+@opencode/client:typecheck:tsc: $ tsc --noEmit
+@opencode/data:typecheck:tsc: cache miss, executing 388ec25ef9a6dd48
+@opencode/data:typecheck:tsc: $ tsc --noEmit
+@opencode/plugin:typecheck:tsc: cache miss, executing 04f9b4c8d054c557
+@opencode/plugin:typecheck:tsc: $ tsc --noEmit
+@opencode/session-ui:typecheck:tsc: cache miss, executing 3ac9d8cf617085e9
+@opencode/session-ui:typecheck:tsc: $ tsc -b
+@rlzx/harness:typecheck:tsc: cache miss, executing 77e94493bcf5c6b4
+@rlzx/harness:typecheck:tsc: $ tsc --noEmit
+@opencode/merman:typecheck:tsc: cache miss, executing 675863445e079bb8
+@opencode/merman:typecheck:tsc: $ tsc --noEmit
+@opencode/latex:typecheck:tsc: cache miss, executing 739e4408828f774c
+@opencode/latex:typecheck:tsc: $ tsc --noEmit
+@opencode/plugin-browser:typecheck:tsc: cache miss, executing 51df25c007b9f9fc
+@opencode/plugin-browser:typecheck:tsc: $ tsc --noEmit -p tsconfig.test.json
+@opencode/gui-plugins:typecheck:tsc: cache miss, executing a5c06829ebe6369f
+@opencode/gui-plugins:typecheck:tsc: $ tsc -b
+@opencode/core:typecheck:tsc: cache miss, executing 35d47e28930e6935
+@opencode/core:typecheck:tsc: $ tsc -b tsconfig.json tsconfig.tests.json
+@opencode/app:typecheck:tsc: cache miss, executing a7e49b17f342e37b
+@opencode/app:typecheck:tsc: $ tsc -b
+@opencode/desktop:typecheck:tsc: cache miss, executing 241b054d59455d9b
+@opencode/desktop:typecheck:tsc: $ tsc -b
+error: script "typecheck:tsc" was terminated by signal SIGKILL (Forced quit)

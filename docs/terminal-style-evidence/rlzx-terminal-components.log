@@ -1,0 +1,103 @@
+$ playwright test --config playwright.components.config.ts --config /workspace/rlzx-evidence/activity-playwright.config.ts component-tests/session-shell.spec.ts --workers "1"
+
+Running 9 tests using 1 worker
+
+[1A[2K(node:51651) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:51651) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/9] [components] › component-tests/session-shell.spec.ts:3:1 › requests live output only when the shell is expanded
+[1A[2K  1) [components] › component-tests/session-shell.spec.ts:3:1 › requests live output only when the shell is expanded 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator:  locator('#story-root')
+    Expected: visible
+    Received: hidden
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 30000ms[22m
+    [2m  - waiting for locator('#story-root')[22m
+    [2m    49 × locator resolved to <div id="story-root"></div>[22m
+    [2m       - unexpected value "hidden"[22m
+
+
+       at ../../stories/playwright/story.ts:39
+
+      37 |       await page.goto(`/?${query}`)
+      38 |       const root = page.locator("#story-root")
+    > 39 |       await expect(root).toBeVisible({ timeout: 30_000 })
+         |                          ^
+      40 |       return root
+      41 |     })
+      42 |   },
+        at /workspace/rlzx-hq/packages/stories/playwright/story.ts:39:26
+        at /workspace/rlzx-hq/packages/session-ui/component-tests/session-shell.spec.ts:4:16
+
+    Error Context: ../../../../dev/shm/rlzx-activity-test-results/session-shell-requests-liv-22f39--when-the-shell-is-expanded-components/error-context.md
+
+
+[1A[2K(node:51814) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:51814) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[2/9] [components] › component-tests/session-shell.spec.ts:21:1 › streams user shell output and retains the saved completion
+[1A[2K  2) [components] › component-tests/session-shell.spec.ts:21:1 › streams user shell output and retains the saved completion 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator:  locator('#story-root')
+    Expected: visible
+    Received: hidden
+    Timeout:  30000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 30000ms[22m
+    [2m  - waiting for locator('#story-root')[22m
+    [2m    19 × locator resolved to <div id="story-root"></div>[22m
+    [2m       - unexpected value "hidden"[22m
+
+
+       at ../../stories/playwright/story.ts:39
+
+      37 |       await page.goto(`/?${query}`)
+      38 |       const root = page.locator("#story-root")
+    > 39 |       await expect(root).toBeVisible({ timeout: 30_000 })
+         |                          ^
+      40 |       return root
+      41 |     })
+      42 |   },
+        at /workspace/rlzx-hq/packages/stories/playwright/story.ts:39:26
+        at /workspace/rlzx-hq/packages/session-ui/component-tests/session-shell.spec.ts:22:16
+
+    Error Context: ../../../../dev/shm/rlzx-activity-test-results/session-shell-streams-user-fc023-etains-the-saved-completion-components/error-context.md
+
+
+[1A[2K(node:52036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:52036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[3/9] [components] › component-tests/session-shell.spec.ts:39:3 › shows a direct shell nonzero outcome even without output
+[1A[2K[4/9] [components] › component-tests/session-shell.spec.ts:39:3 › shows a direct shell timeout outcome even without output
+[1A[2K[5/9] [components] › component-tests/session-shell.spec.ts:39:3 › shows a direct shell killed outcome even without output
+[1A[2K[6/9] [components] › component-tests/session-shell.spec.ts:53:3 › keeps captured output without a live reader: running-a-user-command
+[1A[2K[7/9] [components] › component-tests/session-shell.spec.ts:53:3 › keeps captured output without a live reader: user-command-completed
+[1A[2K[8/9] [components] › component-tests/session-shell.spec.ts:59:1 › copies the shell command and its output separately
+[1A[2K[9/9] [components] › component-tests/session-shell.spec.ts:76:1 › keeps Copied for two seconds after the latest click
+[1A[2K  2 failed
+    [components] › component-tests/session-shell.spec.ts:3:1 › requests live output only when the shell is expanded 
+    [components] › component-tests/session-shell.spec.ts:21:1 › streams user shell output and retains the saved completion 
+  7 passed (1.4m)
+error: script "test:components" exited with code 1

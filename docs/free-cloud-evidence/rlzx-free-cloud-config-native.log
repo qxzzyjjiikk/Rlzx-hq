@@ -1,0 +1,13 @@
+error: Expected string
+  at ["data"][5]["pricing"]["overrides"]
+      issue: Composite {
+  "~effect/SchemaIssue/Issue": "~effect/SchemaIssue/Issue",
+  _tag: "Composite",
+  ast: [Object ...],
+  issues: [Array ...],
+},
+       _tag: "SchemaError",
+ ~effect/Schema/SchemaError: "~effect/Schema/SchemaError",
+
+
+Bun v1.4.4 (Linux x64)

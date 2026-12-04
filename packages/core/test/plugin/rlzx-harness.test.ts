@@ -1,0 +1,727 @@
+import { expect } from "bun:test"
+import { Agent } from "@opencode/schema/agent"
+import { Agent as AgentService } from "@opencode/core/agent"
+import { Model } from "@opencode/schema/model"
+import { Provider } from "@opencode/schema/provider"
+import { Session } from "@opencode/core/session"
+import { SessionMessage } from "@opencode/schema/session-message"
+import type { SessionHooks } from "@opencode/plugin/effect/session"
+import { Plugin } from "@opencode/core/plugin"
+import { PluginHooks } from "@opencode/core/plugin/hooks"
+import { PluginHost } from "@opencode/core/plugin/host"
+import { PluginPromise } from "@opencode/core/plugin/promise"
+import { Tool } from "@opencode/core/tool"
+import { Permission } from "@opencode/core/permission"
+import { Workspace } from "@opencode/core/workspace"
+import { Location } from "@opencode/core/location"
+import { Bus } from "@opencode/core/bus"
+import { Skill } from "@opencode/core/skill"
+import { AbsolutePath } from "@opencode/core/schema"
+import { SessionEvent } from "@opencode/core/session/event"
+import { Money } from "@opencode/schema/money"
+import { PersistentPty } from "@opencode/core/persistent-pty"
+import { Shell } from "@opencode/core/shell"
+import { ShellSelect } from "@opencode/core/shell/select"
+import { ShellTool } from "@opencode/core/tool/plugin/shell"
+import { LayerNode } from "@opencode/util/effect/layer-node"
+import { join } from "node:path"
+import { Effect, Exit, Layer } from "effect"
+import harness, { guidance } from "../../../rlzx-harness/src/index"
+import { testEffect } from "../lib/effect"
+import { makePluginTestLayer, PluginTestLayer } from "./fixture"
+import { disabledPersistentPtyLayer } from "../fixture/persistent-pty"
+
+const it = testEffect(PluginTestLayer)
+const permissionIt = testEffect(makePluginTestLayer(null))
+const shellIt = testEffect(
+  makePluginTestLayer(
+    undefined,
+    undefined,
+    [PersistentPty.node.replace(disabledPersistentPtyLayer)],
+    LayerNode.group([Shell.node, ShellSelect.node]),
+  ),
+)
+
+permissionIt.live("RLZX cached AST and source honor real native relative and absolute deny policies", () =>
+  Effect.gen(function* () {
+    const plugins = yield* Plugin.Service
+    const tools = yield* Tool.Service
+    const location = yield* Location.Service
+    const agents = yield* AgentService.Service
+    const sessions = yield* Session.Service
+    const sessionID = Session.ID.make("ses_real_read_policy")
+    yield* sessions.create({
+      id: sessionID,
+      title: "Native code policy",
+      location: Location.Ref.make({ directory: location.directory }),
+    })
+    yield* Effect.promise(() => Bun.write(join(location.directory, "dep.ts"), "export function privateFact() {}\n"))
+    const rules = (resource?: string) =>
+      agents.transform((editor) =>
+        editor.update(Agent.ID.make("build"), (agent) => {
+          agent.permissions = [
+            { action: "*", resource: "*", effect: "allow" },
+            ...(resource ? [{ action: "read", resource, effect: "deny" as const }] : []),
+          ]
+        }),
+      )
+    yield* rules()
+    yield* PluginPromise.fromPromise(harness).effect(yield* PluginHost.make(plugins, "rlzx.harness"))
+    const registry = yield* tools.snapshot()
+    let sequence = 0
+    const invoke = (input: Record<string, unknown>) =>
+      registry.execute({
+        sessionID,
+        agent: Agent.ID.make("build"),
+        messageID: SessionMessage.ID.make("msg_real_read_policy"),
+        call: { type: "tool-call", id: `policy_${sequence++}`, name: "rlzx", input },
+      })
+    const requests = [
+      { action: "map", budget: 16000 },
+      { action: "symbols", path: "dep.ts" },
+      { action: "relations", path: "dep.ts" },
+      { action: "retrieve", query: "privateFact" },
+    ]
+    for (const request of requests) yield* invoke(request)
+    for (const resource of ["dep.ts", join(location.directory, "dep.ts")]) {
+      yield* rules(resource)
+      for (const request of requests) expect(Exit.isFailure(yield* invoke(request).pipe(Effect.exit))).toBe(true)
+    }
+    yield* rules()
+    for (const request of requests) expect(Exit.isSuccess(yield* invoke(request).pipe(Effect.exit))).toBe(true)
+  }),
+)
+
+it.live("RLZX refuses host filesystem setup for sandbox workspace placements", () =>
+  Effect.gen(function* () {
+    const plugins = yield* Plugin.Service
+    const location = yield* Location.Service
+    const tools = yield* Tool.Service
+    const host = yield* PluginHost.make(plugins, "rlzx.harness")
+    const result = yield* PluginPromise.fromPromise(harness)
+      .effect({
+        ...host,
+        location: new Location.Info({
+          directory: location.directory,
+          project: location.project,
+          workspaceID: Workspace.ID.make("wrk_non_hosted"),
+        }),
+      })
+      .pipe(Effect.exit)
+    expect(Exit.isFailure(result)).toBe(true)
+    expect((yield* tools.snapshot()).definitions.some((tool) => tool.name === "rlzx")).toBe(false)
+  }),
+)
+
+it.live("RLZX derived AST index survives plugin scope reconstruction in the real native SQLite KV", () =>
+  Effect.gen(function* () {
+    const plugins = yield* Plugin.Service
+    const location = yield* Location.Service
+    const tools = yield* Tool.Service
+    yield* Effect.promise(() => Bun.write(join(location.directory, "saved.ts"), "export function storedFact() {}\n"))
+    const run = (id: string) =>
+      Effect.scoped(
+        Effect.gen(function* () {
+          yield* PluginPromise.fromPromise(harness).effect(yield* PluginHost.make(plugins, "rlzx.harness"))
+          const registry = yield* tools.snapshot()
+          const result = yield* registry.execute({
+            sessionID: Session.ID.make("ses_persisted_code_index"),
+            agent: Agent.ID.make("build"),
+            messageID: SessionMessage.ID.make("msg_persisted_index"),
+            call: { type: "tool-call", id, name: "rlzx", input: { action: "map", budget: 16000 } },
+          })
+          const text =
+            typeof result.content === "string"
+              ? result.content
+              : result.content?.find((part) => part.type === "text")?.text
+          return JSON.parse(text!)
+        }),
+      )
+    const first = yield* run("cold_index")
+    const second = yield* run("restored_index")
+    expect(first.stats).toMatchObject({ parserRuns: 1, fileReads: 1 })
+    expect(second.stats).toMatchObject({ parserRuns: 0, fileReads: 0, cacheHits: 1 })
+    expect(second.results).toEqual(first.results)
+  }),
+)
+
+testEffect(Layer.empty).live("RLZX code map and symbol caches obey native canonical file permission assertions", () => {
+  let denied = false
+  const requests: Permission.AssertInput[] = []
+  const policy = Layer.succeed(
+    Permission.Service,
+    Permission.Service.of({
+      close: Effect.void,
+      ask: (input) => Effect.succeed({ id: input.id ?? Permission.ID.create(), effect: "ask" }),
+      assert: (input) =>
+        Effect.sync(() => requests.push(input)).pipe(
+          Effect.andThen(
+            Effect.suspend(() =>
+              denied && input.action === "read" && input.resources.some((resource) => resource.endsWith("dep.ts"))
+                ? Effect.fail(
+                    new Permission.BlockedError({ rules: [], permission: "read", resources: input.resources }),
+                  )
+                : Effect.void,
+            ),
+          ),
+        ),
+      assertNotDenied: () => Effect.void,
+      allows: () => Effect.succeed(false),
+      reply: () => Effect.void,
+      get: () => Effect.succeed(undefined),
+      forSession: () => Effect.succeed([]),
+      list: () => Effect.succeed([]),
+      nested: () => Effect.void,
+    }),
+  )
+  return Effect.gen(function* () {
+    const plugins = yield* Plugin.Service
+    const tools = yield* Tool.Service
+    const location = yield* Location.Service
+    yield* Effect.promise(() => Bun.write(join(location.directory, "dep.ts"), "export const ready = true\n"))
+    yield* Effect.promise(() => Bun.write(join(location.directory, "consumer.py"), "def run(): return True\n"))
+    yield* PluginPromise.fromPromise(harness).effect(yield* PluginHost.make(plugins, "rlzx.harness"))
+    const registry = yield* tools.snapshot()
+    const invoke = (id: string, input: Record<string, unknown>) =>
+      registry.execute({
+        sessionID: Session.ID.make("ses_code_index"),
+        agent: Agent.ID.make("build"),
+        messageID: SessionMessage.ID.make("msg_code_index"),
+        call: { type: "tool-call", id, name: "rlzx", input },
+      })
+    const first = yield* invoke("map", { action: "map", budget: 16000 })
+    const text =
+      typeof first.content === "string" ? first.content : first.content?.find((part) => part.type === "text")?.text
+    expect(JSON.parse(text!)).toMatchObject({
+      stats: { parserRuns: 2 },
+      results: expect.arrayContaining([expect.objectContaining({ path: "consumer.py", language: "python" })]),
+    })
+    yield* invoke("symbols", { action: "symbols", path: "dep.ts" })
+    denied = true
+    expect(Exit.isFailure(yield* invoke("cached_map_denied", { action: "map" }).pipe(Effect.exit))).toBe(true)
+    expect(
+      Exit.isFailure(yield* invoke("cached_symbols_denied", { action: "symbols", path: "dep.ts" }).pipe(Effect.exit)),
+    ).toBe(true)
+    expect(
+      requests.filter(
+        (input) => input.action === "read" && input.resources.includes(join(location.directory, "dep.ts")),
+      ).length,
+    ).toBeGreaterThanOrEqual(3)
+    denied = false
+    const cleared = yield* invoke("clear_index", { action: "clear-index" })
+    const clearText =
+      typeof cleared.content === "string"
+        ? cleared.content
+        : cleared.content?.find((part) => part.type === "text")?.text
+    expect(JSON.parse(clearText!)).toMatchObject({ removed: 2, sourceChanged: false })
+    expect(yield* Effect.promise(() => Bun.file(join(location.directory, "dep.ts")).text())).toBe(
+      "export const ready = true\n",
+    )
+  }).pipe(Effect.provide(makePluginTestLayer(policy)))
+})
+
+it.live("RLZX assesses declared work and scopes adaptive response budgets to the current native user turn", () =>
+  Effect.gen(function* () {
+    const plugins = yield* Plugin.Service
+    const tools = yield* Tool.Service
+    const hooks = yield* PluginHooks.Service
+    const sessions = yield* Session.Service
+    const location = yield* Location.Service
+    const sessionID = Session.ID.make("ses_rlzx_assessment")
+    yield* sessions.create({
+      id: sessionID,
+      title: "Task assessment",
+      location: Location.Ref.make({ directory: location.directory }),
+    })
+    yield* Effect.promise(() => Bun.write(join(location.directory, "label.ts"), "export const label = 'Save'\n"))
+    yield* PluginPromise.fromPromise(harness).effect(yield* PluginHost.make(plugins, "rlzx.harness"))
+    const registry = yield* tools.snapshot()
+    const invoke = (id: string, input: Record<string, unknown>) =>
+      registry
+        .execute({
+          sessionID,
+          agent: Agent.ID.make("build"),
+          messageID: SessionMessage.ID.make(`msg_${id}`),
+          call: { type: "tool-call", id, name: "rlzx", input },
+        })
+        .pipe(
+          Effect.map((result) => {
+            const text =
+              typeof result.content === "string"
+                ? result.content
+                : result.content?.find((part) => part.type === "text")?.text
+            if (!text) throw new Error("Tool content missing")
+            return JSON.parse(text)
+          }),
+        )
+    const context: SessionHooks["context"] = {
+      sessionID,
+      agent: Agent.ID.make("build"),
+      model: Model.Ref.make({ providerID: Provider.ID.make("test"), id: Model.ID.make("unavailable-catalog-model") }),
+      system: [{ type: "text", text: "Preserve original instructions" }],
+      messages: [{ id: "current-user", role: "user", content: [{ type: "text", text: "แก้คำผิดในข้อความปุ่ม" }] }],
+      tools: {},
+      options: { temperature: 0.5 },
+    }
+    yield* hooks.trigger("session", "context", context)
+    const assessment = yield* invoke("assess", {
+      action: "assess",
+      task: { objective: "แก้คำผิดในข้อความปุ่ม", files: ["label.ts"], criteria: ["Label is correct"] },
+    })
+    expect(assessment).toMatchObject({
+      mode: "flash",
+      scopedToCurrentUserTurn: true,
+      responseBudget: { bytes: 3000 },
+      acceptance: [{ status: "not_verified" }],
+      profile: { tools: null },
+    })
+    expect(yield* invoke("retrieve_small", { action: "retrieve", query: "label" })).toMatchObject({
+      budgetBytes: 3000,
+      results: [{ path: "label.ts" }],
+    })
+    expect(yield* invoke("retrieve_override", { action: "retrieve", query: "label", budget: 8000 })).toMatchObject({
+      budgetBytes: 8000,
+    })
+    const before = structuredClone(context)
+    yield* hooks.trigger("session", "context", context)
+    expect(context).toEqual(before)
+    context.messages = [{ id: "new-user", role: "user", content: [{ type: "text", text: "A different task" }] }]
+    yield* hooks.trigger("session", "context", context)
+    expect(yield* invoke("retrieve_reset", { action: "retrieve", query: "label" })).toMatchObject({ budgetBytes: 6000 })
+    expect(context.model).toEqual(before.model)
+    expect(context.options).toEqual(before.options)
+    expect(yield* invoke("profile", { action: "model-profile" })).toMatchObject({
+      selected: context.model,
+      tools: null,
+      limits: null,
+    })
+  }),
+)
+
+shellIt.live("RLZX records a real native shell verification and detects a subsequent source edit", () =>
+  Effect.gen(function* () {
+    const plugins = yield* Plugin.Service
+    const tools = yield* Tool.Service
+    const location = yield* Location.Service
+    const sessions = yield* Session.Service
+    const sessionID = Session.ID.make("ses_rlzx_native_shell")
+    yield* sessions.create({
+      id: sessionID,
+      title: "RLZX native shell",
+      location: Location.Ref.make({ directory: location.directory }),
+    })
+    yield* Effect.promise(() =>
+      Bun.write(
+        join(location.directory, "package.json"),
+        JSON.stringify({
+          name: "rlzx-native-shell",
+          packageManager: "bun@1.4.4",
+          scripts: { check: "bun --version" },
+        }),
+      ),
+    )
+    const host = yield* PluginHost.make(plugins, "rlzx.harness")
+    yield* PluginPromise.fromPromise(harness).effect(host)
+    yield* ShellTool.Plugin.effect(host)
+    const snapshot = yield* tools.snapshot()
+    const invoke = (id: string, name: string, input: Record<string, string>) =>
+      snapshot.execute({
+        sessionID,
+        agent: Agent.ID.make("build"),
+        messageID: SessionMessage.ID.make("msg_rlzx_native_shell"),
+        call: { type: "tool-call", id, name, input },
+      })
+    yield* invoke("rlzx_prepare", "rlzx", { action: "prepare" })
+    const executed = yield* invoke("rlzx_check", "shell", { command: "bun run check", workdir: location.directory })
+    expect(executed.metadata?.exit).toBe(0)
+    const reported = yield* invoke("rlzx_report", "rlzx", { action: "report" })
+    const content =
+      typeof reported.content === "string"
+        ? reported.content
+        : reported.content?.find((part) => part.type === "text")?.text
+    const result = JSON.parse(content!)
+    expect(result.status).toBe("passed")
+    expect(result.checks[0].command).toBe("bun run check")
+    const proposal = yield* invoke("rlzx_propose", "rlzx", {
+      action: "propose-experience",
+      path: "package.json",
+      text: "Verify this package through its declared check script",
+    })
+    const proposalContent =
+      typeof proposal.content === "string"
+        ? proposal.content
+        : proposal.content?.find((part) => part.type === "text")?.text
+    expect(JSON.parse(proposalContent!).proposal).toMatchObject({
+      state: "pending-review",
+      evidence: { outcome: "passed" },
+    })
+    const inbox = yield* invoke("rlzx_experiences", "rlzx", { action: "experiences" })
+    const inboxContent =
+      typeof inbox.content === "string" ? inbox.content : inbox.content?.find((part) => part.type === "text")?.text
+    expect(JSON.parse(inboxContent!).proposals).toMatchObject([{ stale: false }])
+    yield* Effect.promise(() => Bun.write(join(location.directory, "new.ts"), "export const changed = true"))
+    const edited = yield* invoke("rlzx_report_edited", "rlzx", { action: "report" })
+    const text =
+      typeof edited.content === "string" ? edited.content : edited.content?.find((part) => part.type === "text")?.text
+    expect(JSON.parse(text!).status).toBe("stale")
+    const stale = yield* invoke("rlzx_stale_experiences", "rlzx", { action: "experiences" })
+    const staleContent =
+      typeof stale.content === "string" ? stale.content : stale.content?.find((part) => part.type === "text")?.text
+    expect(JSON.parse(staleContent!).proposals).toMatchObject([{ stale: true }])
+  }),
+)
+
+it.live("RLZX registers and executes through the native tool registry", () =>
+  Effect.gen(function* () {
+    const plugins = yield* Plugin.Service
+    const hooks = yield* PluginHooks.Service
+    const tools = yield* Tool.Service
+    const location = yield* Location.Service
+    yield* PluginPromise.fromPromise(harness).effect(yield* PluginHost.make(plugins, "rlzx.harness"))
+    const snapshot = yield* tools.snapshot()
+    const result = yield* snapshot.execute({
+      sessionID: Session.ID.make("ses_rlzx_inspect"),
+      agent: Agent.ID.make("build"),
+      messageID: SessionMessage.ID.make("msg_rlzx_inspect"),
+      call: { type: "tool-call", id: "call_rlzx_inspect", name: "rlzx", input: { action: "inspect", limit: 2 } },
+    })
+    const text =
+      typeof result.content === "string" ? result.content : result.content?.find((part) => part.type === "text")?.text
+    expect(text).toBeDefined()
+    const inspected = JSON.parse(text!)
+    expect(typeof inspected.workspace).toBe("string")
+    expect(inspected.paths.length).toBeLessThanOrEqual(2)
+    expect(typeof inspected.indexedPaths).toBe("number")
+    const pathPage = yield* snapshot.execute({
+      sessionID: Session.ID.make("ses_rlzx_inspect"),
+      agent: Agent.ID.make("build"),
+      messageID: SessionMessage.ID.make("msg_rlzx_paths"),
+      call: { type: "tool-call", id: "call_rlzx_paths", name: "rlzx", input: { action: "paths", offset: 2, limit: 2 } },
+    })
+    const pathContent =
+      typeof pathPage.content === "string"
+        ? pathPage.content
+        : pathPage.content?.find((part) => part.type === "text")?.text
+    const paged = JSON.parse(pathContent!)
+    expect(paged.indexedPaths).toBe(inspected.indexedPaths)
+    expect(paged).not.toHaveProperty("packages")
+    const remembered = yield* snapshot.execute({
+      sessionID: Session.ID.make("ses_rlzx_inspect"),
+      agent: Agent.ID.make("build"),
+      messageID: SessionMessage.ID.make("msg_rlzx_remember"),
+      call: {
+        type: "tool-call",
+        id: "call_rlzx_remember",
+        name: "rlzx",
+        input: { action: "remember", text: "Keep the user acceptance criteria" },
+      },
+    })
+    const rememberedText =
+      typeof remembered.content === "string"
+        ? remembered.content
+        : remembered.content?.find((part) => part.type === "text")?.text
+    const note = JSON.parse(rememberedText!)
+    const recalled = yield* snapshot.execute({
+      sessionID: Session.ID.make("ses_rlzx_inspect"),
+      agent: Agent.ID.make("build"),
+      messageID: SessionMessage.ID.make("msg_rlzx_recall"),
+      call: { type: "tool-call", id: "call_rlzx_recall", name: "rlzx", input: { action: "recall" } },
+    })
+    const recalledText =
+      typeof recalled.content === "string"
+        ? recalled.content
+        : recalled.content?.find((part) => part.type === "text")?.text
+    expect(JSON.parse(recalledText!).notes[0].text).toBe("Keep the user acceptance criteria")
+    const memoryContext: SessionHooks["context"] = {
+      sessionID: Session.ID.make("ses_rlzx_inspect"),
+      agent: Agent.ID.make("build"),
+      model: Model.Ref.make({ providerID: Provider.ID.make("test"), id: Model.ID.make("test") }),
+      system: [],
+      messages: [],
+      options: {},
+      tools: {},
+    }
+    yield* hooks.trigger("session", "context", memoryContext)
+    expect(JSON.stringify(memoryContext)).not.toContain("Keep the user acceptance criteria")
+    const forgotten = yield* snapshot.execute({
+      sessionID: Session.ID.make("ses_rlzx_inspect"),
+      agent: Agent.ID.make("build"),
+      messageID: SessionMessage.ID.make("msg_rlzx_forget"),
+      call: { type: "tool-call", id: "call_rlzx_forget", name: "rlzx", input: { action: "forget", id: note.id } },
+    })
+    const forgottenText =
+      typeof forgotten.content === "string"
+        ? forgotten.content
+        : forgotten.content?.find((part) => part.type === "text")?.text
+    expect(JSON.parse(forgottenText!).removed).toBe(true)
+    const cleared = yield* snapshot.execute({
+      sessionID: Session.ID.make("ses_rlzx_inspect"),
+      agent: Agent.ID.make("build"),
+      messageID: SessionMessage.ID.make("msg_rlzx_clear_memory"),
+      call: { type: "tool-call", id: "call_rlzx_clear_memory", name: "rlzx", input: { action: "clear-memory" } },
+    })
+    const clearedText =
+      typeof cleared.content === "string"
+        ? cleared.content
+        : cleared.content?.find((part) => part.type === "text")?.text
+    expect(JSON.parse(clearedText!).removed).toBe(0)
+    yield* Effect.promise(() =>
+      Bun.write(
+        join(location.directory, "symbols.ts"),
+        'import { value } from "./src"\nexport function run() { return value }\n',
+      ),
+    )
+    const indexed = yield* snapshot.execute({
+      sessionID: Session.ID.make("ses_rlzx_inspect"),
+      agent: Agent.ID.make("build"),
+      messageID: SessionMessage.ID.make("msg_rlzx_symbols"),
+      call: {
+        type: "tool-call",
+        id: "call_rlzx_symbols",
+        name: "rlzx",
+        input: { action: "symbols", path: "symbols.ts" },
+      },
+    })
+    const content =
+      typeof indexed.content === "string"
+        ? indexed.content
+        : indexed.content?.find((part) => part.type === "text")?.text
+    const symbols = JSON.parse(content!)
+    expect(symbols.symbols).toEqual([{ name: "run", kind: "function", line: 2, exported: true }])
+    expect(symbols.resolution).toBe("syntactic-only")
+    yield* Effect.promise(() => Bun.write(join(location.directory, "dependency.ts"), "export const value = 1\n"))
+    yield* Effect.promise(() =>
+      Bun.write(
+        join(location.directory, "symbols.ts"),
+        'import { value } from "./dependency"\nexport function run() { return value }\n',
+      ),
+    )
+    const linked = yield* snapshot.execute({
+      sessionID: Session.ID.make("ses_rlzx_inspect"),
+      agent: Agent.ID.make("build"),
+      messageID: SessionMessage.ID.make("msg_rlzx_relations"),
+      call: {
+        type: "tool-call",
+        id: "call_rlzx_relations",
+        name: "rlzx",
+        input: { action: "relations", path: "symbols.ts", related: ["dependency.ts"] },
+      },
+    })
+    const linkedContent =
+      typeof linked.content === "string" ? linked.content : linked.content?.find((part) => part.type === "text")?.text
+    const relationships = JSON.parse(linkedContent!)
+    expect(relationships.cacheHit).toBe(false)
+    expect(relationships.imports[0].definition).toEqual({ path: "dependency.ts", line: 1 })
+    expect(relationships.imports[0].references).toEqual([{ path: "symbols.ts", line: 2 }])
+    const reused = yield* snapshot.execute({
+      sessionID: Session.ID.make("ses_rlzx_inspect"),
+      agent: Agent.ID.make("build"),
+      messageID: SessionMessage.ID.make("msg_rlzx_relations_cached"),
+      call: {
+        type: "tool-call",
+        id: "call_rlzx_relations_cached",
+        name: "rlzx",
+        input: { action: "relations", path: "symbols.ts", related: ["dependency.ts"] },
+      },
+    })
+    const reusedContent =
+      typeof reused.content === "string" ? reused.content : reused.content?.find((part) => part.type === "text")?.text
+    expect(JSON.parse(reusedContent!).cacheHit).toBe(true)
+    for (const suffix of ["second", "third"])
+      yield* snapshot.execute({
+        sessionID: Session.ID.make("ses_rlzx_inspect"),
+        agent: Agent.ID.make("build"),
+        messageID: SessionMessage.ID.make(`msg_rlzx_relations_${suffix}`),
+        call: {
+          type: "tool-call",
+          id: `call_rlzx_relations_${suffix}`,
+          name: "rlzx",
+          input: { action: "relations", path: "symbols.ts", related: ["dependency.ts"] },
+        },
+      })
+    const context: SessionHooks["context"] = {
+      sessionID: Session.ID.make("ses_rlzx_inspect"),
+      agent: Agent.ID.make("build"),
+      model: Model.Ref.make({ providerID: Provider.ID.make("test"), id: Model.ID.make("test") }),
+      system: [],
+      messages: [],
+      options: {},
+      tools: {},
+    }
+    yield* hooks.trigger("session", "context", context)
+    expect(context.system.some((part) => part.text.includes("same result three times"))).toBe(true)
+    context.messages = [{ id: "user-before", role: "user", content: [{ type: "text", text: "first task" }] }]
+    yield* hooks.trigger("session", "context", context)
+    context.messages = [{ id: "user-after", role: "user", content: [{ type: "text", text: "new task" }] }]
+    context.system = []
+    yield* hooks.trigger("session", "context", context)
+    expect(context.system.some((part) => part.text.includes("same result three times"))).toBe(false)
+  }),
+)
+
+it.live("RLZX appends guidance once without altering model settings, messages or tool definitions", () =>
+  Effect.gen(function* () {
+    const plugins = yield* Plugin.Service
+    const hooks = yield* PluginHooks.Service
+    yield* PluginPromise.fromPromise(harness).effect(yield* PluginHost.make(plugins, "rlzx.harness"))
+    const event: SessionHooks["context"] = {
+      sessionID: Session.ID.make("ses_rlzx_context"),
+      agent: Agent.ID.make("build"),
+      model: Model.Ref.make({ providerID: Provider.ID.make("test"), id: Model.ID.make("test") }),
+      system: [{ type: "text", text: "Original upstream prompt" }],
+      messages: [],
+      options: { temperature: 0.7 },
+      tools: {},
+    }
+    const before = structuredClone(event)
+    yield* hooks.trigger("session", "context", event)
+    yield* hooks.trigger("session", "context", event)
+    expect(event.system.map((part) => part.text)).toEqual(["Original upstream prompt", guidance])
+    expect(event.model).toEqual(before.model)
+    expect(event.options).toEqual(before.options)
+    expect(event.messages).toEqual(before.messages)
+    expect(event.tools).toEqual(before.tools)
+  }),
+)
+
+it.live("RLZX retrieves real source and reuses source-linked project notes across sessions through native tools", () =>
+  Effect.gen(function* () {
+    const plugins = yield* Plugin.Service
+    const tools = yield* Tool.Service
+    const hooks = yield* PluginHooks.Service
+    const location = yield* Location.Service
+    yield* Effect.promise(() =>
+      Bun.write(join(location.directory, "runtime.ts"), "export const sourceFact = 'Bun runtime'\n"),
+    )
+    yield* PluginPromise.fromPromise(harness).effect(yield* PluginHost.make(plugins, "rlzx.harness"))
+    const registry = yield* tools.snapshot()
+    const invoke = (session: string, id: string, input: Record<string, string>) =>
+      registry
+        .execute({
+          sessionID: Session.ID.make(session),
+          agent: Agent.ID.make("build"),
+          messageID: SessionMessage.ID.make(`msg_${id}`),
+          call: { type: "tool-call", id, name: "rlzx", input },
+        })
+        .pipe(
+          Effect.map((result) => {
+            const text =
+              typeof result.content === "string"
+                ? result.content
+                : result.content?.find((part) => part.type === "text")?.text
+            if (!text) throw new Error("Tool content missing")
+            return text
+          }),
+        )
+    const retrieved = yield* invoke("ses_source_a", "retrieve", { action: "retrieve", query: "sourceFact" })
+    expect(JSON.parse(retrieved)).toMatchObject({ results: [{ path: "runtime.ts", line: 1 }] })
+    const reused = yield* invoke("ses_source_a", "retrieve_cached", { action: "retrieve", query: "sourceFact" })
+    expect(JSON.parse(reused)).toMatchObject({ stats: { fileReads: 0 } })
+    yield* invoke("ses_source_a", "project_note", {
+      action: "remember",
+      scope: "project",
+      path: "runtime.ts",
+      kind: "decision",
+      text: "Use the Bun runtime in this project",
+    })
+    const recalled = yield* invoke("ses_source_b", "project_recall", { action: "recall", scope: "project" })
+    expect(JSON.parse(recalled)).toMatchObject({
+      notes: [{ originSession: "ses_source_a", stale: false, text: "Use the Bun runtime in this project" }],
+    })
+    const isolated = yield* invoke("ses_source_b", "session_recall", { action: "recall" })
+    expect(JSON.parse(isolated)).toMatchObject({ total: 0 })
+    const context: SessionHooks["context"] = {
+      sessionID: Session.ID.make("ses_source_b"),
+      agent: Agent.ID.make("build"),
+      model: Model.Ref.make({ providerID: Provider.ID.make("test"), id: Model.ID.make("test") }),
+      system: [],
+      messages: [],
+      tools: {},
+      options: {},
+    }
+    yield* hooks.trigger("session", "context", context)
+    expect(JSON.stringify(context)).not.toContain("Use the Bun runtime in this project")
+    yield* Effect.promise(() =>
+      Bun.write(join(location.directory, "runtime.ts"), "export const sourceFact = 'Node runtime'\n"),
+    )
+    const stale = yield* invoke("ses_source_b", "project_stale", { action: "recall", scope: "project" })
+    expect(JSON.parse(stale)).toMatchObject({ notes: [{ stale: true, sourceState: "changed" }] })
+  }),
+)
+
+it.live("RLZX inspector uses native usage and skill discovery without returning prompt or skill bodies", () =>
+  Effect.gen(function* () {
+    const plugins = yield* Plugin.Service
+    const tools = yield* Tool.Service
+    const location = yield* Location.Service
+    const sessions = yield* Session.Service
+    const skills = yield* Skill.Service
+    const bus = yield* Bus.Service
+    const session = yield* sessions.create({
+      title: "Harness inspector",
+      location: Location.Ref.make({ directory: location.directory }),
+    })
+    yield* bus.publish(SessionEvent.Synthetic, { sessionID: session.id, text: "private-prompt-body-must-not-appear" })
+    yield* bus.publish(SessionEvent.UsageRecorded, {
+      sessionID: session.id,
+      source: "generate",
+      cost: Money.USD.make(0.01),
+      tokens: { input: 11, output: 3, reasoning: 0, cache: { read: 0, write: 0 } },
+    })
+    const assistantMessageID = SessionMessage.ID.make("msg_inspector_step")
+    yield* bus.publish(SessionEvent.Step.Started, {
+      sessionID: session.id,
+      assistantMessageID,
+      agent: Agent.ID.make("build"),
+      model: Model.Ref.make({ providerID: Provider.ID.make("test"), id: Model.ID.make("test") }),
+      started: Date.now(),
+    })
+    yield* bus.publish(SessionEvent.Step.FirstToken, { sessionID: session.id, assistantMessageID })
+    yield* bus.publish(SessionEvent.Step.Ended, {
+      sessionID: session.id,
+      assistantMessageID,
+      finish: "stop",
+      cost: Money.USD.zero,
+      tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
+    })
+    yield* skills.transform((editor) =>
+      editor.add({
+        id: Skill.ID.make("rlzx-debug"),
+        name: Skill.Name.make("Debugging"),
+        description: "Debug failing code systematically",
+        path: AbsolutePath.make(join(location.directory, "debug/SKILL.md")),
+        content: "private-skill-body-must-not-appear",
+      }),
+    )
+    yield* PluginPromise.fromPromise(harness).effect(yield* PluginHost.make(plugins, "rlzx.harness"))
+    const registry = yield* tools.snapshot()
+    const invoke = (id: string, input: Record<string, string>) =>
+      registry
+        .execute({
+          sessionID: session.id,
+          agent: Agent.ID.make("build"),
+          messageID: SessionMessage.ID.make(`msg_${id}`),
+          call: { type: "tool-call", id, name: "rlzx", input },
+        })
+        .pipe(
+          Effect.map((result) => {
+            const text =
+              typeof result.content === "string"
+                ? result.content
+                : result.content?.find((part) => part.type === "text")?.text
+            if (!text) throw new Error("Tool content missing")
+            return text
+          }),
+        )
+    const status = yield* invoke("inspector_status", { action: "status" })
+    expect(JSON.parse(status)).toMatchObject({
+      recordedUsage: { tokens: { input: 11, output: 3 }, costUSD: 0.01 },
+      activeWindow: { messages: 2 },
+      recentSteps: [{ id: assistantMessageID, firstTokenMs: expect.any(Number), completedMs: expect.any(Number) }],
+    })
+    expect(status).not.toContain("private-prompt-body-must-not-appear")
+    const ranked = yield* invoke("inspector_skills", { action: "skill-search", query: "debug" })
+    expect(JSON.parse(ranked)).toMatchObject({ results: [{ id: "rlzx-debug" }] })
+    expect(ranked).not.toContain("private-skill-body-must-not-appear")
+  }),
+)

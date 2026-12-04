@@ -1,0 +1,1630 @@
+• turbo 2.10.2
+
+   • Packages in scope: @opencode/app, @opencode/cli, @opencode/client, @opencode/core, @opencode/desktop, @opencode/protocol, @opencode/schema, @opencode/sdk, @opencode/server
+   • Running typecheck:tsc in 9 packages
+   • Remote caching disabled, using shared worktree cache
+
+::group::@opencode/schema:typecheck:tsc
+cache miss, executing 901f42d27f8744d7
+$ tsc --noEmit
+::endgroup::
+::group::@opencode/protocol:typecheck:tsc
+cache miss, executing 1b3bc3080f6f7df1
+$ tsc --noEmit
+::endgroup::
+::group::@opencode/client:typecheck:tsc
+cache miss, executing 40f48443d0e468b3
+$ tsc --noEmit
+::endgroup::
+[;31m@opencode/app:typecheck:tsc[;0m
+cache miss, executing d80bd3d92cab51a4
+$ tsc -b
+component-tests/activity-chips.spec.ts(3,92): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/activity-chips.spec.ts(3,99): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/activity-chips.spec.ts(16,86): error TS7006: Parameter 'node' implicitly has an 'any' type.
+component-tests/activity-chips.spec.ts(20,79): error TS7006: Parameter 'node' implicitly has an 'any' type.
+component-tests/activity-chips.spec.ts(23,98): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/activity-chips.spec.ts(23,105): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(31,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(31,34): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(34,30): error TS7006: Parameter 'modules' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(226,123): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(238,97): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(265,93): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(303,106): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(346,95): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(365,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(391,93): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(421,27): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(421,36): error TS7006: Parameter 'meta' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(447,99): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(489,95): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(528,85): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(545,105): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(560,8): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(560,17): error TS7006: Parameter 'meta' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(581,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(604,104): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(625,106): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(635,9): error TS7031: Binding element 'selector' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(635,19): error TS7031: Binding element 'meta' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(666,106): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(701,124): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(819,108): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(931,136): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(1001,149): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(1043,138): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(1089,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(1112,120): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(1135,127): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(1150,103): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(1168,103): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(1184,91): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(1195,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane-restore.spec.ts(1219,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(20,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(20,34): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(49,84): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(52,32): error TS7031: Binding element 'sanitizer' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(52,43): error TS7031: Binding element 'url' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(66,24): error TS7006: Parameter 'node' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(73,23): error TS7006: Parameter 'node' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(77,24): error TS7006: Parameter 'node' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(77,30): error TS7006: Parameter 'url' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(90,23): error TS7006: Parameter 'node' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(91,24): error TS7006: Parameter 'node' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(91,30): error TS7006: Parameter 'value' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(96,23): error TS7006: Parameter 'node' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(101,105): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(105,32): error TS7031: Binding element 'sanitizer' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(105,43): error TS7031: Binding element 'url' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(128,24): error TS7006: Parameter 'node' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(140,112): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(142,30): error TS7006: Parameter 'sanitizer' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(163,24): error TS7006: Parameter 'node' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(174,79): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(177,32): error TS7031: Binding element 'sanitizer' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(177,43): error TS7031: Binding element 'url' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(193,81): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(197,50): error TS7006: Parameter 'pane' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(206,79): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(210,73): error TS7006: Parameter 'box' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(220,30): error TS7031: Binding element 'marker' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(220,38): error TS7031: Binding element 'fragment' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(222,50): error TS7006: Parameter 'box' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(226,103): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(229,70): error TS7006: Parameter 'panel' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(230,17): error TS2347: Untyped function calls may not accept type arguments.
+component-tests/browser-pane.spec.ts(261,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(265,70): error TS7006: Parameter 'panel' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(266,17): error TS2347: Untyped function calls may not accept type arguments.
+component-tests/browser-pane.spec.ts(305,87): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(306,70): error TS7006: Parameter 'panel' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(307,17): error TS2347: Untyped function calls may not accept type arguments.
+component-tests/browser-pane.spec.ts(330,94): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(334,69): error TS7006: Parameter 'panel' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(335,18): error TS2347: Untyped function calls may not accept type arguments.
+component-tests/browser-pane.spec.ts(351,24): error TS7006: Parameter 'node' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(355,109): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(358,71): error TS7006: Parameter 'panel' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(359,18): error TS2347: Untyped function calls may not accept type arguments.
+component-tests/browser-pane.spec.ts(374,28): error TS7031: Binding element 'surface' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(376,28): error TS7031: Binding element 'surface' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(376,37): error TS7031: Binding element 'wrapper' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(378,28): error TS7031: Binding element 'wrapper' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(382,102): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(382,109): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(397,100): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(402,42): error TS7006: Parameter 'box' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(416,25): error TS7031: Binding element 'spacer' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(418,25): error TS7031: Binding element 'scroller' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(420,46): error TS7031: Binding element 'scroller' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(421,25): error TS7006: Parameter 'animation' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(423,25): error TS7006: Parameter 'animation' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(427,99): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(447,82): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(453,42): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(465,86): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(480,94): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(488,42): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(512,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(522,42): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(538,26): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(549,122): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(565,48): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(601,84): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(609,26): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(625,81): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(650,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(669,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(683,46): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(706,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(733,48): error TS7006: Parameter 'button' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(756,26): error TS7031: Binding element 'visible' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(756,35): error TS7031: Binding element 'stills' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(757,24): error TS7031: Binding element 'visible' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(757,33): error TS7031: Binding element 'stills' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(763,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(788,95): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(796,42): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(817,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(837,73): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(889,64): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(908,87): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(922,95): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(932,97): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(952,79): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(970,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(984,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1009,32): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1032,33): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1042,50): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1063,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1070,26): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1125,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1143,91): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1152,88): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1180,95): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1198,88): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1213,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1239,102): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1254,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1274,75): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1295,103): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1317,12): error TS7006: Parameter 'shots' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1319,26): error TS7006: Parameter 'data' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1340,78): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1357,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1369,130): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1402,125): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1462,92): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1471,45): error TS7006: Parameter 'rows' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1471,68): error TS7006: Parameter 'row' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1471,73): error TS7006: Parameter 'place' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1541,110): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1577,67): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1599,100): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1618,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1632,84): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1643,102): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1667,77): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1681,86): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1693,79): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1743,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1769,106): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1821,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1862,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1905,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1944,91): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(1995,114): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(2045,99): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(2063,85): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(2083,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(2104,120): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(2126,139): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(2157,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(2169,103): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(2187,79): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(2212,117): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(2271,115): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-pane.spec.ts(2288,118): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-settings.spec.ts(66,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/browser-settings.spec.ts(70,110): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-settings.spec.ts(89,140): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-settings.spec.ts(103,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-settings.spec.ts(126,141): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-settings.spec.ts(172,85): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-settings.spec.ts(183,108): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-settings.spec.ts(202,57): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-settings.spec.ts(211,119): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-settings.spec.ts(224,42): error TS7006: Parameter 'node' implicitly has an 'any' type.
+component-tests/browser-settings.spec.ts(230,83): error TS18046: 'el' is of type 'unknown'.
+component-tests/browser-settings.spec.ts(230,125): error TS2339: Property 'getBoundingClientRect' does not exist on type '{}'.
+component-tests/browser-settings.spec.ts(234,114): error TS18046: 'el' is of type 'unknown'.
+component-tests/browser-settings.spec.ts(258,37): error TS7006: Parameter 'delta' implicitly has an 'any' type.
+component-tests/browser-settings.spec.ts(293,106): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(59,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(63,97): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(121,114): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(145,84): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(168,117): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(185,141): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(229,117): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(240,112): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(251,86): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(260,102): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(292,86): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(303,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(311,44): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(348,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(380,111): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(409,104): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(423,87): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(425,12): error TS7006: Parameter 'input' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(439,121): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(460,111): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(472,132): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(501,125): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(512,99): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(519,139): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(535,144): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(544,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(552,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(560,136): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(571,91): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/browser-site-chooser.spec.ts(583,114): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/components-lab.spec.ts(3,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/components-lab.spec.ts(16,69): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/composer.spec.ts(3,86): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/composer.spec.ts(3,93): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/composer.spec.ts(20,84): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/composer.spec.ts(20,91): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/composer.spec.ts(27,43): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(39,36): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(108,12): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/composer.spec.ts(108,19): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/composer.spec.ts(117,45): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(142,81): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(148,12): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(157,29): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(180,22): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(192,38): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(203,53): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(243,91): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/composer.spec.ts(243,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/composer.spec.ts(310,67): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/composer.spec.ts(317,46): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(320,24): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(324,22): error TS18046: 'row' is of type 'unknown'.
+component-tests/composer.spec.ts(338,28): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(343,28): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(352,102): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/composer.spec.ts(352,109): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/composer.spec.ts(378,42): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(399,34): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(414,34): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(425,52): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(431,34): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(479,63): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/composer.spec.ts(489,69): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/composer.spec.ts(489,76): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/composer.spec.ts(497,28): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(505,46): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(517,83): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/composer.spec.ts(517,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/composer.spec.ts(551,79): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/composer.spec.ts(558,49): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(563,84): error TS7006: Parameter 'elements' implicitly has an 'any' type.
+component-tests/composer.spec.ts(564,23): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(574,26): error TS7006: Parameter 'item' implicitly has an 'any' type.
+component-tests/composer.spec.ts(578,28): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/composer.spec.ts(584,95): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/composer.spec.ts(615,58): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/composer.spec.ts(626,77): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/composer.spec.ts(632,69): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/composer.spec.ts(632,76): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/composer.spec.ts(639,46): error TS7006: Parameter 'items' implicitly has an 'any' type.
+component-tests/composer.spec.ts(640,16): error TS7006: Parameter 'item' implicitly has an 'any' type.
+component-tests/composer.spec.ts(647,29): error TS7006: Parameter 'box' implicitly has an 'any' type.
+component-tests/composer.spec.ts(648,29): error TS7006: Parameter 'box' implicitly has an 'any' type.
+component-tests/composer.spec.ts(652,72): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/composer.spec.ts(652,79): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/composer.spec.ts(660,31): error TS7006: Parameter 'editor' implicitly has an 'any' type.
+component-tests/composer.spec.ts(686,75): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/composer.spec.ts(686,82): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/composer.spec.ts(701,102): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/composer.spec.ts(701,109): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/composer.spec.ts(736,94): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/composer.spec.ts(736,101): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/composer.spec.ts(781,88): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/composer.spec.ts(781,95): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/composer.spec.ts(830,92): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/composer.spec.ts(830,99): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/composer.spec.ts(847,32): error TS7006: Parameter 'race' implicitly has an 'any' type.
+component-tests/debug-bar.spec.ts(9,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/debug-bar.spec.ts(14,93): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/debug-bar.spec.ts(15,45): error TS7006: Parameter 'modules' implicitly has an 'any' type.
+component-tests/debug-bar.spec.ts(55,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/debug-bar.spec.ts(56,45): error TS7006: Parameter 'modules' implicitly has an 'any' type.
+component-tests/debug-bar.spec.ts(86,102): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/debug-bar.spec.ts(88,12): error TS7006: Parameter 'modules' implicitly has an 'any' type.
+component-tests/debug-bar.spec.ts(132,94): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/debug-bar.spec.ts(134,12): error TS7006: Parameter 'modules' implicitly has an 'any' type.
+component-tests/dialog-popups.spec.ts(11,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/dialog-popups.spec.ts(11,34): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/dialog-popups.spec.ts(16,67): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/dialog-popups.spec.ts(26,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/dialog-popups.spec.ts(37,63): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/dialog-popups.spec.ts(44,60): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/file-icon.spec.ts(3,77): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/file-icon.spec.ts(3,84): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/file-icon.spec.ts(4,54): error TS7006: Parameter 'route' implicitly has an 'any' type.
+component-tests/focus-rescue.spec.ts(9,29): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/focus-rescue.spec.ts(9,36): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/focus-rescue.spec.ts(12,32): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/focus-rescue.spec.ts(20,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/focus-rescue.spec.ts(34,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/focus-rescue.spec.ts(45,84): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/focus-rescue.spec.ts(53,55): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/focus-rescue.spec.ts(66,14): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/focus-rescue.spec.ts(66,21): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/focus-rescue.spec.ts(68,34): error TS7006: Parameter 'rescue' implicitly has an 'any' type.
+component-tests/focus-ring.spec.ts(3,87): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/focus-ring.spec.ts(3,94): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/focus-ring.spec.ts(16,74): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/focus-ring.spec.ts(16,81): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/focus-ring.spec.ts(29,90): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/focus-ring.spec.ts(29,97): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/focus-ring.spec.ts(44,91): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/focus-ring.spec.ts(44,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/focus-ring.spec.ts(60,91): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/focus-ring.spec.ts(60,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/focus-ring.spec.ts(74,78): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/focus-ring.spec.ts(74,85): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/focus-ring.spec.ts(90,73): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/focus-ring.spec.ts(90,80): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/focus-ring.spec.ts(103,77): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/focus-ring.spec.ts(103,84): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/focus-ring.spec.ts(110,33): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/fork-dialog.spec.ts(5,72): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/fork-dialog.spec.ts(5,79): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/fork-dialog.spec.ts(12,25): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/fork-dialog.spec.ts(41,44): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/fork-dialog.spec.ts(50,44): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/grow.spec.ts(6,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/grow.spec.ts(6,34): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/grow.spec.ts(9,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/grow.spec.ts(24,103): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/grow.spec.ts(26,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/grow.spec.ts(33,46): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/grow.spec.ts(51,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/grow.spec.ts(56,16): error TS7031: Binding element 'fixture' implicitly has an 'any' type.
+component-tests/grow.spec.ts(56,25): error TS7031: Binding element 'when' implicitly has an 'any' type.
+component-tests/image-preview.spec.ts(11,94): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/image-preview.spec.ts(11,101): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/image-preview.spec.ts(20,90): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/image-preview.spec.ts(20,97): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/image-preview.spec.ts(28,97): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/image-preview.spec.ts(28,104): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/image-preview.spec.ts(62,93): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/image-preview.spec.ts(62,100): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/image-preview.spec.ts(90,24): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/image-preview.spec.ts(90,33): error TS7006: Parameter 'seen' implicitly has an 'any' type.
+component-tests/image-preview.spec.ts(93,43): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/image-preview.spec.ts(98,32): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/image-preview.spec.ts(119,95): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/image-preview.spec.ts(119,102): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/image-preview.spec.ts(138,12): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/image-preview.spec.ts(138,19): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/image-preview.spec.ts(140,27): error TS7006: Parameter 'error' implicitly has an 'any' type.
+component-tests/image-preview.spec.ts(150,55): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/input-surfaces.spec.ts(3,87): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/input-surfaces.spec.ts(3,94): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/input-surfaces.spec.ts(43,74): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/input-surfaces.spec.ts(43,81): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/input-surfaces.spec.ts(92,94): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/input-surfaces.spec.ts(92,101): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/input-surfaces.spec.ts(122,34): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/input-surfaces.spec.ts(160,83): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/input-surfaces.spec.ts(160,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/input-surfaces.spec.ts(188,32): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/input-surfaces.spec.ts(203,96): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/input-surfaces.spec.ts(218,12): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/input-surfaces.spec.ts(218,19): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/input-surfaces.spec.ts(242,90): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/input-surfaces.spec.ts(242,97): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/input-surfaces.spec.ts(272,12): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/input-surfaces.spec.ts(272,19): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/input-surfaces.spec.ts(282,28): error TS7006: Parameter 'dir' implicitly has an 'any' type.
+component-tests/input-surfaces.spec.ts(293,33): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/line-comment.spec.ts(3,83): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/line-comment.spec.ts(3,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/line-comment.spec.ts(6,40): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/line-comment.spec.ts(15,74): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/line-comment.spec.ts(15,81): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/line-comment.spec.ts(44,46): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/line-comment.spec.ts(47,104): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/line-comment.spec.ts(69,82): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/line-comment.spec.ts(78,61): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/line-comment.spec.ts(89,12): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/line-comment.spec.ts(89,19): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/line-comment.spec.ts(106,76): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/list.spec.ts(3,71): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/model-picker.spec.ts(11,83): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/model-picker.spec.ts(11,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/model-picker.spec.ts(30,81): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/model-picker.spec.ts(30,88): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/new-session-wordmark.spec.ts(10,79): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/new-session-wordmark.spec.ts(10,86): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/new-session-wordmark.spec.ts(19,78): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/new-session-wordmark.spec.ts(19,85): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/new-session-wordmark.spec.ts(34,64): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/new-session-wordmark.spec.ts(34,71): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/new-session-wordmark.spec.ts(49,82): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/new-session-wordmark.spec.ts(49,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/open-in-border.spec.ts(4,82): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/open-in-border.spec.ts(4,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/open-in-border.spec.ts(4,97): error TS7006: Parameter 'testInfo' implicitly has an 'any' type.
+component-tests/open-in-border.spec.ts(10,44): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/pairing.spec.ts(3,104): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/pairing.spec.ts(17,102): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/pairing.spec.ts(17,109): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/panel-sidebar-side.spec.ts(31,94): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/panel-sidebar-side.spec.ts(31,101): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/panel-sidebar-side.spec.ts(62,70): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/panel-sidebar-side.spec.ts(62,77): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-graph.spec.ts(11,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/plugin-graph.spec.ts(18,73): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-graph.spec.ts(19,47): error TS7006: Parameter 'modules' implicitly has an 'any' type.
+component-tests/plugin-graph.spec.ts(56,19): error TS7006: Parameter 'outcome' implicitly has an 'any' type.
+component-tests/plugin-graph.spec.ts(58,37): error TS7006: Parameter 'item' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(40,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(45,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(46,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(60,93): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(61,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(93,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(94,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(114,109): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(115,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(143,108): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(144,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(187,97): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(188,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(212,3): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(214,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(247,77): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(248,44): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(269,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(270,47): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(347,101): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(348,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(384,99): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(385,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(608,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(609,47): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(708,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(709,47): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(835,49): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(837,14): error TS7006: Parameter 'input' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(842,44): error TS7006: Parameter 'tab' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(853,49): error TS7006: Parameter 'tab' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(866,84): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(867,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(897,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(898,47): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(938,101): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(939,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(991,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(992,47): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1047,109): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1048,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1106,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1107,47): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1184,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1185,47): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1263,118): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1264,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1291,96): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1292,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1360,103): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1360,111): error TS7006: Parameter 'info' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1361,50): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1486,61): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1488,14): error TS7006: Parameter 'input' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1547,93): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1548,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1580,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1581,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1708,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1709,47): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1776,3): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1780,71): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1844,29): error TS7006: Parameter 'changed' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1891,106): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1892,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1929,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1930,47): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1985,100): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(1986,47): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(2073,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(2074,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(2125,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(2126,32): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(2191,28): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(2202,32): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(2217,109): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(2218,49): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(2272,24): error TS7006: Parameter 'host' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(2276,24): error TS7006: Parameter 'host' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(2298,31): error TS7006: Parameter 'host' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(2320,101): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(2321,49): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(2333,30): error TS7006: Parameter 'host' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(2333,36): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/plugin-host.spec.ts(2359,24): error TS7006: Parameter 'host' implicitly has an 'any' type.
+component-tests/presence.spec.ts(5,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/presence.spec.ts(5,34): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/presence.spec.ts(8,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/presence.spec.ts(14,75): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/presence.spec.ts(16,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/presence.spec.ts(23,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/presence.spec.ts(36,70): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/presence.spec.ts(38,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/presence.spec.ts(45,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/presence.spec.ts(59,62): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/presence.spec.ts(61,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/presence.spec.ts(67,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/presence.spec.ts(84,82): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/presence.spec.ts(86,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/presence.spec.ts(94,46): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/session-containment.spec.ts(24,71): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-containment.spec.ts(24,78): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-containment.spec.ts(33,80): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-containment.spec.ts(33,87): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(6,91): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(6,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(8,8): error TS7006: Parameter 'enabled' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(70,57): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(70,64): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(72,8): error TS7006: Parameter 'enabled' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(86,76): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(96,12): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(96,19): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(114,40): error TS7006: Parameter 'button' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(122,35): error TS7006: Parameter 'button' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(150,85): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(150,92): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(158,26): error TS7006: Parameter 'root' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(159,25): error TS2347: Untyped function calls may not accept type arguments.
+component-tests/session-question-dock.spec.ts(180,16): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(180,23): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(213,49): error TS7006: Parameter 'root' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(213,55): error TS7006: Parameter 'selector' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(214,27): error TS2347: Untyped function calls may not accept type arguments.
+component-tests/session-question-dock.spec.ts(215,27): error TS2347: Untyped function calls may not accept type arguments.
+component-tests/session-question-dock.spec.ts(216,26): error TS2347: Untyped function calls may not accept type arguments.
+component-tests/session-question-dock.spec.ts(260,12): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(260,19): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(268,20): error TS7006: Parameter 'options' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(277,46): error TS7006: Parameter 'root' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(278,23): error TS2347: Untyped function calls may not accept type arguments.
+component-tests/session-question-dock.spec.ts(280,7): error TS2347: Untyped function calls may not accept type arguments.
+component-tests/session-question-dock.spec.ts(282,7): error TS2347: Untyped function calls may not accept type arguments.
+component-tests/session-question-dock.spec.ts(295,12): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(295,19): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(326,23): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(330,69): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(337,45): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(351,90): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(406,87): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(406,94): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(414,44): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(445,93): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(445,100): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(451,44): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(496,69): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(496,76): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(525,71): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(525,78): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(552,83): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(552,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(787,25): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(791,66): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(813,76): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(813,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(827,93): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(855,42): error TS7006: Parameter 'el' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(859,80): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(884,98): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(903,90): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(955,85): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(955,92): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(959,30): error TS7006: Parameter 'dir' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(979,100): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(979,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1012,88): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1012,95): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1037,47): error TS7006: Parameter 'root' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1038,13): error TS2347: Untyped function calls may not accept type arguments.
+component-tests/session-question-dock.spec.ts(1076,74): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1082,16): error TS7006: Parameter 'root' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1082,22): error TS7006: Parameter 'tuning' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1089,26): error TS2347: Untyped function calls may not accept type arguments.
+component-tests/session-question-dock.spec.ts(1112,97): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1117,16): error TS7006: Parameter 'root' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1117,22): error TS7006: Parameter 'tuning' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1120,26): error TS2347: Untyped function calls may not accept type arguments.
+component-tests/session-question-dock.spec.ts(1153,14): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1153,21): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1191,34): error TS7006: Parameter 'root' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1191,40): error TS7006: Parameter 'label' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1192,27): error TS2347: Untyped function calls may not accept type arguments.
+component-tests/session-question-dock.spec.ts(1193,24): error TS2347: Untyped function calls may not accept type arguments.
+component-tests/session-question-dock.spec.ts(1202,11): error TS2347: Untyped function calls may not accept type arguments.
+component-tests/session-question-dock.spec.ts(1216,20): error TS7006: Parameter 'el' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1219,28): error TS7006: Parameter 'frame' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1223,12): error TS7006: Parameter 'frame' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1249,91): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1249,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1273,83): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1273,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1295,92): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1313,88): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1323,10): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1323,19): error TS7006: Parameter 'init' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1340,81): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1340,88): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1371,90): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1380,46): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1381,45): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1408,35): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1408,44): error TS7006: Parameter 'original' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1413,107): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1433,81): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1433,88): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1496,89): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1504,76): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1504,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1518,80): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1538,69): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1543,80): error TS7006: Parameter 'el' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1549,14): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1572,87): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1572,94): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1590,87): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1590,94): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1610,25): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/session-question-dock.spec.ts(1614,80): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/sources-experiment.spec.ts(41,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/sources-experiment.spec.ts(46,105): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/sources-experiment.spec.ts(48,39): error TS7006: Parameter 'route' implicitly has an 'any' type.
+component-tests/sources-experiment.spec.ts(59,12): error TS7006: Parameter 'input' implicitly has an 'any' type.
+component-tests/ssh-reconnect.spec.ts(3,92): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/ssh-reconnect.spec.ts(3,99): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/ssh-reconnect.spec.ts(18,74): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/ssh-reconnect.spec.ts(18,81): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/ssh-reconnect.spec.ts(35,76): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/ssh-reconnect.spec.ts(35,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/ssh-reconnect.spec.ts(50,94): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/ssh-reconnect.spec.ts(50,101): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/ssh-reconnect.spec.ts(65,85): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/ssh-reconnect.spec.ts(65,92): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/ssh-reconnect.spec.ts(76,99): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/ssh-reconnect.spec.ts(76,106): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/ssh-reconnect.spec.ts(90,90): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/ssh-reconnect.spec.ts(90,97): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/subagent-bar.spec.ts(3,82): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/subagent-bar.spec.ts(3,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/subagent-bar.spec.ts(21,84): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/subagent-bar.spec.ts(21,91): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/terminal.spec.ts(105,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/terminal.spec.ts(105,95): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/terminal.spec.ts(121,82): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/terminal.spec.ts(121,88): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/terminal.spec.ts(131,87): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/terminal.spec.ts(131,93): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/terminal.spec.ts(141,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/terminal.spec.ts(141,89): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(3,80): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(26,82): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(26,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(32,39): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(33,48): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(38,52): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(39,32): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(59,32): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(63,52): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(64,32): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(78,69): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(96,90): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(112,82): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(134,80): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(159,78): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(159,85): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(159,93): error TS7006: Parameter 'testInfo' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(170,22): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(177,12): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(177,21): error TS7006: Parameter 'theme' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(189,12): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(189,21): error TS7006: Parameter 'theme' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(203,41): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(214,30): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(229,84): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(237,22): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(251,37): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(268,38): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(271,24): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(282,35): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-detail.spec.ts(285,46): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(5,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(10,84): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(12,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(22,76): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(29,24): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(37,80): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(38,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(50,31): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(58,72): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(60,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(68,39): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(73,36): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(77,71): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(81,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(92,30): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(101,8): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(101,17): error TS7006: Parameter 'top' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(111,93): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(114,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(123,45): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(135,6): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(143,43): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(145,46): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(150,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(152,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(167,46): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(175,82): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(177,16): error TS7031: Binding element 'fixture' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(177,25): error TS7031: Binding element 'input' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(208,33): error TS7006: Parameter 'element' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(251,76): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(253,16): error TS7031: Binding element 'fixture' implicitly has an 'any' type.
+component-tests/timeline-virtualizer.spec.ts(253,25): error TS7031: Binding element 'input' implicitly has an 'any' type.
+component-tests/toast.spec.ts(5,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/toast.spec.ts(9,85): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/toast.spec.ts(10,30): error TS7006: Parameter 'toastModule' implicitly has an 'any' type.
+component-tests/tooltip.spec.ts(3,27): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/tooltip.spec.ts(8,80): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/tooltip.spec.ts(8,87): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/tooltip.spec.ts(29,88): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/tooltip.spec.ts(29,95): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/tooltip.spec.ts(46,95): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/tooltip.spec.ts(46,102): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/tooltip.spec.ts(69,86): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/tooltip.spec.ts(69,93): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/tooltip.spec.ts(84,76): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/tooltip.spec.ts(84,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/tooltip.spec.ts(107,92): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/tooltip.spec.ts(107,99): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/tooltip.spec.ts(122,100): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/tooltip.spec.ts(122,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/tooltip.spec.ts(149,90): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/tooltip.spec.ts(149,97): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/websearch.spec.ts(3,90): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/websearch.spec.ts(15,70): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/websearch.spec.ts(23,59): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/websearch.spec.ts(23,66): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/websearch.spec.ts(29,40): error TS7006: Parameter 'listbox' implicitly has an 'any' type.
+component-tests/websearch.spec.ts(34,23): error TS18046: 'item' is of type 'unknown'.
+component-tests/websearch.spec.ts(35,23): error TS18046: 'item' is of type 'unknown'.
+component-tests/websearch.spec.ts(54,96): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+component-tests/websearch.spec.ts(54,103): error TS7031: Binding element 'page' implicitly has an 'any' type.
+component-tests/websearch.spec.ts(65,37): error TS7006: Parameter 'node' implicitly has an 'any' type.
+../stories/playwright/config.ts(1,39): error TS2307: Cannot find module '@playwright/test' or its corresponding type declarations.
+../stories/playwright/story.ts(1,30): error TS2307: Cannot find module '@playwright/test' or its corresponding type declarations.
+../stories/playwright/story.ts(2,30): error TS2307: Cannot find module '@playwright/test' or its corresponding type declarations.
+../stories/playwright/story.ts(18,19): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../stories/playwright/story.ts(18,27): error TS7006: Parameter 'use' implicitly has an 'any' type.
+../stories/playwright/story.ts(19,22): error TS7006: Parameter 'id' implicitly has an 'any' type.
+../stories/playwright/story.ts(19,26): error TS7006: Parameter 'options' implicitly has an 'any' type.
+@opencode/app#typecheck:tsc:  WARNING  command finished with error, but continuing...
+[;31m@opencode/desktop:typecheck:tsc[;0m
+cache miss, executing bd631c5e5ab20b94
+$ tsc -b
+../app/component-tests/activity-chips.spec.ts(3,92): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/activity-chips.spec.ts(3,99): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/activity-chips.spec.ts(16,86): error TS7006: Parameter 'node' implicitly has an 'any' type.
+../app/component-tests/activity-chips.spec.ts(20,79): error TS7006: Parameter 'node' implicitly has an 'any' type.
+../app/component-tests/activity-chips.spec.ts(23,98): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/activity-chips.spec.ts(23,105): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(31,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(31,34): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(34,30): error TS7006: Parameter 'modules' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(226,123): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(238,97): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(265,93): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(303,106): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(346,95): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(365,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(391,93): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(421,27): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(421,36): error TS7006: Parameter 'meta' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(447,99): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(489,95): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(528,85): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(545,105): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(560,8): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(560,17): error TS7006: Parameter 'meta' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(581,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(604,104): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(625,106): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(635,9): error TS7031: Binding element 'selector' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(635,19): error TS7031: Binding element 'meta' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(666,106): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(701,124): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(819,108): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(931,136): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(1001,149): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(1043,138): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(1089,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(1112,120): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(1135,127): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(1150,103): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(1168,103): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(1184,91): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(1195,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane-restore.spec.ts(1219,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(20,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(20,34): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(49,84): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(52,32): error TS7031: Binding element 'sanitizer' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(52,43): error TS7031: Binding element 'url' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(66,24): error TS7006: Parameter 'node' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(73,23): error TS7006: Parameter 'node' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(77,24): error TS7006: Parameter 'node' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(77,30): error TS7006: Parameter 'url' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(90,23): error TS7006: Parameter 'node' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(91,24): error TS7006: Parameter 'node' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(91,30): error TS7006: Parameter 'value' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(96,23): error TS7006: Parameter 'node' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(101,105): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(105,32): error TS7031: Binding element 'sanitizer' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(105,43): error TS7031: Binding element 'url' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(128,24): error TS7006: Parameter 'node' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(140,112): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(142,30): error TS7006: Parameter 'sanitizer' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(163,24): error TS7006: Parameter 'node' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(174,79): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(177,32): error TS7031: Binding element 'sanitizer' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(177,43): error TS7031: Binding element 'url' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(193,81): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(197,50): error TS7006: Parameter 'pane' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(206,79): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(210,73): error TS7006: Parameter 'box' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(220,30): error TS7031: Binding element 'marker' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(220,38): error TS7031: Binding element 'fragment' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(222,50): error TS7006: Parameter 'box' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(226,103): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(229,70): error TS7006: Parameter 'panel' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(230,17): error TS2347: Untyped function calls may not accept type arguments.
+../app/component-tests/browser-pane.spec.ts(261,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(265,70): error TS7006: Parameter 'panel' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(266,17): error TS2347: Untyped function calls may not accept type arguments.
+../app/component-tests/browser-pane.spec.ts(305,87): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(306,70): error TS7006: Parameter 'panel' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(307,17): error TS2347: Untyped function calls may not accept type arguments.
+../app/component-tests/browser-pane.spec.ts(330,94): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(334,69): error TS7006: Parameter 'panel' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(335,18): error TS2347: Untyped function calls may not accept type arguments.
+../app/component-tests/browser-pane.spec.ts(351,24): error TS7006: Parameter 'node' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(355,109): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(358,71): error TS7006: Parameter 'panel' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(359,18): error TS2347: Untyped function calls may not accept type arguments.
+../app/component-tests/browser-pane.spec.ts(374,28): error TS7031: Binding element 'surface' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(376,28): error TS7031: Binding element 'surface' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(376,37): error TS7031: Binding element 'wrapper' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(378,28): error TS7031: Binding element 'wrapper' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(382,102): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(382,109): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(397,100): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(402,42): error TS7006: Parameter 'box' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(416,25): error TS7031: Binding element 'spacer' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(418,25): error TS7031: Binding element 'scroller' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(420,46): error TS7031: Binding element 'scroller' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(421,25): error TS7006: Parameter 'animation' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(423,25): error TS7006: Parameter 'animation' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(427,99): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(447,82): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(453,42): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(465,86): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(480,94): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(488,42): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(512,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(522,42): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(538,26): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(549,122): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(565,48): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(601,84): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(609,26): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(625,81): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(650,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(669,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(683,46): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(706,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(733,48): error TS7006: Parameter 'button' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(756,26): error TS7031: Binding element 'visible' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(756,35): error TS7031: Binding element 'stills' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(757,24): error TS7031: Binding element 'visible' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(757,33): error TS7031: Binding element 'stills' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(763,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(788,95): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(796,42): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(817,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(837,73): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(889,64): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(908,87): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(922,95): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(932,97): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(952,79): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(970,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(984,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1009,32): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1032,33): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1042,50): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1063,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1070,26): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1125,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1143,91): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1152,88): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1180,95): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1198,88): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1213,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1239,102): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1254,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1274,75): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1295,103): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1317,12): error TS7006: Parameter 'shots' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1319,26): error TS7006: Parameter 'data' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1340,78): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1357,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1369,130): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1402,125): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1462,92): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1471,45): error TS7006: Parameter 'rows' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1471,68): error TS7006: Parameter 'row' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1471,73): error TS7006: Parameter 'place' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1541,110): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1577,67): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1599,100): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1618,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1632,84): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1643,102): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1667,77): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1681,86): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1693,79): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1743,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1769,106): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1821,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1862,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1905,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1944,91): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(1995,114): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(2045,99): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(2063,85): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(2083,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(2104,120): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(2126,139): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(2157,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(2169,103): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(2187,79): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(2212,117): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(2271,115): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-pane.spec.ts(2288,118): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-settings.spec.ts(66,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/browser-settings.spec.ts(70,110): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-settings.spec.ts(89,140): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-settings.spec.ts(103,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-settings.spec.ts(126,141): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-settings.spec.ts(172,85): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-settings.spec.ts(183,108): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-settings.spec.ts(202,57): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-settings.spec.ts(211,119): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-settings.spec.ts(224,42): error TS7006: Parameter 'node' implicitly has an 'any' type.
+../app/component-tests/browser-settings.spec.ts(230,83): error TS18046: 'el' is of type 'unknown'.
+../app/component-tests/browser-settings.spec.ts(230,125): error TS2339: Property 'getBoundingClientRect' does not exist on type '{}'.
+../app/component-tests/browser-settings.spec.ts(234,114): error TS18046: 'el' is of type 'unknown'.
+../app/component-tests/browser-settings.spec.ts(258,37): error TS7006: Parameter 'delta' implicitly has an 'any' type.
+../app/component-tests/browser-settings.spec.ts(293,106): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(59,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(63,97): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(121,114): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(145,84): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(168,117): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(185,141): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(229,117): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(240,112): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(251,86): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(260,102): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(292,86): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(303,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(311,44): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(348,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(380,111): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(409,104): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(423,87): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(425,12): error TS7006: Parameter 'input' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(439,121): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(460,111): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(472,132): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(501,125): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(512,99): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(519,139): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(535,144): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(544,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(552,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(560,136): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(571,91): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/browser-site-chooser.spec.ts(583,114): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/components-lab.spec.ts(3,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/components-lab.spec.ts(16,69): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(3,86): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(3,93): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(20,84): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(20,91): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(27,43): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(39,36): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(108,12): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(108,19): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(117,45): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(142,81): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(148,12): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(157,29): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(180,22): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(192,38): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(203,53): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(243,91): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(243,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(310,67): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(317,46): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(320,24): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(324,22): error TS18046: 'row' is of type 'unknown'.
+../app/component-tests/composer.spec.ts(338,28): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(343,28): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(352,102): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(352,109): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(378,42): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(399,34): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(414,34): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(425,52): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(431,34): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(479,63): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(489,69): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(489,76): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(497,28): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(505,46): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(517,83): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(517,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(551,79): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(558,49): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(563,84): error TS7006: Parameter 'elements' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(564,23): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(574,26): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(578,28): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(584,95): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(615,58): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(626,77): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(632,69): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(632,76): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(639,46): error TS7006: Parameter 'items' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(640,16): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(647,29): error TS7006: Parameter 'box' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(648,29): error TS7006: Parameter 'box' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(652,72): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(652,79): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(660,31): error TS7006: Parameter 'editor' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(686,75): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(686,82): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(701,102): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(701,109): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(736,94): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(736,101): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(781,88): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(781,95): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(830,92): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(830,99): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/composer.spec.ts(847,32): error TS7006: Parameter 'race' implicitly has an 'any' type.
+../app/component-tests/debug-bar.spec.ts(9,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/debug-bar.spec.ts(14,93): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/debug-bar.spec.ts(15,45): error TS7006: Parameter 'modules' implicitly has an 'any' type.
+../app/component-tests/debug-bar.spec.ts(55,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/debug-bar.spec.ts(56,45): error TS7006: Parameter 'modules' implicitly has an 'any' type.
+../app/component-tests/debug-bar.spec.ts(86,102): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/debug-bar.spec.ts(88,12): error TS7006: Parameter 'modules' implicitly has an 'any' type.
+../app/component-tests/debug-bar.spec.ts(132,94): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/debug-bar.spec.ts(134,12): error TS7006: Parameter 'modules' implicitly has an 'any' type.
+../app/component-tests/dialog-popups.spec.ts(11,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/dialog-popups.spec.ts(11,34): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/dialog-popups.spec.ts(16,67): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/dialog-popups.spec.ts(26,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/dialog-popups.spec.ts(37,63): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/dialog-popups.spec.ts(44,60): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/file-icon.spec.ts(3,77): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/file-icon.spec.ts(3,84): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/file-icon.spec.ts(4,54): error TS7006: Parameter 'route' implicitly has an 'any' type.
+../app/component-tests/focus-rescue.spec.ts(9,29): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/focus-rescue.spec.ts(9,36): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/focus-rescue.spec.ts(12,32): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/focus-rescue.spec.ts(20,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/focus-rescue.spec.ts(34,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/focus-rescue.spec.ts(45,84): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/focus-rescue.spec.ts(53,55): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/focus-rescue.spec.ts(66,14): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/focus-rescue.spec.ts(66,21): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/focus-rescue.spec.ts(68,34): error TS7006: Parameter 'rescue' implicitly has an 'any' type.
+../app/component-tests/focus-ring.spec.ts(3,87): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/focus-ring.spec.ts(3,94): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/focus-ring.spec.ts(16,74): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/focus-ring.spec.ts(16,81): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/focus-ring.spec.ts(29,90): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/focus-ring.spec.ts(29,97): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/focus-ring.spec.ts(44,91): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/focus-ring.spec.ts(44,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/focus-ring.spec.ts(60,91): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/focus-ring.spec.ts(60,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/focus-ring.spec.ts(74,78): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/focus-ring.spec.ts(74,85): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/focus-ring.spec.ts(90,73): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/focus-ring.spec.ts(90,80): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/focus-ring.spec.ts(103,77): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/focus-ring.spec.ts(103,84): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/focus-ring.spec.ts(110,33): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/fork-dialog.spec.ts(5,72): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/fork-dialog.spec.ts(5,79): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/fork-dialog.spec.ts(12,25): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/fork-dialog.spec.ts(41,44): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/fork-dialog.spec.ts(50,44): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/grow.spec.ts(6,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/grow.spec.ts(6,34): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/grow.spec.ts(9,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/grow.spec.ts(24,103): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/grow.spec.ts(26,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/grow.spec.ts(33,46): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/grow.spec.ts(51,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/grow.spec.ts(56,16): error TS7031: Binding element 'fixture' implicitly has an 'any' type.
+../app/component-tests/grow.spec.ts(56,25): error TS7031: Binding element 'when' implicitly has an 'any' type.
+../app/component-tests/image-preview.spec.ts(11,94): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/image-preview.spec.ts(11,101): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/image-preview.spec.ts(20,90): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/image-preview.spec.ts(20,97): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/image-preview.spec.ts(28,97): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/image-preview.spec.ts(28,104): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/image-preview.spec.ts(62,93): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/image-preview.spec.ts(62,100): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/image-preview.spec.ts(90,24): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/image-preview.spec.ts(90,33): error TS7006: Parameter 'seen' implicitly has an 'any' type.
+../app/component-tests/image-preview.spec.ts(93,43): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/image-preview.spec.ts(98,32): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/image-preview.spec.ts(119,95): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/image-preview.spec.ts(119,102): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/image-preview.spec.ts(138,12): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/image-preview.spec.ts(138,19): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/image-preview.spec.ts(140,27): error TS7006: Parameter 'error' implicitly has an 'any' type.
+../app/component-tests/image-preview.spec.ts(150,55): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/input-surfaces.spec.ts(3,87): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/input-surfaces.spec.ts(3,94): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/input-surfaces.spec.ts(43,74): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/input-surfaces.spec.ts(43,81): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/input-surfaces.spec.ts(92,94): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/input-surfaces.spec.ts(92,101): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/input-surfaces.spec.ts(122,34): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/input-surfaces.spec.ts(160,83): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/input-surfaces.spec.ts(160,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/input-surfaces.spec.ts(188,32): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/input-surfaces.spec.ts(203,96): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/input-surfaces.spec.ts(218,12): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/input-surfaces.spec.ts(218,19): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/input-surfaces.spec.ts(242,90): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/input-surfaces.spec.ts(242,97): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/input-surfaces.spec.ts(272,12): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/input-surfaces.spec.ts(272,19): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/input-surfaces.spec.ts(282,28): error TS7006: Parameter 'dir' implicitly has an 'any' type.
+../app/component-tests/input-surfaces.spec.ts(293,33): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/line-comment.spec.ts(3,83): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/line-comment.spec.ts(3,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/line-comment.spec.ts(6,40): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/line-comment.spec.ts(15,74): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/line-comment.spec.ts(15,81): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/line-comment.spec.ts(44,46): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/line-comment.spec.ts(47,104): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/line-comment.spec.ts(69,82): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/line-comment.spec.ts(78,61): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/line-comment.spec.ts(89,12): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/line-comment.spec.ts(89,19): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/line-comment.spec.ts(106,76): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/list.spec.ts(3,71): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/model-picker.spec.ts(11,83): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/model-picker.spec.ts(11,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/model-picker.spec.ts(30,81): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/model-picker.spec.ts(30,88): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/new-session-wordmark.spec.ts(10,79): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/new-session-wordmark.spec.ts(10,86): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/new-session-wordmark.spec.ts(19,78): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/new-session-wordmark.spec.ts(19,85): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/new-session-wordmark.spec.ts(34,64): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/new-session-wordmark.spec.ts(34,71): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/new-session-wordmark.spec.ts(49,82): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/new-session-wordmark.spec.ts(49,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/open-in-border.spec.ts(4,82): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/open-in-border.spec.ts(4,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/open-in-border.spec.ts(4,97): error TS7006: Parameter 'testInfo' implicitly has an 'any' type.
+../app/component-tests/open-in-border.spec.ts(10,44): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/pairing.spec.ts(3,104): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/pairing.spec.ts(17,102): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/pairing.spec.ts(17,109): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/panel-sidebar-side.spec.ts(31,94): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/panel-sidebar-side.spec.ts(31,101): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/panel-sidebar-side.spec.ts(62,70): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/panel-sidebar-side.spec.ts(62,77): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-graph.spec.ts(11,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/plugin-graph.spec.ts(18,73): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-graph.spec.ts(19,47): error TS7006: Parameter 'modules' implicitly has an 'any' type.
+../app/component-tests/plugin-graph.spec.ts(56,19): error TS7006: Parameter 'outcome' implicitly has an 'any' type.
+../app/component-tests/plugin-graph.spec.ts(58,37): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(40,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(45,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(46,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(60,93): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(61,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(93,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(94,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(114,109): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(115,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(143,108): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(144,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(187,97): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(188,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(212,3): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(214,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(247,77): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(248,44): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(269,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(270,47): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(347,101): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(348,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(384,99): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(385,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(608,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(609,47): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(708,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(709,47): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(835,49): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(837,14): error TS7006: Parameter 'input' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(842,44): error TS7006: Parameter 'tab' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(853,49): error TS7006: Parameter 'tab' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(866,84): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(867,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(897,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(898,47): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(938,101): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(939,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(991,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(992,47): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1047,109): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1048,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1106,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1107,47): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1184,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1185,47): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1263,118): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1264,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1291,96): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1292,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1360,103): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1360,111): error TS7006: Parameter 'info' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1361,50): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1486,61): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1488,14): error TS7006: Parameter 'input' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1547,93): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1548,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1580,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1581,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1708,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1709,47): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1776,3): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1780,71): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1844,29): error TS7006: Parameter 'changed' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1891,106): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1892,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1929,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1930,47): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1985,100): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(1986,47): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(2073,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(2074,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(2125,12): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(2126,32): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(2191,28): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(2202,32): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(2217,109): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(2218,49): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(2272,24): error TS7006: Parameter 'host' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(2276,24): error TS7006: Parameter 'host' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(2298,31): error TS7006: Parameter 'host' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(2320,101): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(2321,49): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(2333,30): error TS7006: Parameter 'host' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(2333,36): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/plugin-host.spec.ts(2359,24): error TS7006: Parameter 'host' implicitly has an 'any' type.
+../app/component-tests/presence.spec.ts(5,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/presence.spec.ts(5,34): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/presence.spec.ts(8,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/presence.spec.ts(14,75): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/presence.spec.ts(16,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/presence.spec.ts(23,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/presence.spec.ts(36,70): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/presence.spec.ts(38,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/presence.spec.ts(45,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/presence.spec.ts(59,62): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/presence.spec.ts(61,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/presence.spec.ts(67,45): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/presence.spec.ts(84,82): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/presence.spec.ts(86,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/presence.spec.ts(94,46): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/session-containment.spec.ts(24,71): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-containment.spec.ts(24,78): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-containment.spec.ts(33,80): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-containment.spec.ts(33,87): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(6,91): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(6,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(8,8): error TS7006: Parameter 'enabled' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(70,57): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(70,64): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(72,8): error TS7006: Parameter 'enabled' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(86,76): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(96,12): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(96,19): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(114,40): error TS7006: Parameter 'button' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(122,35): error TS7006: Parameter 'button' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(150,85): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(150,92): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(158,26): error TS7006: Parameter 'root' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(159,25): error TS2347: Untyped function calls may not accept type arguments.
+../app/component-tests/session-question-dock.spec.ts(180,16): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(180,23): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(213,49): error TS7006: Parameter 'root' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(213,55): error TS7006: Parameter 'selector' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(214,27): error TS2347: Untyped function calls may not accept type arguments.
+../app/component-tests/session-question-dock.spec.ts(215,27): error TS2347: Untyped function calls may not accept type arguments.
+../app/component-tests/session-question-dock.spec.ts(216,26): error TS2347: Untyped function calls may not accept type arguments.
+../app/component-tests/session-question-dock.spec.ts(260,12): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(260,19): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(268,20): error TS7006: Parameter 'options' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(277,46): error TS7006: Parameter 'root' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(278,23): error TS2347: Untyped function calls may not accept type arguments.
+../app/component-tests/session-question-dock.spec.ts(280,7): error TS2347: Untyped function calls may not accept type arguments.
+../app/component-tests/session-question-dock.spec.ts(282,7): error TS2347: Untyped function calls may not accept type arguments.
+../app/component-tests/session-question-dock.spec.ts(295,12): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(295,19): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(326,23): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(330,69): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(337,45): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(351,90): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(406,87): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(406,94): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(414,44): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(445,93): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(445,100): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(451,44): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(496,69): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(496,76): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(525,71): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(525,78): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(552,83): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(552,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(787,25): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(791,66): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(813,76): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(813,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(827,93): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(855,42): error TS7006: Parameter 'el' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(859,80): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(884,98): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(903,90): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(955,85): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(955,92): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(959,30): error TS7006: Parameter 'dir' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(979,100): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(979,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1012,88): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1012,95): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1037,47): error TS7006: Parameter 'root' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1038,13): error TS2347: Untyped function calls may not accept type arguments.
+../app/component-tests/session-question-dock.spec.ts(1076,74): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1082,16): error TS7006: Parameter 'root' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1082,22): error TS7006: Parameter 'tuning' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1089,26): error TS2347: Untyped function calls may not accept type arguments.
+../app/component-tests/session-question-dock.spec.ts(1112,97): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1117,16): error TS7006: Parameter 'root' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1117,22): error TS7006: Parameter 'tuning' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1120,26): error TS2347: Untyped function calls may not accept type arguments.
+../app/component-tests/session-question-dock.spec.ts(1153,14): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1153,21): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1191,34): error TS7006: Parameter 'root' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1191,40): error TS7006: Parameter 'label' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1192,27): error TS2347: Untyped function calls may not accept type arguments.
+../app/component-tests/session-question-dock.spec.ts(1193,24): error TS2347: Untyped function calls may not accept type arguments.
+../app/component-tests/session-question-dock.spec.ts(1202,11): error TS2347: Untyped function calls may not accept type arguments.
+../app/component-tests/session-question-dock.spec.ts(1216,20): error TS7006: Parameter 'el' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1219,28): error TS7006: Parameter 'frame' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1223,12): error TS7006: Parameter 'frame' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1249,91): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1249,98): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1273,83): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1273,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1295,92): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1313,88): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1323,10): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1323,19): error TS7006: Parameter 'init' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1340,81): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1340,88): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1371,90): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1380,46): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1381,45): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1408,35): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1408,44): error TS7006: Parameter 'original' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1413,107): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1433,81): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1433,88): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1496,89): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1504,76): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1504,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1518,80): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1538,69): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1543,80): error TS7006: Parameter 'el' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1549,14): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1572,87): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1572,94): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1590,87): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1590,94): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1610,25): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/session-question-dock.spec.ts(1614,80): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/sources-experiment.spec.ts(41,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/sources-experiment.spec.ts(46,105): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/sources-experiment.spec.ts(48,39): error TS7006: Parameter 'route' implicitly has an 'any' type.
+../app/component-tests/sources-experiment.spec.ts(59,12): error TS7006: Parameter 'input' implicitly has an 'any' type.
+../app/component-tests/ssh-reconnect.spec.ts(3,92): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/ssh-reconnect.spec.ts(3,99): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/ssh-reconnect.spec.ts(18,74): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/ssh-reconnect.spec.ts(18,81): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/ssh-reconnect.spec.ts(35,76): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/ssh-reconnect.spec.ts(35,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/ssh-reconnect.spec.ts(50,94): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/ssh-reconnect.spec.ts(50,101): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/ssh-reconnect.spec.ts(65,85): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/ssh-reconnect.spec.ts(65,92): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/ssh-reconnect.spec.ts(76,99): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/ssh-reconnect.spec.ts(76,106): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/ssh-reconnect.spec.ts(90,90): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/ssh-reconnect.spec.ts(90,97): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/subagent-bar.spec.ts(3,82): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/subagent-bar.spec.ts(3,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/subagent-bar.spec.ts(21,84): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/subagent-bar.spec.ts(21,91): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/terminal.spec.ts(105,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/terminal.spec.ts(105,95): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/terminal.spec.ts(121,82): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/terminal.spec.ts(121,88): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/terminal.spec.ts(131,87): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/terminal.spec.ts(131,93): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/terminal.spec.ts(141,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/terminal.spec.ts(141,89): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(3,80): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(26,82): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(26,89): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(32,39): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(33,48): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(38,52): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(39,32): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(59,32): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(63,52): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(64,32): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(78,69): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(96,90): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(112,82): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(134,80): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(159,78): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(159,85): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(159,93): error TS7006: Parameter 'testInfo' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(170,22): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(177,12): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(177,21): error TS7006: Parameter 'theme' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(189,12): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(189,21): error TS7006: Parameter 'theme' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(203,41): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(214,30): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(229,84): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(237,22): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(251,37): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(268,38): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(271,24): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(282,35): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-detail.spec.ts(285,46): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(5,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(10,84): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(12,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(22,76): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(29,24): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(37,80): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(38,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(50,31): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(58,72): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(60,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(68,39): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(73,36): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(77,71): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(81,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(92,30): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(101,8): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(101,17): error TS7006: Parameter 'top' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(111,93): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(114,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(123,45): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(135,6): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(143,43): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(145,46): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(150,90): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(152,30): error TS7006: Parameter 'fixture' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(167,46): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(175,82): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(177,16): error TS7031: Binding element 'fixture' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(177,25): error TS7031: Binding element 'input' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(208,33): error TS7006: Parameter 'element' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(251,76): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(253,16): error TS7031: Binding element 'fixture' implicitly has an 'any' type.
+../app/component-tests/timeline-virtualizer.spec.ts(253,25): error TS7031: Binding element 'input' implicitly has an 'any' type.
+../app/component-tests/toast.spec.ts(5,27): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/toast.spec.ts(9,85): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/toast.spec.ts(10,30): error TS7006: Parameter 'toastModule' implicitly has an 'any' type.
+../app/component-tests/tooltip.spec.ts(3,27): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/tooltip.spec.ts(8,80): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/tooltip.spec.ts(8,87): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/tooltip.spec.ts(29,88): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/tooltip.spec.ts(29,95): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/tooltip.spec.ts(46,95): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/tooltip.spec.ts(46,102): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/tooltip.spec.ts(69,86): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/tooltip.spec.ts(69,93): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/tooltip.spec.ts(84,76): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/tooltip.spec.ts(84,83): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/tooltip.spec.ts(107,92): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/tooltip.spec.ts(107,99): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/tooltip.spec.ts(122,100): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/tooltip.spec.ts(122,107): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/tooltip.spec.ts(149,90): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/tooltip.spec.ts(149,97): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/websearch.spec.ts(3,90): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/websearch.spec.ts(15,70): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/websearch.spec.ts(23,59): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/websearch.spec.ts(23,66): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/websearch.spec.ts(29,40): error TS7006: Parameter 'listbox' implicitly has an 'any' type.
+../app/component-tests/websearch.spec.ts(34,23): error TS18046: 'item' is of type 'unknown'.
+../app/component-tests/websearch.spec.ts(35,23): error TS18046: 'item' is of type 'unknown'.
+../app/component-tests/websearch.spec.ts(54,96): error TS7031: Binding element 'mount' implicitly has an 'any' type.
+../app/component-tests/websearch.spec.ts(54,103): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../app/component-tests/websearch.spec.ts(65,37): error TS7006: Parameter 'node' implicitly has an 'any' type.
+../stories/playwright/config.ts(1,39): error TS2307: Cannot find module '@playwright/test' or its corresponding type declarations.
+../stories/playwright/story.ts(1,30): error TS2307: Cannot find module '@playwright/test' or its corresponding type declarations.
+../stories/playwright/story.ts(2,30): error TS2307: Cannot find module '@playwright/test' or its corresponding type declarations.
+../stories/playwright/story.ts(18,19): error TS7031: Binding element 'page' implicitly has an 'any' type.
+../stories/playwright/story.ts(18,27): error TS7006: Parameter 'use' implicitly has an 'any' type.
+../stories/playwright/story.ts(19,22): error TS7006: Parameter 'id' implicitly has an 'any' type.
+../stories/playwright/story.ts(19,26): error TS7006: Parameter 'options' implicitly has an 'any' type.
+@opencode/desktop#typecheck:tsc:  WARNING  command finished with error, but continuing...
+::group::@opencode/core:typecheck:tsc
+cache miss, executing 42d15249340bb028
+$ tsc -b tsconfig.json tsconfig.tests.json
+::endgroup::
+::group::@opencode/sdk:typecheck:tsc
+cache miss, executing 875bf8159e050a0a
+$ tsc -b
+::endgroup::
+::group::@opencode/server:typecheck:tsc
+cache miss, executing c27e420990a5e495
+$ tsc -b
+::endgroup::
+::group::@opencode/cli:typecheck:tsc
+cache miss, executing e90ea2a1390a3c12
+$ tsc -b
+::endgroup::
+::error::@opencode/app#typecheck:tsc: command (/workspace/rlzx-hq/packages/app) /home/agent/.local/bin/bun run typecheck:tsc exited (2)
+ ERROR  @opencode/app#typecheck:tsc: command (/workspace/rlzx-hq/packages/app) /home/agent/.local/bin/bun run typecheck:tsc exited (2)
+::error::@opencode/desktop#typecheck:tsc: command (/workspace/rlzx-hq/packages/desktop) /home/agent/.local/bin/bun run typecheck:tsc exited (2)
+ ERROR  @opencode/desktop#typecheck:tsc: command (/workspace/rlzx-hq/packages/desktop) /home/agent/.local/bin/bun run typecheck:tsc exited (2)
+
+ Tasks:    7 successful, 9 total
+Cached:    0 cached, 9 total
+  Time:    3m19.863s 
+Failed:    @opencode/app#typecheck:tsc, @opencode/desktop#typecheck:tsc
+
+ ERROR  run failed: command  exited (2)
+error: "turbo" exited with code 2

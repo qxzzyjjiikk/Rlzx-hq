@@ -1,0 +1,22 @@
+$ bun run script/build.ts
+Copied beta icons from ./icons/beta to resources/icons
+Generated metainfo for beta at resources/ai.opencode.desktop.beta.metainfo.xml
+bun: command not found: bunx
+27 | 
+28 | if (built) await copyBuiltCliToResources(cli)
+29 | 
+30 | if (!built) await downloadCliToResources(channel === "beta" ? "beta" : undefined)
+31 | 
+32 | await $`bunx electron-vite build`
+                    ^
+ShellError: Failed with exit code 1
+ exitCode: 1,
+   stdout: "",
+   stderr: "bun: command not found: bunx\n",
+
+      at new ShellPromise (75:16)
+      at BunShell (195:35)
+      at /workspace/rlzx-hq/packages/desktop/script/build.ts:32:7
+
+Bun v1.4.4 (Linux x64)
+error: script "build" exited with code 1

@@ -1,0 +1,92 @@
+{
+  "kind": "actual-repository-offline-observation",
+  "scope": "packages/core/src/session",
+  "values": [
+    {
+      "stage": "cold",
+      "elapsedMs": 1617.592237,
+      "coverage": {
+        "visiblePaths": 65,
+        "eligibleFiles": 64,
+        "scanOffset": 0,
+        "processed": 64,
+        "unavailable": 0,
+        "aliases": 0,
+        "bounded": false,
+        "resolverBounded": false,
+        "nextScanOffset": null
+      },
+      "stats": {
+        "fileReads": 64,
+        "bytesRead": 638573,
+        "parserRuns": 64,
+        "cacheHits": 0,
+        "persistedRecords": 64,
+        "persistedBytes": 132779
+      },
+      "matchedFiles": 8,
+      "results": [
+        {
+          "path": "packages/core/src/session/runner/retry.ts",
+          "symbols": 4,
+          "edges": 12
+        },
+        {
+          "path": "packages/core/src/session/search-index.ts",
+          "symbols": 53,
+          "edges": 7
+        },
+        {
+          "path": "packages/core/src/session/search-build.ts",
+          "symbols": 8,
+          "edges": 5
+        }
+      ],
+      "responseBytes": 4980
+    },
+    {
+      "stage": "restored",
+      "elapsedMs": 59.58903200000009,
+      "coverage": {
+        "visiblePaths": 65,
+        "eligibleFiles": 64,
+        "scanOffset": 0,
+        "processed": 64,
+        "unavailable": 0,
+        "aliases": 0,
+        "bounded": false,
+        "resolverBounded": false,
+        "nextScanOffset": null
+      },
+      "stats": {
+        "fileReads": 0,
+        "bytesRead": 0,
+        "parserRuns": 0,
+        "cacheHits": 64,
+        "persistedRecords": 64,
+        "persistedBytes": 132779
+      },
+      "matchedFiles": 8,
+      "results": [
+        {
+          "path": "packages/core/src/session/runner/retry.ts",
+          "symbols": 4,
+          "edges": 12
+        },
+        {
+          "path": "packages/core/src/session/search-index.ts",
+          "symbols": 53,
+          "edges": 7
+        },
+        {
+          "path": "packages/core/src/session/search-build.ts",
+          "symbols": 8,
+          "edges": 5
+        }
+      ],
+      "responseBytes": 4974
+    }
+  ],
+  "paidModelCalls": 0,
+  "limitation": "No live-model quality or token savings inferred; native permissions/SQLite are covered separately"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-activity-typecheck-fixed",
+  "cwd": "/workspace/rlzx-hq/packages/app",
+  "command": [
+    "bun",
+    "run",
+    "typecheck:tsc"
+  ],
+  "started_at_utc": "2026-11-24T14:33:37.243953+00:00",
+  "finished_at_utc": "2026-11-24T14:33:45.197037+00:00",
+  "duration_seconds": 7.953,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-activity-typecheck-fixed.log",
+  "provider_credentials_removed": true
+}

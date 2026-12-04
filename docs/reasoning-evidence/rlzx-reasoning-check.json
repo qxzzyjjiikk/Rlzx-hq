@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-reasoning-check",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bun",
+    "run",
+    "check"
+  ],
+  "started_at_utc": "2026-11-25T11:36:18.445292+00:00",
+  "finished_at_utc": "2026-11-25T11:36:40.873863+00:00",
+  "duration_seconds": 22.429,
+  "exit_code": 1,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-reasoning-check.log",
+  "provider_credentials_removed": true
+}

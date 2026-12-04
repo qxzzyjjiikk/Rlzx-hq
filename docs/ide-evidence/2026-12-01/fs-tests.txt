@@ -1,0 +1,14 @@
+bun test v1.4.4 (38afee6c8)
+
+test/fs.test.ts:
+(pass) editor documents retain exact bytes and reject stale, outside, binary and unauthenticated writes [2302.32ms]
+(pass) browsing parents and siblings reuses the current Location and its MCP process [1212.44ms]
+(pass) streams files with Range, conditional requests, confinement, and multi-megabyte byte integrity [1196.98ms]
+(pass) serves file reads as downloads with explicit content headers [870.90ms]
+(pass) opens no file for HEAD and closes it when a download is aborted [298.89ms]
+(pass) confines watch requests like read and reports a disabled watcher [293.70ms]
+
+ 6 pass
+ 0 fail
+ 288 expect() calls
+Ran 6 tests across 1 file. [8.23s]

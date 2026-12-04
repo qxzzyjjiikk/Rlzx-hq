@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-reasoning-unit",
+  "cwd": "/workspace/rlzx-hq/packages/session-ui",
+  "command": [
+    "bun",
+    "run",
+    "test"
+  ],
+  "started_at_utc": "2026-11-25T11:35:12.354555+00:00",
+  "finished_at_utc": "2026-11-25T11:35:13.323787+00:00",
+  "duration_seconds": 0.969,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-reasoning-unit.log",
+  "provider_credentials_removed": true
+}

@@ -1,0 +1,2 @@
+$ bun run script/generate-openapi.ts && bun run --cwd ../core generate:api-skill
+$ bun run script/generate-api-skill.ts

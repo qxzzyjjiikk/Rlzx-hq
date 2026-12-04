@@ -1,0 +1,9 @@
+bun install v1.4.4 (38afee6c8)
+Resolving dependencies
+Resolved, downloaded and extracted [20]
+warn: patches/@standard-community%2Fstandard-openapi@0.2.9.patch no longer applies (@standard-community/standard-openapi is no longer installed)
+warn: patches/@ai-sdk%2Fmistral@3.0.51.patch no longer applies (@ai-sdk/mistral is no longer installed)
+warn: patches/gcp-metadata@8.1.2.patch no longer applies (gcp-metadata is now 8.1.4)
+warn: patches/@ai-sdk%2Fgoogle@3.0.73.patch no longer applies (@ai-sdk/google is no longer installed)
+
+Checked 434 installs across 2046 packages (no changes) [135.00ms]

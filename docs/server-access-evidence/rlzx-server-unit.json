@@ -1,0 +1,22 @@
+{
+  "name": "rlzx-server-unit",
+  "cwd": "/workspace/rlzx-hq/packages/app",
+  "command": [
+    "bun",
+    "test",
+    "--conditions=solid",
+    "--preload",
+    "../ui/test/solid-jsx.ts",
+    "--preload",
+    "./happydom.ts",
+    "src/rlzx/server-machine.test.ts",
+    "src/servers/connect/pairing.test.ts"
+  ],
+  "started_at_utc": "2026-11-24T18:47:37.021947+00:00",
+  "finished_at_utc": "2026-11-24T18:47:38.596509+00:00",
+  "duration_seconds": 1.574,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-server-unit.log",
+  "provider_credentials_removed": true
+}

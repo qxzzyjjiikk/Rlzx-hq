@@ -1,0 +1,41 @@
+{
+  "model": "openrouter/openrouter/free",
+  "providers": {
+    "openrouter": {
+      "models": {
+        "openrouter/free": {
+          "name": "RLZX Free Cloud",
+          "package": "@opencode/ai/providers/openrouter",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "context": 32000,
+            "output": 4096
+          },
+          "body": {
+            "provider": {
+              "require_parameters": true,
+              "max_price": {
+                "prompt": 0,
+                "completion": 0,
+                "request": 0,
+                "image": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

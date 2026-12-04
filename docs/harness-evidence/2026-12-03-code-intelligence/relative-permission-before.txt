@@ -1,0 +1,47 @@
+$ bun run script/test.ts test/plugin/rlzx-harness.test.ts -t "real native relative"
+bun test v1.4.4 (38afee6c8)
+
+test/plugin/rlzx-harness.test.ts:
+[12:11:00.478] ERROR (#1): 66 |   ]
+67 |   for (const request of requests) yield* invoke(request)
+68 |   for (const resource of ["dep.ts", join(location.directory, "dep.ts")]) {
+69 |     yield* rules(resource)
+70 |     for (const request of requests)
+71 |       expect(Exit.isFailure(yield* invoke(request).pipe(Effect.exit))).toBe(true)
+     ^
+error: expect(received).toBe(expected)
+
+Expected: true
+Received: false
+
+      at toBe (unknown:1:1)
+      at /workspace/rlzx-hq/packages/core/test/plugin/rlzx-harness.test.ts:71:72
+
+66 |   ]
+67 |   for (const request of requests) yield* invoke(request)
+68 |   for (const resource of ["dep.ts", join(location.directory, "dep.ts")]) {
+69 |     yield* rules(resource)
+70 |     for (const request of requests)
+71 |       expect(Exit.isFailure(yield* invoke(request).pipe(Effect.exit))).toBe(true)
+     ^
+error: expect(received).toBe(expected)
+
+Expected: true
+Received: false
+
+      at toBe (unknown:1:1)
+      at /workspace/rlzx-hq/packages/core/test/plugin/rlzx-harness.test.ts:71:72
+      at ~effect/Effect/successCont (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:1017:28)
+      at runLoop (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:476:88)
+      at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:425:23)
+      at runInAsyncScope (node:async_hooks:207:23)
+      at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:414:29)
+      at /workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:836:17
+(fail) RLZX cached AST and source honor real native relative and absolute deny policies [989.70ms]
+
+ 0 pass
+ 9 filtered out
+ 1 fail
+ 1 expect() calls
+Ran 1 test across 1 file. [2.20s]
+error: script "test" exited with code 1

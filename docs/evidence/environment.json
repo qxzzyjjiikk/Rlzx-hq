@@ -1,0 +1,485 @@
+{
+  "recorded_at_utc": "2026-11-24T08:15:48.245360+00:00",
+  "upstream": "https://github.com/anomalyco/opencode",
+  "commit": "f25b09005e1b1559146e1bd164284c6ec8599959",
+  "branch": "rlzx-hq",
+  "version": "2.4.1",
+  "bun": "1.4.4",
+  "node": "v24.22.3",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "cpu_count": 3,
+  "lock_sha256": "f00b6f638d379c11faa8600bfcaab18c542c97684d3f0bc21f87f942bd59fd3d",
+  "tracked_status_initial": "",
+  "packages": [
+    {
+      "path": "packages/ai/package.json",
+      "name": "@opencode/ai",
+      "scripts": {
+        "setup:recording-env": "bun run script/setup-recording-env.ts",
+        "test": "bun test --timeout 30000 --only-failures",
+        "typecheck": "bun check --no-script && bun check --no-script -p tsconfig.types.json",
+        "typecheck:tsc": "tsc --noEmit && tsc --noEmit -p tsconfig.types.json",
+        "build": "tsc -p tsconfig.build.json",
+        "pack": "bun run script/pack.ts"
+      },
+      "workspace_dependencies": [
+        "@opencode/schema"
+      ]
+    },
+    {
+      "path": "packages/app/package.json",
+      "name": "@opencode/app",
+      "scripts": {
+        "typecheck": "bun check --no-script -b",
+        "typecheck:tsc": "tsc -b",
+        "typecheck:e2e": "tsc -p e2e/tsconfig.json",
+        "start": "vite",
+        "dev": "vite",
+        "build": "vite build",
+        "serve": "vite preview",
+        "test": "bun run test:unit && bun run test:browser",
+        "test:unit": "bun test --conditions=solid --only-failures --isolate --preload ../ui/test/solid-jsx.ts --preload ./happydom.ts ./src",
+        "test:browser": "bun test --conditions=browser --isolate --preload ../ui/test/solid-jsx.ts --preload ./happydom.ts ./test-browser",
+        "test:unit:watch": "bun test --conditions=solid --watch --isolate --preload ../ui/test/solid-jsx.ts --preload ./happydom.ts ./src",
+        "test:e2e": "playwright test",
+        "test:e2e:built": "PLAYWRIGHT_BUILD=1 playwright test",
+        "test:e2e:local": "playwright test",
+        "test:components": "playwright test --config playwright.components.config.ts",
+        "test:components:ui": "playwright test --config playwright.components.config.ts --ui",
+        "test:e2e:ui": "playwright test --ui",
+        "test:e2e:report": "playwright show-report e2e/playwright-report",
+        "test:service-worker": "bun run build && playwright test --config e2e/service-worker/playwright.config.ts",
+        "test:stability": "bun test ./e2e/stability/oracle.test.ts ./e2e/stability/fixture.test.ts && playwright test --config e2e/stability/playwright.config.ts"
+      },
+      "workspace_dependencies": [
+        "@opencode/client",
+        "@opencode/schema",
+        "@opencode/gui-plugins",
+        "@opencode/plugin",
+        "@opencode/session-ui",
+        "@opencode/ui",
+        "@opencode/util"
+      ]
+    },
+    {
+      "path": "packages/cli/package.json",
+      "name": "@opencode/cli",
+      "scripts": {
+        "build": "bun run script/build.ts",
+        "build:node": "bun run script/build-node.ts",
+        "pack": "bun run script/pack.ts",
+        "pack:docker": "chmod +x dist/cli-linux-*-musl/bin/opencode && mkdir -p ../../dist/docker && docker buildx build --platform linux/amd64,linux/arm64 --output type=oci,dest=../../dist/docker/opencode-image.tar .",
+        "dev": "bun run src/index.ts",
+        "test": "bun test --timeout 30000 --only-failures",
+        "typecheck": "bun check --no-script -b",
+        "typecheck:tsc": "tsc -b"
+      },
+      "workspace_dependencies": [
+        "@opencode/client",
+        "@opencode/plugin",
+        "@opencode/schema",
+        "@opencode/server",
+        "@opencode/tui",
+        "@opencode/util"
+      ]
+    },
+    {
+      "path": "packages/cli-rs/package.json",
+      "name": "@opencode/cli-rs",
+      "scripts": {
+        "cargo": "bun run script/opentui-native.ts --quiet && cargo",
+        "opentui:native": "bun run script/opentui-native.ts",
+        "generate": "bun run script/generate.ts",
+        "fixtures": "bun run parity/fixtures.ts",
+        "check:drift": "bun run script/drift.ts",
+        "check:deny": "cargo deny --workspace --frozen check --hide-inclusion-graph licenses bans sources",
+        "check:luau-types": "bun run script/check-luau-types.ts",
+        "check:advisories": "cargo deny --workspace --locked check --hide-inclusion-graph advisories",
+        "parity:acp": "bun run parity/acp/run.ts",
+        "parity:cli": "bun run parity/cli/run.ts",
+        "parity:pty": "bun run parity/pty/run.ts",
+        "parity:sim": "bun run parity/sim/run.ts",
+        "live": "sh script/live.sh",
+        "perf": "bun run script/perf.ts",
+        "parity:machines": "cd parity && bun test ./machines/plugins.test.tsx",
+        "parity:machines:deep": "cd parity && PARITY_DEEP=1 bun test ./machines/plugins.test.tsx",
+        "parity:typecheck": "tsc --noEmit",
+        "typecheck": "bun check --no-script",
+        "typecheck:tsc": "tsc --noEmit"
+      },
+      "workspace_dependencies": []
+    },
+    {
+      "path": "packages/client/package.json",
+      "name": "@opencode/client",
+      "scripts": {
+        "build": "bun run script/build.ts",
+        "pack": "bun run script/pack.ts",
+        "generate": "bun run script/generate.ts",
+        "check:generated": "bun run generate && git diff --exit-code -- src/promise/generated src/effect/generated src/effect/api",
+        "test": "bun test --timeout 5000",
+        "typecheck": "bun check --no-script",
+        "typecheck:tsc": "tsc --noEmit"
+      },
+      "workspace_dependencies": [
+        "@opencode/schema",
+        "@opencode/protocol"
+      ]
+    },
+    {
+      "path": "packages/codemode/package.json",
+      "name": "@opencode/codemode",
+      "scripts": {
+        "build": "bun run script/build.ts",
+        "pack": "bun run script/pack.ts",
+        "typecheck": "bun check --no-script",
+        "typecheck:tsc": "tsc --noEmit",
+        "test": "bun test"
+      },
+      "workspace_dependencies": []
+    },
+    {
+      "path": "packages/core/package.json",
+      "name": "@opencode/core",
+      "scripts": {
+        "db": "bun drizzle-kit",
+        "migration": "bun run script/migration.ts",
+        "fix-node-pty": "bun run script/fix-node-pty.ts",
+        "build": "bun run script/build.ts",
+        "pack": "bun run script/pack.ts",
+        "update-models-snapshot": "bun run script/update-models-snapshot.ts",
+        "generate:api-skill": "bun run script/generate-api-skill.ts",
+        "test": "bun run script/test.ts",
+        "typecheck": "bun check --no-script -b -p tsconfig.tests.json",
+        "typecheck:tsc": "tsc -b tsconfig.json tsconfig.tests.json"
+      },
+      "workspace_dependencies": [
+        "@opencode/ai",
+        "@opencode/codemode",
+        "@opencode/plugin",
+        "@opencode/plugin-browser",
+        "@opencode/schema",
+        "@opencode/util"
+      ]
+    },
+    {
+      "path": "packages/desktop/package.json",
+      "name": "@opencode/desktop",
+      "scripts": {
+        "typecheck": "bun check --no-script -b",
+        "typecheck:tsc": "tsc -b",
+        "test": "bun test --timeout 30000",
+        "dev": "bun run script/dev.ts",
+        "migration": "bun run script/migration.ts",
+        "build": "bun run script/build.ts",
+        "pack": "bun run script/pack.ts",
+        "preview": "electron-vite preview"
+      },
+      "workspace_dependencies": []
+    },
+    {
+      "path": "packages/gui-plugins/package.json",
+      "name": "@opencode/gui-plugins",
+      "scripts": {
+        "typecheck": "bun check --no-script -b",
+        "typecheck:tsc": "tsc -b",
+        "test": "bun test"
+      },
+      "workspace_dependencies": [
+        "@opencode/client",
+        "@opencode/plugin",
+        "@opencode/plugin-browser",
+        "@opencode/schema",
+        "@opencode/session-ui",
+        "@opencode/ui",
+        "@opencode/util"
+      ]
+    },
+    {
+      "path": "packages/http-recorder/package.json",
+      "name": "@opencode/http-recorder",
+      "scripts": {
+        "test": "bun test --timeout 30000 --only-failures",
+        "typecheck": "bun check --no-script && bun check --no-script -p test/tsconfig.json",
+        "typecheck:tsc": "tsc --noEmit && tsc -p test/tsconfig.json --noEmit",
+        "build": "bun ./script/build.ts",
+        "verify:package": "bun ./script/verify-package.ts"
+      },
+      "workspace_dependencies": []
+    },
+    {
+      "path": "packages/httpapi-codegen/package.json",
+      "name": "@opencode/httpapi-codegen",
+      "scripts": {
+        "test": "bun test --timeout 5000 --only-failures",
+        "typecheck": "bun check --no-script",
+        "typecheck:tsc": "tsc --noEmit"
+      },
+      "workspace_dependencies": []
+    },
+    {
+      "path": "packages/latex/package.json",
+      "name": "@opencode/latex",
+      "scripts": {
+        "test": "bun test --timeout 30000 --only-failures",
+        "typecheck": "bun check --no-script",
+        "typecheck:tsc": "tsc --noEmit"
+      },
+      "workspace_dependencies": [
+        "@opencode/plugin"
+      ]
+    },
+    {
+      "path": "packages/merman/package.json",
+      "name": "@opencode/merman",
+      "scripts": {
+        "audit:layouts": "bun run script/layout-audit.ts",
+        "test": "bun test --timeout 30000 --only-failures",
+        "typecheck": "bun check --no-script",
+        "typecheck:tsc": "tsc --noEmit"
+      },
+      "workspace_dependencies": [
+        "@opencode/plugin"
+      ]
+    },
+    {
+      "path": "packages/nav-menus/package.json",
+      "name": "@opencode/nav-menus",
+      "scripts": {
+        "typecheck": "bun check --no-script",
+        "test": "bun test",
+        "brand": "bun script/brand.ts"
+      },
+      "workspace_dependencies": []
+    },
+    {
+      "path": "packages/patchmark/package.json",
+      "name": "@opencode/patchmark",
+      "scripts": {
+        "test": "bun test --only-failures",
+        "fuzz": "bun scripts/fuzz-differential.ts",
+        "typecheck": "tsc --noEmit"
+      },
+      "workspace_dependencies": []
+    },
+    {
+      "path": "packages/plugin/package.json",
+      "name": "@opencode/plugin",
+      "scripts": {
+        "test": "bun test --only-failures",
+        "typecheck": "bun check --no-script",
+        "typecheck:tsc": "tsc --noEmit",
+        "build": "tsc -p tsconfig.build.json",
+        "pack": "bun run script/pack.ts",
+        "generate": "bun script/icon-name.ts"
+      },
+      "workspace_dependencies": [
+        "@opencode/ai",
+        "@opencode/client",
+        "@opencode/protocol",
+        "@opencode/schema",
+        "@opencode/util"
+      ]
+    },
+    {
+      "path": "packages/plugin-browser/package.json",
+      "name": "@opencode/plugin-browser",
+      "scripts": {
+        "build": "tsc -p tsconfig.build.json",
+        "pack": "bun run script/pack.ts",
+        "typecheck": "bun check --no-script -p tsconfig.test.json",
+        "typecheck:tsc": "tsc --noEmit -p tsconfig.test.json",
+        "test": "bun test"
+      },
+      "workspace_dependencies": [
+        "@opencode/plugin",
+        "@opencode/schema",
+        "@opencode/util"
+      ]
+    },
+    {
+      "path": "packages/protocol/package.json",
+      "name": "@opencode/protocol",
+      "scripts": {
+        "build": "bun run script/build.ts",
+        "pack": "bun run script/pack.ts",
+        "generate": "bun run script/generate-openapi.ts && bun run --cwd ../core generate:api-skill",
+        "check:generated": "bun run script/generate-openapi.ts --check",
+        "test": "bun test --only-failures",
+        "typecheck": "bun check --no-script",
+        "typecheck:tsc": "tsc --noEmit"
+      },
+      "workspace_dependencies": [
+        "@opencode/schema"
+      ]
+    },
+    {
+      "path": "packages/schema/package.json",
+      "name": "@opencode/schema",
+      "scripts": {
+        "build": "bun run script/build.ts",
+        "pack": "bun run script/pack.ts",
+        "test": "bun test --only-failures",
+        "typecheck": "bun check --no-script",
+        "typecheck:tsc": "tsc --noEmit"
+      },
+      "workspace_dependencies": []
+    },
+    {
+      "path": "packages/script/package.json",
+      "name": "@opencode/script",
+      "scripts": {
+        "test": "bun test"
+      },
+      "workspace_dependencies": []
+    },
+    {
+      "path": "packages/sdk/package.json",
+      "name": "@opencode/sdk",
+      "scripts": {
+        "build": "bun run script/build.ts",
+        "pack": "bun run script/pack.ts",
+        "test": "bun test --timeout 5000",
+        "typecheck": "bun check --no-script -b",
+        "typecheck:tsc": "tsc -b",
+        "verify:package": "bun run script/verify-package.ts"
+      },
+      "workspace_dependencies": [
+        "@opencode/client",
+        "@opencode/core",
+        "@opencode/plugin",
+        "@opencode/schema",
+        "@opencode/server",
+        "@opencode/util"
+      ]
+    },
+    {
+      "path": "packages/server/package.json",
+      "name": "@opencode/server",
+      "scripts": {
+        "build": "bun run script/build.ts",
+        "pack": "bun run script/pack.ts",
+        "test": "bun test --only-failures",
+        "typecheck": "bun check --no-script -b",
+        "typecheck:tsc": "tsc -b",
+        "probe:workerd": "bun run script/workerd-probe.ts"
+      },
+      "workspace_dependencies": [
+        "@opencode/core",
+        "@opencode/protocol",
+        "@opencode/schema",
+        "@opencode/simulation",
+        "@opencode/util"
+      ]
+    },
+    {
+      "path": "packages/session-ui/package.json",
+      "name": "@opencode/session-ui",
+      "scripts": {
+        "typecheck": "bun check --no-script -b",
+        "typecheck:tsc": "tsc -b",
+        "test": "bun test src --only-failures",
+        "test:components": "playwright test --config playwright.components.config.ts",
+        "test:components:ui": "playwright test --config playwright.components.config.ts --ui"
+      },
+      "workspace_dependencies": [
+        "@opencode/client",
+        "@opencode/patchmark",
+        "@opencode/ui",
+        "@opencode/util"
+      ]
+    },
+    {
+      "path": "packages/simulation/package.json",
+      "name": "@opencode/simulation",
+      "scripts": {
+        "build": "bun run script/build.ts",
+        "pack": "bun run script/pack.ts",
+        "test": "bun test --timeout 30000 --only-failures",
+        "typecheck": "bun check --no-script -b",
+        "typecheck:tsc": "tsc -b"
+      },
+      "workspace_dependencies": [
+        "@opencode/core",
+        "@opencode/ai",
+        "@opencode/plugin",
+        "@opencode/protocol",
+        "@opencode/util"
+      ]
+    },
+    {
+      "path": "packages/stories/package.json",
+      "name": "@opencode/stories",
+      "scripts": {
+        "dev": "vite --port 6006"
+      },
+      "workspace_dependencies": []
+    },
+    {
+      "path": "packages/theme/package.json",
+      "name": "@opencode/theme",
+      "scripts": {
+        "build": "bun run script/build.ts",
+        "pack": "bun run script/pack.ts",
+        "test": "bun test --timeout 30000",
+        "typecheck": "bun check --no-script",
+        "typecheck:tsc": "tsc --noEmit"
+      },
+      "workspace_dependencies": []
+    },
+    {
+      "path": "packages/tui/package.json",
+      "name": "@opencode/tui",
+      "scripts": {
+        "test": "bun test --timeout 30000 --only-failures",
+        "typecheck": "bun check --no-script -b",
+        "typecheck:tsc": "tsc -b"
+      },
+      "workspace_dependencies": [
+        "@opencode/client",
+        "@opencode/core",
+        "@opencode/latex",
+        "@opencode/merman",
+        "@opencode/plugin",
+        "@opencode/schema",
+        "@opencode/simulation",
+        "@opencode/theme",
+        "@opencode/ui",
+        "@opencode/util"
+      ]
+    },
+    {
+      "path": "packages/ui/package.json",
+      "name": "@opencode/ui",
+      "scripts": {
+        "build": "rm -rf dist && tsc -p tsconfig.build.json",
+        "pack": "bun run script/pack.ts",
+        "typecheck": "bun check --no-script",
+        "typecheck:tsc": "tsc --noEmit",
+        "test": "bun test src --only-failures",
+        "dev": "vite",
+        "generate:tailwind": "bun run script/tailwind.ts",
+        "generate:spinner": "bun run script/generate-spinner.ts",
+        "generate:v2-oc2": "bun run script/build-oc2-v2-overrides.ts"
+      },
+      "workspace_dependencies": [
+        "@opencode/util"
+      ]
+    },
+    {
+      "path": "packages/util/package.json",
+      "name": "@opencode/util",
+      "scripts": {
+        "build": "bun run script/build.ts",
+        "pack": "bun run script/pack.ts",
+        "test": "bun test --only-failures",
+        "typecheck": "bun check --no-script",
+        "typecheck:tsc": "tsc --noEmit",
+        "typecheck:dist": "bun run build && bun typecheck --project tsconfig.dist.json"
+      },
+      "workspace_dependencies": []
+    }
+  ],
+  "paid_model_calls_authorized": false,
+  "windows_runner_available": false
+}

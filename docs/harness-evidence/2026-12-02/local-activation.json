@@ -1,0 +1,10 @@
+{
+  "installed": true,
+  "alreadyInstalled": true,
+  "workspace": "/workspace/rlzx-hq",
+  "package": "file:///workspace/rlzx-hq/packages/rlzx-harness",
+  "modelChanged": false,
+  "budgetsChanged": false,
+  "serversRestarted": false,
+  "runtimeControlEnabled": true
+}

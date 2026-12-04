@@ -1,0 +1,125 @@
+import { Plugin } from "@opencode/plugin"
+import { Schema } from "effect"
+import { realpath } from "node:fs/promises"
+import { createEvidence } from "./evidence"
+import { inspect, listPaths } from "./repository"
+import { createLoopDetector } from "./loop"
+import { createMemory } from "./memory"
+import type { createSymbolIndex } from "./symbols"
+import type { createRelationshipIndex } from "./relations"
+
+export const guidance = `[RLZX engineering]
+For unfamiliar or multi-file work, use rlzx inspect for project structure, local instructions and real check scripts; use rlzx paths for later path pages without repeating the project summary. Reuse observations until files change. Plan complex work with acceptance criteria using the existing planning facilities. Preserve user edits and permissions. For long work, remember only consequential requirements or decisions; recall session notes after compaction when needed, verify their facts, and forget stale notes. Never save credentials. Use rlzx prepare before verification, then run relevant supplied command/workdir pairs through the existing shell tool. Inspect rlzx report before delivery: stale, unknown, inconsistent, running and not_run are not passes. Investigate repeated failures before retrying; report unresolved or untested work. After compaction, retrieve the durable report rather than guessing prior results. For trivial work, skip unnecessary inspection. Never weaken tests or capabilities to make a check pass.`
+
+const Input = Schema.Struct({
+  action: Schema.Literals(["inspect", "paths", "symbols", "relations", "remember", "recall", "forget", "clear-memory", "prepare", "report"]),
+  path: Schema.optionalKey(Schema.String),
+  related: Schema.optionalKey(Schema.Array(Schema.String)),
+  text: Schema.optionalKey(Schema.String),
+  id: Schema.optionalKey(Schema.String),
+  query: Schema.optionalKey(Schema.String),
+  offset: Schema.optionalKey(Schema.Int.check(Schema.isGreaterThanOrEqualTo(0))),
+  limit: Schema.optionalKey(Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 200 }))),
+})
+
+export default Plugin.define({
+  id: "rlzx.harness",
+  async setup(ctx) {
+    const root = await realpath(ctx.location.directory)
+    const evidence = createEvidence(root, ctx.storage)
+    const loops = createLoopDetector()
+    const memory = createMemory(root, ctx.storage)
+    let symbolIndex: ReturnType<typeof createSymbolIndex> | undefined
+    let relationshipIndex: ReturnType<typeof createRelationshipIndex> | undefined
+    const unhealthy = new Set<string>()
+    const exited = new Map<string, { exit?: number; status: string }>()
+    const controller = new AbortController()
+    let eventsHealthy = true
+    const fail = (session: string) => {
+      unhealthy.add(session)
+      console.warn("[RLZX] Evidence tracking unavailable; native tool execution is unchanged")
+    }
+    const observing = (async () => {
+      for await (const event of ctx.event.subscribe({ types: ["shell.exited"], signal: controller.signal })) {
+        const value = event.data
+        exited.set(value.id, { exit: value.exit, status: value.status })
+        if (exited.size > 512) exited.delete(exited.keys().next().value!)
+        await evidence.exited(value.id, value.exit, value.status)
+      }
+    })().catch(() => {
+      if (!controller.signal.aborted) {
+        eventsHealthy = false
+        console.warn("[RLZX] Background evidence stream unavailable; pending checks must be reverified")
+      }
+    })
+    const memoryCleanup = (async () => {
+      for await (const event of ctx.event.subscribe({ types: ["session.deleted"], signal: controller.signal }))
+        await memory.clear(event.data.sessionID)
+    })().catch(() => {
+      if (!controller.signal.aborted) console.warn("[RLZX] Memory deletion stream unavailable; use clear-memory before deleting a session")
+    })
+
+    await ctx.tool.transform((tools) => {
+      tools.add({
+        name: "rlzx",
+        description: "Project intelligence, session memory and verification evidence. inspect: paginated source map, manifests, instructions and changes. paths: current paginated file names without repeated summary. symbols: selected TS/JS syntax facts. relations: import definitions/references among explicitly selected TS/JS files. remember: save a bounded, unverified current-session note with text (no credentials); recall: search notes with optional query and page up to 10; forget: delete by id; clear-memory: delete all current-session notes. Notes survive compaction without entering every prompt. prepare: discover checks and capture source state (does not execute). report: durable, source-fresh native shell check results. Read-only source access; never substitutes for running tests.",
+        input: Input,
+        options: { codemode: false, permission: "read" },
+        async execute(input, call) {
+          await ctx.permission.assert({
+            action: "read", resources: [root], save: [root], sessionID: call.sessionID, agent: call.agent,
+            source: { type: "tool", messageID: call.messageID, id: call.id },
+          })
+          const result = input.action === "inspect" ? await inspect(root, input.path ?? ".", input.offset ?? 0, input.limit ?? 60, call.signal) :
+            input.action === "paths" ? await listPaths(root, input.path ?? ".", input.offset ?? 0, input.limit ?? 60, call.signal) :
+            input.action === "symbols" ? await (symbolIndex ??= (await import("./symbols")).createSymbolIndex(root))(input.path ?? ".", input.offset ?? 0, input.limit ?? 60, call.signal) :
+            input.action === "relations" ? await (relationshipIndex ??= (await import("./relations")).createRelationshipIndex(root))(input.path ?? ".", input.related ?? [], input.offset ?? 0, input.limit ?? 60, call.signal) :
+            input.action === "remember" ? await memory.remember(call.sessionID, input.text ?? "") :
+            input.action === "recall" ? await memory.recall(call.sessionID, input.offset ?? 0, input.limit ?? 5, input.query ?? "") :
+            input.action === "forget" ? await memory.forget(call.sessionID, input.id ?? "") :
+            input.action === "clear-memory" ? await memory.clear(call.sessionID) :
+            input.action === "prepare" ? await evidence.prepare(call.sessionID, input.path ?? ".", call.signal) :
+            await evidence.report(call.sessionID, !unhealthy.has(call.sessionID) && eventsHealthy, call.signal)
+          return { content: JSON.stringify(result), metadata: { action: input.action } }
+        },
+      })
+    })
+    await ctx.tool.hook("execute.before", async (event) => {
+      if (event.tool !== "shell") return
+      try { await evidence.before(event.sessionID, event.id, event.input) }
+      catch { fail(event.sessionID) }
+    })
+    await ctx.tool.hook("execute.after", async (event) => {
+      // Best-effort diagnostic: never change native tool success or permissions.
+      loops.observe({
+        session: event.sessionID, id: event.id, tool: event.tool, input: event.input,
+        status: event.status,
+        output: event.status === "error" ? event.error.message : event.result.content,
+      })
+      if (event.tool !== "shell") return
+      try {
+        if (event.status === "error") await evidence.after(event.sessionID, event.id, { status: "error", error: event.error.message })
+        else {
+          await evidence.after(event.sessionID, event.id, {
+            status: "completed", metadata: event.result.metadata, output: event.result.output,
+            content: typeof event.result.content === "string" ? event.result.content : JSON.stringify(event.result.content),
+          })
+          // A fast background command may exit before execute.after publishes its shell pointer.
+          const metadata = event.result.metadata
+          if (typeof metadata?.shellID === "string") {
+            const value = exited.get(metadata.shellID)
+            if (value) await evidence.exited(metadata.shellID, value.exit, value.status)
+          }
+        }
+      } catch { fail(event.sessionID) }
+    })
+    await ctx.session.hook("context", (event) => {
+      const user = event.messages.filter((message) => message.role === "user").at(-1)
+      loops.begin(event.sessionID, user?.id)
+      if (!event.system.some((part) => part.text === guidance)) event.system.push({ type: "text", text: guidance })
+      const warning = loops.warning(event.sessionID)
+      if (warning && !event.system.some((part) => part.text === warning)) event.system.push({ type: "text", text: warning })
+    })
+    return async () => { controller.abort(); await Promise.all([observing, memoryCleanup]) }
+  },
+})

@@ -1,0 +1,25 @@
+{
+  "name": "rlzx-reasoning-components-fixed",
+  "cwd": "/workspace/rlzx-hq/packages/session-ui",
+  "command": [
+    "env",
+    "PLAYWRIGHT_STORIES_PORT=6223",
+    "bunx",
+    "--no-install",
+    "playwright",
+    "test",
+    "--config",
+    "/workspace/rlzx-evidence/reasoning-playwright.config.ts",
+    "component-tests/reasoning-activity.spec.ts",
+    "component-tests/basic-tool.spec.ts",
+    "component-tests/read-group.spec.ts",
+    "--workers=2"
+  ],
+  "started_at_utc": "2026-11-25T11:35:16.974685+00:00",
+  "finished_at_utc": "2026-11-25T11:35:43.980002+00:00",
+  "duration_seconds": 27.005,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-reasoning-components-fixed.log",
+  "provider_credentials_removed": true
+}

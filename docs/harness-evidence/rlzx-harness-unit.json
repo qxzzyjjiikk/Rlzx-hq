@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-harness-unit",
+  "cwd": "/workspace/rlzx-hq/packages/rlzx-harness",
+  "command": [
+    "bun",
+    "run",
+    "test"
+  ],
+  "started_at_utc": "2026-11-24T18:00:01.638264+00:00",
+  "finished_at_utc": "2026-11-24T18:00:03.886535+00:00",
+  "duration_seconds": 2.248,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-harness-unit.log",
+  "provider_credentials_removed": true
+}

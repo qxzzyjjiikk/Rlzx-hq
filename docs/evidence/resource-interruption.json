@@ -1,0 +1,6 @@
+{
+  "run": "ui-typecheck-restored",
+  "reason": "Stopped two known TypeScript compiler processes after observed memory use reached 8.5 GiB of 9.7 GiB and the executor stalled. SIGTERM followed by SIGKILL; this is an interrupted resource-limited check, not a source failure.",
+  "at_utc": "2026-11-24T08:30:13.502840+00:00",
+  "rerun_policy": "One UI package at a time after source builds finish."
+}

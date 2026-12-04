@@ -1,0 +1,27 @@
+bun test v1.4.4 (38afee6c8)
+
+src/theme/rlzx-hq.test.ts:
+(pass) RLZX HQ theme accessibility > light has readable primary, secondary and accent text [12.29ms]
+(pass) RLZX HQ theme accessibility > dark has readable primary, secondary and accent text [1.17ms]
+(pass) RLZX HQ theme accessibility > the primary action supports white text at AA contrast [0.92ms]
+
+src/theme/v2/resolve.test.ts:
+(pass) icon emphasis > OC-2 light icons increase in contrast from faint to base [1.38ms]
+(pass) icon emphasis > OC-2 dark icons increase in contrast from faint to base [0.79ms]
+(pass) icon emphasis > custom theme fallbacks preserve icon emphasis (dark: %s) [0.60ms]
+(pass) icon emphasis > custom theme fallbacks preserve icon emphasis (dark: %s) [0.33ms]
+(pass) focus ring colour > light uses the same focus token for OpenCode and custom-theme fallbacks [1.39ms]
+(pass) focus ring colour > dark uses the same focus token for OpenCode and custom-theme fallbacks [2.56ms]
+(pass) focus ring colour > a custom theme can override the focus ring colour [0.52ms]
+(pass) contrast icon-button tokens > OC-2 dark mode uses a light background and an inverse icon matching the base surface [1.10ms]
+(pass) contrast icon-button tokens > OC-2 light mode retains the existing contrast background and foreground [1.59ms]
+(pass) contrast icon-button tokens > custom themes without the new token receive a fallback (dark: %s) [1.42ms]
+(pass) contrast icon-button tokens > custom themes without the new token receive a fallback (dark: %s) [0.62ms]
+(pass) contrast icon-button tokens > custom themes can override the icon-button background independently [0.36ms]
+(pass) input elevation > light matches Figma in OC-2 and custom-theme fallbacks without changing buttons [1.30ms]
+(pass) input elevation > dark matches Figma in OC-2 and custom-theme fallbacks without changing buttons [2.28ms]
+
+ 17 pass
+ 0 fail
+ 50 expect() calls
+Ran 17 tests across 2 files. [83.00ms]

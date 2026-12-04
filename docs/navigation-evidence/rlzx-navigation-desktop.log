@@ -1,0 +1,797 @@
+vite v8.2.4 building ssr environment for production...
+transforming...
+✓ 2524 modules transformed.
+rendering chunks...
+out/main/rpc-De63Hi5m.js                 0.05 kB
+out/main/host-display-XImnJTMU.js        0.12 kB
+out/main/main-B2PDHwLc.js                0.19 kB
+out/main/core-BXqU3ikT.js                0.29 kB
+out/main/rpc-KQsZ4GE5.js                 0.30 kB
+out/main/earlier-B4qdWcCa.js             0.32 kB
+out/main/rolldown-runtime-EZ2wLhG_.js    0.80 kB
+out/main/local-DNDeYkmN.js               0.87 kB
+out/main/zh-DufB8pCO.js                  0.88 kB
+out/main/zht-CorIFy2O.js                 0.90 kB
+out/main/review-BidLXzBX.js              0.93 kB
+out/main/sites-D55erqxs.js               0.94 kB
+out/main/da-BVC2L3rq.js                  0.97 kB
+out/main/fi-jyXo5sNA.js                  0.97 kB
+out/main/no-BsKU_fpH.js                  0.97 kB
+out/main/id-CmbodWY5.js                  0.99 kB
+out/main/et-luWP_lg6.js                  0.99 kB
+out/main/ms-B1uh3liJ.js                  1.00 kB
+out/main/fo-CzdUyEGJ.js                  1.00 kB
+out/main/sv-CjKQ5Xrb.js                  1.02 kB
+out/main/is-B3KhZv63.js                  1.02 kB
+out/main/tr-BCqEuJO1.js                  1.03 kB
+out/main/zh-qvzVEh8_.js                  1.04 kB
+out/main/ms-B8N0sgJS.js                  1.04 kB
+out/main/id-CuiJS7pe.js                  1.05 kB
+out/main/sq-Dq7_xAde.js                  1.06 kB
+out/main/nl-BHMw6xz0.js                  1.06 kB
+out/main/tk-N9Szx4iS.js                  1.07 kB
+out/main/zht-zrcPCUs2.js                 1.07 kB
+out/main/uz-BQBlDiVv.js                  1.08 kB
+out/main/de-DXRDSbrw.js                  1.08 kB
+out/main/fo-CiIs02yv.js                  1.09 kB
+out/main/az-Bjgjj_Oe.js                  1.09 kB
+out/main/is-DxQYWvf9.js                  1.10 kB
+out/main/br-CBAYtpz6.js                  1.10 kB
+out/main/zh-D2sFHvoC.js                  1.10 kB
+out/main/lv-C2P2C6X1.js                  1.11 kB
+out/main/no-J0SqBy-C.js                  1.11 kB
+out/main/et-BGzSch9N.js                  1.12 kB
+out/main/da-BNxGXTB1.js                  1.12 kB
+out/main/nl-CIqwmZyo.js                  1.13 kB
+out/main/sv-CQESYfRg.js                  1.13 kB
+out/main/sl-DkHTSP45.js                  1.13 kB
+out/main/bs-C-teO4FP.js                  1.13 kB
+out/main/es-080uDQrM.js                  1.13 kB
+out/main/ro-PC-6fwth.js                  1.13 kB
+out/main/ca-p9ex6MOH.js                  1.13 kB
+out/main/hu-BoT1kZN_.js                  1.14 kB
+out/main/vi-BTwBxpI2.js                  1.14 kB
+out/main/tk-BuSrhvXu.js                  1.14 kB
+out/main/de-DUXWFuir.js                  1.15 kB
+out/main/fi-jLqgRKPu.js                  1.15 kB
+out/main/cs-Cv0JGwRS.js                  1.15 kB
+out/main/es-kC4Pn88J.js                  1.15 kB
+out/main/hr-CIJ1DE-s.js                  1.15 kB
+out/main/uz-1Q545Dg4.js                  1.15 kB
+out/main/sk-YHNBi9lm.js                  1.15 kB
+out/main/bs-BwLAGEJ7.js                  1.15 kB
+out/main/ko-C06CepTK.js                  1.16 kB
+out/main/hr-DFJ8wbLv.js                  1.16 kB
+out/main/ko-C0xkY_PE.js                  1.16 kB
+out/main/az-B4Td6bNX.js                  1.17 kB
+out/main/tr-RflUXu-e.js                  1.17 kB
+out/main/pl-DX6Gxq5i.js                  1.17 kB
+out/main/lv-Bw_zZl1Z.js                  1.17 kB
+out/main/lt-7ilcotNn.js                  1.18 kB
+out/main/sq-BEpHyeZ-.js                  1.18 kB
+out/main/it-BCKGxijA.js                  1.19 kB
+out/main/it-CPqMPnqu.js                  1.19 kB
+out/main/zht-CWEVR5rL.js                 1.20 kB
+out/main/ca-CmW5hQma.js                  1.20 kB
+out/main/vi-BFEj0yMO.js                  1.21 kB
+out/main/id-Df7Brffs.js                  1.21 kB
+out/main/ja-BZGqrz7d.js                  1.21 kB
+out/main/fr-CedpXd25.js                  1.22 kB
+out/main/br-BhdUIGPF.js                  1.22 kB
+out/main/ro-CjRkmfkp.js                  1.22 kB
+out/main/sk-49nbCKq7.js                  1.23 kB
+out/main/ms-d-vQrtGN.js                  1.24 kB
+out/main/hu-CRZazXIP.js                  1.24 kB
+out/main/pl-B4NQ-KDU.js                  1.24 kB
+out/main/da-B_PZ10qM.js                  1.25 kB
+out/main/nl-CXGMJsh6.js                  1.25 kB
+out/main/uz-jiGM8NXg.js                  1.25 kB
+out/main/lt-_oV3PHl9.js                  1.25 kB
+out/main/sl-B_cFr0Qy.js                  1.26 kB
+out/main/no-hDLXrDTa.js                  1.26 kB
+out/main/cs-BOvDVC02.js                  1.26 kB
+out/main/sl-D0Z4c9mP.js                  1.26 kB
+out/main/fr-WqbLRnPI.js                  1.27 kB
+out/main/tk-BlJj_4ZT.js                  1.27 kB
+out/main/fo-C0WEGpoE.js                  1.27 kB
+out/main/et-DqMD-Cf2.js                  1.27 kB
+out/main/bs-Cc8o01to.js                  1.28 kB
+out/main/lt-BYkALzaI.js                  1.28 kB
+out/main/sk-CYp9nWf0.js                  1.29 kB
+out/main/tr-iNIBUmQp.js                  1.29 kB
+out/main/hr-C59RdfKd.js                  1.30 kB
+out/main/lv-cgkQEzrm.js                  1.30 kB
+out/main/br-BYbqhbdL.js                  1.30 kB
+out/main/he-D62rQZsf.js                  1.30 kB
+out/main/cs-BWcit1IC.js                  1.30 kB
+out/main/sv-BaQlHNM2.js                  1.30 kB
+out/main/es-B3jx_G1J.js                  1.31 kB
+out/main/he-DTI1sAzu.js                  1.31 kB
+out/main/pl-CJ20CAo1.js                  1.32 kB
+out/main/ro-DkN0Ls3P.js                  1.32 kB
+out/main/az-CPLB4A5c.js                  1.32 kB
+out/main/fi-B3zKOWzC.js                  1.32 kB
+out/main/it-DCN3m1vW.js                  1.32 kB
+out/main/sq-BKg6v7BO.js                  1.32 kB
+out/main/ca-BHhNgVMt.js                  1.33 kB
+out/main/is-C4YkzLYj.js                  1.33 kB
+out/main/fr-D5jRLk2x.js                  1.33 kB
+out/main/de-DXU4dPE1.js                  1.35 kB
+out/main/fa-BSBVP_Nu.js                  1.35 kB
+out/main/fa-DUjhBCzW.js                  1.35 kB
+out/main/pa-Bo1t7xgI.js                  1.35 kB
+out/main/pa-DP9cPp1M.js                  1.35 kB
+out/main/am-DBB7x-9o.js                  1.36 kB
+out/main/hu-DFhHibsA.js                  1.37 kB
+out/main/vi-CpDkE6Uk.js                  1.38 kB
+out/main/he-eZT5Aphh.js                  1.40 kB
+out/main/ja-C1xi2_Oc.js                  1.42 kB
+out/main/ar-DnnCEHsf.js                  1.43 kB
+out/main/ur-DgW46D-S.js                  1.44 kB
+out/main/mn-Fxyv1QiV.js                  1.46 kB
+out/main/tg-BkfilJjI.js                  1.46 kB
+out/main/upgrade-46h-RxPD.js             1.46 kB
+out/main/bg-XCLNvGXb.js                  1.46 kB
+out/main/hy-DO-Bxn95.js                  1.47 kB
+out/main/ko-DDgvwPyZ.js                  1.47 kB
+out/main/mk-B2m8vvz4.js                  1.48 kB
+out/main/ur-DPybZyZM.js                  1.48 kB
+out/main/sr-DnGCadrP.js                  1.50 kB
+out/main/am-C4A9RFcD.js                  1.50 kB
+out/main/mn-CKooZ41v.js                  1.56 kB
+out/main/tg-DQxw_68s.js                  1.56 kB
+out/main/el-BwclY7Ww.js                  1.56 kB
+out/main/mk-505Hs2nw.js                  1.60 kB
+out/main/bg-rUedBN9y.js                  1.61 kB
+out/main/sr-Cszb_qZa.js                  1.62 kB
+out/main/ru-zR2lagYC.js                  1.62 kB
+out/main/uk-X8NmNiH-.js                  1.63 kB
+out/main/pa-CSZVNHJI.js                  1.65 kB
+out/main/dv-CPhLE5uA.js                  1.66 kB
+out/main/el-DpQHQc8Z.js                  1.67 kB
+out/main/hy-Cr5mJ-Qi.js                  1.68 kB
+out/main/ja-B6EQ9k2L.js                  1.68 kB
+out/main/uk-DkkhlL4B.js                  1.68 kB
+out/main/hi-CQAE7jDf.js                  1.70 kB
+out/main/ur-G1qJSz9R.js                  1.70 kB
+out/main/ru-Bjd7d7dv.js                  1.73 kB
+out/main/am-BW1C6RGF.js                  1.74 kB
+out/main/dv-C3rXkTDr.js                  1.74 kB
+out/main/zh-DR82HR0w.js                  1.74 kB
+out/main/zht-BIO0a7Vt.js                 1.75 kB
+out/main/km-B4P1SILK.js                  1.76 kB
+out/main/th-L-rOJr9f.js                  1.77 kB
+out/main/si-5vuEurXM.js                  1.77 kB
+out/main/lo-BXHIB_EA.js                  1.78 kB
+out/main/fa-DDJCZXwp.js                  1.78 kB
+out/main/lighthouse-VkeB1alR.js          1.79 kB
+out/main/bn-CFwoWrRh.js                  1.79 kB
+out/main/lo-BjZtg7Er.js                  1.79 kB
+out/main/da-CT4pPYWV.js                  1.80 kB
+out/main/ar-CJ731WWY.js                  1.80 kB
+out/main/et-CgZF_BSA.js                  1.81 kB
+out/main/ne-BnwD8wrp.js                  1.82 kB
+out/main/id-DcG13TZQ.js                  1.82 kB
+out/main/si-BLvuBVyJ.js                  1.85 kB
+out/main/zh-Dk79Aa8o.js                  1.85 kB
+out/main/shared-events-kEt_aMY0.js       1.85 kB
+out/main/uk-Bd6ITOYR.js                  1.85 kB
+out/main/zht-C2TDDMzZ.js                 1.86 kB
+out/main/ms-Vk4B5h2f.js                  1.86 kB
+out/main/fo-EDfV2GS0.js                  1.86 kB
+out/main/zh-ChVAjDyH.js                  1.87 kB
+out/main/tg-CpR24R_v.js                  1.87 kB
+out/main/zht-Bdb4Pj_Y.js                 1.87 kB
+out/main/ar-D761O3V6.js                  1.87 kB
+out/main/mn-DHBf_jI3.js                  1.88 kB
+out/main/sr-D0FlATrS.js                  1.88 kB
+out/main/hi-DcXz0555.js                  1.89 kB
+out/main/no-DcbXh08Z.js                  1.89 kB
+out/main/ru-Cv8Ezhw0.js                  1.89 kB
+out/main/fi-DvclMiwO.js                  1.90 kB
+out/main/hy-Bemaymkt.js                  1.90 kB
+out/main/sv-CQRLY9pV.js                  1.90 kB
+out/main/is-cXN2oOuu.js                  1.91 kB
+out/main/mk-F4W-Chxb.js                  1.93 kB
+out/main/nl-C5JJmQBH.js                  1.93 kB
+out/main/bg-Bu-FdeWo.js                  1.94 kB
+out/main/id-D-hIdMBP.js                  1.95 kB
+out/main/bn-C9lonH0f.js                  1.95 kB
+out/main/uz-B6gMM6Od.js                  1.96 kB
+out/main/da-Bcc0AmwX.js                  1.96 kB
+out/main/de-CLe7eYvn.js                  1.96 kB
+out/main/Socket-jSw41aLG.js              1.96 kB
+out/main/th-B4T_X7W3.js                  1.97 kB
+out/main/az-Oceu5fZB.js                  1.97 kB
+out/main/zh-V6oMnUoX.js                  1.98 kB
+out/main/tk-_fz2ucK6.js                  1.98 kB
+out/main/ms-CrID0JYx.js                  1.98 kB
+out/main/bs-Nd9UI59J.js                  1.99 kB
+out/main/dv-BdOb8YTZ.js                  1.99 kB
+out/main/tr-DEyC0ZQW.js                  1.99 kB
+out/main/zht-CmnB8MFf.js                 1.99 kB
+out/main/fo-DOqyYt4_.js                  1.99 kB
+out/main/hr-DI1mtvb3.js                  2.00 kB
+out/main/et-CYKJVtPe.js                  2.01 kB
+out/main/nl-Bfl5BRx5.js                  2.02 kB
+out/main/ms-Dc4fFj_z.js                  2.02 kB
+out/main/ka-D_TsA1tv.js                  2.03 kB
+out/main/sq-C0XhRWO4.js                  2.03 kB
+out/main/ms--xTlH3Yy.js                  2.03 kB
+out/main/da-Bi8OgnbF.js                  2.04 kB
+out/main/et-Cs9Ahshk.js                  2.04 kB
+out/main/id-CYimlKzq.js                  2.04 kB
+out/main/no--MCfeA2M.js                  2.04 kB
+out/main/sl-CJMhsSJN.js                  2.04 kB
+out/main/bs-BEs8EP6w.js                  2.04 kB
+out/main/fi-9r2EODlP.js                  2.04 kB
+out/main/id-CQEpeB6H.js                  2.04 kB
+out/main/is-BCjTJesl.js                  2.04 kB
+out/main/br-g8kgQR3Y.js                  2.05 kB
+out/main/sl-CEqBDFio.js                  2.05 kB
+out/main/br-CMUg2yW6.js                  2.05 kB
+out/main/it-DxvHufax.js                  2.05 kB
+out/main/sv-Bjlkfv5a.js                  2.05 kB
+out/main/no-R8VDBM1q.js                  2.05 kB
+out/main/et-B0dSXctS.js                  2.05 kB
+out/main/tk-ByZjKToI.js                  2.05 kB
+out/main/it-D-jG8bm_.js                  2.05 kB
+out/main/is-Cv4G7L_Q.js                  2.06 kB
+out/main/sl-DfcWWIpM.js                  2.06 kB
+out/main/ne-0xwJQo78.js                  2.06 kB
+out/main/cs-COWUqJxl.js                  2.06 kB
+out/main/fo-lC4NUKqV.js                  2.07 kB
+out/main/sv-DaPPJYbR.js                  2.07 kB
+out/main/es-BvN36vBt.js                  2.07 kB
+out/main/no-CUG2C9tR.js                  2.07 kB
+out/main/lv-Og0M7DPW.js                  2.07 kB
+out/main/nl-DE9kIDdC.js                  2.07 kB
+out/main/ro-DdEGvHez.js                  2.07 kB
+out/main/ko-BkbtRECD.js                  2.08 kB
+out/main/is-7710dtUb.js                  2.08 kB
+out/main/ka-ihxbViTz.js                  2.08 kB
+out/main/es-CSw5HVCG.js                  2.08 kB
+out/main/tr-DeBOE89x.js                  2.08 kB
+out/main/de-eAHmCzXw.js                  2.08 kB
+out/main/tk-DBjj2n_G.js                  2.08 kB
+out/main/hr-B9wt4QCm.js                  2.08 kB
+out/main/lv-ieSBkRHS.js                  2.09 kB
+out/main/bs-Cdyl_pb8.js                  2.09 kB
+out/main/hu-DbOFT9rq.js                  2.09 kB
+out/main/sv-C97D9fUM.js                  2.09 kB
+out/main/ro-BbNJ1PYf.js                  2.09 kB
+out/main/km-B88eidXa.js                  2.09 kB
+out/main/lt-BtW7kk5u.js                  2.09 kB
+out/main/pl-UmQnxYtE.js                  2.10 kB
+out/main/vi-DXIWQx-W.js                  2.10 kB
+out/main/fo-DmWpnAoV.js                  2.10 kB
+out/main/tr-B5QQarFo.js                  2.10 kB
+out/main/da-Bxui5IXP.js                  2.10 kB
+out/main/sk-CkONUku0.js                  2.10 kB
+out/main/ca-C6M0v5a9.js                  2.11 kB
+out/main/sq-Cz16lYU2.js                  2.11 kB
+out/main/fi-CMahlw-W.js                  2.12 kB
+out/main/tk-A6jdkNP4.js                  2.12 kB
+out/main/el-c7DKLwKq.js                  2.12 kB
+out/main/sq-3UmNDYh7.js                  2.12 kB
+out/main/zh-BK5do4MO.js                  2.13 kB
+out/main/az-CdPo9Syc.js                  2.13 kB
+out/main/sq-ImTKIGqb.js                  2.14 kB
+out/main/uz-Dp9UAzoh.js                  2.14 kB
+out/main/pl-BKN4gmy3.js                  2.14 kB
+out/main/pl-C1ojv0h2.js                  2.14 kB
+out/main/FetchHttpClient-t-W7OMUr.js     2.15 kB
+out/main/uz-kqQDAlid.js                  2.15 kB
+out/main/lt-BN7eFAMv.js                  2.15 kB
+out/main/de-B-e1-gdz.js                  2.15 kB
+out/main/uz-Bh5pqjeC.js                  2.15 kB
+out/main/fi-ELHJo_yl.js                  2.16 kB
+out/main/it-D7YtQWZL.js                  2.16 kB
+out/main/es-BMkI7jEj.js                  2.16 kB
+out/main/tr-GpcDQlV-.js                  2.16 kB
+out/main/az-B9NN6Ncl.js                  2.17 kB
+out/main/cs-DgJ8Vs0T.js                  2.17 kB
+out/main/sk-kgvtvQcJ.js                  2.17 kB
+out/main/br-Db8YlIOe.js                  2.17 kB
+out/main/hu-DwldWJEW.js                  2.18 kB
+out/main/ca-Cw1XIOyw.js                  2.18 kB
+out/main/hu-D7l14ouI.js                  2.18 kB
+out/main/sk-4LeDl4Fi.js                  2.18 kB
+out/main/ko-BvjJ54ja.js                  2.19 kB
+out/main/it-C54np-nX.js                  2.19 kB
+out/main/cs-CLnS0i6X.js                  2.20 kB
+out/main/nl-Bt1R2CNp.js                  2.20 kB
+out/main/bs-V7oHTfVT.js                  2.20 kB
+out/main/fr-Q6HrEnOU.js                  2.20 kB
+out/main/ko-Blk_MDQC.js                  2.21 kB
+out/main/lt-DYbFrFkU.js                  2.21 kB
+out/main/zht-DlFHHEF4.js                 2.22 kB
+out/main/es-DG93lmjg.js                  2.22 kB
+out/main/hr-hJBCgrI3.js                  2.22 kB
+out/main/ca-Ct1aKQf4.js                  2.22 kB
+out/main/lv-Dz_8eoHB.js                  2.22 kB
+out/main/hr-vAQ1Zt3F.js                  2.23 kB
+out/main/fr-DgWTJH9_.js                  2.23 kB
+out/main/lo-BTu6X4OR.js                  2.23 kB
+out/main/vi-KHChgaBW.js                  2.24 kB
+out/main/br-0RsoSZC2.js                  2.24 kB
+out/main/az-Bmh4Bnnu.js                  2.24 kB
+out/main/fr-DCgDcVzC.js                  2.25 kB
+out/main/my-BT3Ga6Jz.js                  2.26 kB
+out/main/ca-GtgSqT9S.js                  2.26 kB
+out/main/ko-ChkCYie6.js                  2.26 kB
+out/main/ro-V1ztCyU6.js                  2.27 kB
+out/main/he-B12SSKTo.js                  2.27 kB
+out/main/hi-D8O5QpLl.js                  2.27 kB
+out/main/sl-biHJiexj.js                  2.28 kB
+out/main/no-DhTj0p27.js                  2.28 kB
+out/main/fr-AL8jdILM.js                  2.28 kB
+out/main/id-DnsTgReg.js                  2.28 kB
+out/main/lv-ERzfqh8w.js                  2.28 kB
+out/main/ms-CtOcGh2M.js                  2.29 kB
+out/main/pl-DsKQ4OpS.js                  2.30 kB
+out/main/nl-2gG7jvx2.js                  2.30 kB
+out/main/ro-DFxLl3lV.js                  2.31 kB
+out/main/lt-DCmJo9cr.js                  2.32 kB
+out/main/cs-yqUVdaZi.js                  2.32 kB
+out/main/dz-D--MePLM.js                  2.33 kB
+out/main/fo-TRSAw88g.js                  2.33 kB
+out/main/da-LvorYkGL.js                  2.34 kB
+out/main/hu-DjWgXoLy.js                  2.34 kB
+out/main/et-DbMn22xA.js                  2.34 kB
+out/main/sk-BnD6oTTR.js                  2.35 kB
+out/main/ja-BP3xR_f9.js                  2.36 kB
+out/main/vi-F77OFfJs.js                  2.36 kB
+out/main/sv-Dwy0L3OH.js                  2.36 kB
+out/main/de-COPLE2dw.js                  2.37 kB
+out/main/he-DDPFl758.js                  2.38 kB
+out/main/he-BdzTgOqN.js                  2.39 kB
+out/main/is-BpSwPRHK.js                  2.40 kB
+out/main/my-BGxFG5Ao.js                  2.40 kB
+out/main/cs-BJNaowUe.js                  2.41 kB
+out/main/ne-DXSrTxzM.js                  2.42 kB
+out/main/vi-BMO8kvdF.js                  2.42 kB
+out/main/sk-koBNW3j5.js                  2.42 kB
+out/main/sl-B9MhOBdx.js                  2.43 kB
+out/main/uz-Dv5IRwPn.js                  2.44 kB
+out/main/km-CrC3jBZy.js                  2.44 kB
+out/main/tr-DbBfcQCD.js                  2.44 kB
+out/main/ja-Ca7YvjmZ.js                  2.44 kB
+out/main/hr-V8eASfpL.js                  2.44 kB
+out/main/si-UuIAA-VK.js                  2.45 kB
+out/main/ja-GdnURk6B.js                  2.46 kB
+out/main/tk-hhRxqO1s.js                  2.46 kB
+out/main/pl-90g4tmap.js                  2.46 kB
+out/main/my-DTEdpG2x.js                  2.47 kB
+out/main/ar-CzYj1CJ7.js                  2.48 kB
+out/main/pa-CG4r5-Dk.js                  2.48 kB
+out/main/de-fo9kZnhI.js                  2.48 kB
+out/main/dz-BpqHwAEB.js                  2.48 kB
+out/main/bs-BhzwiQlK.js                  2.49 kB
+out/main/he-CAsapKwR.js                  2.49 kB
+out/main/bn-Dl6Jw3np.js                  2.50 kB
+out/main/th-Q9wIOetA.js                  2.50 kB
+out/main/it-BPib98UO.js                  2.51 kB
+out/main/am-Bv-3wAXV.js                  2.52 kB
+out/main/platform-DZ0ycknI.js            2.53 kB
+out/main/pa-B9Tz6AAu.js                  2.53 kB
+out/main/br-Btst1ADa.js                  2.53 kB
+out/main/ur-WC9j6pww.js                  2.54 kB
+out/main/fi-D3w_AF1V.js                  2.54 kB
+out/main/lt-Bv27cuLm.js                  2.55 kB
+out/main/sq-Cq5A2W_S.js                  2.55 kB
+out/main/am-BQU5tlHi.js                  2.56 kB
+out/main/ar-D00CXq6B.js                  2.56 kB
+out/main/ro-CeI8rsFD.js                  2.56 kB
+out/main/lv-DMg0IrkS.js                  2.57 kB
+out/main/az-CjO0Zh8i.js                  2.57 kB
+out/main/ko-DW0WE24o.js                  2.57 kB
+out/main/fa-HV107WP_.js                  2.58 kB
+out/main/ca-C8dstAjN.js                  2.59 kB
+out/main/ka-7-O_JUwP.js                  2.60 kB
+out/main/hu-BIZIIunn.js                  2.60 kB
+out/main/es-Ui1ax3Ns.js                  2.60 kB
+out/main/mn-CoIVVLCU.js                  2.61 kB
+out/main/am-CQ_sHIab.js                  2.61 kB
+out/main/fa-D76C9qQ6.js                  2.62 kB
+out/main/hy-BwPfvBCc.js                  2.62 kB
+out/main/fr-B360ozrm.js                  2.64 kB
+out/main/pa-qLM5ovC8.js                  2.66 kB
+out/main/tg-CC-R_b2V.js                  2.68 kB
+out/main/ja-DYa18Q26.js                  2.68 kB
+out/main/mn-BS-jdT4W.js                  2.69 kB
+out/main/bg-CPn9jQim.js                  2.71 kB
+out/main/vi-D1bzNFI9.js                  2.71 kB
+out/main/ur-BHjCquJo.js                  2.74 kB
+out/main/sr-Bv36b_RQ.js                  2.76 kB
+out/main/ur-DUMHZtmX.js                  2.78 kB
+out/main/mk-F-G8cExi.js                  2.78 kB
+out/main/fa-DsHmuHqb.js                  2.78 kB
+out/main/fa-BsvKSrUh.js                  2.78 kB
+out/main/pa-BQgE9Mos.js                  2.79 kB
+out/main/ar-D17gFfUA.js                  2.80 kB
+out/main/tg-Cjme2f94.js                  2.81 kB
+out/main/dz-CH8s2RTq.js                  2.81 kB
+out/main/hy-Cc4T5Oyy.js                  2.82 kB
+out/main/sr-CU-xqJIQ.js                  2.85 kB
+out/main/sr-CsIUMrsF.js                  2.85 kB
+out/main/ru-D_KAx2kY.js                  2.86 kB
+out/main/tg-CZEYhDny.js                  2.88 kB
+out/main/ur-CVdtzlx8.js                  2.88 kB
+out/main/hy-DwYi2PyE.js                  2.88 kB
+out/main/el-Do0Q68n6.js                  2.90 kB
+out/main/lo-CMtkjMfz.js                  2.90 kB
+out/main/ru-DWE9Eh3w.js                  2.90 kB
+out/main/uk-r6T8NSjc.js                  2.92 kB
+out/main/uk-CAQy25mw.js                  2.93 kB
+out/main/mk-BUrt1L_g.js                  2.93 kB
+out/main/zh-Dd0izMS-.js                  2.94 kB
+out/main/dv-C3UTz6Cq.js                  2.94 kB
+out/main/am-DTvNd0X3.js                  2.96 kB
+out/main/ja-CYJSyLhU.js                  2.97 kB
+out/main/th-BQaP4RTD.js                  2.97 kB
+out/main/he-Bo5L9cvX.js                  2.99 kB
+out/main/mn-C8r2dm_e.js                  3.00 kB
+out/main/ar-B_IfE8w9.js                  3.01 kB
+out/main/bg-DNS_6gdB.js                  3.02 kB
+out/main/mk-CG45weQR.js                  3.02 kB
+out/main/bn-BFoHPVum.js                  3.03 kB
+out/main/sr-Bake5F7a.js                  3.03 kB
+out/main/bg-BcPYxCB3.js                  3.03 kB
+out/main/uk-CGMPo8Gl.js                  3.04 kB
+out/main/zh-oqSYWpqd.js                  3.05 kB
+out/main/dv-B3NpzwXb.js                  3.05 kB
+out/main/mn-CSMyZHKg.js                  3.06 kB
+out/main/ar-DkCvJwzn.js                  3.06 kB
+out/main/zht-Cg33DYwp.js                 3.06 kB
+out/main/zht-BvZNcZ8E.js                 3.07 kB
+out/main/uk-DFJa4FBe.js                  3.08 kB
+out/main/el-Cne2SLj0.js                  3.08 kB
+out/main/ru-BlOuDQm1.js                  3.08 kB
+out/main/dv-DBvuiqzy.js                  3.10 kB
+out/main/hy-DjH0Y3NV.js                  3.12 kB
+out/main/hi-DTaKdnpP.js                  3.12 kB
+out/main/ru-C_iScW9U.js                  3.17 kB
+out/main/si-CumgCpfA.js                  3.17 kB
+out/main/km-C3YoQQOe.js                  3.19 kB
+out/main/ur-Cf1rvtLD.js                  3.21 kB
+out/main/pa-CuVHdKIh.js                  3.22 kB
+out/main/tk-DzRvJrKA.js                  3.22 kB
+out/main/mk-Bp0JyUMj.js                  3.22 kB
+out/main/id-C0Lh7kjF.js                  3.23 kB
+out/main/lo-Bo_PD7aU.js                  3.24 kB
+out/main/ms-BOg4Gn2g.js                  3.25 kB
+out/main/lo-Cuf7LHl7.js                  3.26 kB
+out/main/fa-BWSr6OZR.js                  3.26 kB
+out/main/tg-B9b4fNMq.js                  3.28 kB
+out/main/bg-BFLivJ3p.js                  3.30 kB
+out/main/id-ahBmRrgA.js                  3.30 kB
+out/main/sl-BxLLy94g.js                  3.31 kB
+out/main/NodeStream-BEAkYBOn.js          3.31 kB
+out/main/no-DlWrekPX.js                  3.32 kB
+out/main/et-B-HkaDCv.js                  3.32 kB
+out/main/ne-4R6HdtM0.js                  3.33 kB
+out/main/et-DlRg8F0g.js                  3.33 kB
+out/main/hi-B7U4GCWc.js                  3.34 kB
+out/main/da-CQhuL6bt.js                  3.34 kB
+out/main/el-C2aatMS7.js                  3.36 kB
+out/main/my-BxAsbWRN.js                  3.36 kB
+out/main/ka-DSqXF04t.js                  3.36 kB
+out/main/is-DzE7wyp0.js                  3.37 kB
+out/main/th-CJibULgP.js                  3.37 kB
+out/main/fo-B7XLxhRa.js                  3.37 kB
+out/main/sq-DSBy8XpI.js                  3.37 kB
+out/main/ms-vBzL1_1c.js                  3.38 kB
+out/main/nl-18i_uZwl.js                  3.38 kB
+out/main/bs-BRPVM9DC.js                  3.38 kB
+out/main/sl-Ge1v4Mpg.js                  3.38 kB
+out/main/cs-BHpdU7Fe.js                  3.39 kB
+out/main/lv-BBRjoYzQ.js                  3.39 kB
+out/main/is-CbCCyMCu.js                  3.39 kB
+out/main/lt-8jCy566W.js                  3.39 kB
+out/main/tr-1SIM0acn.js                  3.40 kB
+out/main/fi-r9vEf4fw.js                  3.40 kB
+out/main/uz-DmVDod4I.js                  3.40 kB
+out/main/ro-Dm8WtZld.js                  3.40 kB
+out/main/sv-BRdvYGdJ.js                  3.41 kB
+out/main/no-ByK0oCaU.js                  3.41 kB
+out/main/da-jvw3x_V1.js                  3.42 kB
+out/main/tk-DNIh5q0q.js                  3.44 kB
+out/main/bs-BOE2bnbB.js                  3.44 kB
+out/main/hr-DWh4j1dZ.js                  3.44 kB
+out/main/fo-B-CD8cEj.js                  3.45 kB
+out/main/nl-CAfngdDH.js                  3.45 kB
+out/main/uz-DC0yqYrQ.js                  3.45 kB
+out/main/fi-DBLYes0V.js                  3.46 kB
+out/main/sk-Pw5SYosF.js                  3.46 kB
+out/main/th-BQu7GxoY.js                  3.47 kB
+out/main/lt-Cb4u3Ili.js                  3.47 kB
+out/main/br-DSN-PCZx.js                  3.47 kB
+out/main/it-B8PPtNWP.js                  3.48 kB
+out/main/sq-D1I0oIK5.js                  3.49 kB
+out/main/az-D1LuvZ6C.js                  3.50 kB
+out/main/hr-BZ1LalFD.js                  3.50 kB
+out/main/si-Dfp71fna.js                  3.51 kB
+out/main/tr-BYNouxHs.js                  3.51 kB
+out/main/es-D3dSLq_j.js                  3.51 kB
+out/main/sv-YoFiEYgL.js                  3.51 kB
+out/main/es-BcHBvzsa.js                  3.51 kB
+out/main/sk-DvYSW-mH.js                  3.51 kB
+out/main/dz-7rVTun-O.js                  3.53 kB
+out/main/ro-DyobUKm8.js                  3.53 kB
+out/main/cs-BqvT24H7.js                  3.54 kB
+out/main/lv-Dj1HTkWJ.js                  3.54 kB
+out/main/it-BtuZcYVh.js                  3.54 kB
+out/main/hi-BOSYIb4M.js                  3.54 kB
+out/main/am-DSo_x03P.js                  3.55 kB
+out/main/ca-CAbA1Giu.js                  3.55 kB
+out/main/bn-1VFx0WIb.js                  3.55 kB
+out/main/ca-CTEzycKQ.js                  3.55 kB
+out/main/bn-DwykuN34.js                  3.56 kB
+out/main/sr-CRKP8OXW.js                  3.56 kB
+out/main/br-3OrbqOrh.js                  3.57 kB
+out/main/ko-B1cZHNuN.js                  3.58 kB
+out/main/mn-BSO9m9FD.js                  3.58 kB
+out/main/pl-BJ-1T0E-.js                  3.59 kB
+out/main/dv-Bf9X6uQ6.js                  3.59 kB
+out/main/uk-DyKLirdJ.js                  3.59 kB
+out/main/fr-HUzkoEIR.js                  3.60 kB
+out/main/ru-DsCfuHqo.js                  3.60 kB
+out/main/tg-BkkCZQ1j.js                  3.61 kB
+out/main/he-CY8qMzTh.js                  3.64 kB
+out/main/fr-1z2Fclhf.js                  3.64 kB
+out/main/de-BCeHQR6Y.js                  3.65 kB
+out/main/ne-x5zjIYbA.js                  3.66 kB
+out/main/hu-CgJ7JqUO.js                  3.67 kB
+out/main/pl-BlCMwmHA.js                  3.69 kB
+out/main/de-BUDmfw4K.js                  3.70 kB
+out/main/ko-DFLa4lll.js                  3.72 kB
+out/main/lo-BqF9wdSN.js                  3.72 kB
+out/main/si-D_RwSaVN.js                  3.72 kB
+out/main/hu-CflHCc1s.js                  3.73 kB
+out/main/ka-PhJRQRfW.js                  3.73 kB
+out/main/el-D_bOBcQh.js                  3.74 kB
+out/main/az-CWCVmpgE.js                  3.75 kB
+out/main/km-BFxhbLs1.js                  3.76 kB
+out/main/vi-CeVn74UN.js                  3.78 kB
+out/main/hy-Bev7wXU_.js                  3.80 kB
+out/main/vi-CSzr6m2-.js                  3.82 kB
+out/main/dv-CMkSyn0B.js                  3.82 kB
+out/main/bg-B1yt4aoH.js                  3.82 kB
+out/main/ar-BZVq0BO8.js                  3.82 kB
+out/main/km-fW-xfMwt.js                  3.85 kB
+out/main/ne-DMt4KliX.js                  3.85 kB
+out/main/he-BlhHw0SB.js                  3.87 kB
+out/main/mk-xndgxGhk.js                  3.89 kB
+out/main/th-DOQiJ94Q.js                  3.92 kB
+out/main/ka-BTmJr9b1.js                  3.93 kB
+out/main/NodeSocket-BQarPicq.js          3.95 kB
+out/main/am-fw8uLeWo.js                  3.98 kB
+out/main/el-BYJdntBy.js                  3.98 kB
+out/main/hi-C5_su8sV.js                  4.01 kB
+out/main/ne-B_17sOzz.js                  4.02 kB
+out/main/my-B-Qvi-0A.js                  4.04 kB
+out/main/bn-YPCIMR1t.js                  4.09 kB
+out/main/ja-BBqdzARa.js                  4.09 kB
+out/main/lo-Bt5_B15g.js                  4.13 kB
+out/main/dz-C9QjZXvI.js                  4.13 kB
+out/main/hi-CIC0797Y.js                  4.15 kB
+out/main/bn-DibHsjnU.js                  4.17 kB
+out/main/ar-DkDkm91U.js                  4.18 kB
+out/main/si-NG36xU5p.js                  4.20 kB
+out/main/my-B3YTruhv.js                  4.20 kB
+out/main/fa-DFkdLAtS.js                  4.20 kB
+out/main/th-3QF1wio4.js                  4.21 kB
+out/main/ne-BOAq4Bv8.js                  4.32 kB
+out/main/pa-DACG_KTa.js                  4.36 kB
+out/main/ja-Cc4hxEmB.js                  4.36 kB
+out/main/km-BepEySto.js                  4.36 kB
+out/main/km-CbPuzrPC.js                  4.41 kB
+out/main/dz-CLWTuhRh.js                  4.44 kB
+out/main/mn-Brm3TwGl.js                  4.44 kB
+out/main/ka-CWo4X0dF.js                  4.45 kB
+out/main/tg-DNKk2Xz-.js                  4.46 kB
+out/main/hy-xuc2rUDR.js                  4.46 kB
+out/main/sr-T-mycssC.js                  4.47 kB
+out/main/am-Bd0sRIHx.js                  4.48 kB
+out/main/si-Cx6TM3vt.js                  4.49 kB
+out/main/fa-CHJNA5qj.js                  4.50 kB
+out/main/my-DrnE35b6.js                  4.52 kB
+out/main/mk-DQqAKkgC.js                  4.55 kB
+out/main/pa-BHdAThp-.js                  4.59 kB
+out/main/uk-BOMcEY1k.js                  4.59 kB
+out/main/ru-CWyCAFnT.js                  4.61 kB
+out/main/ur-DIoYBPOF.js                  4.63 kB
+out/main/bg-gdTXTf_k.js                  4.64 kB
+out/main/ka-EYJgzKgo.js                  4.74 kB
+out/main/sr-CTcYHjWb.js                  4.78 kB
+out/main/el-Dw_TgA-x.js                  4.79 kB
+out/main/dz-C7ueQzwI.js                  4.80 kB
+out/main/mn-BZub8GlE.js                  4.83 kB
+out/main/ur-B1JbLrQw.js                  4.85 kB
+out/main/ru-Begva7R3.js                  4.89 kB
+out/main/uk-UvlgSZ8a.js                  4.90 kB
+out/main/lo-tJxdkh-F.js                  4.92 kB
+out/main/mk-BQvvNZzC.js                  5.03 kB
+out/main/tg-OaCFqGkL.js                  5.10 kB
+out/main/hy-e3PmK05U.js                  5.12 kB
+out/main/bg-BvVBMagt.js                  5.12 kB
+out/main/dz-Cte0IcN4.js                  5.24 kB
+out/main/ne-CqiE25OG.js                  5.28 kB
+out/main/my-_cN9vh5a.js                  5.29 kB
+out/main/th-CyXx-odJ.js                  5.29 kB
+out/main/el-DFmOQOEf.js                  5.38 kB
+out/main/si-DQDGGIP_.js                  5.48 kB
+out/main/bn-Dmnx9TuD.js                  5.52 kB
+out/main/dv-CaDsdBL2.js                  5.56 kB
+out/main/hi-DtiOkG8U.js                  5.57 kB
+out/main/main-CzFmQqpf.js                5.59 kB
+out/main/ka-C5ZOlDa6.js                  5.67 kB
+out/main/km-BOeXh_Qu.js                  5.75 kB
+out/main/dv-B4RrNEsb.js                  5.76 kB
+out/main/lo-CAyOAemc.js                  6.08 kB
+out/main/ne-7eTiS7Iy.js                  6.12 kB
+out/main/th-CqpnaZ4J.js                  6.14 kB
+out/main/hi-D5vYiN1c.js                  6.26 kB
+out/main/si-17A9VL8c.js                  6.26 kB
+out/main/bn-Vs-6jHOo.js                  6.43 kB
+out/main/my-DUFcyqqW.js                  6.45 kB
+out/main/km-CtMd5xke.js                  6.59 kB
+out/main/ka-CEyDtx3a.js                  6.72 kB
+out/main/my-CgFK6oGR.js                  6.98 kB
+out/main/dz-Jma5UmG1.js                  7.18 kB
+out/main/dz-B5ikB_uB.js                  7.54 kB
+out/main/store-xbP8vHLz.js               7.84 kB
+out/main/service-BBLJrPAy.js             9.12 kB
+out/main/HttpClient-DEdI0_99.js         14.72 kB
+out/main/main-6mVR03oD.js               15.85 kB
+out/main/main-DO9m33uv.js               16.19 kB
+out/main/main-BZJTPUMw.js               19.92 kB
+out/main/disk-FQdkPXcr.js               22.36 kB
+out/main/main-DRpbUO-f.js               24.79 kB
+out/main/main-Bb-cxY2W.js               42.59 kB
+out/main/session-AakyaE7q.js            42.66 kB
+out/main/promise-CKCf-671.js            43.97 kB
+out/main/index.js                       63.36 kB
+out/main/host-Cr-_lM13.js              112.43 kB
+out/main/profile-Bi6FOrv-.js           121.93 kB
+out/main/effect-Wz9Serps.js            197.94 kB
+out/main/pane-D2KO5KPO.js              217.55 kB
+out/main/desktop-BLjNInnk.js           252.89 kB
+out/main/es6-dlf5Bj31.js               269.64 kB
+out/main/previews-poxdVxXJ.js          282.48 kB
+out/main/dist-BbJFybdd.js              371.38 kB
+out/main/Latch-Cc1tnX69.js             495.61 kB
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0m../plugin/src/gui/main.ts is dynamically imported by src/main/plugin/module.ts but also statically imported by src/main/plugin/host.ts, ../gui-plugins/src/browser/main.ts, ../gui-plugins/src/updater/main.ts, dynamic import will not move module into another chunk.
+
+✓ built in 2.22s
+vite v8.2.4 building ssr environment for production...
+transforming...
+✓ 4 modules transformed.
+rendering chunks...
+out/preload/index.cjs  0.83 kB
+
+✓ built in 11ms
+vite v8.2.4 building client environment for production...
+transforming...
+Found 12 warnings while optimizing generated CSS:
+
+Issue #1:
+[2m│   }[22m
+[2m│   @supports selector(:host-context(*)) {[22m
+[2m│[22m     [data-slot="session-timeline-scroll"]::selection, :host::selection, :root::highlight(timeline-quote-source), :host::highlight(timeline-quote-source) {
+[2m┆[22m                                                                                          [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│       background-color: var(--timeline-quote-background);[22m
+[2m│       color: currentColor;[22m
+
+Issue #2:
+[2m│   }[22m
+[2m│   @supports selector(:host-context(*)) {[22m
+[2m│[22m     [data-slot="session-timeline-scroll"]::selection, :host::selection, :root::highlight(timeline-quote-source), :host::highlight(timeline-quote-source) {
+[2m┆[22m                                                                                                                                   [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│       background-color: var(--timeline-quote-background);[22m
+[2m│       color: currentColor;[22m
+
+Issue #3:
+[2m│   }[22m
+[2m│   @supports not selector(:host-context(*)) {[22m
+[2m│[22m     [data-slot="session-timeline-scroll"] ::selection, :host ::selection, ::highlight(timeline-quote-source) {
+[2m┆[22m                                                                                       [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│       background-color: var(--timeline-quote-background);[22m
+[2m│       color: currentColor;[22m
+
+Issue #4:
+[2m│   .timeline-quote-highlight-host {[22m
+[2m│     isolation: isolate;[22m
+[2m│[22m     &::highlight(timeline-quote-source) {
+[2m┆[22m                  [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│       background-color: transparent;[22m
+[2m│     }[22m
+
+Issue #5:
+[2m│     }[22m
+[2m│     @supports selector(:host-context(*)) {[22m
+[2m│[22m       [data-slot="tool-error-card-content"]::selection, [data-slot="tool-error-card-content"]::highlight(timeline-quote-source), [data-slot="tool-error-card-content"]::highlight(timeline-quote-source-active) {
+[2m┆[22m                                                                                                          [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│         background: var(--v2-state-bg-danger);[22m
+[2m│         color: var(--v2-text-text-base);[22m
+
+Issue #6:
+[2m│     }[22m
+[2m│     @supports selector(:host-context(*)) {[22m
+[2m│[22m       [data-slot="tool-error-card-content"]::selection, [data-slot="tool-error-card-content"]::highlight(timeline-quote-source), [data-slot="tool-error-card-content"]::highlight(timeline-quote-source-active) {
+[2m┆[22m                                                                                                                                                                                   [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│         background: var(--v2-state-bg-danger);[22m
+[2m│         color: var(--v2-text-text-base);[22m
+
+Issue #7:
+[2m│     }[22m
+[2m│     @supports not selector(:host-context(*)) {[22m
+[2m│[22m       [data-slot="tool-error-card-content"] :where(*)::selection, [data-slot="tool-error-card-content"] :where(*)::highlight(timeline-quote-source), [data-slot="tool-error-card-content"] :where(*)::highlight(timeline-quote-source-active) {
+[2m┆[22m                                                                                                                              [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│         background: var(--v2-state-bg-danger);[22m
+[2m│         color: var(--v2-text-text-base);[22m
+
+Issue #8:
+[2m│     }[22m
+[2m│     @supports not selector(:host-context(*)) {[22m
+[2m│[22m       [data-slot="tool-error-card-content"] :where(*)::selection, [data-slot="tool-error-card-content"] :where(*)::highlight(timeline-quote-source), [data-slot="tool-error-card-content"] :where(*)::highlight(timeline-quote-source-active) {
+[2m┆[22m                                                                                                                                                                                                                 [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│         background: var(--v2-state-bg-danger);[22m
+[2m│         color: var(--v2-text-text-base);[22m
+
+Issue #9:
+[2m│   }[22m
+[2m│   @supports selector(:host-context(*)) {[22m
+[2m│[22m     :root::highlight(timeline-search-hit) {
+[2m┆[22m                      [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│       background-color: var(--v2-icon-icon-accent);[22m
+[2m│       @supports (color: color-mix(in lab, red, red)) {[22m
+
+Issue #10:
+[2m│       }[22m
+[2m│     }[22m
+[2m│[22m     :root::highlight(timeline-search-hit-active) {
+[2m┆[22m                      [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│       background-color: var(--v2-icon-icon-accent);[22m
+[2m│       color: var(--v2-background-bg-deep);[22m
+
+Issue #11:
+[2m│   }[22m
+[2m│   @supports not selector(:host-context(*)) {[22m
+[2m│[22m     ::highlight(timeline-search-hit) {
+[2m┆[22m                 [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│       background-color: var(--v2-icon-icon-accent);[22m
+[2m│       @supports (color: color-mix(in lab, red, red)) {[22m
+
+Issue #12:
+[2m│       }[22m
+[2m│     }[22m
+[2m│[22m     ::highlight(timeline-search-hit-active) {
+[2m┆[22m                 [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│       background-color: var(--v2-icon-icon-accent);[22m
+[2m│       color: var(--v2-background-bg-deep);[22m
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent 65% of 7.2s inside plugin hooks (4.7s).
+Measured inside the callback, so queue time is excluded and time the callback itself awaited is not:
+  - vite:asset-import-meta-url transform (65%, 4.7s, 1 call)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent 12% of 19.8s inside plugin hooks (2.5s).
+Not measurable — 1 hook whose calls overlap, so elapsed time covers work other calls were doing. Profile with `node --cpu-prof`:
+  - vite:asset-import-meta-url transform (2 calls)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+

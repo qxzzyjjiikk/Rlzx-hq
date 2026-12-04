@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "settingsCategories": 12,
+  "mobileWidth": 388,
+  "sidebarActions": true,
+  "categoryNavigation": true,
+  "serverDialogAfterDrawerClose": true,
+  "desktopModels": true,
+  "pageErrors": [],
+  "providerPromptsSent": 0,
+  "physicalPhoneTested": false
+}

@@ -1,0 +1,106 @@
+{
+  "kind": "offline-six-language-derived-index-cache-ablation",
+  "files": 256,
+  "languages": [
+    "typescript",
+    "javascript",
+    "python",
+    "go",
+    "rust",
+    "java"
+  ],
+  "warmup": {
+    "fileReads": 256,
+    "bytesRead": 10532,
+    "parserRuns": 256,
+    "cacheHits": 0,
+    "persistedRecords": 256,
+    "persistedBytes": 122752
+  },
+  "samples": [
+    {
+      "query": "symbol_17",
+      "identicalFacts": true,
+      "coldReads": 256,
+      "restoredReads": 0,
+      "coldParses": 256,
+      "restoredParses": 0,
+      "elapsedMs": {
+        "cold": 139.26511400000004,
+        "restored": 23.135934999999904
+      }
+    },
+    {
+      "query": "symbol_18",
+      "identicalFacts": true,
+      "coldReads": 256,
+      "restoredReads": 0,
+      "coldParses": 256,
+      "restoredParses": 0,
+      "elapsedMs": {
+        "restored": 16.527237999999898,
+        "cold": 118.60279100000002
+      }
+    },
+    {
+      "query": "symbol_19",
+      "identicalFacts": true,
+      "coldReads": 256,
+      "restoredReads": 0,
+      "coldParses": 256,
+      "restoredParses": 0,
+      "elapsedMs": {
+        "cold": 116.76519499999995,
+        "restored": 20.0058140000001
+      }
+    },
+    {
+      "query": "symbol_20",
+      "identicalFacts": true,
+      "coldReads": 256,
+      "restoredReads": 0,
+      "coldParses": 256,
+      "restoredParses": 0,
+      "elapsedMs": {
+        "restored": 20.543222999999898,
+        "cold": 121.2795759999999
+      }
+    },
+    {
+      "query": "symbol_21",
+      "identicalFacts": true,
+      "coldReads": 256,
+      "restoredReads": 0,
+      "coldParses": 256,
+      "restoredParses": 0,
+      "elapsedMs": {
+        "cold": 135.5592489999999,
+        "restored": 19.58436000000006
+      }
+    },
+    {
+      "query": "symbol_22",
+      "identicalFacts": true,
+      "coldReads": 256,
+      "restoredReads": 0,
+      "coldParses": 256,
+      "restoredParses": 0,
+      "elapsedMs": {
+        "restored": 19.29136100000005,
+        "cold": 142.749233
+      }
+    }
+  ],
+  "afterOneEdit": {
+    "fileReads": 1,
+    "bytesRead": 43,
+    "parserRuns": 1,
+    "cacheHits": 255,
+    "persistedRecords": 256,
+    "persistedBytes": 122753
+  },
+  "metadataStorage": "JSON-copying in-memory adapter; real native SQLite scope reconstruction is tested separately",
+  "liveModelCalls": 0,
+  "measuredTokenSavings": null,
+  "limitation": "Cold versus cached execution of the same engine, not OpenCode or task-quality comparison. Local timings are observations, not a demonstrated whole-task speedup."
+}

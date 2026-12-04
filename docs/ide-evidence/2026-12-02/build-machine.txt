@@ -1,0 +1,10 @@
+bun test v1.4.4 (38afee6c8)
+
+src/build/machine.test.ts:
+(pass) build requests are claimed synchronously and old results cannot overwrite a retry [1.51ms]
+(pass) build script approval is revoked when the profile revision changes [0.09ms]
+
+ 2 pass
+ 0 fail
+ 4 expect() calls
+Ran 2 tests across 1 file. [414.00ms]

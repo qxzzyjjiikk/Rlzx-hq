@@ -1,0 +1,63 @@
+FAILURE PAGE Home
+RLZX HQ
+RLZX TEAM
+Search sessions
+New session
+Projects
+Models
+MCP
+Tools
+Skills
+Agents
+Session
+RLZX TEAM
+Built on OpenCode
+RLZX HQ
+RLZX TEAM
+What are we building?
+
+Bring a question, a problem, or an idea. Start with your project and make it real.
+
+Ask anything, / for commands, @ for context…
+Build
+Big Pickle
+opencode
+dev
+/workspace/opencode-projects/opencode
+Explore this project
+Plan a change
+Fix an issue
+Connect to 75+ providers to use other models, including Claude, GPT, Gemini, etc
+3125 | 
+3126 | // packages/isomorphic/stackTrace.ts
+3127 | function captureRawStack() {
+3128 |   const stackTraceLimit = Error.stackTraceLimit;
+3129 |   Error.stackTraceLimit = 50;
+3130 |   const error = new Error();
+                           ^
+error: expect(locator).toBeVisible() failed
+
+Locator: getByText('Build', { exact: true }).first()
+Expected: visible
+Timeout: 20000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "to.be.visible" with timeout 20000ms
+  - waiting for getByText('Build', { exact: true }).first()
+
+ matcherResult: {
+  message: "expect(locator).toBeVisible() failed\n\nLocator: getByText('Build', { exact: true }).first()\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"to.be.visible\" with timeout 20000ms\n  - waiting for getByText('Build', { exact: true }).first()\n",
+  pass: false,
+  actual: undefined,
+  name: "toBeVisible",
+  expected: "visible",
+  log: [Array ...],
+  timeout: 20000,
+  ariaSnapshot: "- complementary:\n  - button \"Home\"\n  - button \"Toggle sidebar\" [expanded]\n  - strong: RLZX HQ\n  - text: RLZX TEAM\n  - button \"Search sessions\"\n  - button \"New session\"\n  - navigation \"Workspace tools\":\n    - button \"Projects\"\n    - button \"Models\"\n    - button \"MCP\"\n    - button \"Tools\"\n    - button \"Skills\"\n    - button \"Agents\"\n  - link \"Session\":\n    - /url: /new-session?draftId=78b6f2da-7926-462c-ae71-1dc6ae7b29d2\n  - button \"Close tab\"\n  - button \"About\":\n    - strong: RLZX TEAM\n    - text: Built on OpenCode\n- main:\n  - strong: RLZX HQ\n  - text: RLZX TEAM\n  - heading \"What are we building?\" [level=1]\n  - paragraph: Bring a question, a problem, or an idea. Start with your project and make it real.\n  - textbox \"Prompt\"\n  - text: Ask anything, / for commands, @ for context…\n  - button \"Add images and files\"\n  - button \"Choose agent\": build\n  - button \"Big Pickle\"\n  - button \"Send\" [disabled]\n  - button \"opencode\":\n    - img\n    - text: opencode\n  - button \"dev\"\n  - text: /workspace/opencode-projects/opencode\n  - navigation \"Start with a task\":\n    - button \"Explore this project\"\n    - button \"Plan a change\"\n    - button \"Fix an issue\"\n  - button \"Connect to 75+ providers to use other models, including Claude, GPT, Gemini, etc\"\n  - button \"Dismiss\"\n- button \"Toggle sidebar\" [expanded]\n- region \"Notifications alt+T\"",
+},
+
+      at captureRawStack (/workspace/rlzx-hq/node_modules/.bun/playwright-core@1.60.0/node_modules/playwright-core/lib/coreBundle.js:3130:21)
+      at callMatcherAsStep (/workspace/rlzx-hq/node_modules/.bun/playwright@1.60.0/node_modules/playwright/lib/matchers/expect.js:12873:57)
+
+Bun v1.4.4 (Linux x64)

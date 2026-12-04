@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-reasoning-lint",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bun",
+    "run",
+    "lint"
+  ],
+  "started_at_utc": "2026-11-25T11:37:55.508287+00:00",
+  "finished_at_utc": "2026-11-25T11:38:07.668701+00:00",
+  "duration_seconds": 12.16,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-reasoning-lint.log",
+  "provider_credentials_removed": true
+}

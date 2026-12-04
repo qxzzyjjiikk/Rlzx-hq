@@ -1,0 +1,8 @@
+$ bun script/verify-harness-compatibility.ts "docs/harness-evidence/2026-12-03-code-intelligence/compatibility"
+harness: passed
+native-contracts: passed
+build-regression: passed
+core-types: passed
+harness-types: passed
+workspace-check: passed
+plugin-bundle: passed

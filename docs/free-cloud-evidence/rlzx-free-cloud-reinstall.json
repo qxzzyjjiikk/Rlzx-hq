@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-free-cloud-reinstall",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bun",
+    "packages/cli/script/free-cloud-config.ts",
+    "--install"
+  ],
+  "started_at_utc": "2026-11-24T14:57:10.922862+00:00",
+  "finished_at_utc": "2026-11-24T14:57:11.290468+00:00",
+  "duration_seconds": 0.368,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-free-cloud-reinstall.log",
+  "provider_credentials_removed": true
+}

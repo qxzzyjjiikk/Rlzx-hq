@@ -1,0 +1,9 @@
+bun test v1.4.4 (38afee6c8)
+The following filters did not match any test files:
+ vite.icons.test.ts
+1168 files were searched [6.00ms]
+
+note: Tests need ".test", "_test_", ".spec" or "_spec_" in the filename (ex: "MyApp.test.ts")
+note: To treat the "vite.icons.test.ts" filter as a path, run "bun test ./vite.icons.test.ts"
+
+Learn more about bun test: https://bun.com/docs/cli/test

@@ -1,0 +1,186 @@
+bun test v1.4.4 (38afee6c8)
+
+src/retrieval.test.ts: (run #1)
+(pass) retrieval ranks real multilingual sources and reuses unchanged analysis within an output budget [23.93ms]
+(pass) incremental retrieval detects same-size edits with restored mtime, renames and deletions [23.21ms]
+(pass) retrieval excludes credentials, generated sources and escapes and respects current permissions [13.12ms]
+(pass) retrieval deduplicates identical source and bounds UTF-8 output and individual file reads [47.48ms]
+(pass) retrieval respects ignore rules before the first Git commit [9.01ms]
+(pass) bounded excerpts keep the match visible after oversized neighboring lines and long prefixes [11.01ms]
+
+src/retrieval.test.ts: (run #2)
+(pass) retrieval ranks real multilingual sources and reuses unchanged analysis within an output budget [11.40ms]
+(pass) incremental retrieval detects same-size edits with restored mtime, renames and deletions [15.13ms]
+(pass) retrieval excludes credentials, generated sources and escapes and respects current permissions [41.24ms]
+(pass) retrieval deduplicates identical source and bounds UTF-8 output and individual file reads [7.31ms]
+(pass) retrieval respects ignore rules before the first Git commit [6.84ms]
+(pass) bounded excerpts keep the match visible after oversized neighboring lines and long prefixes [4.74ms]
+
+src/retrieval.test.ts: (run #3)
+(pass) retrieval ranks real multilingual sources and reuses unchanged analysis within an output budget [6.44ms]
+(pass) incremental retrieval detects same-size edits with restored mtime, renames and deletions [82.43ms]
+(pass) retrieval excludes credentials, generated sources and escapes and respects current permissions [11.09ms]
+(pass) retrieval deduplicates identical source and bounds UTF-8 output and individual file reads [11.80ms]
+(pass) retrieval respects ignore rules before the first Git commit [4.96ms]
+(pass) bounded excerpts keep the match visible after oversized neighboring lines and long prefixes [4.98ms]
+
+src/retrieval.test.ts: (run #4)
+(pass) retrieval ranks real multilingual sources and reuses unchanged analysis within an output budget [8.38ms]
+(pass) incremental retrieval detects same-size edits with restored mtime, renames and deletions [45.84ms]
+(pass) retrieval excludes credentials, generated sources and escapes and respects current permissions [7.30ms]
+(pass) retrieval deduplicates identical source and bounds UTF-8 output and individual file reads [6.34ms]
+(pass) retrieval respects ignore rules before the first Git commit [5.64ms]
+(pass) bounded excerpts keep the match visible after oversized neighboring lines and long prefixes [6.26ms]
+
+src/retrieval.test.ts: (run #5)
+(pass) retrieval ranks real multilingual sources and reuses unchanged analysis within an output budget [10.21ms]
+(pass) incremental retrieval detects same-size edits with restored mtime, renames and deletions [12.54ms]
+(pass) retrieval excludes credentials, generated sources and escapes and respects current permissions [11.29ms]
+(pass) retrieval deduplicates identical source and bounds UTF-8 output and individual file reads [57.24ms]
+(pass) retrieval respects ignore rules before the first Git commit [6.34ms]
+(pass) bounded excerpts keep the match visible after oversized neighboring lines and long prefixes [4.15ms]
+
+src/retrieval.test.ts: (run #6)
+(pass) retrieval ranks real multilingual sources and reuses unchanged analysis within an output budget [5.68ms]
+(pass) incremental retrieval detects same-size edits with restored mtime, renames and deletions [11.61ms]
+(pass) retrieval excludes credentials, generated sources and escapes and respects current permissions [8.20ms]
+(pass) retrieval deduplicates identical source and bounds UTF-8 output and individual file reads [46.04ms]
+(pass) retrieval respects ignore rules before the first Git commit [5.71ms]
+(pass) bounded excerpts keep the match visible after oversized neighboring lines and long prefixes [8.65ms]
+
+src/retrieval.test.ts: (run #7)
+(pass) retrieval ranks real multilingual sources and reuses unchanged analysis within an output budget [6.46ms]
+(pass) incremental retrieval detects same-size edits with restored mtime, renames and deletions [14.98ms]
+(pass) retrieval excludes credentials, generated sources and escapes and respects current permissions [6.49ms]
+(pass) retrieval deduplicates identical source and bounds UTF-8 output and individual file reads [10.40ms]
+(pass) retrieval respects ignore rules before the first Git commit [9.91ms]
+(pass) bounded excerpts keep the match visible after oversized neighboring lines and long prefixes [39.84ms]
+
+src/retrieval.test.ts: (run #8)
+(pass) retrieval ranks real multilingual sources and reuses unchanged analysis within an output budget [7.31ms]
+(pass) incremental retrieval detects same-size edits with restored mtime, renames and deletions [10.75ms]
+(pass) retrieval excludes credentials, generated sources and escapes and respects current permissions [5.86ms]
+(pass) retrieval deduplicates identical source and bounds UTF-8 output and individual file reads [6.97ms]
+(pass) retrieval respects ignore rules before the first Git commit [4.69ms]
+(pass) bounded excerpts keep the match visible after oversized neighboring lines and long prefixes [5.15ms]
+
+src/retrieval.test.ts: (run #9)
+(pass) retrieval ranks real multilingual sources and reuses unchanged analysis within an output budget [6.69ms]
+(pass) incremental retrieval detects same-size edits with restored mtime, renames and deletions [11.69ms]
+(pass) retrieval excludes credentials, generated sources and escapes and respects current permissions [7.41ms]
+(pass) retrieval deduplicates identical source and bounds UTF-8 output and individual file reads [7.04ms]
+(pass) retrieval respects ignore rules before the first Git commit [7.67ms]
+(pass) bounded excerpts keep the match visible after oversized neighboring lines and long prefixes [9.50ms]
+
+src/retrieval.test.ts: (run #10)
+(pass) retrieval ranks real multilingual sources and reuses unchanged analysis within an output budget [6.40ms]
+(pass) incremental retrieval detects same-size edits with restored mtime, renames and deletions [11.74ms]
+(pass) retrieval excludes credentials, generated sources and escapes and respects current permissions [5.41ms]
+(pass) retrieval deduplicates identical source and bounds UTF-8 output and individual file reads [6.07ms]
+(pass) retrieval respects ignore rules before the first Git commit [5.17ms]
+(pass) bounded excerpts keep the match visible after oversized neighboring lines and long prefixes [3.44ms]
+
+src/memory.test.ts: (run #1)
+(pass) session notes survive a new memory instance and remain isolated by workspace and session [1.73ms]
+(pass) notes are bounded, paginated, deduplicated and reject likely credentials [11.51ms]
+(pass) source-linked project notes survive sessions, stay workspace scoped and expose stale sources [5.37ms]
+(pass) project notes enforce source permissions, credential exclusions and whole-note budgets [2.40ms]
+
+src/memory.test.ts: (run #2)
+(pass) session notes survive a new memory instance and remain isolated by workspace and session [0.16ms]
+(pass) notes are bounded, paginated, deduplicated and reject likely credentials [4.13ms]
+(pass) source-linked project notes survive sessions, stay workspace scoped and expose stale sources [5.11ms]
+(pass) project notes enforce source permissions, credential exclusions and whole-note budgets [3.79ms]
+
+src/memory.test.ts: (run #3)
+(pass) session notes survive a new memory instance and remain isolated by workspace and session [0.13ms]
+(pass) notes are bounded, paginated, deduplicated and reject likely credentials [3.39ms]
+(pass) source-linked project notes survive sessions, stay workspace scoped and expose stale sources [2.65ms]
+(pass) project notes enforce source permissions, credential exclusions and whole-note budgets [1.60ms]
+
+src/memory.test.ts: (run #4)
+(pass) session notes survive a new memory instance and remain isolated by workspace and session [0.17ms]
+(pass) notes are bounded, paginated, deduplicated and reject likely credentials [3.18ms]
+(pass) source-linked project notes survive sessions, stay workspace scoped and expose stale sources [1.95ms]
+(pass) project notes enforce source permissions, credential exclusions and whole-note budgets [1.48ms]
+
+src/memory.test.ts: (run #5)
+(pass) session notes survive a new memory instance and remain isolated by workspace and session [0.13ms]
+(pass) notes are bounded, paginated, deduplicated and reject likely credentials [4.44ms]
+(pass) source-linked project notes survive sessions, stay workspace scoped and expose stale sources [2.32ms]
+(pass) project notes enforce source permissions, credential exclusions and whole-note budgets [1.97ms]
+
+src/memory.test.ts: (run #6)
+(pass) session notes survive a new memory instance and remain isolated by workspace and session [0.13ms]
+(pass) notes are bounded, paginated, deduplicated and reject likely credentials [3.59ms]
+(pass) source-linked project notes survive sessions, stay workspace scoped and expose stale sources [1.93ms]
+(pass) project notes enforce source permissions, credential exclusions and whole-note budgets [1.66ms]
+
+src/memory.test.ts: (run #7)
+(pass) session notes survive a new memory instance and remain isolated by workspace and session [0.11ms]
+(pass) notes are bounded, paginated, deduplicated and reject likely credentials [2.91ms]
+(pass) source-linked project notes survive sessions, stay workspace scoped and expose stale sources [1.57ms]
+(pass) project notes enforce source permissions, credential exclusions and whole-note budgets [1.50ms]
+
+src/memory.test.ts: (run #8)
+(pass) session notes survive a new memory instance and remain isolated by workspace and session [0.12ms]
+(pass) notes are bounded, paginated, deduplicated and reject likely credentials [3.95ms]
+(pass) source-linked project notes survive sessions, stay workspace scoped and expose stale sources [1.69ms]
+(pass) project notes enforce source permissions, credential exclusions and whole-note budgets [1.56ms]
+
+src/memory.test.ts: (run #9)
+(pass) session notes survive a new memory instance and remain isolated by workspace and session [0.14ms]
+(pass) notes are bounded, paginated, deduplicated and reject likely credentials [2.92ms]
+(pass) source-linked project notes survive sessions, stay workspace scoped and expose stale sources [2.27ms]
+(pass) project notes enforce source permissions, credential exclusions and whole-note budgets [1.62ms]
+
+src/memory.test.ts: (run #10)
+(pass) session notes survive a new memory instance and remain isolated by workspace and session [0.12ms]
+(pass) notes are bounded, paginated, deduplicated and reject likely credentials [4.92ms]
+(pass) source-linked project notes survive sessions, stay workspace scoped and expose stale sources [1.63ms]
+(pass) project notes enforce source permissions, credential exclusions and whole-note budgets [1.40ms]
+
+src/intelligence.test.ts: (run #1)
+(pass) skill search ranks native metadata, flags duplicate bodies/name conflicts and never returns bodies [0.57ms]
+(pass) failure categories use subsystem codes without inventing a root cause [0.05ms]
+
+src/intelligence.test.ts: (run #2)
+(pass) skill search ranks native metadata, flags duplicate bodies/name conflicts and never returns bodies [0.12ms]
+(pass) failure categories use subsystem codes without inventing a root cause
+
+src/intelligence.test.ts: (run #3)
+(pass) skill search ranks native metadata, flags duplicate bodies/name conflicts and never returns bodies [0.07ms]
+(pass) failure categories use subsystem codes without inventing a root cause
+
+src/intelligence.test.ts: (run #4)
+(pass) skill search ranks native metadata, flags duplicate bodies/name conflicts and never returns bodies [0.08ms]
+(pass) failure categories use subsystem codes without inventing a root cause
+
+src/intelligence.test.ts: (run #5)
+(pass) skill search ranks native metadata, flags duplicate bodies/name conflicts and never returns bodies [0.13ms]
+(pass) failure categories use subsystem codes without inventing a root cause
+
+src/intelligence.test.ts: (run #6)
+(pass) skill search ranks native metadata, flags duplicate bodies/name conflicts and never returns bodies [0.08ms]
+(pass) failure categories use subsystem codes without inventing a root cause [0.02ms]
+
+src/intelligence.test.ts: (run #7)
+(pass) skill search ranks native metadata, flags duplicate bodies/name conflicts and never returns bodies [0.07ms]
+(pass) failure categories use subsystem codes without inventing a root cause [0.02ms]
+
+src/intelligence.test.ts: (run #8)
+(pass) skill search ranks native metadata, flags duplicate bodies/name conflicts and never returns bodies [0.06ms]
+(pass) failure categories use subsystem codes without inventing a root cause
+
+src/intelligence.test.ts: (run #9)
+(pass) skill search ranks native metadata, flags duplicate bodies/name conflicts and never returns bodies [0.07ms]
+(pass) failure categories use subsystem codes without inventing a root cause
+
+src/intelligence.test.ts: (run #10)
+(pass) skill search ranks native metadata, flags duplicate bodies/name conflicts and never returns bodies [0.05ms]
+(pass) failure categories use subsystem codes without inventing a root cause
+
+ 120 pass
+ 0 fail
+ 820 expect() calls
+Ran 120 tests across 3 files. [1044.00ms]

@@ -1,0 +1,2 @@
+strobe: NoPresentSource: scroll history · web: a headed Chromium page needs a display, and this session has no display (neither DISPLAY nor WAYLAND_DISPLAY is set); and every other series too (6 in all)
+  fix: run it headless (--headless), or give it a virtual display (xvfb-run -a strobe …), where frame and GPU metrics are refused as software rendering

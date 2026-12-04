@@ -1,0 +1,20 @@
+{
+  "name": "rlzx-reasoning-desktop-final",
+  "cwd": "/workspace/rlzx-hq/packages/desktop",
+  "command": [
+    "env",
+    "RAYON_NUM_THREADS=2",
+    "NODE_OPTIONS=--max-old-space-size=2048",
+    "bunx",
+    "--no-install",
+    "electron-vite",
+    "build"
+  ],
+  "started_at_utc": "2026-11-27T12:21:55.240657+00:00",
+  "finished_at_utc": "2026-11-27T12:22:16.403989+00:00",
+  "duration_seconds": 21.163,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-reasoning-desktop-final.log",
+  "provider_credentials_removed": true
+}

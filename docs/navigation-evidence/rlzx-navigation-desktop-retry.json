@@ -1,0 +1,20 @@
+{
+  "name": "rlzx-navigation-desktop-retry",
+  "cwd": "/workspace/rlzx-hq/packages/desktop",
+  "command": [
+    "env",
+    "RAYON_NUM_THREADS=2",
+    "NODE_OPTIONS=--max-old-space-size=2048",
+    "bunx",
+    "--no-install",
+    "electron-vite",
+    "build"
+  ],
+  "started_at_utc": "2026-11-24T19:41:34.821190+00:00",
+  "finished_at_utc": "2026-11-24T19:42:00.957258+00:00",
+  "duration_seconds": 26.136,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-navigation-desktop-retry.log",
+  "provider_credentials_removed": true
+}

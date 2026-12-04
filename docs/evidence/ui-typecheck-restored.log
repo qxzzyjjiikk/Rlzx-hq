@@ -1,0 +1,28 @@
+• turbo 2.10.2
+
+   • Packages in scope: @opencode/app, @opencode/desktop
+   • Running typecheck:tsc in 2 packages
+   • Remote caching disabled, using shared worktree cache
+
+[;31m@opencode/app:typecheck:tsc[;0m
+cache miss, executing d80bd3d92cab51a4
+$ tsc -b
+error: script "typecheck:tsc" was terminated by signal SIGKILL (Forced quit)
+@opencode/app#typecheck:tsc:  WARNING  command finished with error, but continuing...
+[;31m@opencode/desktop:typecheck:tsc[;0m
+cache miss, executing bd631c5e5ab20b94
+$ tsc -b
+error: script "typecheck:tsc" was terminated by signal SIGKILL (Forced quit)
+@opencode/desktop#typecheck:tsc:  WARNING  command finished with error, but continuing...
+::error::@opencode/app#typecheck:tsc: command (/workspace/rlzx-hq/packages/app) /home/agent/.local/bin/bun run typecheck:tsc exited (137)
+ ERROR  @opencode/app#typecheck:tsc: command (/workspace/rlzx-hq/packages/app) /home/agent/.local/bin/bun run typecheck:tsc exited (137)
+::error::@opencode/desktop#typecheck:tsc: command (/workspace/rlzx-hq/packages/desktop) /home/agent/.local/bin/bun run typecheck:tsc exited (137)
+ ERROR  @opencode/desktop#typecheck:tsc: command (/workspace/rlzx-hq/packages/desktop) /home/agent/.local/bin/bun run typecheck:tsc exited (137)
+
+ Tasks:    0 successful, 2 total
+Cached:    0 cached, 2 total
+  Time:    6m47.183s 
+Failed:    @opencode/app#typecheck:tsc, @opencode/desktop#typecheck:tsc
+
+ ERROR  run failed: command  exited (137)
+error: "turbo" exited with code 137

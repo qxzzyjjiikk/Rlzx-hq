@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-activity-lint",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bun",
+    "run",
+    "lint"
+  ],
+  "started_at_utc": "2026-11-24T14:35:25.191844+00:00",
+  "finished_at_utc": "2026-11-24T14:35:52.039540+00:00",
+  "duration_seconds": 26.848,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-activity-lint.log",
+  "provider_credentials_removed": true
+}

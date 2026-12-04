@@ -1,0 +1,2 @@
+$ bun script/build.ts
+{"result":"passed","directory":"/workspace/rlzx-hq/packages/rlzx-harness/dist","files":7,"outputBytes":3723988,"runtimePeers":["@opencode/plugin","effect"],"skillResourceScriptsExecuted":false}

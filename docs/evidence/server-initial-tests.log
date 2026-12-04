@@ -1,0 +1,73 @@
+$ bun test --only-failures
+bun test v1.4.4 (38afee6c8)
+(node:10566) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 listening listeners added to [Server]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(Use `bun --trace-warnings ...` to show where the warning was created)
+(node:10566) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 listening listeners added to [Server]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+[08:21:07.898] ERROR (#73270): request failed EffectDrizzleQueryError: Failed query: insert into "session_inbox" ("id", "session_id", "type", "payload", "delivery", "enqueued_seq", "time_created") values (?, ?, ?, ?, ?, ?, ?) on conflict do nothing returning "id"
+
+test/defect-response.test.ts:
+params: [redacted],[redacted],[redacted],[redacted],[redacted],[redacted],[redacted]
+    at <anonymous> (/workspace/rlzx-hq/packages/core/src/database/drizzle/sqlite-core/effect/session.ts:280:40)
+    at <anonymous> (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:152:23)
+    at map (native:1:11)
+    at <anonymous> (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:149:33)
+    at <anonymous> (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:1517:95)
+    at runLoop (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:476:88)
+    at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:425:23)
+    at runInAsyncScope (node:async_hooks:207:23)
+    at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:414:29)
+    at <anonymous> (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:836:17)
+    at SessionInbox.admit (/workspace/rlzx-hq/packages/core/src/session/session.ts:173:39)
+    at SessionInbox.admit (definition) (/workspace/rlzx-hq/packages/core/src/session/inbox.ts:191:24)
+    at Session.prompt (/workspace/rlzx-hq/packages/server/src/handlers/session.ts:294:16)
+    at Session.prompt (definition) (/workspace/rlzx-hq/packages/core/src/session/session.ts:153:25)
+    at Effect.fn (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/http-api/HttpApiBuilder.js:461:27)
+    at Effect.fn (definition) (/workspace/rlzx-hq/packages/server/src/handlers/session.ts:291:16) {
+  [cause]: Error: Cause([Fail(effect/sql/SqlError: Failed to execute statement (cause: effect/sql/SqlError/UnknownError: Failed to execute statement (cause: SQLiteError: database or disk is full)))])
+} {
+  ref: "err_a77ce3f2",
+  route: "POST /api/session/ses_df35b0aacffeM1456Yat1ffAgD/prompt",
+}
+[08:21:08.007] ERROR (#74879): request failed EffectDrizzleQueryError: Failed query: select "id", "project_id", "workspace_id", "parent_id", "fork_session_id", "fork_boundary", "slug", "directory", "path", "title", "version", "share_url", "summary_additions", "summary_deletions", "summary_files", "summary_diffs", "metadata", "cost", "tokens_input", "tokens_output", "tokens_reasoning", "tokens_cache_read", "tokens_cache_write", "revert", "permission", "agent", "model", "time_created", "time_updated", "time_busy", "time_idle", "time_viewed", "idle_outcome", "time_compacting", "time_archived", "time_suspended", "resume_attempts" from "session_v2" where "session_v2"."id" = ?
+params: [redacted]
+    at <anonymous> (/workspace/rlzx-hq/packages/core/src/database/drizzle/sqlite-core/effect/session.ts:280:40)
+    at <anonymous> (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:152:23)
+    at map (native:1:11)
+    at <anonymous> (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:149:33)
+    at <anonymous> (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:1517:95)
+    at runLoop (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:476:88)
+    at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:425:23)
+    at <anonymous> (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:2504:9)
+    at <anonymous> (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/http/HttpEffect.js:238:48)
+    at new Promise (native:1:11)
+    at Session.get (/workspace/rlzx-hq/packages/server/src/handlers/session.ts:171:16)
+    at Session.get (definition) (/workspace/rlzx-hq/packages/core/src/session/session.ts:46:22)
+    at Effect.fn (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/http-api/HttpApiBuilder.js:461:27)
+    at Effect.fn (definition) (/workspace/rlzx-hq/packages/server/src/handlers/session.ts:168:16) {
+  [cause]: Error: Cause([Fail(effect/sql/SqlError: Failed to execute statement (cause: effect/sql/SqlError/UnknownError: Failed to execute statement (cause: SQLiteError: no such column: session_v2.id)))])
+} {
+  ref: "err_d8058ab4",
+  route: "GET /api/session/ses_df35b06dcffelraGmONuoXdLKZ",
+}
+[08:21:49.790] INFO (#128059) http.span=9ms: Sent HTTP response {
+
+  "http.method": "GET",
+  "http.url": "/api/experimental/session/ses_test/log",
+  "http.status": 200,
+}
+test/sse-failure.test.ts:
+[08:21:49.845] INFO (#128062) http.span=1ms: Sent HTTP response {
+  "http.method": "GET",
+  "http.url": "/api/experimental/session/ses_test/log",
+  "http.status": 200,
+}
+
+test/machine-link.test.ts:
+[08:22:07.265] WARN (#157505): A test is using time, but is not advancing the test clock, which may result in the test hanging. Use TestClock.adjust to manually advance the time.
+[08:22:16.408] WARN (#171026): A test is using time, but is not advancing the test clock, which may result in the test hanging. Use TestClock.adjust to manually advance the time.
+
+ 165 pass
+ 1 skip
+ 0 fail
+ 6572 expect() calls
+Ran 166 tests across 52 files. [142.69s]

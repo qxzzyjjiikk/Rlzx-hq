@@ -1,0 +1,9 @@
+bun test v1.4.4 (38afee6c8)
+
+test/experimental-identifiers.test.ts:
+(pass) routes under /api/experimental, and only those, have experimental.* identifiers [255.13ms]
+
+ 1 pass
+ 0 fail
+ 2 expect() calls
+Ran 1 test across 1 file. [554.00ms]

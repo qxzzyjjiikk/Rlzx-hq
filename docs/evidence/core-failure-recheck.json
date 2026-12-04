@@ -1,0 +1,20 @@
+{
+  "name": "core-failure-recheck",
+  "cwd": "/workspace/rlzx-hq/packages/core",
+  "command": [
+    "bun",
+    "run",
+    "test",
+    "test/mcp.test.ts",
+    "test/process/process.test.ts",
+    "-t",
+    "terminates MCP descendants|captures stdout and exit code zero|carries existing Command options like cwd"
+  ],
+  "started_at_utc": "2026-11-24T08:33:58.389580+00:00",
+  "finished_at_utc": "2026-11-24T08:34:05.482885+00:00",
+  "duration_seconds": 7.093,
+  "exit_code": 1,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/core-failure-recheck.log",
+  "provider_credentials_removed": true
+}

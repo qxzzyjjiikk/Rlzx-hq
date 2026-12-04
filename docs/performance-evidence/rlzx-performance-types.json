@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-performance-types",
+  "cwd": "/workspace/rlzx-hq/packages/rlzx-harness",
+  "command": [
+    "bun",
+    "run",
+    "typecheck:tsc"
+  ],
+  "started_at_utc": "2026-11-25T08:28:12.749801+00:00",
+  "finished_at_utc": "2026-11-25T08:28:14.518937+00:00",
+  "duration_seconds": 1.769,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-performance-types.log",
+  "provider_credentials_removed": true
+}

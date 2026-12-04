@@ -1,0 +1,70 @@
+[
+  {
+    "file": "rlzx-reading-engine-smoke.json",
+    "sha256": "79c9f3da902cc7cc6464372aad1933931041a74a94418a630b3d6f96b94ceda2"
+  },
+  {
+    "file": "rlzx_reading_smoke.py",
+    "sha256": "f81353dfeb5c4fe83ae878d09ba20206800434914c4d33c03dd0fc08f0516b2f"
+  },
+  {
+    "file": "rlzx-reading-cli-build.json",
+    "sha256": "2f055cb3d7547a7a4e9b230430d4e170a8265c30217e3385bc3c73631459024e"
+  },
+  {
+    "file": "rlzx-reading-desktop-build.json",
+    "sha256": "101f10c9077dd0382ad3024710201f93816df60e0972b3f16b348d529d3f6412"
+  },
+  {
+    "file": "rlzx-reading-lint.json",
+    "sha256": "d16b77499cf2550a58ddc48dec908f183969faae4f80afad3989a2be7058f40c"
+  },
+  {
+    "file": "rlzx-reading-desktop-build.log",
+    "sha256": "80173faef414bf728a266682f78376e1589e5c3b62bfa97a61ab7c5e0645b399"
+  },
+  {
+    "file": "rlzx-reading-cli-build.log",
+    "sha256": "9dcb0bb082942e875b1b599238cce3d97c6f88eb7589a4cd09cb6ab6beda4ee4"
+  },
+  {
+    "file": "rlzx-reading-app-tests.json",
+    "sha256": "2f67f57fb4ed42f2af719d2ebe21d1910400e4c4e49d60ef34df39460bf285b4"
+  },
+  {
+    "file": "rlzx-reading-server-redacted.log",
+    "sha256": "998a575d37a8d95fa0f8c52ba395245b39e5f2ce4dd545d50cbb28cd577b6b6c"
+  },
+  {
+    "file": "source-validation.json",
+    "sha256": "9b7cee876bd1f41a15a76ad61ad16825bad2fc4e7e00b81a24d9c620766994ac"
+  },
+  {
+    "file": "rlzx-reading-smoke-result.json",
+    "sha256": "f19ed0cbe10a4f531cc6a4f1da76881f2c0836c9537b7837715b0afa36ab2879"
+  },
+  {
+    "file": "rlzx-reading-lint.log",
+    "sha256": "ac6b4b121b856ea2a103abc13716af32b64f6fdeefe9aa5ab14f6267fd19b1ee"
+  },
+  {
+    "file": "rlzx-reading-app-tests.log",
+    "sha256": "68f32696b55b6a7a663b3c2c9e9aaa07a977698802102bce6e8e1c06276f9e17"
+  },
+  {
+    "file": "rlzx-reading-typecheck.json",
+    "sha256": "2c7aabaf36ee28c4918d2c87e74d8b46d3c919c8b330694d86dc79b477af1abd"
+  },
+  {
+    "file": "rlzx-reading-engine-smoke.log",
+    "sha256": "f19ed0cbe10a4f531cc6a4f1da76881f2c0836c9537b7837715b0afa36ab2879"
+  },
+  {
+    "file": "artifact-validation.json",
+    "sha256": "fe121197d4fc03388e58b270e834af0e4a1188389110acf44c768d8183d6ada8"
+  },
+  {
+    "file": "rlzx-reading-typecheck.log",
+    "sha256": "faeaa94bcf7012d86f91ca647580449f56a263fb7eaf572c54789764f60a9b8f"
+  }
+]

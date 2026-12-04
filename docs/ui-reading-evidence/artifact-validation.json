@@ -1,0 +1,28 @@
+{
+  "version": "0.0.0-rlzx-hq-reading",
+  "cli_sha256": "bb3d05b32350b2b1d261e5e522e9a3a1975d92e0baf4b910c0d869a7568f51f2",
+  "desktop_bundled_cli_matches": true,
+  "fonts": [
+    {
+      "file": "NotoSerifThai.ttf",
+      "sha256": "34a7ad11647c845303aabdde639059806c56b84719e5d2ceb28eb038711bdf53",
+      "sample_glyphs_present": true,
+      "desktop_paths": [
+        "/dev/shm/rlzx-reading-desktop-out/renderer/assets/rlzx-reading/NotoSerifThai.ttf"
+      ]
+    },
+    {
+      "file": "SourceSerif4.ttf",
+      "sha256": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+      "sample_glyphs_present": true,
+      "desktop_paths": [
+        "/dev/shm/rlzx-reading-desktop-out/renderer/assets/rlzx-reading/SourceSerif4.ttf"
+      ]
+    }
+  ],
+  "font_source_commit": "06bfe0d62a98375cb09c942fa18e68bd32cff057",
+  "outputs_are_volatile": true,
+  "browser_visual_qa_performed": false,
+  "windows_installer_built": false,
+  "paid_model_calls": 0
+}

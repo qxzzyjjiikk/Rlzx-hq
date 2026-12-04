@@ -1,0 +1,1 @@
+$ bun run script/generate.ts

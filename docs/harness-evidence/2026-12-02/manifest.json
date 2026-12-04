@@ -1,0 +1,410 @@
+{
+  "recordedAt": "2026-12-03T09:27:00.919422+00:00",
+  "baselineHead": "f25b09005e1b1559146e1bd164284c6ec8599959",
+  "scope": "2026-12-02 development preview, captured before continuation",
+  "workingTree": "Contains pre-existing uncommitted changes; hashes are not a clean release commit.",
+  "source": [
+    {
+      "path": "packages/cli/script/rlzx-harness-setup.ts",
+      "bytes": 2419,
+      "sha256": "a7b3490d383c62988f998a5f6add387a40bc09861a8a20f3fbbb609be72c7d75"
+    },
+    {
+      "path": "packages/core/src/session/runner/llm.ts",
+      "bytes": 21994,
+      "sha256": "7a24c4cccbea940e89ea4f2f897132da08c6440de3d9d42def1e85cec47517a8"
+    },
+    {
+      "path": "packages/core/src/session/runner/progress.ts",
+      "bytes": 3092,
+      "sha256": "78d78813f4db805675cbc4f3db0b0d0960da57d3a1553d02788c2510bb64990a"
+    },
+    {
+      "path": "packages/core/src/session/runner/step.ts",
+      "bytes": 19232,
+      "sha256": "c2fc8b9eb30c4ca1f88b58b0ec7238665f1e677bc804a3fc65ca996e6d0ee4a9"
+    },
+    {
+      "path": "packages/rlzx-harness/script/benchmark.ts",
+      "bytes": 8639,
+      "sha256": "4b0483f46db809acb489d4496fde5527ecda256c2379bdfcfa15d62d565102e7"
+    },
+    {
+      "path": "packages/rlzx-harness/script/boundary-benchmark.ts",
+      "bytes": 2733,
+      "sha256": "ac2fba76c7125b5a802458c399b4ff8055b1ef6e4db6fe4fc23460c61637a1d0"
+    },
+    {
+      "path": "packages/rlzx-harness/script/build.ts",
+      "bytes": 1874,
+      "sha256": "a6173115b06306808a9479492187c72af61990ea96e2e1516ec9887f2fc39102"
+    },
+    {
+      "path": "packages/rlzx-harness/script/loop-benchmark.ts",
+      "bytes": 704,
+      "sha256": "e5c3160df4b50906a6d1b45c968b9c5401ccd11970b47dc57d4eb70b076c5ea7"
+    },
+    {
+      "path": "packages/rlzx-harness/script/measure.ts",
+      "bytes": 1220,
+      "sha256": "b44b39cd34f7411fa88e900cd3db747ba6e3550e3acb560ba104a3ff5f1d6bd2"
+    },
+    {
+      "path": "packages/rlzx-harness/script/path-benchmark.ts",
+      "bytes": 1715,
+      "sha256": "d8682cc29aaf9844490412555db277be423b32ce582e368189c8826fa5cb16b1"
+    },
+    {
+      "path": "packages/rlzx-harness/script/relations-benchmark.ts",
+      "bytes": 1904,
+      "sha256": "c4e224faaf565dc11f0b1792f16a13a418f54f18ba1bb139fcce0fd19dda2738"
+    },
+    {
+      "path": "packages/rlzx-harness/script/retrieval-benchmark.ts",
+      "bytes": 2806,
+      "sha256": "d69a69286804afc5411804f521d2ec77206ecdb9357e642fd25e365193fb8d5c"
+    },
+    {
+      "path": "packages/rlzx-harness/script/symbol-benchmark.ts",
+      "bytes": 2099,
+      "sha256": "56459479c726627e517bfe0723202836fd494ca51c80f53be0fa5d32660a26b8"
+    },
+    {
+      "path": "packages/rlzx-harness/src/checks.ts",
+      "bytes": 2227,
+      "sha256": "31b51de13e9e7ca141b3c1c9acdac56d2eee63779c32b6a0e8d1c8592044ff44"
+    },
+    {
+      "path": "packages/rlzx-harness/src/evidence.ts",
+      "bytes": 10267,
+      "sha256": "de1bce9fc7606354a59a8b6d9a193c1ee2a42f10fe319b6096b84f4786471528"
+    },
+    {
+      "path": "packages/rlzx-harness/src/harness.test.ts",
+      "bytes": 25262,
+      "sha256": "ae07bf064c47774f2bbead83331e441b5e67300ad7bc6e215449fe6a4bba703c"
+    },
+    {
+      "path": "packages/rlzx-harness/src/impact.ts",
+      "bytes": 2433,
+      "sha256": "d0ed6f10ce8af4622bd523ddc6987b2d101d328a616540ad288e8293c97039d6"
+    },
+    {
+      "path": "packages/rlzx-harness/src/index.ts",
+      "bytes": 13885,
+      "sha256": "d286003be99c76c1a3ee438f0c99e55c8b5194b9595c07ecc64740723b922a6e"
+    },
+    {
+      "path": "packages/rlzx-harness/src/intelligence.test.ts",
+      "bytes": 1749,
+      "sha256": "69d0e8b504eec9988759531476d7a7a605696aad763a20a5ae783a2a17951d7d"
+    },
+    {
+      "path": "packages/rlzx-harness/src/intelligence.ts",
+      "bytes": 6590,
+      "sha256": "96bdaae7c5f89268eabb9cc52f4709329519a70299ce46ccfa0948f0badfe435"
+    },
+    {
+      "path": "packages/rlzx-harness/src/loop.test.ts",
+      "bytes": 3695,
+      "sha256": "07f8c0e949a07eae9fdccc18afd7821ea1a13abed3ecbe9fc0359f333109ef7f"
+    },
+    {
+      "path": "packages/rlzx-harness/src/loop.ts",
+      "bytes": 2855,
+      "sha256": "f3618c3cacf9402f4031f72fc78b71fe4a5b4663b62eaaced5479d9c86e7c3cc"
+    },
+    {
+      "path": "packages/rlzx-harness/src/memory.test.ts",
+      "bytes": 5999,
+      "sha256": "1358b9081e0c900a76164b76da9a0720bf98c18638a2359bbe0b23c671a26b7d"
+    },
+    {
+      "path": "packages/rlzx-harness/src/memory.ts",
+      "bytes": 9741,
+      "sha256": "18734da0e79ec247bfb81c3314f37743ad7931d5dab4541416abaa15ab38222d"
+    },
+    {
+      "path": "packages/rlzx-harness/src/relations.ts",
+      "bytes": 7857,
+      "sha256": "6c2c03b48b900d359a89329e015cdabbd741088f719c9d9eba4bd7d647f24985"
+    },
+    {
+      "path": "packages/rlzx-harness/src/repository.ts",
+      "bytes": 12228,
+      "sha256": "a05102b14233a5630db5ae5808240c053c4ecab6c9dd6669d31d473be06335f1"
+    },
+    {
+      "path": "packages/rlzx-harness/src/retrieval.test.ts",
+      "bytes": 6892,
+      "sha256": "52dd8e5c2a3b8beed125ad514f09cfa3249b478efbcc19216de84a851597cc69"
+    },
+    {
+      "path": "packages/rlzx-harness/src/retrieval.ts",
+      "bytes": 8511,
+      "sha256": "8f20e37c75ed7dbcf23d1c0df66f9b406323c13d235ec64233d05a5ca0240280"
+    },
+    {
+      "path": "packages/rlzx-harness/src/source.ts",
+      "bytes": 2799,
+      "sha256": "9e6fa8284efdd2f7c9154b3b2c3f3318b7fc6db0089cfc119bf6165a960fba26"
+    },
+    {
+      "path": "packages/rlzx-harness/src/symbols.ts",
+      "bytes": 5521,
+      "sha256": "cd6dfffd9bf3f4c667327b7e9ffc2b6495562356c4fe03148a8544b68f02a18c"
+    },
+    {
+      "path": "packages/schema/src/config/flag.ts",
+      "bytes": 3310,
+      "sha256": "de8118d89552c6fc60d8a23434051a14600b11cfb20e87860e653e12a067f0b3"
+    },
+    {
+      "path": "script/verify-harness-binary.py",
+      "bytes": 5462,
+      "sha256": "100e6fd74a656cbd9de7b4b485d33c4579fc82120c12a278ee2cf3d6bae56f21"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/harness-evidence/2026-12-02/README.md",
+      "bytes": 3889,
+      "sha256": "2e1a4ce5645c5ac8fe3748cd68aaf70180357891acb615ecbd66b6b5adfb107b"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/aborted-parallel-tsc.txt",
+      "bytes": 4609,
+      "sha256": "32696d5bc4f83e7f1373d59cfd4d9c2d9014fc25e521c720dde9eecb5e80ddb0"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/baseline-harness.txt",
+      "bytes": 3839,
+      "sha256": "d00334527b464a8b608d7e3a2242d64037190a6510579ea3bec7281849d76ee8"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/baseline-native.txt",
+      "bytes": 107,
+      "sha256": "b0b917598c49889b38e7417cf9434cdbc51fedd9abffc9336aeee360a04822a8"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/build-regression.txt",
+      "bytes": 331,
+      "sha256": "4fe4d3245acd1843625ae5553791f80535ff53cb6681d6ecf8c4dd1ac17c1a85"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/bundle-lazy-tests.txt",
+      "bytes": 97,
+      "sha256": "db11a697bc7d4be687907668ea487da9c004d7bff7e40cc86328dce34588feac"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/bundle-lazy.verify.ts.txt",
+      "bytes": 2676,
+      "sha256": "9e3c5571bbad31224fd8ecfb25f0671f698ca645169a4a771d02dc38cdbf7f91"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/bundled-smoke-error.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/bundled-smoke.json",
+      "bytes": 305,
+      "sha256": "ff4ed44cf6fd0bb847095bb6f1673dfe5c62504f3bcf4740b32effedcbc07f5f"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/cancellation-test.txt",
+      "bytes": 119,
+      "sha256": "2f99c464e4743625947cce4a244453362cc4eeaf84c6a19ccc3d9363d66701a1"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/changed-lint.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/cli-build.txt",
+      "bytes": 395740,
+      "sha256": "9bc5109831c6326d39223e9463bda293fb94627ab11d1aab1e4a70dec825bba6"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/cli-version.txt",
+      "bytes": 38,
+      "sha256": "327ff528643f9f7ee585332f1ecc18e3e07861d5b18fae90c4e94dd19a787eb1"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/client-generate.txt",
+      "bytes": 29,
+      "sha256": "6093d3414190c954b2d4b38ddbe35778bfa65f4d4026fa6aabc384877c380dd1"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/compiled-smoke-error.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/compiled-smoke.json",
+      "bytes": 305,
+      "sha256": "ff4ed44cf6fd0bb847095bb6f1673dfe5c62504f3bcf4740b32effedcbc07f5f"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/core-typecheck.txt",
+      "bytes": 43,
+      "sha256": "5959f9ec73f36829abfc9ec1d2017524576132777a152c85b8e9abc543a3e823"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/delivery.json",
+      "bytes": 371,
+      "sha256": "eeb0249a6194e66964be4f0a86b31537362c29d9a7920325f1782f9be7109d84"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/diff-check.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/excerpt-before-fix.txt",
+      "bytes": 1016,
+      "sha256": "2b3e2a501dfbf38b2ca8721d9c04e8982eac32872a53881db33beda834dcf8ae"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/format-bundle.txt",
+      "bytes": 44,
+      "sha256": "77ccdfd2ee530137786aae9b7e61c092c4851d80fb76619e7e22a2327506424a"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/format-excerpt.txt",
+      "bytes": 106,
+      "sha256": "d230b902f88d4d94e90afa691ba440d29a5168ffb20a9dcd2603c7d97a9bd4c9"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/format-final.txt",
+      "bytes": 267,
+      "sha256": "0548a5672b5f40b36578738e34ae0d848c72fcf271516121ae0df4d6199a81bc"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/format-guard.txt",
+      "bytes": 51,
+      "sha256": "063838cb550b019834aac917445c50fe0b86f856da56c501562e7841e466f2f0"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/format-policy.txt",
+      "bytes": 116,
+      "sha256": "2677db84ed20ee03a44cdd13e3b14d94c25ff100f4ded5bc3c4328885e6d90be"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/format-runtime.txt",
+      "bytes": 198,
+      "sha256": "8dfca74d079f443f47585a14ee1d117d8e69e59d0eaf005b034bb2fe52f5833c"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/format-setup.txt",
+      "bytes": 48,
+      "sha256": "aab41173bfb6bce8fc3c6099ed9659c0b6f9c4bab4d10feaf4ccca086b964db6"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/format.txt",
+      "bytes": 580,
+      "sha256": "0c9abe0b65ffa91a4bdc6a40e2b830dcee51c1f28f890977da7b72ddb164b842"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/harness-bundle.txt",
+      "bytes": 216,
+      "sha256": "1e07ac3292c4a1e1df6fbfed8fdb7e94813597369da9656ecd50876dbcacad6a"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/harness-tests.txt",
+      "bytes": 4927,
+      "sha256": "18f5181e2e602e7ce94a475450698bd8db4f69a216903154ce6be98568060afc"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/harness-typecheck.txt",
+      "bytes": 15,
+      "sha256": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/index.ts.before",
+      "bytes": 8617,
+      "sha256": "b265d83ad9a8205e88719dc810dde4d0235dc5ec7a51de47282527d8e4a26f2b"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/llm.ts.before",
+      "bytes": 21226,
+      "sha256": "54792dc2031ced19d79ea02d7ab077b7152533a0cb808edb76df9ef294c9eb1f"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/local-activation.json",
+      "bytes": 267,
+      "sha256": "0e22494a61945f60b76a9bf4d44f82a1d086af763452629dec69ab8692a911f2"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/loop.ts.before",
+      "bytes": 2855,
+      "sha256": "f3618c3cacf9402f4031f72fc78b71fe4a5b4663b62eaaced5479d9c86e7c3cc"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/memory.ts.before",
+      "bytes": 4337,
+      "sha256": "a742b8b5604773bff05fbbd46461891ab5ae555742cd793f62c38737256a1e4c"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/native-tests.txt",
+      "bytes": 107,
+      "sha256": "441e862402f7b1b6eca7a6af5efd4f42cb7309a17c42275a5abe9575533b9d72"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/protocol-generate.txt",
+      "bytes": 120,
+      "sha256": "56314fe2cbddf9aac68253bcdc197a78bd76eedede6287c8e03f6e1dd982e0b1"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/protocol-test.txt",
+      "bytes": 238,
+      "sha256": "dcd780aafbc8b62a41a85bb664998a179d70dd33143b6fbe5bcc941cdbe9130e"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/repeated-tests.txt",
+      "bytes": 13314,
+      "sha256": "c863aa5d30589ed2ee10249644fd46a0f8fdd7a7166ec6b9e8ee3633e6997f70"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/retrieval-benchmark.json",
+      "bytes": 2963,
+      "sha256": "765f31281388d5b3c0ad993c00547bddabe11d7f38177275716a0d9e5f43d28c"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/runtime-guard.txt",
+      "bytes": 120,
+      "sha256": "b1794cad57d1b19dfd523bfdb2af2a779bc793afd4083be77bf678318866d8aa"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/setup-smoke.txt",
+      "bytes": 105,
+      "sha256": "f10b5165199dc2e710865b2aade7476c9580d7118655919a473bd9ea2def74f0"
+    },
+    {
+      "path": "docs/harness-evidence/2026-12-02/workspace-check.txt",
+      "bytes": 130056,
+      "sha256": "ce7bca6efeee0c63b5f8351212d0af6ddf757a80a9db492a721ea6afbd5f9d56"
+    }
+  ],
+  "delivery": {
+    "archive": "/workspace/RLZX-Harness-linux-x64-preview-2026-12-02.tar.gz",
+    "bytes": 139185923,
+    "sha256": "db015794333992fd2af9db524146c5e34cf312627dcaad274ad293d99813f834",
+    "verifiedFiles": 14,
+    "allArchiveFilesVerified": true,
+    "platform": "linux-x64",
+    "kind": "development-preview",
+    "commonCredentialPatternScan": "no matches in uncompressed payloads"
+  },
+  "validation": {
+    "harnessTests": 52,
+    "harnessAssertions": 223,
+    "nativeTests": 287,
+    "nativeAssertions": 1425,
+    "repeatedTests": 120,
+    "repeatedAssertions": 820,
+    "workspaceTasks": 37,
+    "paidModelTrials": "not run"
+  }
+}

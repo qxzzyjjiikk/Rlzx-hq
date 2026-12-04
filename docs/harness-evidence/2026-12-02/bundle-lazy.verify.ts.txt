@@ -1,0 +1,35 @@
+import { expect } from "bun:test"
+import { Effect } from "/workspace/rlzx-hq/packages/core/node_modules/effect/dist/index.js"
+import { Plugin } from "/workspace/rlzx-hq/packages/core/src/plugin.ts"
+import { PluginHost } from "/workspace/rlzx-hq/packages/core/src/plugin/host.ts"
+import { PluginPromise } from "/workspace/rlzx-hq/packages/core/src/plugin/promise.ts"
+import { Tool } from "/workspace/rlzx-hq/packages/core/src/tool.ts"
+import { Location } from "/workspace/rlzx-hq/packages/core/src/location.ts"
+import { Agent } from "/workspace/rlzx-hq/packages/schema/src/agent.ts"
+import { Session } from "/workspace/rlzx-hq/packages/schema/src/session.ts"
+import { SessionMessage } from "/workspace/rlzx-hq/packages/schema/src/session-message.ts"
+import { PluginTestLayer } from "/workspace/rlzx-hq/packages/core/test/plugin/fixture.ts"
+import { testEffect } from "/workspace/rlzx-hq/packages/core/test/lib/effect.ts"
+import harness from "/workspace/rlzx-hq/packages/rlzx-harness/dist/index.js"
+
+const it = testEffect(PluginTestLayer)
+it.live("built Harness executes lazy retrieval and TypeScript symbol chunks through the native registry", () => Effect.gen(function* () {
+  const plugins = yield* Plugin.Service
+  const registry = yield* Tool.Service
+  const location = yield* Location.Service
+  yield* Effect.promise(() => Bun.write(location.directory + "/entry.ts", "export function packagedProof() { return 42 }\n"))
+  yield* PluginPromise.fromPromise(harness).effect(yield* PluginHost.make(plugins, "rlzx.harness"))
+  const tools = yield* registry.snapshot()
+  const invoke = (action: string, input: Record<string, string>) => tools.execute({
+    sessionID: Session.ID.make("ses_bundled_proof"), agent: Agent.ID.make("build"), messageID: SessionMessage.ID.make("msg_bundled_proof"),
+    call: { type: "tool-call", id: "bundle-" + action, name: "rlzx", input: { action, ...input } },
+  }).pipe(Effect.map((result) => {
+    const text = typeof result.content === "string" ? result.content : result.content.find((part) => part.type === "text")?.text
+    if (!text) throw new Error("Missing content")
+    return JSON.parse(text)
+  }))
+  expect(yield* invoke("retrieve", { query: "packagedProof" })).toMatchObject({ results: [{ path: "entry.ts" }] })
+  expect(yield* invoke("symbols", { path: "entry.ts" })).toMatchObject({ symbols: [{ name: "packagedProof", kind: "function" }] })
+  expect(yield* invoke("remember", { scope: "project", path: "entry.ts", text: "Packaged source proof" })).toMatchObject({ scope: "current-project-only" })
+  expect(yield* invoke("recall", { scope: "project" })).toMatchObject({ notes: [{ text: "Packaged source proof", stale: false }] })
+}))

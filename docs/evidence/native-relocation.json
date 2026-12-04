@@ -1,0 +1,97 @@
+{
+  "reason": "Generated build output, downloaded compiler cache and optional musl dependency artifacts moved to tmpfs to preserve disk and existing user applications.",
+  "entries": [
+    {
+      "path": "/workspace/rlzx-hq/packages/app/dist",
+      "volatile_target": "/dev/shm/rlzx-web-dist"
+    },
+    {
+      "path": "/workspace/rlzx-hq/packages/cli/.cache",
+      "volatile_target": "/dev/shm/rlzx-cli-cache"
+    },
+    {
+      "path": "/home/agent/.bun/install/cache/bun-linux-x64-baseline-v1.4.4",
+      "volatile_target": "/dev/shm/rlzx-bun-compiler"
+    },
+    {
+      "path": "/workspace/rlzx-hq/node_modules/.bun/@rollup+rollup-linux-x64-musl@4.62.4",
+      "volatile_target": "/dev/shm/rlzx-optional-native/modules/@rollup+rollup-linux-x64-musl@4.62.4"
+    },
+    {
+      "path": "/workspace/rlzx-hq/node_modules/.bun/@ff-labs+fff-bin-linux-x64-musl@0.10.5",
+      "volatile_target": "/dev/shm/rlzx-optional-native/modules/@ff-labs+fff-bin-linux-x64-musl@0.10.5"
+    },
+    {
+      "path": "/workspace/rlzx-hq/node_modules/.bun/lightningcss-linux-x64-musl@1.33.0",
+      "volatile_target": "/dev/shm/rlzx-optional-native/modules/lightningcss-linux-x64-musl@1.33.0"
+    },
+    {
+      "path": "/workspace/rlzx-hq/node_modules/.bun/@oxlint+binding-linux-x64-musl@1.93.0",
+      "volatile_target": "/dev/shm/rlzx-optional-native/modules/@oxlint+binding-linux-x64-musl@1.93.0"
+    },
+    {
+      "path": "/workspace/rlzx-hq/node_modules/.bun/lightningcss-linux-x64-musl@1.32.0",
+      "volatile_target": "/dev/shm/rlzx-optional-native/modules/lightningcss-linux-x64-musl@1.32.0"
+    },
+    {
+      "path": "/workspace/rlzx-hq/node_modules/.bun/lightningcss-linux-x64-musl@1.30.1",
+      "volatile_target": "/dev/shm/rlzx-optional-native/modules/lightningcss-linux-x64-musl@1.30.1"
+    },
+    {
+      "path": "/workspace/rlzx-hq/node_modules/.bun/@tailwindcss+oxide-linux-x64-musl@4.1.11",
+      "volatile_target": "/dev/shm/rlzx-optional-native/modules/@tailwindcss+oxide-linux-x64-musl@4.1.11"
+    },
+    {
+      "path": "/workspace/rlzx-hq/node_modules/.bun/@opentui+core-linux-x64-musl@0.9.9",
+      "volatile_target": "/dev/shm/rlzx-optional-native/modules/@opentui+core-linux-x64-musl@0.9.9"
+    },
+    {
+      "path": "/workspace/rlzx-hq/node_modules/.bun/@opencode+pty-linux-x64-musl@0.6.0",
+      "volatile_target": "/dev/shm/rlzx-optional-native/modules/@opencode+pty-linux-x64-musl@0.6.0"
+    },
+    {
+      "path": "/workspace/rlzx-hq/node_modules/.bun/@number0+iroh-linux-x64-musl@1.2.0",
+      "volatile_target": "/dev/shm/rlzx-optional-native/modules/@number0+iroh-linux-x64-musl@1.2.0"
+    },
+    {
+      "path": "/workspace/rlzx-hq/node_modules/.bun/@img+sharp-linuxmusl-x64@0.34.5",
+      "volatile_target": "/dev/shm/rlzx-optional-native/modules/@img+sharp-linuxmusl-x64@0.34.5"
+    },
+    {
+      "path": "/workspace/rlzx-hq/node_modules/.bun/@rolldown+binding-linux-x64-musl@1.2.5",
+      "volatile_target": "/dev/shm/rlzx-optional-native/modules/@rolldown+binding-linux-x64-musl@1.2.5"
+    },
+    {
+      "path": "/workspace/rlzx-hq/node_modules/.bun/@parcel+watcher-linux-x64-musl@2.5.1",
+      "volatile_target": "/dev/shm/rlzx-optional-native/modules/@parcel+watcher-linux-x64-musl@2.5.1"
+    },
+    {
+      "path": "/workspace/rlzx-hq/node_modules/.bun/@yuuang+ffi-rs-linux-x64-musl@1.3.7",
+      "volatile_target": "/dev/shm/rlzx-optional-native/modules/@yuuang+ffi-rs-linux-x64-musl@1.3.7"
+    },
+    {
+      "path": "/workspace/rlzx-hq/node_modules/.bun/@img+sharp-libvips-linuxmusl-x64@1.2.4",
+      "volatile_target": "/dev/shm/rlzx-optional-native/modules/@img+sharp-libvips-linuxmusl-x64@1.2.4"
+    },
+    {
+      "path": "/workspace/rlzx-hq/node_modules/.bun/@tailwindcss+oxide-linux-x64-musl@4.3.3",
+      "volatile_target": "/dev/shm/rlzx-optional-native/modules/@tailwindcss+oxide-linux-x64-musl@4.3.3"
+    },
+    {
+      "path": "/home/agent/.bun/install/cache/lightningcss-linux-x64-musl@1.30.1@@@1",
+      "volatile_target": "/dev/shm/rlzx-optional-native/cache/lightningcss-linux-x64-musl@1.30.1@@@1"
+    },
+    {
+      "path": "/home/agent/.bun/install/cache/lightningcss-linux-x64-musl@1.32.0@@@1",
+      "volatile_target": "/dev/shm/rlzx-optional-native/cache/lightningcss-linux-x64-musl@1.32.0@@@1"
+    },
+    {
+      "path": "/home/agent/.bun/install/cache/lightningcss-linux-x64-musl@1.33.0@@@1",
+      "volatile_target": "/dev/shm/rlzx-optional-native/cache/lightningcss-linux-x64-musl@1.33.0@@@1"
+    },
+    {
+      "path": "/home/agent/.bun/install/cache/lightningcss-linux-x64-musl",
+      "volatile_target": "/dev/shm/rlzx-optional-native/cache/lightningcss-linux-x64-musl"
+    }
+  ]
+}

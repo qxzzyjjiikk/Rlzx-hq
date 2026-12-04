@@ -1,0 +1,12 @@
+{
+  "profile": "/workspace/rlzx-hq/config/rlzx-free-cloud.json",
+  "installed": true,
+  "model": "openrouter/openrouter/free",
+  "advertisedContext": 200000,
+  "promptPrice": "0",
+  "completionPrice": "0",
+  "tools": true,
+  "apiKeyRequired": true,
+  "inferenceTested": false,
+  "checkedAt": "2026-11-24T14:53:42.708Z"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-reasoning-desktop-verify",
+  "cwd": "/workspace/rlzx-hq/packages/desktop",
+  "command": [
+    "bun",
+    "-e",
+    "import {verifyBundles} from \"./script/verify-bundles.ts\"; await verifyBundles(\"out\"); console.log(\"Desktop bundle syntax passed\")"
+  ],
+  "started_at_utc": "2026-11-27T12:22:21.851754+00:00",
+  "finished_at_utc": "2026-11-27T12:22:22.016469+00:00",
+  "duration_seconds": 0.165,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-reasoning-desktop-verify.log",
+  "provider_credentials_removed": true
+}

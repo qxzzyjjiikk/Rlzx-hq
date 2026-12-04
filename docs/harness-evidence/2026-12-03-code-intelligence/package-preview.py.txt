@@ -1,0 +1,32 @@
+"""Package an already tested staging tree and verify every payload; no external upload."""
+from pathlib import Path
+import hashlib,json,re,shutil,tarfile
+root=Path('/workspace/rlzx-hq')
+stage=Path('/dev/shm/RLZX-Harness-code-intelligence-20261203')
+evidence=root/'docs/harness-evidence/2026-12-03-code-intelligence'
+manifest=json.loads((stage/'MANIFEST.json').read_text())
+secret=re.compile(rb"(?<![A-Za-z0-9_-])(?:ccsk-[a-f0-9]{64}|sk-(?:proj-)?[A-Za-z0-9_-]{40,}|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{50,})")
+for name,record in manifest['files'].items():
+    content=(stage/name).read_bytes()
+    assert len(content)==record['bytes'] and hashlib.sha256(content).hexdigest()==record['sha256'],name
+    assert not secret.search(content), 'Credential-like pattern found; review payload path: '+name
+archive=Path('/dev/shm/RLZX-Harness-code-intelligence-20261203.tar.gz')
+with tarfile.open(archive,'w:gz',compresslevel=6) as tar:
+    tar.add(stage,arcname='RLZX-Harness',recursive=True)
+with tarfile.open(archive,'r:gz') as tar:
+    files={member.name:member for member in tar if member.isfile()}
+    assert len(files)==len(manifest['files'])+1
+    for name,record in manifest['files'].items():
+        content=tar.extractfile(files['RLZX-Harness/'+name]).read()
+        assert len(content)==record['bytes'] and hashlib.sha256(content).hexdigest()==record['sha256'],name
+    assert json.loads(tar.extractfile(files['RLZX-Harness/MANIFEST.json']).read())==manifest
+checksum=hashlib.sha256(archive.read_bytes()).hexdigest()
+target=Path('/workspace/RLZX-Harness-linux-x64-preview-2026-12-03.tar.gz')
+backup=Path('/dev/shm/RLZX-Harness-before-code-intelligence-20261203.tar.gz')
+if target.exists() and not backup.exists(): shutil.copyfile(target,backup)
+shutil.copyfile(archive,target)
+assert hashlib.sha256(target.read_bytes()).hexdigest()==checksum
+target.with_name(target.name+'.sha256').write_text(checksum+'  '+target.name+'\n')
+value={'archive':str(target),'bytes':target.stat().st_size,'sha256':checksum,'verifiedFiles':len(manifest['files']),'allArchiveFilesVerified':True,'platform':'linux-x64','kind':'development-preview','wasmAssets':5,'nativeBinaryVersion':manifest['nativeBinaryVersion'],'commonCredentialPatternScan':'no matches in uncompressed payloads','installedSkillsIncluded':False,'userCredentialsAndSessionsIncluded':False,'relocatedCompiledSmoke':'passed without adjacent node_modules','supersedesGeneratedPreview':'Earlier 2026-12-03 bundle; historical hashes remain in previous evidence and generated archive is backed up in RAM'}
+(evidence/'delivery.json').write_text(json.dumps(value,indent=2)+'\n')
+print(json.dumps(value,indent=2))

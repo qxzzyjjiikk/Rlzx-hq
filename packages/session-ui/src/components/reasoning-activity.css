@@ -1,0 +1,155 @@
+.rlzx-reasoning-trigger {
+  display: flex;
+  width: 100%;
+  min-height: 32px;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  color: var(--v2-text-text-muted);
+  text-align: start;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.rlzx-reasoning-trigger:focus-visible {
+  outline: 2px solid var(--v2-border-border-focus);
+  outline-offset: 4px;
+}
+.rlzx-reasoning-labels {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: var(--line-height-base);
+}
+.rlzx-reasoning-labels [data-slot="basic-tool-tool-title"] {
+  flex: none;
+  color: var(--v2-text-text-base);
+}
+.rlzx-reasoning-labels [data-slot="basic-tool-tool-subtitle"] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--v2-text-text-faint);
+}
+.rlzx-reasoning-trigger > [data-component="icon"] {
+  flex: none;
+}
+[data-component="dialog-v2"] [data-slot="dialog-container"].rlzx-reasoning-sheet {
+  border-radius: 28px;
+  border: 1px solid var(--v2-border-border-muted);
+  background: var(--v2-background-bg-base);
+}
+[data-component="dialog-v2"] .rlzx-reasoning-sheet [data-slot="dialog-content"] {
+  overflow: hidden;
+}
+.rlzx-reasoning-handle {
+  flex: none;
+  align-self: center;
+  width: 44px;
+  height: 5px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: var(--v2-border-border-strong);
+}
+[data-component="dialog-v2"]
+  [data-slot="dialog-container"].rlzx-reasoning-sheet
+  [data-slot="dialog-content"]
+  [data-slot="dialog-header"] {
+  align-items: center;
+  padding: 18px 24px;
+  gap: 16px;
+}
+[data-component="dialog-v2"]
+  [data-slot="dialog-container"].rlzx-reasoning-sheet
+  [data-slot="dialog-content"]
+  [data-slot="dialog-header"]::after {
+  content: "";
+  width: 44px;
+  flex: none;
+}
+[data-component="dialog-v2"]
+  [data-slot="dialog-container"].rlzx-reasoning-sheet
+  [data-slot="dialog-content"]
+  [data-slot="dialog-header"]
+  [data-slot="dialog-header-title"] {
+  text-align: center;
+  font-size: 16px;
+  line-height: 24px;
+}
+[data-component="dialog-v2"]
+  [data-slot="dialog-container"].rlzx-reasoning-sheet
+  [data-slot="dialog-content"]
+  [data-slot="dialog-header"]
+  [data-slot="dialog-close-button"] {
+  order: -1;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--v2-background-bg-layer-02);
+}
+.rlzx-reasoning-events {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 32px 32px;
+}
+.rlzx-reasoning-events [data-component="markdown"] {
+  font-family: var(--font-family-sans);
+  font-size: 15px;
+  line-height: 24px;
+}
+.rlzx-reasoning-events :is([data-component="markdown"], [data-markdown-block]) > p {
+  position: relative;
+  padding-inline-start: 28px;
+  margin-block: 0 24px;
+}
+.rlzx-reasoning-events :is([data-component="markdown"], [data-markdown-block]) > p::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--v2-text-text-muted);
+}
+.rlzx-reasoning-events :is([data-component="markdown"], [data-markdown-block]) > p::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 5px;
+  top: 27px;
+  bottom: -15px;
+  border-inline-start: 1px solid var(--v2-border-border-muted);
+}
+.rlzx-reasoning-empty {
+  color: var(--v2-text-text-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+@media (max-width: 767px) {
+  [data-component="dialog-v2"] [data-slot="dialog-container"].rlzx-reasoning-sheet {
+    --dialog-height: min(620px, 55dvh);
+    border-radius: 32px;
+  }
+  [data-component="dialog-v2"]
+    [data-slot="dialog-container"].rlzx-reasoning-sheet
+    [data-slot="dialog-content"]
+    [data-slot="dialog-header"] {
+    padding: 14px 18px 20px;
+  }
+  .rlzx-reasoning-events {
+    padding: 12px 26px 32px;
+  }
+  .rlzx-reasoning-trigger {
+    min-height: 36px;
+  }
+}
+
+.rlzx-reasoning-events [data-component="markdown"] > [data-markdown-block]:last-child > p:last-child::after {
+  display: none;
+}

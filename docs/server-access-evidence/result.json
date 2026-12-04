@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": [
+    "Sidebar Server button opens actual server URLs",
+    "No pairing code generated until requested",
+    "Local vs network labels match endpoints",
+    "Clipboard copies selected network URL",
+    "Pairing uses the native authenticated API",
+    "Opening link signs an independent browser in with a cookie",
+    "Spent link rejected with 401",
+    "Read failure can be retried",
+    "Panel fits a 390px phone viewport"
+  ],
+  "pairRequests": 1,
+  "providerPromptsSent": 0,
+  "pageErrors": [],
+  "nativePhoneHardwareTested": false,
+  "browserDeviceWidth": 390
+}

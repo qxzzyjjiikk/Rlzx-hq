@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-reading-lint",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bun",
+    "run",
+    "lint"
+  ],
+  "started_at_utc": "2026-11-24T13:35:44.407623+00:00",
+  "finished_at_utc": "2026-11-24T13:36:13.536284+00:00",
+  "duration_seconds": 29.129,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-reading-lint.log",
+  "provider_credentials_removed": true
+}

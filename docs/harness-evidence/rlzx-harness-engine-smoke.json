@@ -1,0 +1,15 @@
+{
+  "name": "rlzx-harness-engine-smoke",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "python",
+    "/workspace/rlzx-evidence/harness_smoke.py"
+  ],
+  "started_at_utc": "2026-11-24T18:01:23.822244+00:00",
+  "finished_at_utc": "2026-11-24T18:01:27.697041+00:00",
+  "duration_seconds": 3.875,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-harness-engine-smoke.log",
+  "provider_credentials_removed": true
+}

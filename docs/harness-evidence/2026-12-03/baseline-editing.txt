@@ -1,0 +1,7 @@
+$ bun run script/test.ts test/tool-write.test.ts test/tool-edit.test.ts test/tool-patch.test.ts test/file-mutation.test.ts
+bun test v1.4.4 (38afee6c8)
+
+ 85 pass
+ 0 fail
+ 274 expect() calls
+Ran 85 tests across 4 files. [2.41s]

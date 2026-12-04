@@ -1,0 +1,121 @@
+[data-component="dialog-v2"] [data-slot="dialog-container"].rlzx-shell-sheet {
+  border: 1px solid var(--v2-border-border-muted);
+  border-radius: 28px;
+  background: var(--v2-background-bg-base);
+}
+
+[data-component="dialog-v2"] .rlzx-shell-sheet [data-slot="dialog-content"] {
+  overflow: hidden;
+}
+
+.rlzx-shell-sheet-handle {
+  flex: none;
+  align-self: center;
+  width: 40px;
+  height: 5px;
+  margin-top: 7px;
+  border-radius: 999px;
+  background: var(--v2-border-border-strong);
+}
+
+[data-component="dialog-v2"]
+  [data-slot="dialog-container"].rlzx-shell-sheet
+  [data-slot="dialog-content"]
+  [data-slot="dialog-header"] {
+  align-items: center;
+  padding: 12px 20px 20px;
+}
+
+[data-component="dialog-v2"]
+  [data-slot="dialog-container"].rlzx-shell-sheet
+  [data-slot="dialog-content"]
+  [data-slot="dialog-header"]::after {
+  content: "";
+  width: 44px;
+  flex: none;
+}
+
+[data-component="dialog-v2"]
+  [data-slot="dialog-container"].rlzx-shell-sheet
+  [data-slot="dialog-content"]
+  [data-slot="dialog-header"]
+  [data-slot="dialog-header-title"] {
+  text-align: center;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+[data-component="dialog-v2"]
+  [data-slot="dialog-container"].rlzx-shell-sheet
+  [data-slot="dialog-content"]
+  [data-slot="dialog-header"]
+  [data-slot="dialog-close-button"] {
+  order: -1;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--v2-background-bg-layer-02);
+}
+
+.rlzx-shell-sheet-body {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 24px 30px;
+}
+
+.rlzx-shell-sheet-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  color: var(--v2-text-text-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.rlzx-shell-sheet-step > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rlzx-shell-sheet-result {
+  min-width: 0;
+  margin: 12px 0 0;
+  position: relative;
+  padding-top: 18px;
+}
+
+.rlzx-shell-sheet-result::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 19px;
+  height: 14px;
+  border-left: 1px solid var(--v2-border-border-muted);
+}
+
+.rlzx-shell-sheet-result [data-component="bash-output"][data-variant="shell"] {
+  border-radius: 18px;
+  background: var(--v2-background-bg-layer-01);
+  box-shadow: none;
+}
+
+.rlzx-shell-sheet-result [data-slot="bash-window-header"] {
+  display: none !important;
+}
+
+.rlzx-shell-sheet-result [data-slot="bash-scroll"] {
+  max-height: none;
+}
+
+@media (max-width: 767px) {
+  [data-component="dialog-v2"][data-variant="sheet"] [data-slot="dialog-container"].rlzx-shell-sheet {
+    border-radius: 32px;
+  }
+}

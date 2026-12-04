@@ -1,0 +1,7 @@
+$ bun run script/test.ts test/plugin/rlzx-harness.test.ts
+bun test v1.4.4 (38afee6c8)
+
+ 9 pass
+ 0 fail
+ 59 expect() calls
+Ran 9 tests across 1 file. [2.98s]

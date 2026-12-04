@@ -1,0 +1,18 @@
+{
+  "name": "rlzx-harness-sdk-regression",
+  "cwd": "/workspace/rlzx-hq/packages/core",
+  "command": [
+    "bun",
+    "run",
+    "script/test.ts",
+    "test/plugin/promise-tool.test.ts",
+    "test/plugin/promise-tool-cancel.test.ts"
+  ],
+  "started_at_utc": "2026-11-24T18:11:55.579165+00:00",
+  "finished_at_utc": "2026-11-24T18:11:57.835108+00:00",
+  "duration_seconds": 2.256,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-harness-sdk-regression.log",
+  "provider_credentials_removed": true
+}

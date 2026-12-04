@@ -1,0 +1,7 @@
+$ bun run script/test.ts test/plugin/rlzx-harness.test.ts test/session-progress.test.ts test/session-runner.test.ts test/session-step.test.ts
+bun test v1.4.4 (38afee6c8)
+
+ 288 pass
+ 0 fail
+ 1436 expect() calls
+Ran 288 tests across 4 files. [17.66s]

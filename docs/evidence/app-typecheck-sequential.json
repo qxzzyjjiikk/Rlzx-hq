@@ -1,0 +1,16 @@
+{
+  "name": "app-typecheck-sequential",
+  "cwd": "/workspace/rlzx-hq/packages/app",
+  "command": [
+    "bun",
+    "run",
+    "typecheck:tsc"
+  ],
+  "started_at_utc": "2026-11-24T08:31:25.481721+00:00",
+  "finished_at_utc": "2026-11-24T08:31:47.990641+00:00",
+  "duration_seconds": 22.509,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/app-typecheck-sequential.log",
+  "provider_credentials_removed": true
+}

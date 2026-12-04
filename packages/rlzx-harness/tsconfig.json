@@ -1,0 +1,9 @@
+{
+  "extends": "@tsconfig/bun/tsconfig.json",
+  "compilerOptions": {
+    "target": "ESNext", "module": "ESNext", "moduleResolution": "bundler",
+    "strict": true, "noEmit": true, "types": ["bun"], "noUnusedLocals": true,
+    "noUncheckedIndexedAccess": false
+  },
+  "include": ["src/**/*.ts", "script/**/*.ts"]
+}

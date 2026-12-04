@@ -1,0 +1,28 @@
+bun test v1.4.4 (38afee6c8)
+
+src/rlzx/server-machine.test.ts:
+(pass) server URLs come from actual endpoints, deduplicate and exclude credentials and wildcard binds [1.95ms]
+(pass) labels loopback http://localhost:1 as this computer only [0.07ms]
+(pass) labels loopback http://sub.localhost:2 as this computer only
+(pass) labels loopback http://127.0.0.2:3 as this computer only [0.06ms]
+(pass) labels loopback http://[::1]:4 as this computer only
+(pass) retains network address http://192.168.1.8:4096 [0.02ms]
+(pass) retains network address https://team.example.test
+(pass) retains network address http://100.64.0.1:4096
+(pass) loading failures, refresh and disposal settle or reject obsolete work [0.15ms]
+(pass) pairing uses the selected real address and expires without exposing a saved password [0.15ms]
+(pass) pending pairing is not duplicated, and stale or invalid completions cannot create links [0.11ms]
+
+src/servers/connect/pairing.test.ts:
+(pass) pairing link > reads the server address and code from opencode pair links [0.99ms]
+(pass) pairing link > reads every server address from opencode pair QR codes [5.37ms]
+(pass) pairing link > reads the server name a QR code carries [1.35ms]
+(pass) pairing link > rejects other URLs [0.04ms]
+(pass) pairing link > rejects malformed QR payloads [0.99ms]
+(pass) pairing link > treats only a host without a path as a server address typed into the pairing link field [5.05ms]
+(pass) pairing link > recognizes the credential links that servers printed before one-time links [0.19ms]
+
+ 18 pass
+ 0 fail
+ 46 expect() calls
+Ran 18 tests across 2 files. [1.52s]

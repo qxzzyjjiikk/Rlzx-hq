@@ -1,0 +1,642 @@
+$ bun run test:unit && bun run test:browser
+$ bun test --conditions=solid --only-failures --isolate --preload ../ui/test/solid-jsx.ts --preload ./happydom.ts ./src
+bun test v1.4.4 (38afee6c8)
+
+src/runtime/plugin/ipc.test.ts:
+[plugin] fixture 74 | 
+75 | test("a subscribe main rejects fails the Ipc until main provides it again", async () => {
+76 |   const bridge = fakeBridge()
+77 |   const ipcs = createIpcClients(bridge.value)
+78 |   ipcs.client(token)
+79 |   bridge.fail(new Error("main is busy"))
+                       ^
+error: main is busy
+      at <anonymous> (/workspace/rlzx-hq/packages/app/src/runtime/plugin/ipc.test.ts:79:19)
+
+[plugin] fixture {
+  _id: "Cause",
+  reasons: [
+    {
+      _tag: "Fail",
+      error: [Object ...],
+    }
+  ],
+}
+
+src/runtime/persistence/namespace.test.ts:
+[persistence] flush failed for w 17 | 
+18 |   const update = async (name: string, insert: Record<string, string>, remove: string[]) => {
+19 |     calls.push({ kind: "update", name, insert, remove })
+20 |     await gate
+21 | 
+22 |     if (fail(insert)) throw new Error("disk full")
+                                     ^
+error: disk full
+      at <anonymous> (/workspace/rlzx-hq/packages/app/src/runtime/persistence/namespace.test.ts:22:33)
+
+[persistence] flush failed for w 17 | 
+18 |   const update = async (name: string, insert: Record<string, string>, remove: string[]) => {
+19 |     calls.push({ kind: "update", name, insert, remove })
+20 |     await gate
+21 | 
+22 |     if (fail(insert)) throw new Error("disk full")
+                                     ^
+error: disk full
+      at <anonymous> (/workspace/rlzx-hq/packages/app/src/runtime/persistence/namespace.test.ts:22:33)
+
+[persistence] flush failed for w 17 | 
+18 |   const update = async (name: string, insert: Record<string, string>, remove: string[]) => {
+19 |     calls.push({ kind: "update", name, insert, remove })
+20 |     await gate
+21 | 
+22 |     if (fail(insert)) throw new Error("disk full")
+                                     ^
+error: disk full
+      at <anonymous> (/workspace/rlzx-hq/packages/app/src/runtime/persistence/namespace.test.ts:22:33)
+      at <anonymous> (/workspace/rlzx-hq/packages/app/src/runtime/persistence/namespace.test.ts:277:8)
+
+[persistence] load failed for w 290 |     let attempt = 0
+291 | 
+292 |     const storage = createNamespaceStorage(
+293 |       {
+294 |         ...h.driver,
+295 |         items: (name) => (attempt++ === 0 ? Promise.reject(new Error("port closed")) : h.driver.items(name)),
+                                                                     ^
+error: port closed
+      at items (/workspace/rlzx-hq/packages/app/src/runtime/persistence/namespace.test.ts:295:64)
+      at execute (/workspace/rlzx-hq/packages/app/src/runtime/persistence/namespace.ts:59:21)
+      at forEach (1:11)
+      at dispatch (/workspace/rlzx-hq/packages/app/src/runtime/persistence/namespace.ts:40:18)
+      at <anonymous> (/workspace/rlzx-hq/packages/app/src/runtime/persistence/namespace.ts:87:5)
+      at <anonymous> (/workspace/rlzx-hq/packages/app/src/runtime/persistence/namespace.ts:94:13)
+      at <anonymous> (/workspace/rlzx-hq/packages/app/src/runtime/persistence/namespace.test.ts:301:26)
+
+
+src/runtime/server/global-sync/bootstrap.test.ts:
+error: write ECONNRESET
+   errno: -104,
+ syscall: "write",
+    code: "ECONNRESET"
+
+      at writeErrnoException (node:net:111:30)
+      at _write (node:net:1722:35)
+      at connect (node:net:1700:46)
+      at emit (node:events:118:23)
+      at afterConnect (node:net:1991:18)
+      at open (node:net:858:21)
+
+error: write ECONNRESET
+   errno: -104,
+ syscall: "write",
+    code: "ECONNRESET"
+
+      at writeErrnoException (node:net:111:30)
+      at _write (node:net:1722:35)
+      at connect (node:net:1700:46)
+      at emit (node:events:118:23)
+      at afterConnect (node:net:1991:18)
+      at open (node:net:858:21)
+
+
+ 2869 pass
+ 0 fail
+ 10096 expect() calls
+Ran 2869 tests across 289 files. [125.08s]
+$ bun test --conditions=browser --isolate --preload ../ui/test/solid-jsx.ts --preload ./happydom.ts ./test-browser
+bun test v1.4.4 (38afee6c8)
+
+test-browser/presence.test.ts:
+(pass) createPresence > starts from the initial show value [57.10ms]
+(pass) createPresence > enters at once, with or without an enter animation [4.53ms]
+(pass) createPresence > hides at once without an exit animation, as under reduced motion [3.86ms]
+(pass) createPresence > stays present while the exit animation runs and hides when it ends [2.42ms]
+(pass) createPresence > hides when the exit animation is cancelled [6.20ms]
+(pass) createPresence > ignores animation events from children [0.85ms]
+(pass) createPresence > hides at once when the running animation did not change [5.64ms]
+(pass) createPresence > hides at once when the element is not displayed [0.81ms]
+(pass) createPresence > hides at once without an element [0.27ms]
+(pass) createPresence > comes back when shown again during the exit animation [1.24ms]
+(pass) createPresence > runs an exit-only animation again on every hide [4.98ms]
+(pass) createPresence > stops listening to a replaced element [64.93ms]
+(pass) createPresence > hides on the fallback timer when the exit animation never ends [13.70ms]
+(pass) createPresence > hides at once when the element is removed mid-exit [4.80ms]
+(pass) createPresence > waits for a transition exit to end or cancel, ignoring transitions of children [2.80ms]
+(pass) createPresence > skips the exit animation under Reduce Motion [5.45ms]
+(pass) createPresence > hides when Reduce Motion turns on mid-exit [4.43ms]
+
+test-browser/motion-dom.test.ts:
+(pass) DOM animation and Solid > caches matchMedia without caching the live preference value [4.01ms]
+(pass) DOM animation and Solid > springStyle writes DOM without rerunning target computations each frame [9.33ms]
+(pass) DOM animation and Solid > measures highlights before other frame writes and snaps on first run [1.95ms]
+(pass) DOM animation and Solid > lands highlights and spring styles while snap() is true instead of travelling [49.56ms]
+(pass) DOM animation and Solid > takes each trip’s curve from its distance when given one [9.88ms]
+(pass) DOM animation and Solid > numberTween formats the interpolated number [8.39ms]
+(pass) DOM animation and Solid > widthMorph measures max-content, preserves four-pixel insets, and removes clones [2.84ms]
+(pass) DOM animation and Solid > WAAPI entrances and FLIP respect reduced motion and interruption [5.99ms]
+(pass) DOM animation and Solid > FLIP cancels the prior transform before measuring its destination [0.57ms]
+
+test-browser/ssh-health.test.ts:
+(pass) SSH health follows the plugin's stage and checks only an active tunnel [21.40ms]
+(pass) a late failure from the old endpoint cannot overwrite the new endpoint check [24.03ms]
+(pass) retry probes again before the next poll and resolves once that probe answers [5.30ms]
+(pass) disposal releases a retry whose probe never answers [0.52ms]
+
+test-browser/auto-scroll.test.ts:
+(pass) restores bottom anchoring when Suspense reattaches the scroll viewport [65.65ms]
+(pass) keeps the user's pause when Suspense reattaches the scroll viewport [5.19ms]
+(pass) keeps the user's pause when the viewport ref is cleared and set again [1.06ms]
+(pass) a user scroll next to the last programmatic target pauses instead of snapping back [6.08ms]
+(pass) content that grows after a programmatic scroll is followed [0.68ms]
+
+test-browser/composer-drag-cancel.test.tsx:
+(pass) clears drag state on platform cancellation [6.47ms]
+
+test-browser/session-resolution.test.ts:
+(pass) refreshes the current session on reconnect while keeping cached content visible [42.99ms]
+(pass) starts metadata and messages in parallel once the route has a session ID [0.95ms]
+(pass) message failure does not fail metadata resolution [3.20ms]
+(pass) re-resolves when navigating to an uncached session without a remount [0.39ms]
+(pass) ignores a stale resolution failure after the target changes [0.29ms]
+(pass) returning to a pruned session re-resolves instead of reporting not found [0.50ms]
+(pass) revisiting a session whose resolution failed while unfocused retries cleanly [0.32ms]
+(pass) re-resolves against a replaced session store [0.66ms]
+(pass) reports a deleted session as not found until the route targets another session [0.26ms]
+(pass) a prepared session loads once its promotion settles, not when its cache entry appears [0.51ms]
+(pass) an uncached session that never resolves shows as unreachable, and unmounting stops the timeout [0.47ms]
+
+test-browser/composer-write-batch.test.ts:
+(pass) composer-write-batch: a burst of edits persists once with prompt, cursor and retry together [25.07ms]
+(pass) composer-write-batch: a save with no serialized change writes nothing [4.12ms]
+(pass) composer-write-batch: state replacement snapshots the value at save time [33.26ms]
+(pass) composer-write-batch: the last edit in a window wins and attachments are retained [5.24ms]
+(pass) composer-write-batch: an edit still wins over a pending persisted read [6.56ms]
+(pass) composer-write-batch: observers see every edit before anything is persisted [2.49ms]
+(pass) composer-write-batch: disposing the owner saves pending edits [2.16ms]
+
+test-browser/selected-effect.test.ts:
+(pass) a detached view syncs nothing, then once on selection if its source changed meanwhile [0.47ms]
+
+test-browser/message-page-publication.test.ts:
+(pass) publishes an initial message page, its index, and its cursor together [5.86ms]
+
+test-browser/server-notification-state.test.ts:
+(pass) request alerts: permission / enabled [227.39ms]
+(pass) request alerts: permission / other category disabled [4.07ms]
+(pass) request alerts: permission / notifications disabled [2.99ms]
+(pass) request alerts: permission / sound disabled [46.60ms]
+(pass) request alerts: permission / resolved [0.41ms]
+(pass) request alerts: permission / auto approve [1.12ms]
+(pass) request alerts: permission / root tab [0.68ms]
+(pass) request alerts: permission / muted root [0.29ms]
+(pass) request alerts: permission / no tab [0.51ms]
+(pass) request alerts: permission / disposed [1.35ms]
+(pass) request alerts: question / enabled [0.55ms]
+(pass) request alerts: question / other category disabled [0.18ms]
+(pass) request alerts: question / notifications disabled [0.88ms]
+(pass) request alerts: question / sound disabled [0.68ms]
+(pass) request alerts: question / resolved [0.48ms]
+(pass) request alerts: question / auto approve [0.26ms]
+(pass) request alerts: question / root tab [1.40ms]
+(pass) request alerts: question / muted root [0.27ms]
+(pass) request alerts: question / no tab [0.57ms]
+(pass) request alerts: question / disposed [0.92ms]
+(pass) request alerts: mcp-elicitation / enabled [0.19ms]
+(pass) request alerts: mcp-elicitation / other category disabled [0.15ms]
+(pass) request alerts: mcp-elicitation / notifications disabled [0.21ms]
+(pass) request alerts: mcp-elicitation / sound disabled [0.28ms]
+(pass) request alerts: mcp-elicitation / resolved [0.60ms]
+(pass) request alerts: mcp-elicitation / auto approve [0.41ms]
+(pass) request alerts: mcp-elicitation / root tab [0.18ms]
+(pass) request alerts: mcp-elicitation / muted root [0.31ms]
+(pass) request alerts: mcp-elicitation / no tab [0.37ms]
+(pass) request alerts: mcp-elicitation / disposed [0.18ms]
+(pass) request alerts: websearch.provider / enabled [0.19ms]
+(pass) request alerts: websearch.provider / other category disabled [0.12ms]
+(pass) request alerts: websearch.provider / notifications disabled [0.11ms]
+(pass) request alerts: websearch.provider / sound disabled [0.28ms]
+(pass) request alerts: websearch.provider / resolved [0.62ms]
+(pass) request alerts: websearch.provider / auto approve [0.36ms]
+(pass) request alerts: websearch.provider / root tab [0.51ms]
+(pass) request alerts: websearch.provider / muted root [0.25ms]
+(pass) request alerts: websearch.provider / no tab [1.03ms]
+(pass) request alerts: websearch.provider / disposed [0.15ms]
+(pass) system alert for session.execution.succeeded requires an open session tab [5.57ms]
+(pass) system alert for session.execution.failed requires an open session tab [2.87ms]
+(pass) manual unread edits wait for desktop storage to load [4.55ms]
+(pass) manual unread marks survive remounts and clear on read, reopen or deletion [5.41ms]
+(pass) unread state and viewing follow the server's idle and viewed watermarks [607.08ms]
+(pass) unread state honours the old local list until its viewed state is carried to the server, then deletes it [17.51ms]
+
+test-browser/composer-file-search.test.ts:
+(pass) moves the @ highlight to the first file once the next search reorders the results [13.76ms]
+(pass) Enter does not pick a file left over from the previous @ query while the next search runs [1.81ms]
+(pass) a failed @ search clears the previous query's files instead of leaving them unselectable [0.79ms]
+(pass) closing @ aborts its session search, and reopening on the same word waits for a fresh one [1.02ms]
+(pass) moving the @ highlight reuses the current query results [0.75ms]
+
+test-browser/playwright-config.test.ts:
+(pass) Playwright uses local development [776.31ms]
+(pass) Playwright uses local production build [652.04ms]
+(pass) Playwright uses CI production build [320.21ms]
+(pass) Playwright uses CI cannot opt into development [935.44ms]
+(pass) ./playwright.config.ts leaves an explicit external app unmanaged [1693.54ms]
+(pass) ./e2e/stability/playwright.config.ts leaves an explicit external app unmanaged [1868.91ms]
+(pass) Playwright rejects HTTPS targets unsupported by the API fixtures [904.18ms]
+
+test-browser/motion-spring.test.ts:
+(pass) springs progress to its target [570.32ms]
+(pass) new spring options replace the running spring [327.63ms]
+(pass) snaps spring progress when the session changes [0.61ms]
+
+test-browser/server-connection-sync.test.ts:
+(pass) invalidates disconnected data and synchronizes after each handshake [0.63ms]
+
+test-browser/browser-pane-model.test.ts:
+(pass) a prompt does not wait when the server is not connected, or is reconnecting [12.54ms]
+(pass) a prompt does not wait when the server is one this app cannot talk to [0.27ms]
+(pass) a prompt does not wait when the session has no location yet [0.56ms]
+(pass) a prompt does not wait when the window is offline and the server is on another computer [0.39ms]
+(pass) a prompt does not wait when the pane's plugin is disabled or failed [0.78ms]
+(pass) a prompt does not wait when another desktop owns the session [10.59ms]
+(pass) a prompt does not wait when the server has no browser for the session [3.86ms]
+(pass) a prompt does not wait when the server does not have the session [2.75ms]
+(pass) a prompt does not wait when the desktop is attached already [6.61ms]
+(pass) a prompt does not wait when the plugin was disposed [0.53ms]
+(pass) a prompt waits while the attachment is in flight, until the desktop has attached [0.87ms]
+(pass) a prompt waits while the attachment is in flight, until the server goes away [1.81ms]
+(pass) a prompt waits while the attachment is in flight, until the plugin is disposed [38.65ms]
+(pass) a prompt waits while the attachment is in flight, until the host stops waiting [1.73ms]
+(pass) a prompt waits while the attachment is in flight, until the pane's plugin stops [1.35ms]
+(pass) a prompt waits for a pane that is still starting, and for one whose server is on this computer while offline [3.84ms]
+(pass) drops page details when a tab closes or its binding is suspended [1.39ms]
+(pass) one session's transitions leave another session's attachment as it was [18.43ms]
+(pass) the app menu's hard reload runs once, on the pane the window shows [9.89ms]
+(pass) a passkey notice names the tab's origin and offers the import for the page's registrable site [2.10ms]
+(pass) a command main rejects says what the person tried, never the app's generic failure text [9.74ms]
+
+test-browser/provider-catalog.test.ts:
+(pass) preserves an already normalized reactive catalog [0.74ms]
+(pass) shares catalog snapshots and reacts to replacement lists [2.99ms]
+
+test-browser/session-activity-elapsed.test.ts:
+(pass) formatElapsed > 0 ms reads "0s" [0.16ms]
+(pass) formatElapsed > 12400 ms reads "12s"
+(pass) formatElapsed > 59999 ms reads "59s"
+(pass) formatElapsed > 60000 ms reads "1m 00s" [0.02ms]
+(pass) formatElapsed > 65000 ms reads "1m 05s"
+(pass) formatElapsed > 3599000 ms reads "59m 59s"
+(pass) formatElapsed > 3720000 ms reads "1h 02m"
+(pass) formatElapsed > -5000 ms reads "0s"
+(pass) reuseActivityItems > returns the same array and item references when every row matches [0.16ms]
+(pass) reuseActivityItems > reuses unchanged rows while replacing only modified ones [0.03ms]
+
+test-browser/model-selection.test.ts:
+(pass) LocalProvider selection integration [4054.85ms]
+
+test-browser/child-store-eviction.test.ts:
+(pass) keeps project stores alive when a memo over more directories than the store limit re-runs [171.38ms]
+
+test-browser/shell-panel.test.ts:
+(pass) createShellPanel > opens one shell from the list and goes back [1.27ms]
+(pass) createShellPanel > Stop ends the shell as stopped without asking the server how it ended [12.05ms]
+(pass) createShellPanel > a failed Stop leaves the shell running [1.39ms]
+(pass) createShellPanel > a shell that exits while shown keeps its panel with how it ended [1.48ms]
+(pass) createShellPanel > a shell the server no longer knows ended as stopped [1.30ms]
+(pass) createShellPanel > an exit that settles after going back does not reopen the panel [37.56ms]
+(pass) createShellPanel > a shell that left the list asks once how it ended while the list keeps changing [0.22ms]
+(pass) createShellPanel > Stop does nothing once the shell has left the list, so its real exit shows [9.01ms]
+(pass) createShellTail > a first read still in flight when the shell ends still lands, without a second read from the start [2.50ms]
+
+test-browser/websearch-request.test.ts:
+(pass) web search request state > loads providers for the form owner, not the viewed parent, and waits for consent [42.26ms]
+(pass) web search request state > does not load providers when there is no consent request [0.22ms]
+(pass) web search request state > holds the card across both forms and prevents duplicate submissions [13.41ms]
+(pass) web search request state > direct provider requests need confirmation and do not load a different provider list [3.89ms]
+(pass) web search request state > keeps the selected provider after failure and retries only the provider form [7.22ms]
+(pass) web search request state > can retry loading providers without submitting consent [0.63ms]
+(pass) web search request state > keeps the provider options while the consent form is handed off [0.50ms]
+(pass) web search request state > says so when the provider form no longer offers the chosen provider [0.43ms]
+(pass) web search request state > closes a form that was already settled elsewhere without an error [0.58ms]
+(pass) web search request state > stops automatic replies on navigate [0.39ms]
+(pass) web search request state > stops automatic replies on disconnect [0.28ms]
+(pass) web search request state > stops automatic replies on dispose [0.40ms]
+(pass) web search request state > stops automatic replies on cancel [0.33ms]
+
+test-browser/sidebar-peek.test.ts:
+(pass) peeks once the pointer rests on the window's start edge [12.11ms]
+(pass) peeks from the edge zone 16px past the 8px gutter, and not beyond it [1.46ms]
+(pass) doesn't peek while a mouse button is held, as when a text selection drags into the edge zone [0.59ms]
+(pass) a press, a drag, a dialog, a resize or a window blur clears the pending peek [5.48ms]
+(pass) a press released outside the window no longer holds the peek open [3.07ms]
+(pass) a dock from a peek ends the hand-off once the docked sidebar lands [2.27ms]
+(pass) ends a peek at once when the vertical sidebar goes away [0.86ms]
+
+test-browser/solid-runtime.test.ts:
+(pass) a memo created during a paused transition has a committed value [42.87ms]
+(pass) solid.js reentrant disposal cleans owned computations and callbacks exactly once [0.42ms]
+(pass) solid.cjs reentrant disposal cleans owned computations and callbacks exactly once [12.20ms]
+(pass) dev.js reentrant disposal cleans owned computations and callbacks exactly once [6.78ms]
+You appear to have multiple instances of Solid. This can lead to unexpected behavior.
+(pass) dev.cjs reentrant disposal cleans owned computations and callbacks exactly once [10.93ms]
+(pass) server.js reentrant disposal cleans owned computations and callbacks exactly once [3.40ms]
+(pass) server.cjs reentrant disposal cleans owned computations and callbacks exactly once [7.17ms]
+
+test-browser/prompt-motion.test.ts:
+(pass) rejects a prompt that disappears after it painted [0.18ms]
+(pass) rejects a prompt that moves back up [0.03ms]
+
+test-browser/pwa-route.test.ts:
+(pass) normal browser windows are not standalone [1.55ms]
+(pass) detects iOS home-screen apps when the standalone media query does not match [0.21ms]
+(pass) restores the last PWA route including query and hash without adding history [2.44ms]
+(pass) preserves explicit launch routes, queries, and hashes [0.23ms]
+(pass) ignores missing, invalid, external, and auth-bearing saved routes [0.92ms]
+(pass) persists router navigation including returning home [21.36ms]
+
+test-browser/solid-router-cleanup.test.ts:
+(pass) route cleanup cannot invalidate an owner list being disposed [25.69ms]
+
+test-browser/plugin-migrations.test.ts:
+(pass) extension.review.diff, from before the plugin rename, ahead of the store's own older homes [14.08ms]
+(pass) layout review.diffStyle, from the unprefixed layout when the newer one lacks it → plugin.review.diff [42.78ms]
+(pass) Preferences releaseNotes → plugin.updater.releaseNotes [6.58ms]
+(pass) Preferences mobileDiffWrap → plugin.review.mobileDiff [1.30ms]
+(pass) What's New highlights.v1 → plugin.updater.seen [0.64ms]
+(pass) keybind summary.toggle, the details plugin's earlier id → details.toggle [1.98ms]
+(pass) keybind session.summary.toggle, from before plugins → details.toggle [5.32ms]
+(pass) panel key context, from before plugins → context:main [0.59ms]
+(pass) the import from before the plugin rename leaves the old key for builds that still read it [21.21ms]
+
+test-browser/file-tree-store.test.ts:
+(pass) file tree store > a forced reload during a listing resolves after a fresh listing [12.35ms]
+(pass) file tree store > a listing from the previous workspace neither reports nor releases the new workspace's listing [2.64ms]
+(pass) file tree store > the root's loaded state wakes readers only when it changes or the workspace resets [1.75ms]
+(pass) file tree store > a hung listing times out, and disposal cancels pending work [4.37ms]
+
+test-browser/composer-attachment-ownership.test.tsx:
+(pass) Composer attachment ownership > keeps an async attachment with the Composer where it started [54.10ms]
+(pass) Composer attachment ownership > upload progress keeps each row's identity and writes only its own row [2.76ms]
+(pass) Composer attachment ownership > keeps an upload pending for its draft across a remount, and stops it when the draft closes [4.29ms]
+
+test-browser/timeline-projection.test.ts:
+(pass) createTimelineProjection > only crosses the renderable boundary on text deltas, while retaining live content [60.58ms]
+(pass) createTimelineProjection > matches full construction through grouping, notices, history and preference transitions [104.73ms]
+(pass) createReactiveTimelineProjection > only crosses the renderable boundary on text deltas, while retaining live content [0.87ms]
+(pass) createReactiveTimelineProjection > matches full construction through grouping, notices, history and preference transitions [31.86ms]
+(pass) the New timeline drops a thought that ends without text in one step [8.45ms]
+
+test-browser/plugin-primitives.test.ts:
+(pass) plugin primitives > createKeyed: a Live source runs once per generation and otherwise between them [4.82ms]
+(pass) plugin primitives > createKeyed: a plain accessor runs once per value identity and otherwise while it is empty [0.23ms]
+(pass) plugin primitives > createKeyed with equals keys an object source by the fields it compares [0.15ms]
+(pass) plugin primitives > createLatest clears the error when the next request starts and while the source has no value [1.14ms]
+(pass) plugin primitives > createLatest aborts the previous request and drops its late reply [0.42ms]
+(pass) plugin primitives > createVisitState returns to its initial value on every routing visit [0.39ms]
+(pass) plugin primitives > store writes made while the storage read is held apply in order over the stored value [15.16ms]
+(pass) plugin primitives > store writes made while the session location is unknown apply in order over the stored value [40.00ms]
+(pass) plugin primitives > store writes made as the session location becomes known in the same batch apply in order over the stored value [1.19ms]
+[plugin storage] Queued write failed 125 |       produce((draft) => {
+126 |         // SAFETY: Solid's produce draft is writable recursively; schema readonly fields constrain readers, not drafts.
+127 |         const returned = write.mutate(draft as Mutable<T>)
+128 | 
+129 |         if (returned !== undefined)
+130 |           throw new Error("Persisted.update must not return a value. Use set(next) to replace the value.")
+                          ^
+error: Persisted.update must not return a value. Use set(next) to replace the value.
+      at <anonymous> (/workspace/rlzx-hq/packages/app/src/runtime/plugin/stores.ts:130:21)
+      at <anonymous> (/workspace/rlzx-hq/node_modules/.bun/solid-js@1.9.17/node_modules/solid-js/store/dist/store.js:446:7)
+      at updatePath (/workspace/rlzx-hq/node_modules/.bun/solid-js@1.9.17/node_modules/solid-js/store/dist/store.js:215:13)
+      at <anonymous> (/workspace/rlzx-hq/node_modules/.bun/solid-js@1.9.17/node_modules/solid-js/store/dist/store.js:230:77)
+      at setStore (/workspace/rlzx-hq/node_modules/.bun/solid-js@1.9.17/node_modules/solid-js/store/dist/store.js:229:5)
+      at setStore (/workspace/rlzx-hq/packages/app/src/runtime/persistence/persist.ts:123:5)
+      at apply (/workspace/rlzx-hq/packages/app/src/runtime/plugin/stores.ts:124:11)
+      at try (1:11)
+      at map (1:11)
+      at <anonymous> (/workspace/rlzx-hq/packages/app/src/runtime/plugin/stores.ts:149:37)
+
+(pass) plugin primitives > store writes made while held with an invalid returned replacement apply in order over the stored value [4.71ms]
+(pass) plugin primitives > store writes: an edit to the draft becomes the whole stored value [1.41ms]
+(pass) plugin primitives > store writes: set replaces becomes the whole stored value [0.49ms]
+(pass) plugin primitives > store writes: update rejects a returned replacement becomes the whole stored value [12.64ms]
+(pass) plugin primitives > store remove: a store whose older key was never imported reads its initial value again and never imports its older key [10.18ms]
+(pass) plugin primitives > store remove: a store that picked its value from a shared key reads its initial value again and never imports its older key [1.14ms]
+(pass) plugin primitives > a session store follows the host's live ref for its key, not the object it first opened with [0.43ms]
+(pass) plugin primitives > a session store opened through each routed session's object reads that session, A to B (pending) to A [0.50ms]
+(pass) plugin primitives > a routed session store survives before its tab is listed, while a closed tab's store is dropped [4.02ms]
+(pass) plugin primitives > a layout write held while the session location is unknown runs once, in order, when it is known [1.02ms]
+(pass) plugin primitives > a held write expires when the session stays unlocated past the TTL [0.25ms]
+
+test-browser/question-dock.test.ts:
+(pass) createQuestionDock > a reply the server settles after the dock unmounted ends without a failure or a kept draft [9.49ms]
+(pass) createQuestionDock > a reply that hangs after the dock unmounted reports the failure and keeps the draft [1.84ms]
+(pass) createQuestionDock > an unanswered dock stops listening as it unmounts [0.12ms]
+
+test-browser/solid-virtual.test.ts:
+(pass) end anchoring survives consecutive resizes when the first scroll write is clamped [5.89ms]
+(pass) start anchoring preserves a stable visible item across prepends [1.67ms]
+(pass) prepend anchoring survives when the nearest keys are re-keyed [0.59ms]
+(pass) reactive count updates preserve measured row sizes [3.08ms]
+(pass) explicit measurement refreshes a cached row size with a custom measurer [0.82ms]
+(pass) initial rect projects rows before a scroll element connects [4.02ms]
+(pass) clamps oversized offsets with scroll margin and padding changes [0.29ms]
+(pass) stale pinned indexes do not produce missing virtual items after count shrinks [3.67ms]
+(pass) snapshots materialize only measured rows and restore their current geometry [1.29ms]
+
+test-browser/prompt-persistence.test.ts:
+(pass) prompt persistence > keeps dynamic initial input with unavailable stored state: %s [7.41ms]
+(pass) prompt persistence > keeps dynamic initial input with unavailable stored state: null [13.16ms]
+(pass) prompt persistence > keeps dynamic initial input with unavailable stored state: "invalid" [1.39ms]
+(pass) prompt persistence > keeps dynamic initial input with unavailable stored state: not json [0.59ms]
+(pass) prompt persistence > decodes hydrated images and writes canonical blob references through draft storage [48.78ms]
+(pass) prompt persistence > relocates a previous key into canonical storage [0.74ms]
+(pass) prompt persistence > waits for an async draft to hydrate before reporting ready [0.93ms]
+(pass) prompt persistence > relocates a current prompt into the draft store [1.25ms]
+(pass) prompt persistence > relocates a previous prompt key into the draft store [2.95ms]
+(pass) moves image data URLs into blobs and resolves object URLs on demand [1.08ms]
+(pass) does not let delayed blob migration overwrite a newer draft [0.50ms]
+
+test-browser/composer-attachment-errors.test.tsx:
+(pass) Composer attachment persistence failures > adding files reports a failed blob write through onError [72.31ms]
+(pass) Composer attachment persistence failures > pasting an image reports a failed blob write through onError [13.73ms]
+(pass) Composer attachment persistence failures > dropping an image on the document reports a failed blob write through onError [62.75ms]
+(pass) Composer attachment persistence failures > pasting a native clipboard image reports a failed blob write through onError [27.20ms]
+(pass) Composer attachment persistence failures > a failed batch reports through onError once [0.53ms]
+
+test-browser/toast-owner.test.ts:
+(pass) showToast > coalesces exact active content [40.60ms]
+(pass) showToast > allows dismissed content to appear again [0.25ms]
+(pass) showToast > recreates matching content when it is not the topmost toast [0.17ms]
+(pass) showToast > creates no reactive computations at call time [0.13ms]
+
+test-browser/elicitation-dock.test.ts:
+(pass) createElicitationDock > a reply the server settles after the dock unmounted ends without a failure or a kept draft [2.29ms]
+(pass) createElicitationDock > a dismissal that hangs after the dock unmounted reports one failure and keeps the draft [1.13ms]
+
+test-browser/schema-persistence.test.ts:
+(pass) schema-backed persistence > clears the recent tab after restoring it from storage [42.45ms]
+(pass) schema-backed persistence > migrates sync storage and writes only the current representation [9.99ms]
+(pass) schema-backed persistence > keeps valid current fields that the migration reader does not name [1.15ms]
+(pass) schema-backed persistence > recovers invalid fields and strips fields outside the schema [0.90ms]
+(pass) schema-backed persistence > malformed JSON falls back to a typed initial state [0.75ms]
+(pass) schema-backed persistence > relocates and canonicalizes desktop state before becoming ready [1.12ms]
+(pass) schema-backed persistence > a late desktop read does not overwrite an edit made while loading [0.67ms]
+(pass) schema-backed persistence > a late desktop read does not write its migrated value over an edit saved while loading [0.62ms]
+(pass) schema-backed persistence > a write that eviction cannot fit loses no saved value and does not stop later reads or writes [13.17ms]
+(pass) schema-backed persistence > cross-window updates use the same migration and validation boundary [6.46ms]
+
+test-browser/composer-ime.test.ts:
+(pass) IME key ownership: Tab, composing=true, keyCode=9 [62.49ms]
+(pass) IME key ownership: Tab, composing=false, keyCode=229 [3.20ms]
+(pass) IME key ownership: Enter, composing=false, keyCode=229 [31.18ms]
+(pass) IME key ownership: Tab, composing=false, keyCode=9 [1.39ms]
+
+test-browser/project-avatar-hover.test.ts:
+(pass) stores a project's generated icon once and keeps drawing the stored one [114.50ms]
+(pass) animates only the hovered avatar when several rows show the same project [46.69ms]
+
+test-browser/ssh-composer.test.ts:
+(pass) a disconnected composer preserves text and ignores submissions until reconnect [3.63ms]
+
+test-browser/timeline-cache.test.ts:
+(pass) reuses a session view and refreshes its own history when selected again [14.11ms]
+(pass) disposes a detached view once its transcript is evicted, but never the selected one [7.76ms]
+(pass) a view whose transcript was evicted while selected goes once another session is selected [1.37ms]
+(pass) a detached view goes before its effects can reload its evicted transcript [0.89ms]
+(pass) a session moved to another Location replaces its view under the old one [0.88ms]
+(pass) a detached view's message actions keep its own session while a child session is routed [4.32ms]
+(pass) suspends a detached mobile view and reuses it when the conversation returns [0.59ms]
+(pass) keeps views across Locations, each reading only its own Location, when updates are session-first [4.21ms]
+(pass) keeps views across Locations, each reading only its own Location, when updates are workspace-first [6.43ms]
+(pass) keeps views live across five workspaces when updates are session-first [7.58ms]
+(pass) keeps views live across five workspaces when updates are workspace-first [3.57ms]
+(pass) a view first reading its providers while another Location is selected reads its own [1.04ms]
+(pass) a detached view's readers stay still when another Location is selected [2.10ms]
+(pass) a detached view's shells stop reading output until it is selected again [1.05ms]
+(pass) a view follows its routed tab's turn diffs while selected and keeps them once detached [0.64ms]
+(pass) reads each provider value once when a view is created [0.49ms]
+(pass) evicts the least recently selected view and disposes all retained owners [9.43ms]
+
+test-browser/animated-presence-state.test.ts:
+(pass) animates visibility changes without animating initial presence [2.23ms]
+(pass) animates the first appearance when initially hidden [0.40ms]
+(pass) does not animate visibility changes across identities [0.19ms]
+(pass) keeps a value shown for the minimum duration [0.73ms]
+(pass) drops a running exit when the identity changes [8.98ms]
+
+test-browser/session-message-handoffs.test.ts:
+(pass) createSessionMessageHandoffs > a missed echo reloads the session, then the timeline stops showing the prompt [6.50ms]
+(pass) createSessionMessageHandoffs > a reconnect syncs a prompt whose echo the dropped stream may have lost [0.65ms]
+(pass) createSessionMessageHandoffs > the echo ends the handoff, and disposal stops listening and syncs nothing later [0.20ms]
+
+test-browser/persisted-consumers.test.ts:
+(pass) persisted model selection hydrates, updates and serializes the schema shape [62.55ms]
+
+test-browser/session-background.test.ts:
+(pass) createSessionBackground > counts a subagent from its session status, whatever its call or completion notices say [2.00ms]
+(pass) createSessionBackground > counts every running descendant, as the TUI's family does, and nothing outside it [0.14ms]
+(pass) createSessionBackground > keeps work in the order it was created, however the lists it reads are ordered [5.32ms]
+(pass) createSessionBackground > ignores a legacy blocking subagent call and counts its running child [0.49ms]
+(pass) createSessionBackground > joins live tasks while idle without rescanning history, then switches sessions [0.78ms]
+(pass) createSessionBackground > keeps blocking shells out of background tasks [0.25ms]
+(pass) createSessionBackground > counts a script only once its execute call has moved it to the background [0.39ms]
+
+test-browser/plugin-server-stream.test.ts:
+[global-sdk] event stream disconnected {
+  url: "http://127.0.0.1:4101",
+  managed: false,
+  attempt: 1,
+  error: "Transport: Failed to fetch",
+}
+[global-sdk] event stream disconnected {
+  url: "http://127.0.0.1:4102",
+  managed: false,
+  attempt: 2,
+  error: "Server endpoint changed",
+}
+(pass) a plugin server's event stream follows the endpoint the plugin reports [600.80ms]
+
+test-browser/command-palette-search.test.ts:
+(pass) command palette search > matches commands synchronously and cancels obsolete requests [5.54ms]
+(pass) command palette search > lists commands first, then sessions with open tabs leading, settings and files, publishes each source independently, and drops stale results on a new query [1.27ms]
+(pass) command palette search > failed searches do not hide commands or successful sources [0.28ms]
+(pass) command palette search > filters previous remote results synchronously while a refined query is pending [0.51ms]
+
+test-browser/theme-preload.test.ts:
+(pass) inlines /oc-theme-preload.js before the renderer runs [5.65ms]
+(pass) inlines ./oc-theme-preload.js before the renderer runs [0.02ms]
+
+test-browser/plugin-link-check.test.ts:
+(pass) passes through a check asked while the timeline is selected [0.89ms]
+(pass) defers a check asked while the timeline is hidden until it is selected [0.53ms]
+(pass) asks again when a check comes back negative after the timeline was hidden [0.25ms]
+(pass) answers false to every check still waiting or running when the timeline is disposed [0.14ms]
+(pass) asks again when a check comes back negative after the timeline was hidden and shown again [6.08ms]
+
+test-browser/pane-drag.test.tsx:
+(pass) releasing over a strip drops the tab and swallows the release's click for one task [7.46ms]
+(pass) disposing the screen mid-drag unlocks the body, and a later release drops nothing [1.55ms]
+(pass) switching session mid-drag cancels it, and the release drops nothing [1.12ms]
+(pass) a second pointer neither moves nor ends the first pointer's drag [1.06ms]
+
+test-browser/composer-submit-loading.test.ts:
+(pass) a held prompt shows in the session at once and sends once the Location loads, keeping a new draft [4.34ms]
+(pass) a held prompt whose Location loads without an agent returns to the composer and asks for one [0.95ms]
+(pass) stopping a held prompt cancels it and returns it to the composer [0.52ms]
+(pass) stopping a held prompt after typing a new draft puts it back in front of the draft [0.49ms]
+(pass) a held prompt whose Location loads without an agent goes back in front of a draft typed since [33.76ms]
+(pass) editing a held shell command cancels it and keeps the edit [0.35ms]
+(pass) clearing a held shell command cancels it [0.22ms]
+
+test-browser/draft-history-cache.test.ts:
+(pass) loading history and a draft reads no image bytes [4.36ms]
+(pass) deduplicates concurrent resolves without invalidating either live reference [1.66ms]
+(pass) a document re-read while its image is live gets the URL back without a read [1.33ms]
+(pass) reuses a just-stored attachment without a round trip [0.39ms]
+(pass) does not retain a missing blob result [0.21ms]
+(pass) retries after a failed blob read [0.16ms]
+(pass) keeps different blob IDs independent [0.23ms]
+
+test-browser/prompt-scope.test.ts:
+(pass) selects the explicitly scoped session tab instead of the active tab [0.21ms]
+
+test-browser/command-palette.test.ts:
+(pass) command palette sessions > uses the home project avatar and cancels superseded searches [154.19ms]
+(pass) command palette sessions > loads an exact session when the query looks like an ID [204.11ms]
+(pass) command palette sessions > the caller's abort cancels a search while it waits and while it fetches [190.77ms]
+(pass) command palette sessions > matches known and loaded sessions synchronously while remote search is pending [151.63ms]
+(pass) command palette commands > match their keywords as well as their title [0.19ms]
+(pass) command palette commands > match a session by its title, not by its group name, as the server does [0.04ms]
+
+test-browser/plugin-catalog.test.ts:
+(pass) a detached view loads its catalogs on reconnect only once selected again [208.71ms]
+
+test-browser/settings-keybinds.test.ts:
+(pass) keybind settings controller > derives the catalog, effective bindings, and filtered groups [7.95ms]
+(pass) keybind settings controller > lists a plugin's remembered command only while the plugin is installed: true [5.15ms]
+(pass) keybind settings controller > lists a plugin's remembered command only while the plugin is installed: false [0.26ms]
+(pass) keybind settings controller > captures bindings, rejects conflicts, and restores command handling [1.29ms]
+(pass) keybind settings controller > + adds a key to the saved shortcut, and a chord may not start or be started by another [0.55ms]
+(pass) keybind settings controller > moving the recording between rows keeps shortcuts suspended, and hiding the page resumes them [0.27ms]
+(pass) keybind settings controller > focusing or typing in a search field ends the recording and keeps the typed key [4.30ms]
+(pass) keybind settings controller > resets persisted overrides and reports success [0.25ms]
+
+test-browser/panel-motion.test.ts:
+(pass) sizes the panel a little every frame on the way open and closed, present until the close settles [6.38ms]
+(pass) turns around mid-flight from where it is [0.35ms]
+(pass) repaints at rest when the open size changes, like a resize drag [0.09ms]
+(pass) shows another layout's state without motion or a close [0.17ms]
+(pass) shows a state at once when synced, also from inside a batch [0.25ms]
+(pass) animates a later close after a sync that no open change followed [0.36ms]
+(pass) runs settled work queued in the batch that opens the panel once the flight lands [0.34ms]
+(pass) runs settled work once the flight lands, dropping work queued before a turnaround [0.27ms]
+(pass) reports a flight from its first frame until it lands, for native views to hide [0.17ms]
+(pass) holds content beside the panel at its landing width for the flight, its anchor's edge travelling smoothly [7.92ms]
+(pass) writes a hold to the element whose own width reads it, measured from its box [0.88ms]
+(pass) keeps a held box's end-aligned blocks still and its centred column centred while its start edge moves [68.91ms]
+(pass) fades an opening panel in without travel under reduced motion [0.67ms]
+(pass) moves focus out of a closing panel when the close starts and when it re-enters mid-flight [10.20ms]
+
+ 383 pass
+ 0 fail
+ 2676 expect() calls
+Ran 383 tests across 58 files. [45.50s]

@@ -1,0 +1,54 @@
+bun test v1.4.4 (38afee6c8)
+
+src/loop.test.ts:
+(pass) identical tool outcomes trigger a session-local warning without blocking calls [0.38ms]
+(pass) duplicate events do not advance loop count and cancellation remains isolated [0.09ms]
+(pass) large results reset the streak and old sessions are evicted [0.96ms]
+(pass) oversized structured outputs stop traversal before the unused tail [15.60ms]
+
+src/memory.test.ts:
+(pass) session notes survive a new memory instance and remain isolated by workspace and session [1.71ms]
+(pass) notes are bounded, paginated, deduplicated and reject likely credentials [6.47ms]
+
+src/harness.test.ts:
+(pass) inspection returns real scripts and paginated paths without source bodies [11.51ms]
+(pass) path-only page reuses current inventory without repeating the project summary [6.44ms]
+(pass) selected-file syntax index reports definitions and imports with bounded pagination [6.73ms]
+(pass) syntax index invalidates equal-sized edits with restored mtime and rejects outside files [1.99ms]
+(pass) relationships resolve explicit cross-file definitions and references, then observe fresh edits [30.35ms]
+(pass) relationship cache reuses unchanged results without retaining caller mutations or stale source [7.39ms]
+(pass) relationship cache evicts the least recently used file scope [14.27ms]
+(pass) parallel relationship reads share the completed result without coupling cancellation [2.38ms]
+(pass) relationships enforce selected workspace paths, size and cancellation [2.01ms]
+(pass) scoped maps observe fresh manifests and changes relative to a nested Git workspace [19.36ms]
+(pass) verification discovers exact package commands and avoids duplicate type checks [0.60ms]
+(pass) source state changes on equal-length edits even when mtime is restored [5.83ms]
+(pass) untracked source participates in freshness and secret files make it explicitly incomplete [8.35ms]
+(pass) inspection rejects outside paths and symlink escapes [0.40ms]
+(pass) aborted inspection exits cooperatively [0.18ms]
+(pass) non-Git projects remain inspectable without traversing generated trees [1.98ms]
+(pass) no prepared evidence never implies a pass [0.64ms]
+(pass) only exact prepared commands with actual zero exit results count as passed [36.67ms]
+(pass) success masking and unexecuted commands do not create evidence [10.62ms]
+(pass) a check started on different source cannot verify the prepared source after restoration [19.39ms]
+(pass) a check completed on different source remains unverified after restoration [11.19ms]
+(pass) background completion checks source freshness before accepting a zero exit [13.77ms]
+(pass) legacy verification generations require new checks [12.37ms]
+(pass) background shell evidence settles only on the real exit event [17.19ms]
+(pass) failed or interrupted process is not a success: exited [11.56ms]
+(pass) failed or interrupted process is not a success: timeout [11.92ms]
+(pass) failed or interrupted process is not a success: killed [12.76ms]
+(pass) failed or interrupted process is not a success: exited [13.04ms]
+(pass) failed or interrupted process is not a success: timeout [13.34ms]
+(pass) failed or interrupted process is not a success: killed [17.02ms]
+(pass) durable records survive service reconstruction but stay workspace/session scoped [13.19ms]
+(pass) identical preparation reuses evidence and keeps earlier failures visible [48.53ms]
+(pass) preparing another package retains results for the same source state [11.94ms]
+(pass) a selected ignored folder inside Git is inspected and fingerprinted [9.67ms]
+(pass) malformed manifests report an explicit error while retaining the source map [2.16ms]
+(pass) declared dependency impact traverses cycles and reports conservative global impact [0.55ms]
+
+ 42 pass
+ 0 fail
+ 164 expect() calls
+Ran 42 tests across 3 files. [877.00ms]

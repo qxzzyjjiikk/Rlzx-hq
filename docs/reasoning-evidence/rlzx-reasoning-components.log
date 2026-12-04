@@ -1,0 +1,107 @@
+[1A[2K[2m[WebServer] [22m[0m[2m[35m$[0m [2m[1mvite --port 6006 --port "6223" --strictPort[0m
+
+[1A[2K[2m[WebServer] [22m(node:12992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22m
+[2m[WebServer] [22m  VITE v7.3.7  ready in 799 ms
+[2m[WebServer] [22m
+
+[1A[2K[2m[WebServer] [22m  ➜  Local:   http://127.0.0.1:6223/
+
+
+Running 10 tests using 2 workers
+
+[1A[2K(node:13012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:13011) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:13012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/10] [components] › component-tests/basic-tool.spec.ts:33:1 › does not render completed reasoning until it is opened
+[1A[2K(node:13011) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[2/10] [components] › component-tests/basic-tool.spec.ts:5:1 › activity glyphs move only while running and respect reduced motion
+[1A[2K[3/10] [components] › component-tests/basic-tool.spec.ts:61:1 › constructs declared tool details lazily and keeps trigger contracts reactive
+[1A[2K[4/10] [components] › component-tests/read-group.spec.ts:10:1 › collapses each run of reads inside a Used group into one row
+[1A[2K[5/10] [components] › component-tests/read-group.spec.ts:41:1 › truncates long read rows and expands them in place
+[1A[2K  1) [components] › component-tests/read-group.spec.ts:10:1 › collapses each run of reads inside a Used group into one row 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m"rgb([7m9[27m2, [7m9[27m2, [7m9[27m2)"[39m
+    Received: [31m"rgb([7m2[27m2, [7m2[27m2, [7m2[27m2)"[39m
+
+      33 |       .evaluate((node) => getComputedStyle(node).color)
+      34 |
+    > 35 |   expect(await color(reads.first(), "basic-tool-tool-title")).toBe(await color(thought, "basic-tool-tool-title"))
+         |                                                               ^
+      36 |   expect(await color(reads.first(), "basic-tool-tool-subtitle")).toBe(await color(thought, "basic-tool-tool-subtitle"))
+      37 |   const box = await reads.first().boundingBox()
+      38 |   expect(box?.height).toBe(28)
+        at /workspace/rlzx-hq/packages/session-ui/component-tests/read-group.spec.ts:35:63
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../dev/shm/rlzx-reasoning-test-results/read-group-collapses-each--6e7fe-e-a-Used-group-into-one-row-components/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../dev/shm/rlzx-reasoning-test-results/read-group-collapses-each--6e7fe-e-a-Used-group-into-one-row-components/error-context.md
+
+
+[1A[2K(node:13510) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:13510) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[6/10] [components] › component-tests/read-group.spec.ts:64:1 › merges adjacent reads when tools render outside a Used group
+[1A[2K[7/10] [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the next renderer's supplied reasoning in a bottom sheet and dismisses cleanly
+[1A[2K[8/10] [components] › component-tests/reasoning-activity.spec.ts:41:1 › updates elapsed time from the supplied start time and freezes at completion
+[1A[2K[9/10] [components] › component-tests/reasoning-activity.spec.ts:63:1 › keeps full reasoning inline and does not open a modal automatically
+[1A[2K[10/10] [components] › component-tests/reasoning-activity.spec.ts:69:1 › does not invent a duration or reasoning text when the provider supplies neither
+[1A[2K  2) [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the next renderer's supplied reasoning in a bottom sheet and dismisses cleanly 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByRole('dialog').locator('[data-component="markdown"] > p')
+    Expected: [32m2[39m
+    Received: [31m0[39m
+    Timeout:  10000ms
+
+    Call log:
+    [2m  - Expect "toHaveCount" with timeout 10000ms[22m
+    [2m  - waiting for getByRole('dialog').locator('[data-component="markdown"] > p')[22m
+    [2m    23 × locator resolved to 0 elements[22m
+    [2m       - unexpected value "0"[22m
+
+
+      20 |       await expect(panel.getByText("กำลังวางแผนงานพัฒนาระบบ AI เชิงรุก", { exact: true })).toBeVisible()
+      21 |       await expect(panel.getByText("ปรับสมดุลระหว่างวิสัยทัศน์กับความดูแลรักษาทีม", { exact: true })).toBeVisible()
+    > 22 |       await expect(panel.locator('[data-component="markdown"] > p')).toHaveCount(2)
+         |                                                                      ^
+      23 |       await page.evaluate(() => document.fonts.ready.then(() => undefined))
+      24 |       const box = await page.locator(".rlzx-reasoning-sheet").boundingBox()
+      25 |       expect(box).toBeTruthy()
+        at /workspace/rlzx-hq/packages/session-ui/component-tests/reasoning-activity.spec.ts:22:70
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../dev/shm/rlzx-reasoning-test-results/reasoning-activity-phone-r-016d5-sheet-and-dismisses-cleanly-components/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../dev/shm/rlzx-reasoning-test-results/reasoning-activity-phone-r-016d5-sheet-and-dismisses-cleanly-components/error-context.md
+
+
+[1A[2K  2 failed
+    [components] › component-tests/read-group.spec.ts:10:1 › collapses each run of reads inside a Used group into one row 
+    [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the next renderer's supplied reasoning in a bottom sheet and dismisses cleanly 
+  8 passed (37.5s)

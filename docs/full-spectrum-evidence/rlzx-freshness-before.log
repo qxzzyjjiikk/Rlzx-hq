@@ -1,0 +1,52 @@
+$ bun test src --only-failures
+bun test v1.4.4 (38afee6c8)
+
+src/harness.test.ts:
+164 |   const check = plan.checks[0]
+165 |   await writeFile(join(root, "src.ts"), initial.replace("1", "2"))
+166 |   await ledger.before("s", "different-source", { command: check.command, workdir: root })
+167 |   await writeFile(join(root, "src.ts"), initial)
+168 |   await ledger.after("s", "different-source", { status: "completed", metadata: { exit: 0 } })
+169 |   expect((await ledger.report("s", true)).checks[0].status).toBe("unknown")
+                                                                  ^
+error: expect(received).toBe(expected)
+
+Expected: "unknown"
+Received: "passed"
+
+      at <anonymous> (/workspace/rlzx-hq/packages/rlzx-harness/src/harness.test.ts:169:61)
+(fail) a check started on different source cannot verify the prepared source after restoration [8.20ms]
+175 |   const check = plan.checks[0]
+176 |   await ledger.before("s", "changed-during-check", { command: check.command, workdir: root })
+177 |   await writeFile(join(root, "src.ts"), initial.replace("1", "2"))
+178 |   await ledger.after("s", "changed-during-check", { status: "completed", metadata: { exit: 0 } })
+179 |   await writeFile(join(root, "src.ts"), initial)
+180 |   expect((await ledger.report("s", true)).checks[0].status).toBe("unknown")
+                                                                  ^
+error: expect(received).toBe(expected)
+
+Expected: "unknown"
+Received: "passed"
+
+      at <anonymous> (/workspace/rlzx-hq/packages/rlzx-harness/src/harness.test.ts:180:61)
+(fail) a check completed on different source remains unverified after restoration [10.28ms]
+187 |   await ledger.before("s", "changed-background", { command: check.command, workdir: root })
+188 |   await ledger.after("s", "changed-background", { status: "completed", metadata: { status: "running", shellID: "changed-shell" } })
+189 |   await writeFile(join(root, "src.ts"), initial.replace("1", "2"))
+190 |   await ledger.exited("changed-shell", 0, "exited")
+191 |   await writeFile(join(root, "src.ts"), initial)
+192 |   expect((await ledger.report("s", true)).checks[0].status).toBe("unknown")
+                                                                  ^
+error: expect(received).toBe(expected)
+
+Expected: "unknown"
+Received: "passed"
+
+      at <anonymous> (/workspace/rlzx-hq/packages/rlzx-harness/src/harness.test.ts:192:61)
+(fail) background completion checks source freshness before accepting a zero exit [7.58ms]
+
+ 24 pass
+ 3 fail
+ 66 expect() calls
+Ran 27 tests across 1 file. [345.00ms]
+error: script "test" exited with code 1

@@ -1,0 +1,23 @@
+bun test v1.4.4 (38afee6c8)
+
+src/retrieval.test.ts:
+133 |   await using tmp = await fixture()
+134 |   await writeFile(join(tmp.root, "long.ts"), "//" + "x".repeat(5000) + "\nexport function needleProof() {}\n")
+135 |   await writeFile(join(tmp.root, "inline.ts"), "/*" + "x".repeat(5000) + "*/ export const needleProof = true\n")
+136 |   const result = await createRetrieval(tmp.root)({ query: "needleProof", budget: 6000 })
+137 |   expect(result.results).toHaveLength(2)
+138 |   expect(result.results.every((item) => item.excerpt.includes("needleProof"))).toBe(true)
+                                                                                     ^
+error: expect(received).toBe(expected)
+
+Expected: true
+Received: false
+
+      at <anonymous> (/workspace/rlzx-hq/packages/rlzx-harness/src/retrieval.test.ts:138:80)
+(fail) bounded excerpts keep the match visible after oversized neighboring lines and long prefixes [23.62ms]
+
+ 0 pass
+ 5 filtered out
+ 1 fail
+ 2 expect() calls
+Ran 1 test across 1 file. [93.00ms]

@@ -1,0 +1,31 @@
+{
+  "command": [
+    "/dev/shm/rlzx-cli-dist/cli-linux-x64-baseline/bin/opencode",
+    "serve",
+    "--hostname",
+    "127.0.0.1",
+    "--port",
+    "57293"
+  ],
+  "provider_prompts_sent": 0,
+  "private_runtime": true,
+  "authenticated_info_status": 200,
+  "server_info": {
+    "version": "0.0.0-rlzx-baseline-f25b090",
+    "pid": 27615,
+    "hostname": "7227ba6c1787",
+    "urls": [
+      "http://127.0.0.1:57293"
+    ],
+    "paths": {
+      "tmp": "/tmp/opencode"
+    },
+    "capabilities": {
+      "persistentPty": true
+    }
+  },
+  "unauthenticated_info_status": 401,
+  "embedded_web_status": 200,
+  "sse_connected_event": true,
+  "passed": true
+}

@@ -1,0 +1,17 @@
+{
+  "name": "rlzx-theme-tests",
+  "cwd": "/workspace/rlzx-hq/packages/ui",
+  "command": [
+    "bun",
+    "test",
+    "src/theme/rlzx-hq.test.ts",
+    "src/theme/v2/resolve.test.ts"
+  ],
+  "started_at_utc": "2026-11-24T10:33:13.719503+00:00",
+  "finished_at_utc": "2026-11-24T10:33:13.833791+00:00",
+  "duration_seconds": 0.114,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-theme-tests.log",
+  "provider_credentials_removed": true
+}

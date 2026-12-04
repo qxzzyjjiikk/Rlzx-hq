@@ -1,0 +1,660 @@
+{
+  "kind": "actual-repository-current-offline-observation",
+  "identicalFacts": true,
+  "values": [
+    {
+      "stage": "cold",
+      "elapsedMs": 610.063186,
+      "method": "AST declarations and conservative import path candidates; not LSP or embeddings",
+      "scope": "packages/core/src/session",
+      "fingerprint": "c366e11add51ab31901e9c31ee22a9588cb95ccf10f6358c2682dec3c68335f7",
+      "complete": true,
+      "coverage": {
+        "visiblePaths": 65,
+        "eligibleFiles": 64,
+        "scanOffset": 0,
+        "processed": 64,
+        "unavailable": 0,
+        "aliases": 0,
+        "bounded": false,
+        "resolverBounded": false,
+        "nextScanOffset": null
+      },
+      "stats": {
+        "fileReads": 64,
+        "bytesRead": 638573,
+        "parserRuns": 64,
+        "cacheHits": 0,
+        "persistedRecords": 64,
+        "persistedBytes": 132779
+      },
+      "matchedFiles": 8,
+      "results": [
+        {
+          "path": "packages/core/src/session/runner/retry.ts",
+          "language": "typescript",
+          "hash": "7d810092f26a00672b41b6279227a81ab58785dec0d5d031b4de5d68532f8df6",
+          "syntaxErrors": null,
+          "symbols": [
+            {
+              "name": "Input",
+              "kind": "interface",
+              "line": 17,
+              "exported": false
+            },
+            {
+              "name": "Decision",
+              "kind": "interface",
+              "line": 26,
+              "exported": true
+            },
+            {
+              "name": "policy",
+              "kind": "variable",
+              "line": 32,
+              "exported": true
+            },
+            {
+              "name": "make",
+              "kind": "variable",
+              "line": 57,
+              "exported": true
+            }
+          ],
+          "totalSymbols": 4,
+          "symbolsOmitted": 0,
+          "edges": [
+            {
+              "module": "@opencode/ai/effect",
+              "line": 3,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "@opencode/schema/agent",
+              "line": 4,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "@opencode/schema/model",
+              "line": 5,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "@opencode/schema/session-error",
+              "line": 6,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "effect",
+              "line": 7,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "../../bus.js",
+              "line": 8,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            }
+          ],
+          "totalEdges": 12,
+          "edgesOmitted": 6,
+          "factsTruncated": false,
+          "score": 12
+        },
+        {
+          "path": "packages/core/src/session/search-index.ts",
+          "language": "typescript",
+          "hash": "13a77a321112addb696412b6fa663cffad809d1e1e662d2cc82ceea96549050d",
+          "syntaxErrors": null,
+          "symbols": [
+            {
+              "name": "retry",
+              "kind": "variable",
+              "line": 192,
+              "exported": true
+            },
+            {
+              "name": "DatabaseService",
+              "kind": "type",
+              "line": 19,
+              "exported": false
+            },
+            {
+              "name": "Version",
+              "kind": "variable",
+              "line": 22,
+              "exported": true
+            },
+            {
+              "name": "Layout",
+              "kind": "type",
+              "line": 24,
+              "exported": true
+            },
+            {
+              "name": "MessageTypes",
+              "kind": "variable",
+              "line": 27,
+              "exported": true
+            },
+            {
+              "name": "MaxText",
+              "kind": "variable",
+              "line": 42,
+              "exported": true
+            },
+            {
+              "name": "MaxChunkBytes",
+              "kind": "variable",
+              "line": 44,
+              "exported": true
+            },
+            {
+              "name": "ChunkLimit",
+              "kind": "variable",
+              "line": 45,
+              "exported": true
+            }
+          ],
+          "totalSymbols": 53,
+          "symbolsOmitted": 45,
+          "edges": [
+            {
+              "module": "drizzle-orm",
+              "line": 3,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "effect",
+              "line": 4,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "effect/sql/SqlError",
+              "line": 5,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "../database/database.js",
+              "line": 6,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "../kv/sql.js",
+              "line": 7,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "./message.js",
+              "line": 8,
+              "candidates": [
+                "packages/core/src/session/message.ts"
+              ],
+              "resolution": "single-path-candidate",
+              "candidatesOmitted": 0
+            }
+          ],
+          "totalEdges": 7,
+          "edgesOmitted": 1,
+          "factsTruncated": false,
+          "score": 8
+        },
+        {
+          "path": "packages/core/src/session/search-build.ts",
+          "language": "typescript",
+          "hash": "81fd7cd0fcf6ae0d40300e465036af31af5f0b7f1043e31b310c28b98f4bf240",
+          "syntaxErrors": null,
+          "symbols": [
+            {
+              "name": "retryOnBusy",
+              "kind": "variable",
+              "line": 27,
+              "exported": false
+            },
+            {
+              "name": "Interface",
+              "kind": "interface",
+              "line": 8,
+              "exported": true
+            },
+            {
+              "name": "Service",
+              "kind": "class",
+              "line": 19,
+              "exported": true
+            },
+            {
+              "name": "PAUSE",
+              "kind": "variable",
+              "line": 22,
+              "exported": false
+            },
+            {
+              "name": "BUSY",
+              "kind": "variable",
+              "line": 23,
+              "exported": false
+            },
+            {
+              "name": "MAX_FAILURES",
+              "kind": "variable",
+              "line": 25,
+              "exported": false
+            },
+            {
+              "name": "layer",
+              "kind": "variable",
+              "line": 36,
+              "exported": true
+            },
+            {
+              "name": "node",
+              "kind": "variable",
+              "line": 112,
+              "exported": true
+            }
+          ],
+          "totalSymbols": 8,
+          "symbolsOmitted": 0,
+          "edges": [
+            {
+              "module": "effect",
+              "line": 3,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "@opencode/util/effect/app-node",
+              "line": 4,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "../database/database.js",
+              "line": 5,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "./search-index.js",
+              "line": 6,
+              "candidates": [
+                "packages/core/src/session/search-index.ts"
+              ],
+              "resolution": "single-path-candidate",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "./search-build.js",
+              "line": 1,
+              "candidates": [
+                "packages/core/src/session/search-build.ts"
+              ],
+              "resolution": "single-path-candidate",
+              "candidatesOmitted": 0
+            }
+          ],
+          "totalEdges": 5,
+          "edgesOmitted": 0,
+          "factsTruncated": false,
+          "score": 8
+        }
+      ],
+      "nextOffset": 3,
+      "budgetBytes": 6000,
+      "limitations": "Only this scan page is current. Path candidates are not proven symbol/type/runtime dependencies; package aliases, Go modules, Rust crate roots, build flags and language search paths may be unresolved. Credentials/generated/oversized files are excluded; fingerprints are not atomic repository snapshots."
+    },
+    {
+      "stage": "restored",
+      "elapsedMs": 32.197858,
+      "method": "AST declarations and conservative import path candidates; not LSP or embeddings",
+      "scope": "packages/core/src/session",
+      "fingerprint": "c366e11add51ab31901e9c31ee22a9588cb95ccf10f6358c2682dec3c68335f7",
+      "complete": true,
+      "coverage": {
+        "visiblePaths": 65,
+        "eligibleFiles": 64,
+        "scanOffset": 0,
+        "processed": 64,
+        "unavailable": 0,
+        "aliases": 0,
+        "bounded": false,
+        "resolverBounded": false,
+        "nextScanOffset": null
+      },
+      "stats": {
+        "fileReads": 0,
+        "bytesRead": 0,
+        "parserRuns": 0,
+        "cacheHits": 64,
+        "persistedRecords": 64,
+        "persistedBytes": 132779
+      },
+      "matchedFiles": 8,
+      "results": [
+        {
+          "path": "packages/core/src/session/runner/retry.ts",
+          "language": "typescript",
+          "hash": "7d810092f26a00672b41b6279227a81ab58785dec0d5d031b4de5d68532f8df6",
+          "syntaxErrors": null,
+          "symbols": [
+            {
+              "name": "Input",
+              "kind": "interface",
+              "line": 17,
+              "exported": false
+            },
+            {
+              "name": "Decision",
+              "kind": "interface",
+              "line": 26,
+              "exported": true
+            },
+            {
+              "name": "policy",
+              "kind": "variable",
+              "line": 32,
+              "exported": true
+            },
+            {
+              "name": "make",
+              "kind": "variable",
+              "line": 57,
+              "exported": true
+            }
+          ],
+          "totalSymbols": 4,
+          "symbolsOmitted": 0,
+          "edges": [
+            {
+              "module": "@opencode/ai/effect",
+              "line": 3,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "@opencode/schema/agent",
+              "line": 4,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "@opencode/schema/model",
+              "line": 5,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "@opencode/schema/session-error",
+              "line": 6,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "effect",
+              "line": 7,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "../../bus.js",
+              "line": 8,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            }
+          ],
+          "totalEdges": 12,
+          "edgesOmitted": 6,
+          "factsTruncated": false,
+          "score": 12
+        },
+        {
+          "path": "packages/core/src/session/search-index.ts",
+          "language": "typescript",
+          "hash": "13a77a321112addb696412b6fa663cffad809d1e1e662d2cc82ceea96549050d",
+          "syntaxErrors": null,
+          "symbols": [
+            {
+              "name": "retry",
+              "kind": "variable",
+              "line": 192,
+              "exported": true
+            },
+            {
+              "name": "DatabaseService",
+              "kind": "type",
+              "line": 19,
+              "exported": false
+            },
+            {
+              "name": "Version",
+              "kind": "variable",
+              "line": 22,
+              "exported": true
+            },
+            {
+              "name": "Layout",
+              "kind": "type",
+              "line": 24,
+              "exported": true
+            },
+            {
+              "name": "MessageTypes",
+              "kind": "variable",
+              "line": 27,
+              "exported": true
+            },
+            {
+              "name": "MaxText",
+              "kind": "variable",
+              "line": 42,
+              "exported": true
+            },
+            {
+              "name": "MaxChunkBytes",
+              "kind": "variable",
+              "line": 44,
+              "exported": true
+            },
+            {
+              "name": "ChunkLimit",
+              "kind": "variable",
+              "line": 45,
+              "exported": true
+            }
+          ],
+          "totalSymbols": 53,
+          "symbolsOmitted": 45,
+          "edges": [
+            {
+              "module": "drizzle-orm",
+              "line": 3,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "effect",
+              "line": 4,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "effect/sql/SqlError",
+              "line": 5,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "../database/database.js",
+              "line": 6,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "../kv/sql.js",
+              "line": 7,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "./message.js",
+              "line": 8,
+              "candidates": [
+                "packages/core/src/session/message.ts"
+              ],
+              "resolution": "single-path-candidate",
+              "candidatesOmitted": 0
+            }
+          ],
+          "totalEdges": 7,
+          "edgesOmitted": 1,
+          "factsTruncated": false,
+          "score": 8
+        },
+        {
+          "path": "packages/core/src/session/search-build.ts",
+          "language": "typescript",
+          "hash": "81fd7cd0fcf6ae0d40300e465036af31af5f0b7f1043e31b310c28b98f4bf240",
+          "syntaxErrors": null,
+          "symbols": [
+            {
+              "name": "retryOnBusy",
+              "kind": "variable",
+              "line": 27,
+              "exported": false
+            },
+            {
+              "name": "Interface",
+              "kind": "interface",
+              "line": 8,
+              "exported": true
+            },
+            {
+              "name": "Service",
+              "kind": "class",
+              "line": 19,
+              "exported": true
+            },
+            {
+              "name": "PAUSE",
+              "kind": "variable",
+              "line": 22,
+              "exported": false
+            },
+            {
+              "name": "BUSY",
+              "kind": "variable",
+              "line": 23,
+              "exported": false
+            },
+            {
+              "name": "MAX_FAILURES",
+              "kind": "variable",
+              "line": 25,
+              "exported": false
+            },
+            {
+              "name": "layer",
+              "kind": "variable",
+              "line": 36,
+              "exported": true
+            },
+            {
+              "name": "node",
+              "kind": "variable",
+              "line": 112,
+              "exported": true
+            }
+          ],
+          "totalSymbols": 8,
+          "symbolsOmitted": 0,
+          "edges": [
+            {
+              "module": "effect",
+              "line": 3,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "@opencode/util/effect/app-node",
+              "line": 4,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "../database/database.js",
+              "line": 5,
+              "candidates": [],
+              "resolution": "unresolved",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "./search-index.js",
+              "line": 6,
+              "candidates": [
+                "packages/core/src/session/search-index.ts"
+              ],
+              "resolution": "single-path-candidate",
+              "candidatesOmitted": 0
+            },
+            {
+              "module": "./search-build.js",
+              "line": 1,
+              "candidates": [
+                "packages/core/src/session/search-build.ts"
+              ],
+              "resolution": "single-path-candidate",
+              "candidatesOmitted": 0
+            }
+          ],
+          "totalEdges": 5,
+          "edgesOmitted": 0,
+          "factsTruncated": false,
+          "score": 8
+        }
+      ],
+      "nextOffset": 3,
+      "budgetBytes": 6000,
+      "limitations": "Only this scan page is current. Path candidates are not proven symbol/type/runtime dependencies; package aliases, Go modules, Rust crate roots, build flags and language search paths may be unresolved. Credentials/generated/oversized files are excluded; fingerprints are not atomic repository snapshots."
+    }
+  ],
+  "paidModelCalls": 0,
+  "limitation": "JSON-cloning Map adapter for measurement; native SQLite and permission integration verified separately. No whole-task or token/cost improvement inferred."
+}

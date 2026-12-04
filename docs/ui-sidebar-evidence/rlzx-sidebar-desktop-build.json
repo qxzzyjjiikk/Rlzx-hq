@@ -1,0 +1,18 @@
+{
+  "name": "rlzx-sidebar-desktop-build",
+  "cwd": "/workspace/rlzx-hq/packages/desktop",
+  "command": [
+    "env",
+    "OPENCODE_CHANNEL=beta",
+    "bun",
+    "run",
+    "build"
+  ],
+  "started_at_utc": "2026-11-24T14:21:33.828901+00:00",
+  "finished_at_utc": "2026-11-24T14:22:02.511284+00:00",
+  "duration_seconds": 28.682,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-sidebar-desktop-build.log",
+  "provider_credentials_removed": true
+}

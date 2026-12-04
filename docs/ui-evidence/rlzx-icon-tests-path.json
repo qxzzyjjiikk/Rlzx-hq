@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-icon-tests-path",
+  "cwd": "/workspace/rlzx-hq/packages/app",
+  "command": [
+    "bun",
+    "test",
+    "./vite.icons.test.ts"
+  ],
+  "started_at_utc": "2026-11-24T12:49:39.430796+00:00",
+  "finished_at_utc": "2026-11-24T12:49:39.988216+00:00",
+  "duration_seconds": 0.557,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-icon-tests-path.log",
+  "provider_credentials_removed": true
+}

@@ -1,0 +1,42 @@
+$ playwright test --config playwright.components.config.ts --config /workspace/rlzx-evidence/activity-playwright.config.ts --grep "activity glyphs"
+[1A[2K[2m[WebServer] [22m[0m[2m[35m$[0m [2m[1mvite --port 6006 --port "6006" --strictPort[0m
+
+[1A[2K[2m[WebServer] [22m(node:38667) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22m
+[2m[WebServer] [22m  VITE v7.3.7  ready in 782 ms
+[2m[WebServer] [22m
+[2m[WebServer] [22m  ➜  Local:   http://127.0.0.1:6006/
+
+
+Running 1 test using 1 worker
+
+[1A[2K(node:38687) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:38687) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/1] [components] › component-tests/basic-tool.spec.ts:5:1 › activity glyphs move only while running and respect reduced motion
+[1A[2K  1) [components] › component-tests/basic-tool.spec.ts:5:1 › activity glyphs move only while running and respect reduced motion 
+
+    Error: browserContext.newPage: Executable doesn't exist at /home/agent/.cache/ms-playwright/ffmpeg-1011/ffmpeg-linux
+    ╔═════════════════════════════════════════════════════════════════╗
+    ║ Video rendering requires ffmpeg binary.                         ║
+    ║ Downloading it will not affect any of the system-wide settings. ║
+    ║ Please run the following command:                               ║
+    ║                                                                 ║
+    ║     npx playwright install ffmpeg                               ║
+    ║                                                                 ║
+    ║ <3 Playwright Team                                              ║
+    ╚═════════════════════════════════════════════════════════════════╝
+
+    Error Context: ../../../../dev/shm/rlzx-activity-test-results/basic-tool-activity-glyphs-26c53--and-respect-reduced-motion-components/error-context.md
+
+
+[1A[2K  1 failed
+    [components] › component-tests/basic-tool.spec.ts:5:1 › activity glyphs move only while running and respect reduced motion 
+error: script "test:components" exited with code 1

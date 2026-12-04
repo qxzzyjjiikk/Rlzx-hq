@@ -1,0 +1,1675 @@
+{
+  "source_sha256": "f08690e394a3654f907ae365b69c18af90783434c3c43b52cf6193a783f7099b",
+  "original_preserved_byte_for_byte": true,
+  "checked_assets": 158,
+  "assets": [
+    {
+      "path": "packages/app/public/rlzx/apple-touch-icon.png",
+      "size": [
+        180,
+        180
+      ],
+      "format": "PNG",
+      "sha256": "d9eca6423c327468d1626ced9872b978c3e1dab7aa48f3ab33bcdda266281bd3"
+    },
+    {
+      "path": "packages/app/public/rlzx/icon-192.png",
+      "size": [
+        192,
+        192
+      ],
+      "format": "PNG",
+      "sha256": "41a92ad1fe554869b43e4f930f2110b58d1e78be431f3554da39d6971610f6d5"
+    },
+    {
+      "path": "packages/app/public/rlzx/icon.ico",
+      "size": [
+        256,
+        256
+      ],
+      "format": "ICO",
+      "sha256": "e444ed0b723ae020173117190d10a6ec9572399dd05b4b094db07a3eae36d747",
+      "sizes": [
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    {
+      "path": "packages/app/public/rlzx/icon.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "sha256": "c814dd8e4ee0e66fc7bb4e724af2509f23ee00317436c69533ecce103bb7c0a9"
+    },
+    {
+      "path": "packages/desktop/icons/beta/128x128.png",
+      "size": [
+        128,
+        128
+      ],
+      "format": "PNG",
+      "sha256": "ba1e97ceb986b5948ee85ff6a7b4c5910a8aa524e40bce5247162fc59da1652c"
+    },
+    {
+      "path": "packages/desktop/icons/beta/128x128@2x.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG",
+      "sha256": "e0a1f903aaca0150765f6b524bf73b72772d4f91dfe8a6002a00fd08d149f2fc"
+    },
+    {
+      "path": "packages/desktop/icons/beta/32x32.png",
+      "size": [
+        32,
+        32
+      ],
+      "format": "PNG",
+      "sha256": "749192fec0b24673bc49dbe9b06b8a3d4594fd717e7934fe207f53cd77dc5628"
+    },
+    {
+      "path": "packages/desktop/icons/beta/64x64.png",
+      "size": [
+        64,
+        64
+      ],
+      "format": "PNG",
+      "sha256": "057b25ec2523e61df5349dcde1e1aadcf2dd13744d57ef1b5f0d5f313b0662c9"
+    },
+    {
+      "path": "packages/desktop/icons/beta/Square107x107Logo.png",
+      "size": [
+        107,
+        107
+      ],
+      "format": "PNG",
+      "sha256": "d61640fec26f5e7ba9c92627b5b6af2a58806d5a3040ab439f886f86e6bc32c9"
+    },
+    {
+      "path": "packages/desktop/icons/beta/Square142x142Logo.png",
+      "size": [
+        142,
+        142
+      ],
+      "format": "PNG",
+      "sha256": "7471d3883804afc340ff3023ce349f23e3d637938b216ed57beeb5775ec17d43"
+    },
+    {
+      "path": "packages/desktop/icons/beta/Square150x150Logo.png",
+      "size": [
+        150,
+        150
+      ],
+      "format": "PNG",
+      "sha256": "51c910545880c55851366faa716c79a8e8f5bb1378d2f26305b37e2941f4aa3d"
+    },
+    {
+      "path": "packages/desktop/icons/beta/Square284x284Logo.png",
+      "size": [
+        284,
+        284
+      ],
+      "format": "PNG",
+      "sha256": "9974e468901b8fba87763faf920deadf402047547f2249777d96e22e4a492066"
+    },
+    {
+      "path": "packages/desktop/icons/beta/Square30x30Logo.png",
+      "size": [
+        30,
+        30
+      ],
+      "format": "PNG",
+      "sha256": "851a9e0500a9fe8f245c9702e1bfa6c96f1aa8333a12bf65a2f755f38dc2e6c6"
+    },
+    {
+      "path": "packages/desktop/icons/beta/Square310x310Logo.png",
+      "size": [
+        310,
+        310
+      ],
+      "format": "PNG",
+      "sha256": "4ace92966b3b3b855c45f39123c3c9a59ca78fc07ba21f7743445a21a7189498"
+    },
+    {
+      "path": "packages/desktop/icons/beta/Square44x44Logo.png",
+      "size": [
+        44,
+        44
+      ],
+      "format": "PNG",
+      "sha256": "fa5c16653eced63fae149fdf3f073243bc439cdd0d604f63311e2e580b02abb9"
+    },
+    {
+      "path": "packages/desktop/icons/beta/Square71x71Logo.png",
+      "size": [
+        71,
+        71
+      ],
+      "format": "PNG",
+      "sha256": "32d1156fef9ee237368b2ba7df884d9fe3560d5d786ed386ffb62ee2797748b7"
+    },
+    {
+      "path": "packages/desktop/icons/beta/Square89x89Logo.png",
+      "size": [
+        89,
+        89
+      ],
+      "format": "PNG",
+      "sha256": "d6cf47fb3a705b28169a609fab5496ba9c0c360ab0c7eca6f7395d1f87ba5b03"
+    },
+    {
+      "path": "packages/desktop/icons/beta/StoreLogo.png",
+      "size": [
+        50,
+        50
+      ],
+      "format": "PNG",
+      "sha256": "2f02dff417dffda4a85a283ac9e1a0d0fb7cc98dfba3802436d08719e3cfc5bc"
+    },
+    {
+      "path": "packages/desktop/icons/beta/android/mipmap-hdpi/ic_launcher.png",
+      "size": [
+        49,
+        49
+      ],
+      "format": "PNG",
+      "sha256": "89cff50dcaedec7d455b63e0bac808d38df622c726d805ba4d001bea3ca79ced"
+    },
+    {
+      "path": "packages/desktop/icons/beta/android/mipmap-hdpi/ic_launcher_foreground.png",
+      "size": [
+        162,
+        162
+      ],
+      "format": "PNG",
+      "sha256": "2cdca80211ef541390aa8471864ce404ea4cb81b504234161d5bc0313601878d"
+    },
+    {
+      "path": "packages/desktop/icons/beta/android/mipmap-hdpi/ic_launcher_round.png",
+      "size": [
+        49,
+        49
+      ],
+      "format": "PNG",
+      "sha256": "89cff50dcaedec7d455b63e0bac808d38df622c726d805ba4d001bea3ca79ced"
+    },
+    {
+      "path": "packages/desktop/icons/beta/android/mipmap-mdpi/ic_launcher.png",
+      "size": [
+        48,
+        48
+      ],
+      "format": "PNG",
+      "sha256": "4853db05e7cd2139af4ab22d0d03cfb9f51f6a764c225416165e3a8f5d003de3"
+    },
+    {
+      "path": "packages/desktop/icons/beta/android/mipmap-mdpi/ic_launcher_foreground.png",
+      "size": [
+        108,
+        108
+      ],
+      "format": "PNG",
+      "sha256": "507f27fcf7018cea7ae784c79edf7e5b58431886838fa6578f597a19ab29d268"
+    },
+    {
+      "path": "packages/desktop/icons/beta/android/mipmap-mdpi/ic_launcher_round.png",
+      "size": [
+        48,
+        48
+      ],
+      "format": "PNG",
+      "sha256": "4853db05e7cd2139af4ab22d0d03cfb9f51f6a764c225416165e3a8f5d003de3"
+    },
+    {
+      "path": "packages/desktop/icons/beta/android/mipmap-xhdpi/ic_launcher.png",
+      "size": [
+        96,
+        96
+      ],
+      "format": "PNG",
+      "sha256": "87e98244ee53b3355b5fb6263aebd298d2e8c37fc43b3c76c77a839b9d1171f0"
+    },
+    {
+      "path": "packages/desktop/icons/beta/android/mipmap-xhdpi/ic_launcher_foreground.png",
+      "size": [
+        216,
+        216
+      ],
+      "format": "PNG",
+      "sha256": "6d648bad0ca2c750a3a862d83c14a73ec872f8c806c02b63270c2aa4cb866645"
+    },
+    {
+      "path": "packages/desktop/icons/beta/android/mipmap-xhdpi/ic_launcher_round.png",
+      "size": [
+        96,
+        96
+      ],
+      "format": "PNG",
+      "sha256": "87e98244ee53b3355b5fb6263aebd298d2e8c37fc43b3c76c77a839b9d1171f0"
+    },
+    {
+      "path": "packages/desktop/icons/beta/android/mipmap-xxhdpi/ic_launcher.png",
+      "size": [
+        144,
+        144
+      ],
+      "format": "PNG",
+      "sha256": "535997b85679b5dd6a6eb10ce083a62e155d65547eff477d201034cb208eb237"
+    },
+    {
+      "path": "packages/desktop/icons/beta/android/mipmap-xxhdpi/ic_launcher_foreground.png",
+      "size": [
+        324,
+        324
+      ],
+      "format": "PNG",
+      "sha256": "c3fa57ac9a7ca626008fef42cb4452c497d1c2b884dbcbd95e246fe1e8a1bc6f"
+    },
+    {
+      "path": "packages/desktop/icons/beta/android/mipmap-xxhdpi/ic_launcher_round.png",
+      "size": [
+        144,
+        144
+      ],
+      "format": "PNG",
+      "sha256": "535997b85679b5dd6a6eb10ce083a62e155d65547eff477d201034cb208eb237"
+    },
+    {
+      "path": "packages/desktop/icons/beta/android/mipmap-xxxhdpi/ic_launcher.png",
+      "size": [
+        192,
+        192
+      ],
+      "format": "PNG",
+      "sha256": "41a92ad1fe554869b43e4f930f2110b58d1e78be431f3554da39d6971610f6d5"
+    },
+    {
+      "path": "packages/desktop/icons/beta/android/mipmap-xxxhdpi/ic_launcher_foreground.png",
+      "size": [
+        432,
+        432
+      ],
+      "format": "PNG",
+      "sha256": "ca128067c9f9d304578c6cf683575841666330687b6c386d70b66c8bdeed4778"
+    },
+    {
+      "path": "packages/desktop/icons/beta/android/mipmap-xxxhdpi/ic_launcher_round.png",
+      "size": [
+        192,
+        192
+      ],
+      "format": "PNG",
+      "sha256": "41a92ad1fe554869b43e4f930f2110b58d1e78be431f3554da39d6971610f6d5"
+    },
+    {
+      "path": "packages/desktop/icons/beta/dock.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG",
+      "sha256": "ec78b7d6128133909f9806d1989d478ae82243b51a26d89780a7f6759edc04a6"
+    },
+    {
+      "path": "packages/desktop/icons/beta/icon.icns",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "ICNS",
+      "sha256": "df90d82a6799cec7383895ad11acb75429bca95bc362ff755aad471e3c129d47",
+      "sizes": [
+        [
+          512,
+          512,
+          2
+        ],
+        [
+          512,
+          512,
+          1
+        ],
+        [
+          256,
+          256,
+          2
+        ],
+        [
+          256,
+          256,
+          1
+        ],
+        [
+          128,
+          128,
+          2
+        ],
+        [
+          128,
+          128,
+          1
+        ],
+        [
+          32,
+          32,
+          2
+        ],
+        [
+          16,
+          16,
+          2
+        ]
+      ]
+    },
+    {
+      "path": "packages/desktop/icons/beta/icon.ico",
+      "size": [
+        256,
+        256
+      ],
+      "format": "ICO",
+      "sha256": "e444ed0b723ae020173117190d10a6ec9572399dd05b4b094db07a3eae36d747",
+      "sizes": [
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    {
+      "path": "packages/desktop/icons/beta/icon.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "sha256": "c814dd8e4ee0e66fc7bb4e724af2509f23ee00317436c69533ecce103bb7c0a9"
+    },
+    {
+      "path": "packages/desktop/icons/beta/ios/AppIcon-20x20@1x.png",
+      "size": [
+        20,
+        20
+      ],
+      "format": "PNG",
+      "sha256": "80ab9b4572b90d92c835893b5521e2d98ae912269e01c37adf2e047c2960b2f2"
+    },
+    {
+      "path": "packages/desktop/icons/beta/ios/AppIcon-20x20@2x-1.png",
+      "size": [
+        40,
+        40
+      ],
+      "format": "PNG",
+      "sha256": "a969fbd406e3d0b49126f2cab1a80a98f08c44318ebdf43831fb4905788f279f"
+    },
+    {
+      "path": "packages/desktop/icons/beta/ios/AppIcon-20x20@2x.png",
+      "size": [
+        40,
+        40
+      ],
+      "format": "PNG",
+      "sha256": "a969fbd406e3d0b49126f2cab1a80a98f08c44318ebdf43831fb4905788f279f"
+    },
+    {
+      "path": "packages/desktop/icons/beta/ios/AppIcon-20x20@3x.png",
+      "size": [
+        60,
+        60
+      ],
+      "format": "PNG",
+      "sha256": "d892a4e0b32803d33c4a3011df2d1bba117c5721b730f2c47350f02dac4ae4f4"
+    },
+    {
+      "path": "packages/desktop/icons/beta/ios/AppIcon-29x29@1x.png",
+      "size": [
+        29,
+        29
+      ],
+      "format": "PNG",
+      "sha256": "121858b2922f9d537423fd76b19eb1a802d2231a8b909cdd60c99d958647ea60"
+    },
+    {
+      "path": "packages/desktop/icons/beta/ios/AppIcon-29x29@2x-1.png",
+      "size": [
+        58,
+        58
+      ],
+      "format": "PNG",
+      "sha256": "a4e3456fb52b053588400d1c156066beaaaddaf67fee63c666cb8ca2834ad50a"
+    },
+    {
+      "path": "packages/desktop/icons/beta/ios/AppIcon-29x29@2x.png",
+      "size": [
+        58,
+        58
+      ],
+      "format": "PNG",
+      "sha256": "a4e3456fb52b053588400d1c156066beaaaddaf67fee63c666cb8ca2834ad50a"
+    },
+    {
+      "path": "packages/desktop/icons/beta/ios/AppIcon-29x29@3x.png",
+      "size": [
+        87,
+        87
+      ],
+      "format": "PNG",
+      "sha256": "b5a6fa670ed5d6163e73e2fc0f0d912c4ccb4c39b4b724071157aebb297b211e"
+    },
+    {
+      "path": "packages/desktop/icons/beta/ios/AppIcon-40x40@1x.png",
+      "size": [
+        40,
+        40
+      ],
+      "format": "PNG",
+      "sha256": "a969fbd406e3d0b49126f2cab1a80a98f08c44318ebdf43831fb4905788f279f"
+    },
+    {
+      "path": "packages/desktop/icons/beta/ios/AppIcon-40x40@2x-1.png",
+      "size": [
+        80,
+        80
+      ],
+      "format": "PNG",
+      "sha256": "3858bb3b3b652e6867f80cc203001d2eaa229745a68bd98f9d80cac4e7336191"
+    },
+    {
+      "path": "packages/desktop/icons/beta/ios/AppIcon-40x40@2x.png",
+      "size": [
+        80,
+        80
+      ],
+      "format": "PNG",
+      "sha256": "3858bb3b3b652e6867f80cc203001d2eaa229745a68bd98f9d80cac4e7336191"
+    },
+    {
+      "path": "packages/desktop/icons/beta/ios/AppIcon-40x40@3x.png",
+      "size": [
+        120,
+        120
+      ],
+      "format": "PNG",
+      "sha256": "c588f228651fec6e5b397138b091ddc3f137687e51bf61151804ebedc5632bdb"
+    },
+    {
+      "path": "packages/desktop/icons/beta/ios/AppIcon-512@2x.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG",
+      "sha256": "e1c65c95dfe4bfec57b699117e60e7c478f55f9ea3447b052c8bf817a7c11837"
+    },
+    {
+      "path": "packages/desktop/icons/beta/ios/AppIcon-60x60@2x.png",
+      "size": [
+        120,
+        120
+      ],
+      "format": "PNG",
+      "sha256": "c588f228651fec6e5b397138b091ddc3f137687e51bf61151804ebedc5632bdb"
+    },
+    {
+      "path": "packages/desktop/icons/beta/ios/AppIcon-60x60@3x.png",
+      "size": [
+        180,
+        180
+      ],
+      "format": "PNG",
+      "sha256": "d9eca6423c327468d1626ced9872b978c3e1dab7aa48f3ab33bcdda266281bd3"
+    },
+    {
+      "path": "packages/desktop/icons/beta/ios/AppIcon-76x76@1x.png",
+      "size": [
+        76,
+        76
+      ],
+      "format": "PNG",
+      "sha256": "4dc455555a1e8d69968f103c9e18e56b2a66902896aba134acbc79ca38ad04de"
+    },
+    {
+      "path": "packages/desktop/icons/beta/ios/AppIcon-76x76@2x.png",
+      "size": [
+        152,
+        152
+      ],
+      "format": "PNG",
+      "sha256": "1468a21bcbfa3692d6fb09c13e49aef86417cc4d6037d23cf87dc6900117c24a"
+    },
+    {
+      "path": "packages/desktop/icons/beta/ios/AppIcon-83.5x83.5@2x.png",
+      "size": [
+        167,
+        167
+      ],
+      "format": "PNG",
+      "sha256": "d6776450f4ac7520613a0dcbb3a17f145cdd4dfc686bedca3c70c60375448e18"
+    },
+    {
+      "path": "packages/desktop/icons/dev/128x128.png",
+      "size": [
+        128,
+        128
+      ],
+      "format": "PNG",
+      "sha256": "ba1e97ceb986b5948ee85ff6a7b4c5910a8aa524e40bce5247162fc59da1652c"
+    },
+    {
+      "path": "packages/desktop/icons/dev/128x128@2x.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG",
+      "sha256": "e0a1f903aaca0150765f6b524bf73b72772d4f91dfe8a6002a00fd08d149f2fc"
+    },
+    {
+      "path": "packages/desktop/icons/dev/32x32.png",
+      "size": [
+        32,
+        32
+      ],
+      "format": "PNG",
+      "sha256": "749192fec0b24673bc49dbe9b06b8a3d4594fd717e7934fe207f53cd77dc5628"
+    },
+    {
+      "path": "packages/desktop/icons/dev/64x64.png",
+      "size": [
+        64,
+        64
+      ],
+      "format": "PNG",
+      "sha256": "057b25ec2523e61df5349dcde1e1aadcf2dd13744d57ef1b5f0d5f313b0662c9"
+    },
+    {
+      "path": "packages/desktop/icons/dev/Square107x107Logo.png",
+      "size": [
+        107,
+        107
+      ],
+      "format": "PNG",
+      "sha256": "d61640fec26f5e7ba9c92627b5b6af2a58806d5a3040ab439f886f86e6bc32c9"
+    },
+    {
+      "path": "packages/desktop/icons/dev/Square142x142Logo.png",
+      "size": [
+        142,
+        142
+      ],
+      "format": "PNG",
+      "sha256": "7471d3883804afc340ff3023ce349f23e3d637938b216ed57beeb5775ec17d43"
+    },
+    {
+      "path": "packages/desktop/icons/dev/Square150x150Logo.png",
+      "size": [
+        150,
+        150
+      ],
+      "format": "PNG",
+      "sha256": "51c910545880c55851366faa716c79a8e8f5bb1378d2f26305b37e2941f4aa3d"
+    },
+    {
+      "path": "packages/desktop/icons/dev/Square284x284Logo.png",
+      "size": [
+        284,
+        284
+      ],
+      "format": "PNG",
+      "sha256": "9974e468901b8fba87763faf920deadf402047547f2249777d96e22e4a492066"
+    },
+    {
+      "path": "packages/desktop/icons/dev/Square30x30Logo.png",
+      "size": [
+        30,
+        30
+      ],
+      "format": "PNG",
+      "sha256": "851a9e0500a9fe8f245c9702e1bfa6c96f1aa8333a12bf65a2f755f38dc2e6c6"
+    },
+    {
+      "path": "packages/desktop/icons/dev/Square310x310Logo.png",
+      "size": [
+        310,
+        310
+      ],
+      "format": "PNG",
+      "sha256": "4ace92966b3b3b855c45f39123c3c9a59ca78fc07ba21f7743445a21a7189498"
+    },
+    {
+      "path": "packages/desktop/icons/dev/Square44x44Logo.png",
+      "size": [
+        44,
+        44
+      ],
+      "format": "PNG",
+      "sha256": "fa5c16653eced63fae149fdf3f073243bc439cdd0d604f63311e2e580b02abb9"
+    },
+    {
+      "path": "packages/desktop/icons/dev/Square71x71Logo.png",
+      "size": [
+        71,
+        71
+      ],
+      "format": "PNG",
+      "sha256": "32d1156fef9ee237368b2ba7df884d9fe3560d5d786ed386ffb62ee2797748b7"
+    },
+    {
+      "path": "packages/desktop/icons/dev/Square89x89Logo.png",
+      "size": [
+        89,
+        89
+      ],
+      "format": "PNG",
+      "sha256": "d6cf47fb3a705b28169a609fab5496ba9c0c360ab0c7eca6f7395d1f87ba5b03"
+    },
+    {
+      "path": "packages/desktop/icons/dev/StoreLogo.png",
+      "size": [
+        50,
+        50
+      ],
+      "format": "PNG",
+      "sha256": "2f02dff417dffda4a85a283ac9e1a0d0fb7cc98dfba3802436d08719e3cfc5bc"
+    },
+    {
+      "path": "packages/desktop/icons/dev/android/mipmap-hdpi/ic_launcher.png",
+      "size": [
+        49,
+        49
+      ],
+      "format": "PNG",
+      "sha256": "89cff50dcaedec7d455b63e0bac808d38df622c726d805ba4d001bea3ca79ced"
+    },
+    {
+      "path": "packages/desktop/icons/dev/android/mipmap-hdpi/ic_launcher_foreground.png",
+      "size": [
+        162,
+        162
+      ],
+      "format": "PNG",
+      "sha256": "2cdca80211ef541390aa8471864ce404ea4cb81b504234161d5bc0313601878d"
+    },
+    {
+      "path": "packages/desktop/icons/dev/android/mipmap-hdpi/ic_launcher_round.png",
+      "size": [
+        49,
+        49
+      ],
+      "format": "PNG",
+      "sha256": "89cff50dcaedec7d455b63e0bac808d38df622c726d805ba4d001bea3ca79ced"
+    },
+    {
+      "path": "packages/desktop/icons/dev/android/mipmap-mdpi/ic_launcher.png",
+      "size": [
+        48,
+        48
+      ],
+      "format": "PNG",
+      "sha256": "4853db05e7cd2139af4ab22d0d03cfb9f51f6a764c225416165e3a8f5d003de3"
+    },
+    {
+      "path": "packages/desktop/icons/dev/android/mipmap-mdpi/ic_launcher_foreground.png",
+      "size": [
+        108,
+        108
+      ],
+      "format": "PNG",
+      "sha256": "507f27fcf7018cea7ae784c79edf7e5b58431886838fa6578f597a19ab29d268"
+    },
+    {
+      "path": "packages/desktop/icons/dev/android/mipmap-mdpi/ic_launcher_round.png",
+      "size": [
+        48,
+        48
+      ],
+      "format": "PNG",
+      "sha256": "4853db05e7cd2139af4ab22d0d03cfb9f51f6a764c225416165e3a8f5d003de3"
+    },
+    {
+      "path": "packages/desktop/icons/dev/android/mipmap-xhdpi/ic_launcher.png",
+      "size": [
+        96,
+        96
+      ],
+      "format": "PNG",
+      "sha256": "87e98244ee53b3355b5fb6263aebd298d2e8c37fc43b3c76c77a839b9d1171f0"
+    },
+    {
+      "path": "packages/desktop/icons/dev/android/mipmap-xhdpi/ic_launcher_foreground.png",
+      "size": [
+        216,
+        216
+      ],
+      "format": "PNG",
+      "sha256": "6d648bad0ca2c750a3a862d83c14a73ec872f8c806c02b63270c2aa4cb866645"
+    },
+    {
+      "path": "packages/desktop/icons/dev/android/mipmap-xhdpi/ic_launcher_round.png",
+      "size": [
+        96,
+        96
+      ],
+      "format": "PNG",
+      "sha256": "87e98244ee53b3355b5fb6263aebd298d2e8c37fc43b3c76c77a839b9d1171f0"
+    },
+    {
+      "path": "packages/desktop/icons/dev/android/mipmap-xxhdpi/ic_launcher.png",
+      "size": [
+        144,
+        144
+      ],
+      "format": "PNG",
+      "sha256": "535997b85679b5dd6a6eb10ce083a62e155d65547eff477d201034cb208eb237"
+    },
+    {
+      "path": "packages/desktop/icons/dev/android/mipmap-xxhdpi/ic_launcher_foreground.png",
+      "size": [
+        324,
+        324
+      ],
+      "format": "PNG",
+      "sha256": "c3fa57ac9a7ca626008fef42cb4452c497d1c2b884dbcbd95e246fe1e8a1bc6f"
+    },
+    {
+      "path": "packages/desktop/icons/dev/android/mipmap-xxhdpi/ic_launcher_round.png",
+      "size": [
+        144,
+        144
+      ],
+      "format": "PNG",
+      "sha256": "535997b85679b5dd6a6eb10ce083a62e155d65547eff477d201034cb208eb237"
+    },
+    {
+      "path": "packages/desktop/icons/dev/android/mipmap-xxxhdpi/ic_launcher.png",
+      "size": [
+        192,
+        192
+      ],
+      "format": "PNG",
+      "sha256": "41a92ad1fe554869b43e4f930f2110b58d1e78be431f3554da39d6971610f6d5"
+    },
+    {
+      "path": "packages/desktop/icons/dev/android/mipmap-xxxhdpi/ic_launcher_foreground.png",
+      "size": [
+        432,
+        432
+      ],
+      "format": "PNG",
+      "sha256": "ca128067c9f9d304578c6cf683575841666330687b6c386d70b66c8bdeed4778"
+    },
+    {
+      "path": "packages/desktop/icons/dev/android/mipmap-xxxhdpi/ic_launcher_round.png",
+      "size": [
+        192,
+        192
+      ],
+      "format": "PNG",
+      "sha256": "41a92ad1fe554869b43e4f930f2110b58d1e78be431f3554da39d6971610f6d5"
+    },
+    {
+      "path": "packages/desktop/icons/dev/dock.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG",
+      "sha256": "ec78b7d6128133909f9806d1989d478ae82243b51a26d89780a7f6759edc04a6"
+    },
+    {
+      "path": "packages/desktop/icons/dev/icon.icns",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "ICNS",
+      "sha256": "df90d82a6799cec7383895ad11acb75429bca95bc362ff755aad471e3c129d47",
+      "sizes": [
+        [
+          512,
+          512,
+          2
+        ],
+        [
+          512,
+          512,
+          1
+        ],
+        [
+          256,
+          256,
+          2
+        ],
+        [
+          256,
+          256,
+          1
+        ],
+        [
+          128,
+          128,
+          2
+        ],
+        [
+          128,
+          128,
+          1
+        ],
+        [
+          32,
+          32,
+          2
+        ],
+        [
+          16,
+          16,
+          2
+        ]
+      ]
+    },
+    {
+      "path": "packages/desktop/icons/dev/icon.ico",
+      "size": [
+        256,
+        256
+      ],
+      "format": "ICO",
+      "sha256": "e444ed0b723ae020173117190d10a6ec9572399dd05b4b094db07a3eae36d747",
+      "sizes": [
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    {
+      "path": "packages/desktop/icons/dev/icon.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "sha256": "c814dd8e4ee0e66fc7bb4e724af2509f23ee00317436c69533ecce103bb7c0a9"
+    },
+    {
+      "path": "packages/desktop/icons/dev/ios/AppIcon-20x20@1x.png",
+      "size": [
+        20,
+        20
+      ],
+      "format": "PNG",
+      "sha256": "80ab9b4572b90d92c835893b5521e2d98ae912269e01c37adf2e047c2960b2f2"
+    },
+    {
+      "path": "packages/desktop/icons/dev/ios/AppIcon-20x20@2x-1.png",
+      "size": [
+        40,
+        40
+      ],
+      "format": "PNG",
+      "sha256": "a969fbd406e3d0b49126f2cab1a80a98f08c44318ebdf43831fb4905788f279f"
+    },
+    {
+      "path": "packages/desktop/icons/dev/ios/AppIcon-20x20@2x.png",
+      "size": [
+        40,
+        40
+      ],
+      "format": "PNG",
+      "sha256": "a969fbd406e3d0b49126f2cab1a80a98f08c44318ebdf43831fb4905788f279f"
+    },
+    {
+      "path": "packages/desktop/icons/dev/ios/AppIcon-20x20@3x.png",
+      "size": [
+        60,
+        60
+      ],
+      "format": "PNG",
+      "sha256": "d892a4e0b32803d33c4a3011df2d1bba117c5721b730f2c47350f02dac4ae4f4"
+    },
+    {
+      "path": "packages/desktop/icons/dev/ios/AppIcon-29x29@1x.png",
+      "size": [
+        29,
+        29
+      ],
+      "format": "PNG",
+      "sha256": "121858b2922f9d537423fd76b19eb1a802d2231a8b909cdd60c99d958647ea60"
+    },
+    {
+      "path": "packages/desktop/icons/dev/ios/AppIcon-29x29@2x-1.png",
+      "size": [
+        58,
+        58
+      ],
+      "format": "PNG",
+      "sha256": "a4e3456fb52b053588400d1c156066beaaaddaf67fee63c666cb8ca2834ad50a"
+    },
+    {
+      "path": "packages/desktop/icons/dev/ios/AppIcon-29x29@2x.png",
+      "size": [
+        58,
+        58
+      ],
+      "format": "PNG",
+      "sha256": "a4e3456fb52b053588400d1c156066beaaaddaf67fee63c666cb8ca2834ad50a"
+    },
+    {
+      "path": "packages/desktop/icons/dev/ios/AppIcon-29x29@3x.png",
+      "size": [
+        87,
+        87
+      ],
+      "format": "PNG",
+      "sha256": "b5a6fa670ed5d6163e73e2fc0f0d912c4ccb4c39b4b724071157aebb297b211e"
+    },
+    {
+      "path": "packages/desktop/icons/dev/ios/AppIcon-40x40@1x.png",
+      "size": [
+        40,
+        40
+      ],
+      "format": "PNG",
+      "sha256": "a969fbd406e3d0b49126f2cab1a80a98f08c44318ebdf43831fb4905788f279f"
+    },
+    {
+      "path": "packages/desktop/icons/dev/ios/AppIcon-40x40@2x-1.png",
+      "size": [
+        80,
+        80
+      ],
+      "format": "PNG",
+      "sha256": "3858bb3b3b652e6867f80cc203001d2eaa229745a68bd98f9d80cac4e7336191"
+    },
+    {
+      "path": "packages/desktop/icons/dev/ios/AppIcon-40x40@2x.png",
+      "size": [
+        80,
+        80
+      ],
+      "format": "PNG",
+      "sha256": "3858bb3b3b652e6867f80cc203001d2eaa229745a68bd98f9d80cac4e7336191"
+    },
+    {
+      "path": "packages/desktop/icons/dev/ios/AppIcon-40x40@3x.png",
+      "size": [
+        120,
+        120
+      ],
+      "format": "PNG",
+      "sha256": "c588f228651fec6e5b397138b091ddc3f137687e51bf61151804ebedc5632bdb"
+    },
+    {
+      "path": "packages/desktop/icons/dev/ios/AppIcon-512@2x.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG",
+      "sha256": "e1c65c95dfe4bfec57b699117e60e7c478f55f9ea3447b052c8bf817a7c11837"
+    },
+    {
+      "path": "packages/desktop/icons/dev/ios/AppIcon-60x60@2x.png",
+      "size": [
+        120,
+        120
+      ],
+      "format": "PNG",
+      "sha256": "c588f228651fec6e5b397138b091ddc3f137687e51bf61151804ebedc5632bdb"
+    },
+    {
+      "path": "packages/desktop/icons/dev/ios/AppIcon-60x60@3x.png",
+      "size": [
+        180,
+        180
+      ],
+      "format": "PNG",
+      "sha256": "d9eca6423c327468d1626ced9872b978c3e1dab7aa48f3ab33bcdda266281bd3"
+    },
+    {
+      "path": "packages/desktop/icons/dev/ios/AppIcon-76x76@1x.png",
+      "size": [
+        76,
+        76
+      ],
+      "format": "PNG",
+      "sha256": "4dc455555a1e8d69968f103c9e18e56b2a66902896aba134acbc79ca38ad04de"
+    },
+    {
+      "path": "packages/desktop/icons/dev/ios/AppIcon-76x76@2x.png",
+      "size": [
+        152,
+        152
+      ],
+      "format": "PNG",
+      "sha256": "1468a21bcbfa3692d6fb09c13e49aef86417cc4d6037d23cf87dc6900117c24a"
+    },
+    {
+      "path": "packages/desktop/icons/dev/ios/AppIcon-83.5x83.5@2x.png",
+      "size": [
+        167,
+        167
+      ],
+      "format": "PNG",
+      "sha256": "d6776450f4ac7520613a0dcbb3a17f145cdd4dfc686bedca3c70c60375448e18"
+    },
+    {
+      "path": "packages/desktop/icons/prod/128x128.png",
+      "size": [
+        128,
+        128
+      ],
+      "format": "PNG",
+      "sha256": "ba1e97ceb986b5948ee85ff6a7b4c5910a8aa524e40bce5247162fc59da1652c"
+    },
+    {
+      "path": "packages/desktop/icons/prod/128x128@2x.png",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG",
+      "sha256": "e0a1f903aaca0150765f6b524bf73b72772d4f91dfe8a6002a00fd08d149f2fc"
+    },
+    {
+      "path": "packages/desktop/icons/prod/32x32.png",
+      "size": [
+        32,
+        32
+      ],
+      "format": "PNG",
+      "sha256": "749192fec0b24673bc49dbe9b06b8a3d4594fd717e7934fe207f53cd77dc5628"
+    },
+    {
+      "path": "packages/desktop/icons/prod/64x64.png",
+      "size": [
+        64,
+        64
+      ],
+      "format": "PNG",
+      "sha256": "057b25ec2523e61df5349dcde1e1aadcf2dd13744d57ef1b5f0d5f313b0662c9"
+    },
+    {
+      "path": "packages/desktop/icons/prod/Square107x107Logo.png",
+      "size": [
+        107,
+        107
+      ],
+      "format": "PNG",
+      "sha256": "d61640fec26f5e7ba9c92627b5b6af2a58806d5a3040ab439f886f86e6bc32c9"
+    },
+    {
+      "path": "packages/desktop/icons/prod/Square142x142Logo.png",
+      "size": [
+        142,
+        142
+      ],
+      "format": "PNG",
+      "sha256": "7471d3883804afc340ff3023ce349f23e3d637938b216ed57beeb5775ec17d43"
+    },
+    {
+      "path": "packages/desktop/icons/prod/Square150x150Logo.png",
+      "size": [
+        150,
+        150
+      ],
+      "format": "PNG",
+      "sha256": "51c910545880c55851366faa716c79a8e8f5bb1378d2f26305b37e2941f4aa3d"
+    },
+    {
+      "path": "packages/desktop/icons/prod/Square284x284Logo.png",
+      "size": [
+        284,
+        284
+      ],
+      "format": "PNG",
+      "sha256": "9974e468901b8fba87763faf920deadf402047547f2249777d96e22e4a492066"
+    },
+    {
+      "path": "packages/desktop/icons/prod/Square30x30Logo.png",
+      "size": [
+        30,
+        30
+      ],
+      "format": "PNG",
+      "sha256": "851a9e0500a9fe8f245c9702e1bfa6c96f1aa8333a12bf65a2f755f38dc2e6c6"
+    },
+    {
+      "path": "packages/desktop/icons/prod/Square310x310Logo.png",
+      "size": [
+        310,
+        310
+      ],
+      "format": "PNG",
+      "sha256": "4ace92966b3b3b855c45f39123c3c9a59ca78fc07ba21f7743445a21a7189498"
+    },
+    {
+      "path": "packages/desktop/icons/prod/Square44x44Logo.png",
+      "size": [
+        44,
+        44
+      ],
+      "format": "PNG",
+      "sha256": "fa5c16653eced63fae149fdf3f073243bc439cdd0d604f63311e2e580b02abb9"
+    },
+    {
+      "path": "packages/desktop/icons/prod/Square71x71Logo.png",
+      "size": [
+        71,
+        71
+      ],
+      "format": "PNG",
+      "sha256": "32d1156fef9ee237368b2ba7df884d9fe3560d5d786ed386ffb62ee2797748b7"
+    },
+    {
+      "path": "packages/desktop/icons/prod/Square89x89Logo.png",
+      "size": [
+        89,
+        89
+      ],
+      "format": "PNG",
+      "sha256": "d6cf47fb3a705b28169a609fab5496ba9c0c360ab0c7eca6f7395d1f87ba5b03"
+    },
+    {
+      "path": "packages/desktop/icons/prod/StoreLogo.png",
+      "size": [
+        50,
+        50
+      ],
+      "format": "PNG",
+      "sha256": "2f02dff417dffda4a85a283ac9e1a0d0fb7cc98dfba3802436d08719e3cfc5bc"
+    },
+    {
+      "path": "packages/desktop/icons/prod/android/mipmap-hdpi/ic_launcher.png",
+      "size": [
+        49,
+        49
+      ],
+      "format": "PNG",
+      "sha256": "89cff50dcaedec7d455b63e0bac808d38df622c726d805ba4d001bea3ca79ced"
+    },
+    {
+      "path": "packages/desktop/icons/prod/android/mipmap-hdpi/ic_launcher_foreground.png",
+      "size": [
+        162,
+        162
+      ],
+      "format": "PNG",
+      "sha256": "2cdca80211ef541390aa8471864ce404ea4cb81b504234161d5bc0313601878d"
+    },
+    {
+      "path": "packages/desktop/icons/prod/android/mipmap-hdpi/ic_launcher_round.png",
+      "size": [
+        49,
+        49
+      ],
+      "format": "PNG",
+      "sha256": "89cff50dcaedec7d455b63e0bac808d38df622c726d805ba4d001bea3ca79ced"
+    },
+    {
+      "path": "packages/desktop/icons/prod/android/mipmap-mdpi/ic_launcher.png",
+      "size": [
+        48,
+        48
+      ],
+      "format": "PNG",
+      "sha256": "4853db05e7cd2139af4ab22d0d03cfb9f51f6a764c225416165e3a8f5d003de3"
+    },
+    {
+      "path": "packages/desktop/icons/prod/android/mipmap-mdpi/ic_launcher_foreground.png",
+      "size": [
+        108,
+        108
+      ],
+      "format": "PNG",
+      "sha256": "507f27fcf7018cea7ae784c79edf7e5b58431886838fa6578f597a19ab29d268"
+    },
+    {
+      "path": "packages/desktop/icons/prod/android/mipmap-mdpi/ic_launcher_round.png",
+      "size": [
+        48,
+        48
+      ],
+      "format": "PNG",
+      "sha256": "4853db05e7cd2139af4ab22d0d03cfb9f51f6a764c225416165e3a8f5d003de3"
+    },
+    {
+      "path": "packages/desktop/icons/prod/android/mipmap-xhdpi/ic_launcher.png",
+      "size": [
+        96,
+        96
+      ],
+      "format": "PNG",
+      "sha256": "87e98244ee53b3355b5fb6263aebd298d2e8c37fc43b3c76c77a839b9d1171f0"
+    },
+    {
+      "path": "packages/desktop/icons/prod/android/mipmap-xhdpi/ic_launcher_foreground.png",
+      "size": [
+        216,
+        216
+      ],
+      "format": "PNG",
+      "sha256": "6d648bad0ca2c750a3a862d83c14a73ec872f8c806c02b63270c2aa4cb866645"
+    },
+    {
+      "path": "packages/desktop/icons/prod/android/mipmap-xhdpi/ic_launcher_round.png",
+      "size": [
+        96,
+        96
+      ],
+      "format": "PNG",
+      "sha256": "87e98244ee53b3355b5fb6263aebd298d2e8c37fc43b3c76c77a839b9d1171f0"
+    },
+    {
+      "path": "packages/desktop/icons/prod/android/mipmap-xxhdpi/ic_launcher.png",
+      "size": [
+        144,
+        144
+      ],
+      "format": "PNG",
+      "sha256": "535997b85679b5dd6a6eb10ce083a62e155d65547eff477d201034cb208eb237"
+    },
+    {
+      "path": "packages/desktop/icons/prod/android/mipmap-xxhdpi/ic_launcher_foreground.png",
+      "size": [
+        324,
+        324
+      ],
+      "format": "PNG",
+      "sha256": "c3fa57ac9a7ca626008fef42cb4452c497d1c2b884dbcbd95e246fe1e8a1bc6f"
+    },
+    {
+      "path": "packages/desktop/icons/prod/android/mipmap-xxhdpi/ic_launcher_round.png",
+      "size": [
+        144,
+        144
+      ],
+      "format": "PNG",
+      "sha256": "535997b85679b5dd6a6eb10ce083a62e155d65547eff477d201034cb208eb237"
+    },
+    {
+      "path": "packages/desktop/icons/prod/android/mipmap-xxxhdpi/ic_launcher.png",
+      "size": [
+        192,
+        192
+      ],
+      "format": "PNG",
+      "sha256": "41a92ad1fe554869b43e4f930f2110b58d1e78be431f3554da39d6971610f6d5"
+    },
+    {
+      "path": "packages/desktop/icons/prod/android/mipmap-xxxhdpi/ic_launcher_foreground.png",
+      "size": [
+        432,
+        432
+      ],
+      "format": "PNG",
+      "sha256": "ca128067c9f9d304578c6cf683575841666330687b6c386d70b66c8bdeed4778"
+    },
+    {
+      "path": "packages/desktop/icons/prod/android/mipmap-xxxhdpi/ic_launcher_round.png",
+      "size": [
+        192,
+        192
+      ],
+      "format": "PNG",
+      "sha256": "41a92ad1fe554869b43e4f930f2110b58d1e78be431f3554da39d6971610f6d5"
+    },
+    {
+      "path": "packages/desktop/icons/prod/dock.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG",
+      "sha256": "ec78b7d6128133909f9806d1989d478ae82243b51a26d89780a7f6759edc04a6"
+    },
+    {
+      "path": "packages/desktop/icons/prod/icon.icns",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "ICNS",
+      "sha256": "df90d82a6799cec7383895ad11acb75429bca95bc362ff755aad471e3c129d47",
+      "sizes": [
+        [
+          512,
+          512,
+          2
+        ],
+        [
+          512,
+          512,
+          1
+        ],
+        [
+          256,
+          256,
+          2
+        ],
+        [
+          256,
+          256,
+          1
+        ],
+        [
+          128,
+          128,
+          2
+        ],
+        [
+          128,
+          128,
+          1
+        ],
+        [
+          32,
+          32,
+          2
+        ],
+        [
+          16,
+          16,
+          2
+        ]
+      ]
+    },
+    {
+      "path": "packages/desktop/icons/prod/icon.ico",
+      "size": [
+        256,
+        256
+      ],
+      "format": "ICO",
+      "sha256": "e444ed0b723ae020173117190d10a6ec9572399dd05b4b094db07a3eae36d747",
+      "sizes": [
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    {
+      "path": "packages/desktop/icons/prod/icon.icon/Assets/icon.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG",
+      "sha256": "e1c65c95dfe4bfec57b699117e60e7c478f55f9ea3447b052c8bf817a7c11837"
+    },
+    {
+      "path": "packages/desktop/icons/prod/icon.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "sha256": "c814dd8e4ee0e66fc7bb4e724af2509f23ee00317436c69533ecce103bb7c0a9"
+    },
+    {
+      "path": "packages/desktop/icons/prod/ios/AppIcon-20x20@1x.png",
+      "size": [
+        20,
+        20
+      ],
+      "format": "PNG",
+      "sha256": "80ab9b4572b90d92c835893b5521e2d98ae912269e01c37adf2e047c2960b2f2"
+    },
+    {
+      "path": "packages/desktop/icons/prod/ios/AppIcon-20x20@2x-1.png",
+      "size": [
+        40,
+        40
+      ],
+      "format": "PNG",
+      "sha256": "a969fbd406e3d0b49126f2cab1a80a98f08c44318ebdf43831fb4905788f279f"
+    },
+    {
+      "path": "packages/desktop/icons/prod/ios/AppIcon-20x20@2x.png",
+      "size": [
+        40,
+        40
+      ],
+      "format": "PNG",
+      "sha256": "a969fbd406e3d0b49126f2cab1a80a98f08c44318ebdf43831fb4905788f279f"
+    },
+    {
+      "path": "packages/desktop/icons/prod/ios/AppIcon-20x20@3x.png",
+      "size": [
+        60,
+        60
+      ],
+      "format": "PNG",
+      "sha256": "d892a4e0b32803d33c4a3011df2d1bba117c5721b730f2c47350f02dac4ae4f4"
+    },
+    {
+      "path": "packages/desktop/icons/prod/ios/AppIcon-29x29@1x.png",
+      "size": [
+        29,
+        29
+      ],
+      "format": "PNG",
+      "sha256": "121858b2922f9d537423fd76b19eb1a802d2231a8b909cdd60c99d958647ea60"
+    },
+    {
+      "path": "packages/desktop/icons/prod/ios/AppIcon-29x29@2x-1.png",
+      "size": [
+        58,
+        58
+      ],
+      "format": "PNG",
+      "sha256": "a4e3456fb52b053588400d1c156066beaaaddaf67fee63c666cb8ca2834ad50a"
+    },
+    {
+      "path": "packages/desktop/icons/prod/ios/AppIcon-29x29@2x.png",
+      "size": [
+        58,
+        58
+      ],
+      "format": "PNG",
+      "sha256": "a4e3456fb52b053588400d1c156066beaaaddaf67fee63c666cb8ca2834ad50a"
+    },
+    {
+      "path": "packages/desktop/icons/prod/ios/AppIcon-29x29@3x.png",
+      "size": [
+        87,
+        87
+      ],
+      "format": "PNG",
+      "sha256": "b5a6fa670ed5d6163e73e2fc0f0d912c4ccb4c39b4b724071157aebb297b211e"
+    },
+    {
+      "path": "packages/desktop/icons/prod/ios/AppIcon-40x40@1x.png",
+      "size": [
+        40,
+        40
+      ],
+      "format": "PNG",
+      "sha256": "a969fbd406e3d0b49126f2cab1a80a98f08c44318ebdf43831fb4905788f279f"
+    },
+    {
+      "path": "packages/desktop/icons/prod/ios/AppIcon-40x40@2x-1.png",
+      "size": [
+        80,
+        80
+      ],
+      "format": "PNG",
+      "sha256": "3858bb3b3b652e6867f80cc203001d2eaa229745a68bd98f9d80cac4e7336191"
+    },
+    {
+      "path": "packages/desktop/icons/prod/ios/AppIcon-40x40@2x.png",
+      "size": [
+        80,
+        80
+      ],
+      "format": "PNG",
+      "sha256": "3858bb3b3b652e6867f80cc203001d2eaa229745a68bd98f9d80cac4e7336191"
+    },
+    {
+      "path": "packages/desktop/icons/prod/ios/AppIcon-40x40@3x.png",
+      "size": [
+        120,
+        120
+      ],
+      "format": "PNG",
+      "sha256": "c588f228651fec6e5b397138b091ddc3f137687e51bf61151804ebedc5632bdb"
+    },
+    {
+      "path": "packages/desktop/icons/prod/ios/AppIcon-512@2x.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG",
+      "sha256": "e1c65c95dfe4bfec57b699117e60e7c478f55f9ea3447b052c8bf817a7c11837"
+    },
+    {
+      "path": "packages/desktop/icons/prod/ios/AppIcon-60x60@2x.png",
+      "size": [
+        120,
+        120
+      ],
+      "format": "PNG",
+      "sha256": "c588f228651fec6e5b397138b091ddc3f137687e51bf61151804ebedc5632bdb"
+    },
+    {
+      "path": "packages/desktop/icons/prod/ios/AppIcon-60x60@3x.png",
+      "size": [
+        180,
+        180
+      ],
+      "format": "PNG",
+      "sha256": "d9eca6423c327468d1626ced9872b978c3e1dab7aa48f3ab33bcdda266281bd3"
+    },
+    {
+      "path": "packages/desktop/icons/prod/ios/AppIcon-76x76@1x.png",
+      "size": [
+        76,
+        76
+      ],
+      "format": "PNG",
+      "sha256": "4dc455555a1e8d69968f103c9e18e56b2a66902896aba134acbc79ca38ad04de"
+    },
+    {
+      "path": "packages/desktop/icons/prod/ios/AppIcon-76x76@2x.png",
+      "size": [
+        152,
+        152
+      ],
+      "format": "PNG",
+      "sha256": "1468a21bcbfa3692d6fb09c13e49aef86417cc4d6037d23cf87dc6900117c24a"
+    },
+    {
+      "path": "packages/desktop/icons/prod/ios/AppIcon-83.5x83.5@2x.png",
+      "size": [
+        167,
+        167
+      ],
+      "format": "PNG",
+      "sha256": "d6776450f4ac7520613a0dcbb3a17f145cdd4dfc686bedca3c70c60375448e18"
+    }
+  ]
+}

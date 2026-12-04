@@ -1,0 +1,649 @@
+bun install v1.4.4 (38afee6c8)
+Resolving dependencies
+Resolved, downloaded and extracted [20]
+warn: patches/@standard-community%2Fstandard-openapi@0.2.9.patch no longer applies (@standard-community/standard-openapi is no longer installed)
+warn: patches/@ai-sdk%2Fmistral@3.0.51.patch no longer applies (@ai-sdk/mistral is no longer installed)
+warn: patches/gcp-metadata@8.1.2.patch no longer applies (gcp-metadata is now 8.1.4)
+warn: patches/@ai-sdk%2Fgoogle@3.0.73.patch no longer applies (@ai-sdk/google is no longer installed)
+ENOSPC: No space left on device: failed to link package: @sentry/cli-linux-x64@2.58.6 (mkdir)
+error: ENOSPC when create temporary directory named ".c558e4a6bb2f10ce-56A.boolbase" (while extracting "boolbase")
+error: failed to download boolbase@1.0.0: InstallFailed
+  https://registry.npmjs.org/boolbase/-/boolbase-1.0.0.tgz
+error: ENOSPC when create temporary directory named ".3c6595ccd78b5d95-569.nth-check" (while extracting "nth-check")
+error: failed to download nth-check@2.1.1: InstallFailed
+  https://registry.npmjs.org/nth-check/-/nth-check-2.1.1.tgz
+error: ENOSPC when create temporary directory named ".2bae21d1bbdb3267-56C.css-what" (while extracting "css-what")
+error: failed to download css-what@6.2.2: InstallFailed
+  https://registry.npmjs.org/css-what/-/css-what-6.2.2.tgz
+error: ENOSPC when create temporary directory named ".3a0d7087697b2721-56B.spdx-exceptions" (while extracting "spdx-exceptions")
+error: failed to download spdx-exceptions@2.5.0: InstallFailed
+  https://registry.npmjs.org/spdx-exceptions/-/spdx-exceptions-2.5.0.tgz
+ENOENT: failed to link binaries of dependency he@1.2.0 for package: node-html-parser@7.1.0
+error: ENOSPC when create temporary directory named ".8c92da11e77ecbba-56D.cliui" (while extracting "@isaacs/cliui")
+error: failed to download @isaacs/cliui@9.0.0: InstallFailed
+  https://registry.npmjs.org/@isaacs/cliui/-/cliui-9.0.0.tgz
+ENOENT: failed to link binaries for package: glob@11.1.0
+ENOENT: failed to link binaries of dependency glob@11.1.0 for package: vite-plugin-icons-spritesheet@3.0.1
+ENOENT: failed to link binaries of dependency vite@7.3.7 for package: vite-plugin-icons-spritesheet@3.0.1
+error: ENOSPC when create temporary directory named ".a26b4f356da92882-56F.cssesc" (while extracting "cssesc")
+error: failed to download cssesc@3.0.0: InstallFailed
+  https://registry.npmjs.org/cssesc/-/cssesc-3.0.0.tgz
+error: ENOSPC when create temporary directory named ".7c89ebceaa6b3c53-570.spdx-license-ids" (while extracting "spdx-license-ids")
+error: failed to download spdx-license-ids@3.0.23: InstallFailed
+  https://registry.npmjs.org/spdx-license-ids/-/spdx-license-ids-3.0.23.tgz
+ENOENT: failed to link binaries of dependency semver@7.8.5 for package: @npmcli/package-json@7.0.5
+ENOENT: failed to link binaries of dependency node-gyp@12.4.0 for package: @npmcli/run-script@10.0.4
+ENOENT: failed to link binaries of dependency nopt@9.0.0 for package: @npmcli/config@10.8.1
+ENOENT: failed to link binaries of dependency semver@7.8.5 for package: @npmcli/config@10.8.1
+error: ENOSPC when create temporary directory named ".cdfded9a9d7cf830-571.util-deprecate" (while extracting "util-deprecate")
+error: failed to download util-deprecate@1.0.2: InstallFailed
+  https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz
+error: ENOSPC when create temporary directory named ".1d67d781b9345e59-572.http-cache-semantics" (while extracting "http-cache-semantics")
+error: failed to download http-cache-semantics@4.3.0: InstallFailed
+  https://registry.npmjs.org/http-cache-semantics/-/http-cache-semantics-4.3.0.tgz
+error: ENOSPC when create temporary directory named ".8543a27318b72f20-573.minipass" (while extracting "minipass")
+error: failed to download minipass@3.3.6: InstallFailed
+  https://registry.npmjs.org/minipass/-/minipass-3.3.6.tgz
+error: ENOSPC when create temporary directory named ".42dbd42422d19c74-574.tuf-js" (while extracting "tuf-js")
+error: failed to download tuf-js@4.1.0: InstallFailed
+  https://registry.npmjs.org/tuf-js/-/tuf-js-4.1.0.tgz
+error: ENOSPC when create temporary directory named ".b298650680054a94-575.negotiator" (while extracting "negotiator")
+error: failed to download negotiator@1.0.0: InstallFailed
+  https://registry.npmjs.org/negotiator/-/negotiator-1.0.0.tgz
+error: ENOSPC when create temporary directory named ".c558e4a6b5e67fb9-576.run-applescript" (while extracting "run-applescript")
+error: failed to download run-applescript@7.1.0: InstallFailed
+  https://registry.npmjs.org/run-applescript/-/run-applescript-7.1.0.tgz
+error: ENOSPC when create temporary directory named ".3a0d708767b519a8-577.agent" (while extracting "@npmcli/agent")
+error: failed to download @npmcli/agent@4.0.2: InstallFailed
+  https://registry.npmjs.org/@npmcli/agent/-/agent-4.0.2.tgz
+ENOENT: failed to link binaries of dependency is-inside-container@1.0.0 for package: open@11.0.4
+error: ENOSPC when create temporary directory named ".7c89ebcea1c107b8-578.minipass-sized" (while extracting "minipass-sized")
+error: failed to download minipass-sized@2.0.0: InstallFailed
+  https://registry.npmjs.org/minipass-sized/-/minipass-sized-2.0.0.tgz
+error: ENOSPC when create temporary directory named ".1d67d781b3d36694-579.node-domexception" (while extracting "node-domexception")
+error: failed to download node-domexception@1.0.0: InstallFailed
+  https://registry.npmjs.org/node-domexception/-/node-domexception-1.0.0.tgz
+error: ENOSPC when create temporary directory named ".5664be4aab59bb3-57A.util-buffer-from" (while extracting "@smithy/util-buffer-from")
+error: failed to download @smithy/util-buffer-from@2.2.0: InstallFailed
+  https://registry.npmjs.org/@smithy/util-buffer-from/-/util-buffer-from-2.2.0.tgz
+error: ENOSPC when create temporary directory named ".1362f11f98c69a2a-57B.glob" (while extracting "glob")
+error: failed to download glob@10.5.0: InstallFailed
+  https://registry.npmjs.org/glob/-/glob-10.5.0.tgz
+ENOENT: failed to link binaries for package: rimraf@5.0.10
+ENOENT: No such file or directory: failed to link package: lightningcss-linux-x64-gnu@1.30.1 (link)
+error: ENOSPC when create temporary directory named ".2aff362a5d170756-57C.p-locate" (while extracting "p-locate")
+error: failed to download p-locate@5.0.0: InstallFailed
+  https://registry.npmjs.org/p-locate/-/p-locate-5.0.0.tgz
+error: ENOSPC when create temporary directory named ".89082d0771252528-57D.whatwg-url" (while extracting "whatwg-url")
+error: failed to download whatwg-url@5.0.0: InstallFailed
+  https://registry.npmjs.org/whatwg-url/-/whatwg-url-5.0.0.tgz
+ENOENT: failed to link binaries of dependency @anthropic-ai/sdk@0.71.2 for package: gitlab-ai-provider@6.24.0
+error: ENOSPC when create temporary directory named ".5664be4d65f6ad2-57E.agent-base" (while extracting "agent-base")
+error: failed to download agent-base@6.0.2: InstallFailed
+  https://registry.npmjs.org/agent-base/-/agent-base-6.0.2.tgz
+error: ENOSPC when create temporary directory named ".19d3e81bd267b3df-57F.helper-remap-async-to-generator" (while extracting "@babel/helper-remap-async-to-generator")
+error: failed to download @babel/helper-remap-async-to-generator@7.29.7: InstallFailed
+  https://registry.npmjs.org/@babel/helper-remap-async-to-generator/-/helper-remap-async-to-generator-7.29.7.tgz
+ENOENT: failed to link binaries of dependency which@2.0.2 for package: @sentry/cli@2.58.6
+ENOENT: failed to link binaries of dependency @sentry/cli@2.58.6 for package: @sentry/bundler-plugins@10.71.0
+ENOENT: failed to link binaries of dependency rollup@4.62.4 for package: @sentry/bundler-plugins@10.71.0
+error: ENOSPC extracting tarball for "lightningcss-linux-x64-musl" (at byte 0 of 3427470)
+ENOENT: failed to link binaries of dependency jiti@2.7.0 for package: @tailwindcss/node@4.1.11
+ENOENT: failed to link binaries of dependency vite@7.3.7 for package: @tailwindcss/vite@4.1.11
+error: ENOSPC when create temporary directory named ".a05634287733b6df-580.helper-replace-supers" (while extracting "@babel/helper-replace-supers")
+error: failed to download @babel/helper-replace-supers@7.29.7: InstallFailed
+  https://registry.npmjs.org/@babel/helper-replace-supers/-/helper-replace-supers-7.29.7.tgz
+error: ENOSPC when create temporary directory named ".1362f11fe63e571b-581.helper-create-regexp-features-pl" (while extracting "@babel/helper-create-regexp-features-plugin")
+error: failed to download @babel/helper-create-regexp-features-plugin@7.29.7: InstallFailed
+  https://registry.npmjs.org/@babel/helper-create-regexp-features-plugin/-/helper-create-regexp-features-plugin-7.29.7.tgz
+error: ENOSPC when create temporary directory named ".740bff9cccea0b43-582.esutils" (while extracting "esutils")
+error: failed to download esutils@2.0.3: InstallFailed
+  https://registry.npmjs.org/esutils/-/esutils-2.0.3.tgz
+error: ENOSPC when create temporary directory named ".b612a238a1bd6adb-583.helper-define-polyfill-provider" (while extracting "@babel/helper-define-polyfill-provider")
+error: failed to download @babel/helper-define-polyfill-provider@0.6.8: InstallFailed
+  https://registry.npmjs.org/@babel/helper-define-polyfill-provider/-/helper-define-polyfill-provider-0.6.8.tgz
+ENOENT: failed to link binaries of dependency semver@6.3.1 for package: babel-plugin-polyfill-corejs2@0.4.17
+error: ENOSPC when create temporary directory named ".a958e0f3f1bbac-584.es-errors" (while extracting "es-errors")
+error: failed to download es-errors@1.3.0: InstallFailed
+  https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz
+error: ENOSPC when create temporary directory named ".2aff362a59b425a6-585.is-core-module" (while extracting "is-core-module")
+error: failed to download is-core-module@2.16.2: InstallFailed
+  https://registry.npmjs.org/is-core-module/-/is-core-module-2.16.2.tgz
+error: ENOSPC when create temporary directory named ".89082d0775421fcb-586.path-parse" (while extracting "path-parse")
+error: failed to download path-parse@1.0.7: InstallFailed
+  https://registry.npmjs.org/path-parse/-/path-parse-1.0.7.tgz
+error: ENOENT extracting tarball for "@img/sharp-libvips-linux-x64" (at byte 8219515 of 8219515)
+ENOENT: failed to link binaries of dependency semver@7.8.5 for package: sharp@0.35.5
+ENOENT: failed to link binaries of dependency workerd@1.20261102.1 for package: miniflare@5.20261102.0-beta
+ENOENT: failed to link binaries of dependency esbuild@0.28.2 for package: wrangler@4.156.2
+ENOENT: failed to link binaries of dependency workerd@1.20261102.1 for package: wrangler@4.156.2
+error: ENOSPC when create temporary directory named ".c309ca6bdc7c260a-587.estree-walker" (while extracting "estree-walker")
+error: failed to download estree-walker@2.0.2: InstallFailed
+  https://registry.npmjs.org/estree-walker/-/estree-walker-2.0.2.tgz
+ENOENT: failed to link binaries of dependency rollup@4.62.4 for package: @rollup/pluginutils@5.4.0
+ENOENT: failed to link binaries of dependency rollup@4.62.4 for package: @rollup/plugin-babel@6.1.0
+ENOENT: failed to link binaries of dependency rollup@4.62.4 for package: @rollup/plugin-replace@6.0.3
+error: ENOSPC when create temporary directory named ".5ae95ba6877d4e46-588.supports-preserve-symlinks-flag" (while extracting "supports-preserve-symlinks-flag")
+error: failed to download supports-preserve-symlinks-flag@1.0.0: InstallFailed
+  https://registry.npmjs.org/supports-preserve-symlinks-flag/-/supports-preserve-symlinks-flag-1.0.0.tgz
+ENOENT: failed to link binaries for package: resolve@1.22.12
+ENOENT: failed to link binaries of dependency resolve@1.22.12 for package: @rollup/plugin-node-resolve@16.0.3
+ENOENT: failed to link binaries of dependency rollup@4.62.4 for package: @rollup/plugin-node-resolve@16.0.3
+error: ENOSPC when create temporary directory named ".f201cf9112f3e634-589.call-bind" (while extracting "call-bind")
+error: failed to download call-bind@1.0.9: InstallFailed
+  https://registry.npmjs.org/call-bind/-/call-bind-1.0.9.tgz
+error: ENOSPC when create temporary directory named ".42280801b933668e-58A.define-properties" (while extracting "define-properties")
+error: failed to download define-properties@1.2.1: InstallFailed
+  https://registry.npmjs.org/define-properties/-/define-properties-1.2.1.tgz
+error: ENOSPC when create temporary directory named ".19d3e81bda0b5cae-58B.call-bound" (while extracting "call-bound")
+error: failed to download call-bound@1.0.4: InstallFailed
+  https://registry.npmjs.org/call-bound/-/call-bound-1.0.4.tgz
+error: ENOSPC when create temporary directory named ".a05634287c0bedc6-58C.es-abstract" (while extracting "es-abstract")
+error: failed to download es-abstract@1.24.2: InstallFailed
+  https://registry.npmjs.org/es-abstract/-/es-abstract-1.24.2.tgz
+error: ENOSPC when create temporary directory named ".740bff9cc528f2bc-58D.has-symbols" (while extracting "has-symbols")
+error: failed to download has-symbols@1.1.0: InstallFailed
+  https://registry.npmjs.org/has-symbols/-/has-symbols-1.1.0.tgz
+error: ENOSPC when create temporary directory named ".b612a238aed30394-58E.internal-slot" (while extracting "internal-slot")
+error: failed to download internal-slot@1.1.0: InstallFailed
+  https://registry.npmjs.org/internal-slot/-/internal-slot-1.1.0.tgz
+error: ENOSPC when create temporary directory named ".9bba5eb31838b2c1-58F.gopd" (while extracting "gopd")
+error: failed to download gopd@1.2.0: InstallFailed
+  https://registry.npmjs.org/gopd/-/gopd-1.2.0.tgz
+error: ENOSPC when create temporary directory named ".a958e0fc8db9fc-590.regexp.prototype.flags" (while extracting "regexp.prototype.flags")
+error: failed to download regexp.prototype.flags@1.5.4: InstallFailed
+  https://registry.npmjs.org/regexp.prototype.flags/-/regexp.prototype.flags-1.5.4.tgz
+error: ENOSPC when create temporary directory named ".44ed771e577ab0f7-591.es-object-atoms" (while extracting "es-object-atoms")
+error: failed to download es-object-atoms@1.1.2: InstallFailed
+  https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.2.tgz
+error: ENOSPC when create temporary directory named ".c309ca6bd6398567-592.get-intrinsic" (while extracting "get-intrinsic")
+error: failed to download get-intrinsic@1.3.0: InstallFailed
+  https://registry.npmjs.org/get-intrinsic/-/get-intrinsic-1.3.0.tgz
+error: ENOSPC when create temporary directory named ".4a0e2eab538f3aba-593.helper-optimise-call-expression" (while extracting "@babel/helper-optimise-call-expression")
+error: failed to download @babel/helper-optimise-call-expression@7.29.7: InstallFailed
+  https://registry.npmjs.org/@babel/helper-optimise-call-expression/-/helper-optimise-call-expression-7.29.7.tgz
+error: ENOSPC when create temporary directory named ".5ae95ba681724f3d-594.set-function-name" (while extracting "set-function-name")
+error: failed to download set-function-name@2.0.2: InstallFailed
+  https://registry.npmjs.org/set-function-name/-/set-function-name-2.0.2.tgz
+error: ENOSPC when create temporary directory named ".f201cf9114957660-595.crypto-random-string" (while extracting "crypto-random-string")
+error: failed to download crypto-random-string@2.0.0: InstallFailed
+  https://registry.npmjs.org/crypto-random-string/-/crypto-random-string-2.0.0.tgz
+error: ENOSPC when create temporary directory named ".c3843839309eb35b-596.web-streams-polyfill" (while extracting "web-streams-polyfill")
+error: failed to download web-streams-polyfill@3.3.3: InstallFailed
+  https://registry.npmjs.org/web-streams-polyfill/-/web-streams-polyfill-3.3.3.tgz
+ENOENT: failed to link binaries of dependency rimraf@5.0.10 for package: gaxios@7.1.3
+error: ENOSPC when create temporary directory named ".f1b16703af99bbe-597.forwarded" (while extracting "forwarded")
+error: failed to download forwarded@0.2.0: InstallFailed
+  https://registry.npmjs.org/forwarded/-/forwarded-0.2.0.tgz
+error: ENOSPC when create temporary directory named ".42280801a29d28c3-598.toidentifier" (while extracting "toidentifier")
+error: failed to download toidentifier@1.0.1: InstallFailed
+  https://registry.npmjs.org/toidentifier/-/toidentifier-1.0.1.tgz
+error: ENOSPC when create temporary directory named ".9d6a4ffc8557b0d5-599.helper-member-expression-to-func" (while extracting "@babel/helper-member-expression-to-functions")
+error: failed to download @babel/helper-member-expression-to-functions@7.29.7: InstallFailed
+  https://registry.npmjs.org/@babel/helper-member-expression-to-functions/-/helper-member-expression-to-functions-7.29.7.tgz
+ENOENT: failed to link binaries of dependency semver@6.3.1 for package: @babel/helper-create-class-features-plugin@7.29.7
+ENOENT: failed to link binaries of dependency semver@6.3.1 for package: @babel/preset-env@7.29.7
+error: ENOSPC when create temporary directory named ".9bba5eb307fe4036-59A.setprototypeof" (while extracting "setprototypeof")
+error: failed to download setprototypeof@1.2.0: InstallFailed
+  https://registry.npmjs.org/setprototypeof/-/setprototypeof-1.2.0.tgz
+error: ENOSPC when create temporary directory named ".44ed771e48a5ba9b-59B.ee-first" (while extracting "ee-first")
+error: failed to download ee-first@1.1.1: InstallFailed
+  https://registry.npmjs.org/ee-first/-/ee-first-1.1.1.tgz
+error: ENOSPC when create temporary directory named ".4a0e2eab4c53fb04-59C.to-regex-range" (while extracting "to-regex-range")
+error: failed to download to-regex-range@5.0.1: InstallFailed
+  https://registry.npmjs.org/to-regex-range/-/to-regex-range-5.0.1.tgz
+error: ENOSPC when create temporary directory named ".c38438393142ab2a-59D.side-channel" (while extracting "side-channel")
+error: failed to download side-channel@1.1.1: InstallFailed
+  https://registry.npmjs.org/side-channel/-/side-channel-1.1.1.tgz
+error: ENOSPC when create temporary directory named ".f1b16703aaef4dd-59E.es-define-property" (while extracting "es-define-property")
+error: failed to download es-define-property@1.0.1: InstallFailed
+  https://registry.npmjs.org/es-define-property/-/es-define-property-1.0.1.tgz
+ENOENT: failed to link binaries of dependency detect-libc@1.0.3 for package: @parcel/watcher@2.5.1
+error: ENOSPC when create temporary directory named ".9d6a4ffc82a8db39-59F.wrappy" (while extracting "wrappy")
+error: failed to download wrappy@1.0.2: InstallFailed
+  https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz
+error: ENOSPC when create temporary directory named ".7c7be345b5794a6c-5A0.is-promise" (while extracting "is-promise")
+error: failed to download is-promise@4.0.0: InstallFailed
+  https://registry.npmjs.org/is-promise/-/is-promise-4.0.0.tgz
+error: ENOSPC when create temporary directory named ".3abe095eb17144a0-5A1.ipaddr.js" (while extracting "ipaddr.js")
+error: failed to download ipaddr.js@1.9.1: InstallFailed
+  https://registry.npmjs.org/ipaddr.js/-/ipaddr.js-1.9.1.tgz
+error: ENOSPC when create temporary directory named ".78ded075c76be4b4-5A2.media-typer" (while extracting "media-typer")
+error: failed to download media-typer@1.1.1: InstallFailed
+  https://registry.npmjs.org/media-typer/-/media-typer-1.1.1.tgz
+error: ENOSPC when create temporary directory named ".a077e43e61936b5c-5A3.safer-buffer" (while extracting "safer-buffer")
+error: failed to download safer-buffer@2.1.2: InstallFailed
+  https://registry.npmjs.org/safer-buffer/-/safer-buffer-2.1.2.tgz
+error: ENOSPC when create temporary directory named ".cdcea78c4c516258-5A5.run-parallel" (while extracting "run-parallel")
+error: failed to download run-parallel@1.2.0: InstallFailed
+  https://registry.npmjs.org/run-parallel/-/run-parallel-1.2.0.tgz
+error: ENOSPC when create temporary directory named ".7c7be345b90e9081-5A4.balanced-match" (while extracting "balanced-match")
+error: failed to download balanced-match@1.0.2: InstallFailed
+  https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz
+error: ENOSPC when create temporary directory named ".d3f09bfd3c06aad6-5A6.detect-node" (while extracting "detect-node")
+error: failed to download detect-node@2.1.0: InstallFailed
+  https://registry.npmjs.org/detect-node/-/detect-node-2.1.0.tgz
+ENOENT: failed to link binaries of dependency @npmcli/installed-package-contents@4.0.0 for package: pacote@21.5.1
+ENOENT: failed to link binaries of dependency @anthropic-ai/sdk@1.3.0 for package: @anthropic-ai/claude-agent-sdk@0.3.301
+ENOENT: failed to link binaries of dependency @textjs/opencode@1.6.1 for package: @textjs/app@1.6.1
+ENOENT: failed to link binaries of dependency vite@6.4.5 for package: @textjs/app@1.6.1
+ENOENT: failed to link binaries of dependency pacote@21.5.1 for package: @npmcli/metavuln-calculator@9.0.3
+ENOENT: failed to link binaries of dependency semver@7.8.5 for package: @npmcli/metavuln-calculator@9.0.3
+ENOENT: failed to link binaries of dependency @npmcli/installed-package-contents@4.0.0 for package: @npmcli/arborist@9.4.0
+ENOENT: failed to link binaries of dependency nopt@9.0.0 for package: @npmcli/arborist@9.4.0
+ENOENT: failed to link binaries of dependency pacote@21.5.1 for package: @npmcli/arborist@9.4.0
+ENOENT: failed to link binaries of dependency semver@7.8.5 for package: @npmcli/arborist@9.4.0
+error: ENOSPC when create temporary directory named ".3abe095ebd347c83-5A7.sprintf-js" (while extracting "sprintf-js")
+error: failed to download sprintf-js@1.1.3: InstallFailed
+  https://registry.npmjs.org/sprintf-js/-/sprintf-js-1.1.3.tgz
+error: ENOSPC when create temporary directory named ".78ded075cab7c83f-5A8.concat-map" (while extracting "concat-map")
+error: failed to download concat-map@0.0.1: InstallFailed
+  https://registry.npmjs.org/concat-map/-/concat-map-0.0.1.tgz
+ENOENT: failed to link binaries for package: @electron/asar@3.4.1
+error: ENOSPC when create temporary directory named ".eb91d52629a0b09-5AA.reusify" (while extracting "reusify")
+error: failed to download reusify@1.1.0: InstallFailed
+  https://registry.npmjs.org/reusify/-/reusify-1.1.0.tgz
+error: ENOSPC when create temporary directory named ".a077e43e61bc7184-5A9.jackspeak" (while extracting "jackspeak")
+error: failed to download jackspeak@3.4.3: InstallFailed
+  https://registry.npmjs.org/jackspeak/-/jackspeak-3.4.3.tgz
+error: ENOSPC when create temporary directory named ".628e3ac5820ab333-5AB.type-fest" (while extracting "type-fest")
+error: failed to download type-fest@0.13.1: InstallFailed
+  https://registry.npmjs.org/type-fest/-/type-fest-0.13.1.tgz
+error: ENOSPC when create temporary directory named ".cdcea78c4e65bac4-5AC.defer-to-connect" (while extracting "defer-to-connect")
+error: failed to download defer-to-connect@2.0.1: InstallFailed
+  https://registry.npmjs.org/defer-to-connect/-/defer-to-connect-2.0.1.tgz
+error: ENOSPC when create temporary directory named ".d81ac41d5ff31ed7-5AD.json-stringify-safe" (while extracting "json-stringify-safe")
+error: failed to download json-stringify-safe@5.0.1: InstallFailed
+  https://registry.npmjs.org/json-stringify-safe/-/json-stringify-safe-5.0.1.tgz
+error: ENOSPC when create temporary directory named ".d3f09bfd3e77ed10-5AE.globalthis" (while extracting "globalthis")
+error: failed to download globalthis@1.0.4: InstallFailed
+  https://registry.npmjs.org/globalthis/-/globalthis-1.0.4.tgz
+error: ENOSPC when create temporary directory named ".eb91d52611d1bd2-5AF.semver-compare" (while extracting "semver-compare")
+error: failed to download semver-compare@1.0.0: InstallFailed
+  https://registry.npmjs.org/semver-compare/-/semver-compare-1.0.0.tgz
+ENOENT: failed to link binaries of dependency semver@7.8.5 for package: global-agent@3.0.0
+error: ENOSPC when create temporary directory named ".628e3ac5817b6749-5B0.http-cache-semantics" (while extracting "@types/http-cache-semantics")
+error: failed to download @types/http-cache-semantics@4.2.0: InstallFailed
+  https://registry.npmjs.org/@types/http-cache-semantics/-/http-cache-semantics-4.2.0.tgz
+error: ENOSPC when create temporary directory named ".d81ac41d596a6623-5B1.normalize-url" (while extracting "normalize-url")
+error: failed to download normalize-url@6.1.0: InstallFailed
+  https://registry.npmjs.org/normalize-url/-/normalize-url-6.1.0.tgz
+error: ENOSPC when create temporary directory named ".4bcab3c97c2bab4-5B2.keyv" (while extracting "@types/keyv")
+error: failed to download @types/keyv@3.1.4: InstallFailed
+  https://registry.npmjs.org/@types/keyv/-/keyv-3.1.4.tgz
+error: ENOSPC when create temporary directory named ".4bcab3c97b305d2-5B3.clone-response" (while extracting "clone-response")
+error: failed to download clone-response@1.0.3: InstallFailed
+  https://registry.npmjs.org/clone-response/-/clone-response-1.0.3.tgz
+error: ENOSPC when create temporary directory named ".14be3fefb8708926-5B4.get-stream" (while extracting "get-stream")
+error: failed to download get-stream@5.2.0: InstallFailed
+  https://registry.npmjs.org/get-stream/-/get-stream-5.2.0.tgz
+error: ENOSPC when create temporary directory named ".fcce4c8cbbfe34da-5B5.mimic-response" (while extracting "mimic-response")
+error: failed to download mimic-response@3.1.0: InstallFailed
+  https://registry.npmjs.org/mimic-response/-/mimic-response-3.1.0.tgz
+error: ENOSPC when create temporary directory named ".cbd6f92da0ee4aad-5B6.quick-lru" (while extracting "quick-lru")
+error: failed to download quick-lru@5.1.1: InstallFailed
+  https://registry.npmjs.org/quick-lru/-/quick-lru-5.1.1.tgz
+error: ENOSPC when create temporary directory named ".fdead22d99c8eedc-5B7.utf8-byte-length" (while extracting "utf8-byte-length")
+error: failed to download utf8-byte-length@1.0.5: InstallFailed
+  https://registry.npmjs.org/utf8-byte-length/-/utf8-byte-length-1.0.5.tgz
+error: ENOSPC when create temporary directory named ".694781c714d78970-5B8.keyv" (while extracting "keyv")
+error: failed to download keyv@4.5.4: InstallFailed
+  https://registry.npmjs.org/keyv/-/keyv-4.5.4.tgz
+ENOENT: failed to link binaries of dependency js-yaml@4.3.2 for package: builder-util@26.15.3
+ENOENT: failed to link binaries of dependency js-yaml@4.3.2 for package: dmg-builder@26.15.7
+error: ENOSPC when create temporary directory named ".a56aa382fe9056b6-5B9.delayed-stream" (while extracting "delayed-stream")
+error: failed to download delayed-stream@1.0.0: InstallFailed
+  https://registry.npmjs.org/delayed-stream/-/delayed-stream-1.0.0.tgz
+error: ENOSPC when create temporary directory named ".62ce02a04203cb40-5BA.minimatch" (while extracting "minimatch")
+error: failed to download minimatch@5.1.9: InstallFailed
+  https://registry.npmjs.org/minimatch/-/minimatch-5.1.9.tgz
+ENOENT: failed to link binaries for package: jake@10.9.4
+ENOENT: failed to link binaries of dependency jake@10.9.4 for package: ejs@3.1.10
+ENOENT: failed to link binaries of dependency ejs@3.1.10 for package: @trickfilm400/rollup-plugin-off-main-thread@3.0.0-pre1
+ENOENT: failed to link binaries of dependency json5@2.2.3 for package: @trickfilm400/rollup-plugin-off-main-thread@3.0.0-pre1
+ENOENT: failed to link binaries of dependency glob@11.1.0 for package: workbox-build@7.4.1
+ENOENT: failed to link binaries of dependency rollup@4.62.4 for package: workbox-build@7.4.1
+ENOENT: failed to link binaries of dependency vite@8.2.4 for package: vite-plugin-pwa@1.3.0
+error: ENOSPC when create temporary directory named ".14be3fef8679d39e-5BB.yocto-queue" (while extracting "yocto-queue")
+error: failed to download yocto-queue@0.1.0: InstallFailed
+  https://registry.npmjs.org/yocto-queue/-/yocto-queue-0.1.0.tgz
+ENOENT: failed to link binaries of dependency @electron/asar@3.4.1 for package: @electron/universal@2.0.3
+error: ENOSPC when create temporary directory named ".fcce4c8c852bfdcd-5BC.resolve-alpn" (while extracting "resolve-alpn")
+error: failed to download resolve-alpn@1.2.1: InstallFailed
+  https://registry.npmjs.org/resolve-alpn/-/resolve-alpn-1.2.1.tgz
+ENOENT: failed to link binaries of dependency semver@6.3.1 for package: @electron/get@3.1.0
+error: ENOSPC when create temporary directory named ".c0c51ecb12538a69-5BD.mime-db" (while extracting "mime-db")
+error: failed to download mime-db@1.52.0: InstallFailed
+  https://registry.npmjs.org/mime-db/-/mime-db-1.52.0.tgz
+error: ENOSPC when create temporary directory named ".d5dd4d29936164b0-5BE.has-tostringtag" (while extracting "has-tostringtag")
+error: failed to download has-tostringtag@1.0.2: InstallFailed
+  https://registry.npmjs.org/has-tostringtag/-/has-tostringtag-1.0.2.tgz
+error: ENOSPC when create temporary directory named ".6cb9a7a178432d17-5BF.function-bind" (while extracting "function-bind")
+error: failed to download function-bind@1.1.2: InstallFailed
+  https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz
+ENOENT: failed to link binaries of dependency mime@2.6.0 for package: electron-publish@26.15.3
+error: ENOSPC when create temporary directory named ".b8a683359c557711-5C0.isarray" (while extracting "isarray")
+error: failed to download isarray@1.0.0: InstallFailed
+  https://registry.npmjs.org/isarray/-/isarray-1.0.0.tgz
+error: ENOSPC when create temporary directory named ".cbd6f92d9f0b3a9d-5C1.process-nextick-args" (while extracting "process-nextick-args")
+error: failed to download process-nextick-args@2.0.1: InstallFailed
+  https://registry.npmjs.org/process-nextick-args/-/process-nextick-args-2.0.1.tgz
+error: ENOSPC when create temporary directory named ".f7886a695223edef-5C2.safe-buffer" (while extracting "safe-buffer")
+error: failed to download safe-buffer@5.1.2: InstallFailed
+  https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz
+error: ENOSPC when create temporary directory named ".fdead22da64c802f-5C3.core-util-is" (while extracting "core-util-is")
+error: failed to download core-util-is@1.0.3: InstallFailed
+  https://registry.npmjs.org/core-util-is/-/core-util-is-1.0.3.tgz
+error: ENOSPC when create temporary directory named ".b6d4850fd20bbaf5-5C4.string_decoder" (while extracting "string_decoder")
+error: failed to download string_decoder@1.1.1: InstallFailed
+  https://registry.npmjs.org/string_decoder/-/string_decoder-1.1.1.tgz
+ENOENT: failed to link binaries of dependency @electron/asar@3.4.1 for package: app-builder-lib@26.15.7
+ENOENT: failed to link binaries of dependency @electron/fuses@1.8.0 for package: app-builder-lib@26.15.7
+ENOENT: failed to link binaries of dependency @electron/osx-sign@1.3.3 for package: app-builder-lib@26.15.7
+ENOENT: failed to link binaries of dependency @electron/rebuild@4.2.0 for package: app-builder-lib@26.15.7
+ENOENT: failed to link binaries of dependency ejs@3.1.10 for package: app-builder-lib@26.15.7
+ENOENT: failed to link binaries of dependency jiti@2.7.0 for package: app-builder-lib@26.15.7
+ENOENT: failed to link binaries of dependency js-yaml@4.3.2 for package: app-builder-lib@26.15.7
+ENOENT: failed to link binaries of dependency json5@2.2.3 for package: app-builder-lib@26.15.7
+ENOENT: failed to link binaries of dependency semver@7.7.4 for package: app-builder-lib@26.15.7
+ENOENT: failed to link binaries of dependency which@5.0.0 for package: app-builder-lib@26.15.7
+ENOENT: failed to link binaries of dependency js-yaml@4.3.2 for package: dmg-builder@26.15.7
+ENOENT: failed to link binaries for package: electron-builder@26.15.7
+error: ENOSPC when create temporary directory named ".c3f0b4ea63f75d14-5C5.mkdirp" (while extracting "mkdirp")
+error: failed to download mkdirp@0.5.6: InstallFailed
+  https://registry.npmjs.org/mkdirp/-/mkdirp-0.5.6.tgz
+error: ENOSPC when create temporary directory named ".a092ce334892c117-5C6.cross-dirname" (while extracting "cross-dirname")
+error: failed to download cross-dirname@0.1.0: InstallFailed
+  https://registry.npmjs.org/cross-dirname/-/cross-dirname-0.1.0.tgz
+error: ENOSPC when create temporary directory named ".c357bd1fd59424a6-5C7.rimraf" (while extracting "rimraf")
+error: failed to download rimraf@2.6.3: InstallFailed
+  https://registry.npmjs.org/rimraf/-/rimraf-2.6.3.tgz
+error: ENOSPC when create temporary directory named ".694781c72f5a0df9-5C8.sort-keys" (while extracting "sort-keys")
+error: failed to download sort-keys@1.1.2: InstallFailed
+  https://registry.npmjs.org/sort-keys/-/sort-keys-1.1.2.tgz
+error: ENOSPC when create temporary directory named ".a56aa382c6d9a4a4-5C9.stubborn-utils" (while extracting "stubborn-utils")
+error: failed to download stubborn-utils@1.0.2: InstallFailed
+  https://registry.npmjs.org/stubborn-utils/-/stubborn-utils-1.0.2.tgz
+error: ENOSPC when create temporary directory named ".62ce02a07a29cc40-5CA.cliui" (while extracting "cliui")
+error: failed to download cliui@9.0.1: InstallFailed
+  https://registry.npmjs.org/cliui/-/cliui-9.0.1.tgz
+error: ENOSPC when create temporary directory named ".c0c51ecb15c874bf-5CB.postject" (while extracting "postject")
+error: failed to download postject@1.0.0-alpha.6: InstallFailed
+  https://registry.npmjs.org/postject/-/postject-1.0.0-alpha.6.tgz
+ENOENT: failed to link binaries for package: @electron/windows-sign@1.2.2
+ENOENT: failed to link binaries of dependency @electron/asar@3.4.1 for package: electron-winstaller@5.4.0
+ENOENT: failed to link binaries of dependency @electron/windows-sign@1.2.2 for package: electron-winstaller@5.4.0
+error: ENOSPC when create temporary directory named ".d5dd4d2994d045b4-5CC.string-width" (while extracting "string-width")
+error: failed to download string-width@8.2.2: InstallFailed
+  https://registry.npmjs.org/string-width/-/string-width-8.2.2.tgz
+error: ENOSPC when create temporary directory named ".6cb9a7a17eddd957-5CD.yargs-parser" (while extracting "yargs-parser")
+error: failed to download yargs-parser@22.0.0: InstallFailed
+  https://registry.npmjs.org/yargs-parser/-/yargs-parser-22.0.0.tgz
+ENOENT: failed to link binaries for package: @puppeteer/browsers@3.2.1
+ENOENT: failed to link binaries of dependency @puppeteer/browsers@3.2.1 for package: puppeteer-core@25.9.0
+ENOENT: failed to link binaries of dependency chrome-launcher@1.2.1 for package: lighthouse@13.4.1
+error: ENOSPC when create temporary directory named ".b8a683359509df64-5CE.micromark-factory-mdx-expression" (while extracting "micromark-factory-mdx-expression")
+error: failed to download micromark-factory-mdx-expression@2.0.3: InstallFailed
+  https://registry.npmjs.org/micromark-factory-mdx-expression/-/micromark-factory-mdx-expression-2.0.3.tgz
+error: ENOSPC when create temporary directory named ".f7886a695bd1480a-5CF.esast-util-from-estree" (while extracting "esast-util-from-estree")
+error: failed to download esast-util-from-estree@2.0.0: InstallFailed
+  https://registry.npmjs.org/esast-util-from-estree/-/esast-util-from-estree-2.0.0.tgz
+ENOENT: failed to link binaries of dependency acorn@8.18.0 for package: esast-util-from-js@2.0.1
+ENOENT: failed to link binaries of dependency acorn@8.18.0 for package: recma-jsx@1.0.1
+error: ENOSPC when create temporary directory named ".b6d4850fdc07593d-5D0.inline-style-parser" (while extracting "inline-style-parser")
+error: failed to download inline-style-parser@0.2.7: InstallFailed
+  https://registry.npmjs.org/inline-style-parser/-/inline-style-parser-0.2.7.tgz
+error: ENOSPC when create temporary directory named ".c3f0b4ea6dedbed9-5D1.unist-util-modify-children" (while extracting "unist-util-modify-children")
+error: failed to download unist-util-modify-children@4.0.0: InstallFailed
+  https://registry.npmjs.org/unist-util-modify-children/-/unist-util-modify-children-4.0.0.tgz
+error: ENOSPC when create temporary directory named ".a092ce334693201d-5D2.micromark-util-events-to-acorn" (while extracting "micromark-util-events-to-acorn")
+error: failed to download micromark-util-events-to-acorn@2.0.3: InstallFailed
+  https://registry.npmjs.org/micromark-util-events-to-acorn/-/micromark-util-events-to-acorn-2.0.3.tgz
+ENOENT: failed to link binaries of dependency acorn@8.18.0 for package: micromark-extension-mdxjs@3.0.0
+ENOENT: failed to link binaries of dependency acorn@8.18.0 for package: @mdx-js/mdx@3.1.1
+error: ENOSPC when create temporary directory named ".c357bd1fdba8d0aa-5D3.regex-utilities" (while extracting "regex-utilities")
+error: failed to download regex-utilities@2.3.0: InstallFailed
+  https://registry.npmjs.org/regex-utilities/-/regex-utilities-2.3.0.tgz
+ENOENT: failed to link binaries of dependency h3@2.0.7 for package: @solidjs/start@2.1.0
+ENOENT: failed to link binaries of dependency srvx@0.12.8 for package: @solidjs/start@2.1.0
+ENOENT: failed to link binaries of dependency vite@8.2.4 for package: @solidjs/start@2.1.0
+error: ENOSPC when create temporary directory named ".20e32712adeb9b9-5D4.unist-util-visit-children" (while extracting "unist-util-visit-children")
+error: failed to download unist-util-visit-children@3.0.0: InstallFailed
+  https://registry.npmjs.org/unist-util-visit-children/-/unist-util-visit-children-3.0.0.tgz
+error: ENOSPC when create temporary directory named ".66bd7ac4c29f6ea1-5D5.socks-proxy-agent" (while extracting "socks-proxy-agent")
+error: failed to download socks-proxy-agent@8.0.5: InstallFailed
+  https://registry.npmjs.org/socks-proxy-agent/-/socks-proxy-agent-8.0.5.tgz
+error: ENOSPC when create temporary directory named ".20e32712bd345a9-5D6.models" (while extracting "@tufjs/models")
+error: failed to download @tufjs/models@4.1.0: InstallFailed
+  https://registry.npmjs.org/@tufjs/models/-/models-4.1.0.tgz
+error: ENOSPC when create temporary directory named ".66bd7ac4c359c026-5D7.webidl-conversions" (while extracting "webidl-conversions")
+error: failed to download webidl-conversions@3.0.1: InstallFailed
+  https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-3.0.1.tgz
+error: ENOSPC when create temporary directory named ".cd5dd8b81d8e674e-5D8.is-array-buffer" (while extracting "@smithy/is-array-buffer")
+error: failed to download @smithy/is-array-buffer@2.2.0: InstallFailed
+  https://registry.npmjs.org/@smithy/is-array-buffer/-/is-array-buffer-2.2.0.tgz
+error: ENOSPC when create temporary directory named ".f879ad8d3beba54b-5D9.regexpu-core" (while extracting "regexpu-core")
+error: failed to download regexpu-core@6.4.0: InstallFailed
+  https://registry.npmjs.org/regexpu-core/-/regexpu-core-6.4.0.tgz
+error: ENOSPC when create temporary directory named ".cd5dd8b803fb3073-5DA.helper-wrap-function" (while extracting "@babel/helper-wrap-function")
+error: failed to download @babel/helper-wrap-function@7.29.7: InstallFailed
+  https://registry.npmjs.org/@babel/helper-wrap-function/-/helper-wrap-function-7.29.7.tgz
+error: ENOSPC when create temporary directory named ".9de9e4288c55de25-5DB.call-bind-apply-helpers" (while extracting "call-bind-apply-helpers")
+error: failed to download call-bind-apply-helpers@1.0.2: InstallFailed
+  https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz
+error: ENOSPC when create temporary directory named ".37dc6cfbe004d4ab-5DC.set-function-length" (while extracting "set-function-length")
+error: failed to download set-function-length@1.2.2: InstallFailed
+  https://registry.npmjs.org/set-function-length/-/set-function-length-1.2.2.tgz
+error: ENOSPC when create temporary directory named ".f879ad8d3b3e3890-5DD.define-data-property" (while extracting "define-data-property")
+error: failed to download define-data-property@1.1.4: InstallFailed
+  https://registry.npmjs.org/define-data-property/-/define-data-property-1.1.4.tgz
+error: ENOSPC when create temporary directory named ".70f4022b5f133a8a-5DE.lodash.debounce" (while extracting "lodash.debounce")
+error: failed to download lodash.debounce@4.0.8: InstallFailed
+  https://registry.npmjs.org/lodash.debounce/-/lodash.debounce-4.0.8.tgz
+error: ENOSPC when create temporary directory named ".a9d10fa526474f5c-5DF.tr46" (while extracting "tr46")
+error: failed to download tr46@0.0.3: InstallFailed
+  https://registry.npmjs.org/tr46/-/tr46-0.0.3.tgz
+error: ENOSPC when create temporary directory named ".d9b3091ee3221cfb-5E0.path-scurry" (while extracting "path-scurry")
+error: failed to download path-scurry@1.11.1: InstallFailed
+  https://registry.npmjs.org/path-scurry/-/path-scurry-1.11.1.tgz
+error: ENOSPC when create temporary directory named ".598da81d8780cc4e-5E1.array-buffer-byte-length" (while extracting "array-buffer-byte-length")
+error: failed to download array-buffer-byte-length@1.0.2: InstallFailed
+  https://registry.npmjs.org/array-buffer-byte-length/-/array-buffer-byte-length-1.0.2.tgz
+error: ENOSPC when create temporary directory named ".9de9e4288e75da76-5E2.has-property-descriptors" (while extracting "has-property-descriptors")
+error: failed to download has-property-descriptors@1.0.2: InstallFailed
+  https://registry.npmjs.org/has-property-descriptors/-/has-property-descriptors-1.0.2.tgz
+error: ENOSPC when create temporary directory named ".2e41c93b957cc80f-5E3.object-keys" (while extracting "object-keys")
+error: failed to download object-keys@1.1.1: InstallFailed
+  https://registry.npmjs.org/object-keys/-/object-keys-1.1.1.tgz
+error: ENOSPC when create temporary directory named ".8aa2065aa220134e-5E4.data-view-buffer" (while extracting "data-view-buffer")
+error: failed to download data-view-buffer@1.0.2: InstallFailed
+  https://registry.npmjs.org/data-view-buffer/-/data-view-buffer-1.0.2.tgz
+error: ENOSPC when create temporary directory named ".e6becc8f3f5a4077-5E5.available-typed-arrays" (while extracting "available-typed-arrays")
+error: failed to download available-typed-arrays@1.0.7: InstallFailed
+  https://registry.npmjs.org/available-typed-arrays/-/available-typed-arrays-1.0.7.tgz
+ENOSPC: No space left on device: failed to link package: @cloudflare/workerd-linux-64@1.20261001.1 (mkdir)
+ENOENT: failed to link binaries for package: workerd@1.20261001.1
+ENOENT: failed to link binaries of dependency workerd@1.20261001.1 for package: miniflare@5.20261001.0-alpha
+ENOENT: failed to link binaries of dependency workerd@1.20261001.1 for package: @cloudflare/runtime-types@0.1.7
+ENOENT: failed to link binaries of dependency @cloudflare/codemods@0.4.0 for package: cf@1.0.0-beta.12
+error: ENOSPC when create temporary directory named ".37dc6cfbe43850a3-5E6.data-view-byte-length" (while extracting "data-view-byte-length")
+error: failed to download data-view-byte-length@1.0.2: InstallFailed
+  https://registry.npmjs.org/data-view-byte-length/-/data-view-byte-length-1.0.2.tgz
+error: ENOSPC when create temporary directory named ".e5ee0f7b43d5fc2c-5E7.arraybuffer.prototype.slice" (while extracting "arraybuffer.prototype.slice")
+error: failed to download arraybuffer.prototype.slice@1.0.4: InstallFailed
+  https://registry.npmjs.org/arraybuffer.prototype.slice/-/arraybuffer.prototype.slice-1.0.4.tgz
+error: ENOSPC when create temporary directory named ".70f4022b5903b522-5E8.data-view-byte-offset" (while extracting "data-view-byte-offset")
+error: failed to download data-view-byte-offset@1.0.1: InstallFailed
+  https://registry.npmjs.org/data-view-byte-offset/-/data-view-byte-offset-1.0.1.tgz
+error: ENOSPC when create temporary directory named ".e0c8ef2e5d123f15-5E9.es-to-primitive" (while extracting "es-to-primitive")
+error: failed to download es-to-primitive@1.3.4: InstallFailed
+  https://registry.npmjs.org/es-to-primitive/-/es-to-primitive-1.3.4.tgz
+error: ENOSPC when create temporary directory named ".a9d10fa5201692ac-5EA.get-proto" (while extracting "get-proto")
+error: failed to download get-proto@1.0.1: InstallFailed
+  https://registry.npmjs.org/get-proto/-/get-proto-1.0.1.tgz
+error: ENOSPC when create temporary directory named ".8a951fbb98603ebb-5EB.function.prototype.name" (while extracting "function.prototype.name")
+error: failed to download function.prototype.name@1.2.0: InstallFailed
+  https://registry.npmjs.org/function.prototype.name/-/function.prototype.name-1.2.0.tgz
+error: ENOSPC when create temporary directory named ".d9b3091ee482ca84-5EC.get-symbol-description" (while extracting "get-symbol-description")
+error: failed to download get-symbol-description@1.1.0: InstallFailed
+  https://registry.npmjs.org/get-symbol-description/-/get-symbol-description-1.1.0.tgz
+error: ENOSPC when create temporary directory named ".2a7f8649cea36cdb-5ED.is-array-buffer" (while extracting "is-array-buffer")
+error: failed to download is-array-buffer@3.0.5: InstallFailed
+  https://registry.npmjs.org/is-array-buffer/-/is-array-buffer-3.0.5.tgz
+error: ENOSPC when create temporary directory named ".598da81d8c67a9aa-5EE.is-callable" (while extracting "is-callable")
+error: failed to download is-callable@1.2.7: InstallFailed
+  https://registry.npmjs.org/is-callable/-/is-callable-1.2.7.tgz
+error: ENOSPC when create temporary directory named ".891068ce30e07ff7-5EF.is-data-view" (while extracting "is-data-view")
+error: failed to download is-data-view@1.0.2: InstallFailed
+  https://registry.npmjs.org/is-data-view/-/is-data-view-1.0.2.tgz
+error: ENOSPC when create temporary directory named ".2e41c93b9a23ae47-5F0.is-regex" (while extracting "is-regex")
+error: failed to download is-regex@1.2.1: InstallFailed
+  https://registry.npmjs.org/is-regex/-/is-regex-1.2.1.tgz
+error: ENOSPC when create temporary directory named ".1c7eff44ca5647d5-5F1.has-proto" (while extracting "has-proto")
+error: failed to download has-proto@1.2.0: InstallFailed
+  https://registry.npmjs.org/has-proto/-/has-proto-1.2.0.tgz
+error: ENOSPC when create temporary directory named ".8aa2065aadc1b762-5F2.is-typed-array" (while extracting "is-typed-array")
+error: failed to download is-typed-array@1.1.15: InstallFailed
+  https://registry.npmjs.org/is-typed-array/-/is-typed-array-1.1.15.tgz
+error: ENOSPC when create temporary directory named ".bdaa97c8c33ece02-5F3.is-negative-zero" (while extracting "is-negative-zero")
+error: failed to download is-negative-zero@2.0.3: InstallFailed
+  https://registry.npmjs.org/is-negative-zero/-/is-negative-zero-2.0.3.tgz
+error: ENOSPC when create temporary directory named ".e6becc8f30ad2d63-5F4.is-set" (while extracting "is-set")
+error: failed to download is-set@2.0.3: InstallFailed
+  https://registry.npmjs.org/is-set/-/is-set-2.0.3.tgz
+error: ENOSPC when create temporary directory named ".5bef4abb9e64352c-5F5.is-string" (while extracting "is-string")
+error: failed to download is-string@1.1.1: InstallFailed
+  https://registry.npmjs.org/is-string/-/is-string-1.1.1.tgz
+error: ENOSPC when create temporary directory named ".e5ee0f7b49c0b207-5F6.is-shared-array-buffer" (while extracting "is-shared-array-buffer")
+error: failed to download is-shared-array-buffer@1.0.4: InstallFailed
+  https://registry.npmjs.org/is-shared-array-buffer/-/is-shared-array-buffer-1.0.4.tgz
+error: ENOSPC when create temporary directory named ".e0c8ef2e57fc0649-5F7.is-weakref" (while extracting "is-weakref")
+error: failed to download is-weakref@1.1.1: InstallFailed
+  https://registry.npmjs.org/is-weakref/-/is-weakref-1.1.1.tgz
+error: ENOSPC when create temporary directory named ".8a951fbb91fa93fa-5F8.object-inspect" (while extracting "object-inspect")
+error: failed to download object-inspect@1.13.4: InstallFailed
+  https://registry.npmjs.org/object-inspect/-/object-inspect-1.13.4.tgz
+error: ENOSPC when create temporary directory named ".9fd009b7398138e-5F9.math-intrinsics" (while extracting "math-intrinsics")
+error: failed to download math-intrinsics@1.1.0: InstallFailed
+  https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz
+error: ENOSPC when create temporary directory named ".2a7f86493717da6b-5FA.own-keys" (while extracting "own-keys")
+error: failed to download own-keys@1.0.2: InstallFailed
+  https://registry.npmjs.org/own-keys/-/own-keys-1.0.2.tgz
+error: ENOSPC when create temporary directory named ".eca0c05f175b7e89-5FB.object.assign" (while extracting "object.assign")
+error: failed to download object.assign@4.1.7: InstallFailed
+  https://registry.npmjs.org/object.assign/-/object.assign-4.1.7.tgz
+error: ENOSPC when create temporary directory named ".891068cec91c144b-5FC.safe-array-concat" (while extracting "safe-array-concat")
+error: failed to download safe-array-concat@1.1.4: InstallFailed
+  https://registry.npmjs.org/safe-array-concat/-/safe-array-concat-1.1.4.tgz
+error: ENOSPC when create temporary directory named ".1c7eff44341ee8f0-5FD.safe-regex-test" (while extracting "safe-regex-test")
+error: failed to download safe-regex-test@1.1.0: InstallFailed
+  https://registry.npmjs.org/safe-regex-test/-/safe-regex-test-1.1.0.tgz
+error: ENOSPC when create temporary directory named ".bdaa97c83d48d90c-5FE.set-proto" (while extracting "set-proto")
+error: failed to download set-proto@1.0.0: InstallFailed
+  https://registry.npmjs.org/set-proto/-/set-proto-1.0.0.tgz
+error: ENOSPC when create temporary directory named ".8aef2f0ae74ef46c-5FF.safe-push-apply" (while extracting "safe-push-apply")
+error: failed to download safe-push-apply@1.0.0: InstallFailed
+  https://registry.npmjs.org/safe-push-apply/-/safe-push-apply-1.0.0.tgz
+error: ENOSPC when create temporary directory named ".5bef4abb6015f45b-600.stop-iteration-iterator" (while extracting "stop-iteration-iterator")
+error: failed to download stop-iteration-iterator@1.1.0: InstallFailed
+  https://registry.npmjs.org/stop-iteration-iterator/-/stop-iteration-iterator-1.1.0.tgz
+error: ENOSPC when create temporary directory named ".9fd009b8e2e4aed-601.string.prototype.trim" (while extracting "string.prototype.trim")
+error: failed to download string.prototype.trim@1.2.11: InstallFailed
+  https://registry.npmjs.org/string.prototype.trim/-/string.prototype.trim-1.2.11.tgz
+error: ENOSPC when create temporary directory named ".eca0c05f148b3919-602.typed-array-buffer" (while extracting "typed-array-buffer")
+error: failed to download typed-array-buffer@1.0.3: InstallFailed
+  https://registry.npmjs.org/typed-array-buffer/-/typed-array-buffer-1.0.3.tgz
+error: ENOSPC when create temporary directory named ".8aef2f0ae6adf0f7-603.string.prototype.trimend" (while extracting "string.prototype.trimend")
+error: failed to download string.prototype.trimend@1.0.10: InstallFailed
+  https://registry.npmjs.org/string.prototype.trimend/-/string.prototype.trimend-1.0.10.tgz
+error: ENOSPC when create temporary directory named ".46afb30bd4aa81e9-604.typed-array-byte-length" (while extracting "typed-array-byte-length")
+error: failed to download typed-array-byte-length@1.0.3: InstallFailed
+  https://registry.npmjs.org/typed-array-byte-length/-/typed-array-byte-length-1.0.3.tgz
+error: ENOSPC when create temporary directory named ".1e17af9669f0442d-605.string.prototype.trimstart" (while extracting "string.prototype.trimstart")
+error: failed to download string.prototype.trimstart@1.0.8: InstallFailed
+  https://registry.npmjs.org/string.prototype.trimstart/-/string.prototype.trimstart-1.0.8.tgz
+error: ENOSPC when create temporary directory named ".1c6ec50ec4422049-606.typed-array-byte-offset" (while extracting "typed-array-byte-offset")
+error: failed to download typed-array-byte-offset@1.0.4: InstallFailed
+  https://registry.npmjs.org/typed-array-byte-offset/-/typed-array-byte-offset-1.0.4.tgz
+error: ENOSPC when create temporary directory named ".185ec666920d0695-607.unbox-primitive" (while extracting "unbox-primitive")
+error: failed to download unbox-primitive@1.1.0: InstallFailed
+  https://registry.npmjs.org/unbox-primitive/-/unbox-primitive-1.1.0.tgz
+error: ENOSPC extracting tarball for "@ibm/plex" (at byte 145567086 of 169903199)
+error: failed to download @ibm/plex@6.4.1: ENOSPC
+  https://registry.npmjs.org/@ibm/plex/-/plex-6.4.1.tgz
+warn: ENOSPC extracting tarball from lightningcss-linux-x64-musl
+
+warn: ENOENT extracting tarball from @img/sharp-libvips-linux-x64
+
+warn: skipping @ff-labs/fff-bin-darwin-arm64@0.10.5: unsupported platform (wants os "darwin", cpu "arm64")
+
+warn: skipping @ff-labs/fff-bin-linux-arm64-gnu@0.10.5: unsupported platform (wants cpu "arm64")
+
+warn: skipping @ff-labs/fff-bin-win32-arm64@0.10.5: unsupported platform (wants os "win32", cpu "arm64")
+
+warn: skipping @ff-labs/fff-bin-win32-x64@0.10.5: unsupported platform (wants os "win32")
+
+warn: skipping @lydell/node-pty-darwin-arm64@1.2.0-beta.12: unsupported platform (wants os "darwin", cpu "arm64")
+
+warn: skipping @lydell/node-pty-darwin-x64@1.2.0-beta.12: unsupported platform (wants os "darwin")
+
+warn: skipping @lydell/node-pty-linux-arm64@1.2.0-beta.12: unsupported platform (wants cpu "arm64")
+
+warn: skipping @lydell/node-pty-win32-arm64@1.2.0-beta.12: unsupported platform (wants os "win32", cpu "arm64")
+
+warn: skipping @lydell/node-pty-win32-x64@1.2.0-beta.12: unsupported platform (wants os "win32")
+
+warn: skipping @parcel/watcher-darwin-arm64@2.5.1: unsupported platform (wants os "darwin", cpu "arm64")
+
+warn: skipping @parcel/watcher-linux-arm64-glibc@2.5.1: unsupported platform (wants cpu "arm64")
+
+warn: skipping @parcel/watcher-win32-arm64@2.5.1: unsupported platform (wants os "win32", cpu "arm64")
+
+warn: skipping @parcel/watcher-win32-x64@2.5.1: unsupported platform (wants os "win32")
+
+warn: skipping @yuuang/ffi-rs-darwin-arm64@1.3.2: unsupported platform (wants os "darwin", cpu "arm64")
+
+warn: skipping @yuuang/ffi-rs-linux-arm64-gnu@1.3.2: unsupported platform (wants cpu "arm64")
+
+warn: skipping @yuuang/ffi-rs-win32-arm64-msvc@1.3.2: unsupported platform (wants os "win32", cpu "arm64")
+
+warn: skipping @yuuang/ffi-rs-win32-x64-msvc@1.3.2: unsupported platform (wants os "win32")
+
+warn: skipping @number0/iroh-darwin-arm64@1.2.0: unsupported platform (wants os "darwin", cpu "arm64")
+
+warn: skipping @number0/iroh-linux-arm64-gnu@1.2.0: unsupported platform (wants cpu "arm64")
+
+warn: skipping @number0/iroh-linux-arm64-musl@1.2.0: unsupported platform (wants cpu "arm64")
+
+warn: skipping @number0/iroh-win32-arm64-msvc@1.2.0: unsupported platform (wants os "win32", cpu "arm64")
+
+warn: skipping @number0/iroh-win32-x64-msvc@1.2.0: unsupported platform (wants os "win32")
+
+warn: skipping @parcel/watcher-darwin-x64@2.5.1: unsupported platform (wants os "darwin")
+
+warn: skipping @parcel/watcher-linux-arm64-musl@2.5.1: unsupported platform (wants cpu "arm64")
+
+$ bun run --cwd packages/core fix-node-pty
+$ bun run script/fix-node-pty.ts
+$ husky
+
++ @ast-grep/cli@0.44.0
++ @hona/strobe@0.44.1
++ @oxlint/plugins@1.93.0
++ @tsconfig/bun@1.0.9
++ @types/bun@1.4.3
++ @types/mime-types@3.0.1
++ @types/react@19.2.17
++ @typescript/native@7.1.0-beta
++ glob@13.0.5
++ husky@9.1.7
++ oxlint@1.93.0
++ prettier@3.6.2
++ semver@7.8.5
++ turbo@2.10.2
++ typescript@6.0.2
+
+1363 packages installed [17.36s]
+
+Blocked 2 postinstalls. Run `bun pm untrusted` for details.
+Failed to install 222 packages

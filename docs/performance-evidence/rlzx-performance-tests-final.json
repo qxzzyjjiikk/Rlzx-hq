@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-performance-tests-final",
+  "cwd": "/workspace/rlzx-hq/packages/rlzx-harness",
+  "command": [
+    "bun",
+    "run",
+    "test"
+  ],
+  "started_at_utc": "2026-11-25T08:28:12.356437+00:00",
+  "finished_at_utc": "2026-11-25T08:28:12.721557+00:00",
+  "duration_seconds": 0.365,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-performance-tests-final.log",
+  "provider_credentials_removed": true
+}

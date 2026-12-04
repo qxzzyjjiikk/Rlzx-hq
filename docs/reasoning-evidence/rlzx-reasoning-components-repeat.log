@@ -1,0 +1,339 @@
+[1A[2K[2m[WebServer] [22m[0m[2m[35m$[0m [2m[1mvite --port 6006 --port "6223" --strictPort[0m
+
+[1A[2K[2m[WebServer] [22m(node:15185) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22m
+[2m[WebServer] [22m  VITE v7.3.7  ready in 406 ms
+[2m[WebServer] [22m
+
+[1A[2K[2m[WebServer] [22m  ➜  Local:   http://127.0.0.1:6223/
+
+
+Running 50 tests using 2 workers
+
+[1A[2K(node:15204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:15205) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:15204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/50] [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the shared renderer's supplied reasoning in a bottom sheet and dismisses cleanly
+[1A[2K(node:15205) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[2/50] [components] › component-tests/reasoning-activity.spec.ts:49:1 › updates elapsed time from the supplied start time and freezes at completion
+[1A[2K[3/50] [components] › component-tests/reasoning-activity.spec.ts:71:1 › keeps full reasoning inline and does not open a modal automatically
+[1A[2K[4/50] [components] › component-tests/reasoning-activity.spec.ts:77:1 › does not invent a duration or reasoning text when the provider supplies neither
+[1A[2K[5/50] [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed
+[1A[2K(node:15702) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:15702) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[6/50] [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the shared renderer's supplied reasoning in a bottom sheet and dismisses cleanly
+[1A[2K[7/50] [components] › component-tests/reasoning-activity.spec.ts:49:1 › updates elapsed time from the supplied start time and freezes at completion
+[1A[2K[8/50] [components] › component-tests/reasoning-activity.spec.ts:71:1 › keeps full reasoning inline and does not open a modal automatically
+[1A[2K[9/50] [components] › component-tests/reasoning-activity.spec.ts:77:1 › does not invent a duration or reasoning text when the provider supplies neither
+[1A[2K[10/50] [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed
+[1A[2K  1) [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed 
+
+    [31mTest timeout of 60000ms exceeded.[39m
+
+    Error: locator.evaluate: Test timeout of 60000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('#story-root').getByRole('button', { name: 'Remove row', exact: true })[22m
+
+
+      92 |   await root
+      93 |     .getByRole("button", { name: "Remove row", exact: true })
+    > 94 |     .evaluate((button: HTMLButtonElement) => button.click())
+         |      ^
+      95 |   await expect(page.getByRole("dialog")).toHaveCount(0)
+      96 |   await expect(root.locator(".rlzx-reasoning-trigger")).toHaveCount(0)
+      97 |   await root.getByRole("button", { name: "Add update", exact: true }).click()
+        at /workspace/rlzx-hq/packages/session-ui/component-tests/reasoning-activity.spec.ts:94:6
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../dev/shm/rlzx-reasoning-test-results/reasoning-activity-closes--39e3a-n-its-source-row-is-removed-components/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../dev/shm/rlzx-reasoning-test-results/reasoning-activity-closes--39e3a-n-its-source-row-is-removed-components/error-context.md
+
+
+[1A[2K(node:16089) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:16089) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[11/50] [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the shared renderer's supplied reasoning in a bottom sheet and dismisses cleanly
+[1A[2K[12/50] [components] › component-tests/reasoning-activity.spec.ts:49:1 › updates elapsed time from the supplied start time and freezes at completion
+[1A[2K[13/50] [components] › component-tests/reasoning-activity.spec.ts:71:1 › keeps full reasoning inline and does not open a modal automatically
+[1A[2K[14/50] [components] › component-tests/reasoning-activity.spec.ts:77:1 › does not invent a duration or reasoning text when the provider supplies neither
+[1A[2K[15/50] [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed
+[1A[2K  2) [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed 
+
+    [31mTest timeout of 60000ms exceeded.[39m
+
+    Error: locator.evaluate: Test timeout of 60000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('#story-root').getByRole('button', { name: 'Remove row', exact: true })[22m
+
+
+      92 |   await root
+      93 |     .getByRole("button", { name: "Remove row", exact: true })
+    > 94 |     .evaluate((button: HTMLButtonElement) => button.click())
+         |      ^
+      95 |   await expect(page.getByRole("dialog")).toHaveCount(0)
+      96 |   await expect(root.locator(".rlzx-reasoning-trigger")).toHaveCount(0)
+      97 |   await root.getByRole("button", { name: "Add update", exact: true }).click()
+        at /workspace/rlzx-hq/packages/session-ui/component-tests/reasoning-activity.spec.ts:94:6
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../dev/shm/rlzx-reasoning-test-results/reasoning-activity-closes--39e3a-n-its-source-row-is-removed-components-repeat1/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../dev/shm/rlzx-reasoning-test-results/reasoning-activity-closes--39e3a-n-its-source-row-is-removed-components-repeat1/error-context.md
+
+
+[1A[2K(node:16426) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:16426) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[16/50] [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the shared renderer's supplied reasoning in a bottom sheet and dismisses cleanly
+[1A[2K[17/50] [components] › component-tests/reasoning-activity.spec.ts:49:1 › updates elapsed time from the supplied start time and freezes at completion
+[1A[2K[18/50] [components] › component-tests/reasoning-activity.spec.ts:71:1 › keeps full reasoning inline and does not open a modal automatically
+[1A[2K[19/50] [components] › component-tests/reasoning-activity.spec.ts:77:1 › does not invent a duration or reasoning text when the provider supplies neither
+[1A[2K[20/50] [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed
+[1A[2K  3) [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed 
+
+    [31mTest timeout of 60000ms exceeded.[39m
+
+    Error: locator.evaluate: Test timeout of 60000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('#story-root').getByRole('button', { name: 'Remove row', exact: true })[22m
+
+
+      92 |   await root
+      93 |     .getByRole("button", { name: "Remove row", exact: true })
+    > 94 |     .evaluate((button: HTMLButtonElement) => button.click())
+         |      ^
+      95 |   await expect(page.getByRole("dialog")).toHaveCount(0)
+      96 |   await expect(root.locator(".rlzx-reasoning-trigger")).toHaveCount(0)
+      97 |   await root.getByRole("button", { name: "Add update", exact: true }).click()
+        at /workspace/rlzx-hq/packages/session-ui/component-tests/reasoning-activity.spec.ts:94:6
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../dev/shm/rlzx-reasoning-test-results/reasoning-activity-closes--39e3a-n-its-source-row-is-removed-components-repeat2/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../dev/shm/rlzx-reasoning-test-results/reasoning-activity-closes--39e3a-n-its-source-row-is-removed-components-repeat2/error-context.md
+
+
+[1A[2K(node:16846) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:16846) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[21/50] [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the shared renderer's supplied reasoning in a bottom sheet and dismisses cleanly
+[1A[2K[22/50] [components] › component-tests/reasoning-activity.spec.ts:49:1 › updates elapsed time from the supplied start time and freezes at completion
+[1A[2K[23/50] [components] › component-tests/reasoning-activity.spec.ts:71:1 › keeps full reasoning inline and does not open a modal automatically
+[1A[2K[24/50] [components] › component-tests/reasoning-activity.spec.ts:77:1 › does not invent a duration or reasoning text when the provider supplies neither
+[1A[2K[25/50] [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed
+[1A[2K  4) [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed 
+
+    [31mTest timeout of 60000ms exceeded.[39m
+
+    Error: locator.evaluate: Test timeout of 60000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('#story-root').getByRole('button', { name: 'Remove row', exact: true })[22m
+
+
+      92 |   await root
+      93 |     .getByRole("button", { name: "Remove row", exact: true })
+    > 94 |     .evaluate((button: HTMLButtonElement) => button.click())
+         |      ^
+      95 |   await expect(page.getByRole("dialog")).toHaveCount(0)
+      96 |   await expect(root.locator(".rlzx-reasoning-trigger")).toHaveCount(0)
+      97 |   await root.getByRole("button", { name: "Add update", exact: true }).click()
+        at /workspace/rlzx-hq/packages/session-ui/component-tests/reasoning-activity.spec.ts:94:6
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../dev/shm/rlzx-reasoning-test-results/reasoning-activity-closes--39e3a-n-its-source-row-is-removed-components-repeat3/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../dev/shm/rlzx-reasoning-test-results/reasoning-activity-closes--39e3a-n-its-source-row-is-removed-components-repeat3/error-context.md
+
+
+[1A[2K(node:17198) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:17198) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[26/50] [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the shared renderer's supplied reasoning in a bottom sheet and dismisses cleanly
+[1A[2K[27/50] [components] › component-tests/reasoning-activity.spec.ts:49:1 › updates elapsed time from the supplied start time and freezes at completion
+[1A[2K[28/50] [components] › component-tests/reasoning-activity.spec.ts:71:1 › keeps full reasoning inline and does not open a modal automatically
+[1A[2K[29/50] [components] › component-tests/reasoning-activity.spec.ts:77:1 › does not invent a duration or reasoning text when the provider supplies neither
+[1A[2K[30/50] [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed
+[1A[2K  5) [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed 
+
+    [31mTest timeout of 60000ms exceeded.[39m
+
+    Error: locator.evaluate: Test timeout of 60000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('#story-root').getByRole('button', { name: 'Remove row', exact: true })[22m
+
+
+      92 |   await root
+      93 |     .getByRole("button", { name: "Remove row", exact: true })
+    > 94 |     .evaluate((button: HTMLButtonElement) => button.click())
+         |      ^
+      95 |   await expect(page.getByRole("dialog")).toHaveCount(0)
+      96 |   await expect(root.locator(".rlzx-reasoning-trigger")).toHaveCount(0)
+      97 |   await root.getByRole("button", { name: "Add update", exact: true }).click()
+        at /workspace/rlzx-hq/packages/session-ui/component-tests/reasoning-activity.spec.ts:94:6
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../dev/shm/rlzx-reasoning-test-results/reasoning-activity-closes--39e3a-n-its-source-row-is-removed-components-repeat4/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../dev/shm/rlzx-reasoning-test-results/reasoning-activity-closes--39e3a-n-its-source-row-is-removed-components-repeat4/error-context.md
+
+
+[1A[2K(node:17588) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:17588) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[31/50] [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the shared renderer's supplied reasoning in a bottom sheet and dismisses cleanly
+[1A[2K[32/50] [components] › component-tests/reasoning-activity.spec.ts:49:1 › updates elapsed time from the supplied start time and freezes at completion
+[1A[2K[33/50] [components] › component-tests/reasoning-activity.spec.ts:71:1 › keeps full reasoning inline and does not open a modal automatically
+[1A[2K[34/50] [components] › component-tests/reasoning-activity.spec.ts:77:1 › does not invent a duration or reasoning text when the provider supplies neither
+[1A[2K[35/50] [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed
+[1A[2K  6) [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed 
+
+    [31mTest timeout of 60000ms exceeded.[39m
+
+    Error: locator.evaluate: Test timeout of 60000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('#story-root').getByRole('button', { name: 'Remove row', exact: true })[22m
+
+
+      92 |   await root
+      93 |     .getByRole("button", { name: "Remove row", exact: true })
+    > 94 |     .evaluate((button: HTMLButtonElement) => button.click())
+         |      ^
+      95 |   await expect(page.getByRole("dialog")).toHaveCount(0)
+      96 |   await expect(root.locator(".rlzx-reasoning-trigger")).toHaveCount(0)
+      97 |   await root.getByRole("button", { name: "Add update", exact: true }).click()
+        at /workspace/rlzx-hq/packages/session-ui/component-tests/reasoning-activity.spec.ts:94:6
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../dev/shm/rlzx-reasoning-test-results/reasoning-activity-closes--39e3a-n-its-source-row-is-removed-components-repeat5/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../dev/shm/rlzx-reasoning-test-results/reasoning-activity-closes--39e3a-n-its-source-row-is-removed-components-repeat5/error-context.md
+
+
+[1A[2K(node:17940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:17940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[36/50] [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the shared renderer's supplied reasoning in a bottom sheet and dismisses cleanly
+[1A[2K[37/50] [components] › component-tests/reasoning-activity.spec.ts:49:1 › updates elapsed time from the supplied start time and freezes at completion
+[1A[2K[38/50] [components] › component-tests/reasoning-activity.spec.ts:71:1 › keeps full reasoning inline and does not open a modal automatically
+[1A[2K[39/50] [components] › component-tests/reasoning-activity.spec.ts:77:1 › does not invent a duration or reasoning text when the provider supplies neither
+[1A[2K[40/50] [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed
+[1A[2K  7) [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed 
+
+    [31mTest timeout of 60000ms exceeded.[39m
+
+    Error: locator.evaluate: Test timeout of 60000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('#story-root').getByRole('button', { name: 'Remove row', exact: true })[22m
+
+
+      92 |   await root
+      93 |     .getByRole("button", { name: "Remove row", exact: true })
+    > 94 |     .evaluate((button: HTMLButtonElement) => button.click())
+         |      ^
+      95 |   await expect(page.getByRole("dialog")).toHaveCount(0)
+      96 |   await expect(root.locator(".rlzx-reasoning-trigger")).toHaveCount(0)
+      97 |   await root.getByRole("button", { name: "Add update", exact: true }).click()
+        at /workspace/rlzx-hq/packages/session-ui/component-tests/reasoning-activity.spec.ts:94:6
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../dev/shm/rlzx-reasoning-test-results/reasoning-activity-closes--39e3a-n-its-source-row-is-removed-components-repeat6/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../dev/shm/rlzx-reasoning-test-results/reasoning-activity-closes--39e3a-n-its-source-row-is-removed-components-repeat6/error-context.md
+
+
+[1A[2K(node:18321) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:18321) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[41/50] [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the shared renderer's supplied reasoning in a bottom sheet and dismisses cleanly
+[1A[2K[42/50] [components] › component-tests/reasoning-activity.spec.ts:49:1 › updates elapsed time from the supplied start time and freezes at completion
+[1A[2K[43/50] [components] › component-tests/reasoning-activity.spec.ts:71:1 › keeps full reasoning inline and does not open a modal automatically
+[1A[2K[44/50] [components] › component-tests/reasoning-activity.spec.ts:77:1 › does not invent a duration or reasoning text when the provider supplies neither
+[1A[2K[45/50] [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed
+[1A[2K  8) [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed 
+
+    [31mTest timeout of 60000ms exceeded.[39m
+
+    Error: locator.evaluate: Test timeout of 60000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('#story-root').getByRole('button', { name: 'Remove row', exact: true })[22m
+
+
+      92 |   await root
+      93 |     .getByRole("button", { name: "Remove row", exact: true })
+    > 94 |     .evaluate((button: HTMLButtonElement) => button.click())
+         |      ^
+      95 |   await expect(page.getByRole("dialog")).toHaveCount(0)
+      96 |   await expect(root.locator(".rlzx-reasoning-trigger")).toHaveCount(0)
+      97 |   await root.getByRole("button", { name: "Add update", exact: true }).click()
+        at /workspace/rlzx-hq/packages/session-ui/component-tests/reasoning-activity.spec.ts:94:6
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../dev/shm/rlzx-reasoning-test-results/reasoning-activity-closes--39e3a-n-its-source-row-is-removed-components-repeat7/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../dev/shm/rlzx-reasoning-test-results/reasoning-activity-closes--39e3a-n-its-source-row-is-removed-components-repeat7/error-context.md
+
+

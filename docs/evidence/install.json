@@ -1,0 +1,16 @@
+{
+  "name": "install",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bun",
+    "install",
+    "--frozen-lockfile"
+  ],
+  "started_at_utc": "2026-11-24T08:14:16.897142+00:00",
+  "finished_at_utc": "2026-11-24T08:14:34.288308+00:00",
+  "duration_seconds": 17.391,
+  "exit_code": 1,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/install.log",
+  "provider_credentials_removed": true
+}

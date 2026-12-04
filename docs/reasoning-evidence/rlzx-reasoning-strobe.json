@@ -1,0 +1,22 @@
+{
+  "name": "rlzx-reasoning-strobe",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bunx",
+    "--no-install",
+    "strobe",
+    "bench",
+    "packages/app/perf/timeline.bench.ts",
+    "--base",
+    "origin/dev",
+    "--head",
+    "."
+  ],
+  "started_at_utc": "2026-11-25T11:24:35.809486+00:00",
+  "finished_at_utc": "2026-11-25T11:24:38.787272+00:00",
+  "duration_seconds": 2.978,
+  "exit_code": 4,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-reasoning-strobe.log",
+  "provider_credentials_removed": true
+}

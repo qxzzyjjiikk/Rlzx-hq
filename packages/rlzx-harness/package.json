@@ -1,0 +1,12 @@
+{
+  "name": "@rlzx/harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": { ".": "./src/index.ts", "./server": "./src/index.ts" },
+  "scripts": { "build": "bun script/build.ts", "test": "bun test src --only-failures", "typecheck": "bun check --no-script", "typecheck:tsc": "tsc --noEmit" },
+  "dependencies": { "@opencode/plugin": "workspace:*", "@vscode/tree-sitter-wasm": "0.3.1", "typescript": "catalog:" },
+  "peerDependencies": { "effect": "^4.1.0" },
+  "devDependencies": { "@tsconfig/bun": "catalog:", "@types/bun": "catalog:", "effect": "catalog:" }
+}

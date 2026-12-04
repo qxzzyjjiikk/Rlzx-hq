@@ -1,0 +1,23 @@
+{
+  "name": "cli-build-restored",
+  "cwd": "/workspace/rlzx-hq/packages/cli",
+  "command": [
+    "env",
+    "OPENCODE_CHANNEL=beta",
+    "OPENCODE_VERSION=0.0.0-rlzx-baseline-f25b090",
+    "bun",
+    "run",
+    "build",
+    "--single",
+    "--baseline",
+    "--skip-install",
+    "--outdir=/dev/shm/rlzx-cli-dist"
+  ],
+  "started_at_utc": "2026-11-24T08:23:03.867104+00:00",
+  "finished_at_utc": "2026-11-24T08:31:21.535743+00:00",
+  "duration_seconds": 497.669,
+  "exit_code": 1,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/cli-build-restored.log",
+  "provider_credentials_removed": true
+}

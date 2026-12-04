@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-reasoning-types",
+  "cwd": "/workspace/rlzx-hq/packages/session-ui",
+  "command": [
+    "bun",
+    "run",
+    "typecheck:tsc"
+  ],
+  "started_at_utc": "2026-11-25T11:39:06.370286+00:00",
+  "finished_at_utc": "2026-11-25T11:39:10.309240+00:00",
+  "duration_seconds": 3.939,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-reasoning-types.log",
+  "provider_credentials_removed": true
+}

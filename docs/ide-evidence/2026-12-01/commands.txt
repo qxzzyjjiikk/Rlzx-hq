@@ -1,0 +1,13 @@
+Executed on Linux with Bun 1.4.4, 2026-12-01.
+Repository root: bun run check (37 tasks), git diff --check -- packages.
+packages/client: bun run generate.
+packages/app: bun run build; bun run typecheck:tsc; bun run typecheck:e2e.
+packages/core: bun run typecheck:tsc; bun run script/test.ts test/location-filesystem.test.ts test/file-mutation.test.ts.
+packages/server: bun run typecheck:tsc; bun test test/fs.test.ts.
+packages/gui-plugins: bun run typecheck:tsc; bun test src/file/editor-machine.test.ts.
+Browser: PLAYWRIGHT_BUILD=1 with an isolated built-app static server on port 3256; Chromium headless 148, 1 worker.
+Browser grep 1: workspace editor|the free usage limit opens|the Go usage limit|context hides zero cost (6 passed).
+Browser grep 2: background activity alignment|compaction progress|automatic compaction|suppresses the scrollbar (6 passed).
+Document browser scenarios proxy only document routes to a real isolated runtime; surrounding app inventory is fixture-backed. No model calls were sent.
+All official TypeScript commands exited 0. Web build and full root check exited 0. Build retains non-fatal CSS/dynamic-import warnings in raw output.
+No native Windows/Linux installer acceptance, full-suite regression, production deployment or model benchmark was run.

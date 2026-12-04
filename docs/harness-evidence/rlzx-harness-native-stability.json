@@ -1,0 +1,19 @@
+{
+  "name": "rlzx-harness-native-stability",
+  "cwd": "/workspace/rlzx-hq/packages/core",
+  "command": [
+    "bun",
+    "run",
+    "script/test.ts",
+    "test/plugin/rlzx-harness.test.ts",
+    "--rerun-each",
+    "10"
+  ],
+  "started_at_utc": "2026-11-24T18:11:35.425604+00:00",
+  "finished_at_utc": "2026-11-24T18:11:40.902522+00:00",
+  "duration_seconds": 5.477,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-harness-native-stability.log",
+  "provider_credentials_removed": true
+}

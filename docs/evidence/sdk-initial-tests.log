@@ -1,0 +1,69 @@
+$ bun test --timeout 5000
+bun test v1.4.4 (38afee6c8)
+
+test/logging.test.ts:
+(pass) maps Effect log levels to SDK log levels [3.71ms]
+
+test/transport.test.ts:
+(pass) create keeps requests and streams on its own transport despite an ambient Fetch [492.21ms]
+(pass) layer keeps requests and streams on its own transport despite an ambient Fetch [162.62ms]
+
+test/promise.test.ts:
+(pass) Promise host uses the embedded router [94.30ms]
+(pass) Promise event streams support cancellation [25.70ms]
+(pass) closing cancels active Promise event streams [58.46ms]
+
+test/request-retention.test.ts:
+(pass) releases completed embedded requests while the host stays open [527.96ms]
+(pass) releases failed embedded requests while the host and caller signal stay open [108.82ms]
+(pass) keeps caller abort and host shutdown wired to active requests [1.54ms]
+(pass) cancels an open response body on host shutdown before disposing the handler [0.47ms]
+
+test/instances.test.ts:
+(pass) Promise instances are lazy, share by key and Location, and stay isolated between hosts [3662.70ms]
+(pass) a throwing fork hook still returns the saved fork [475.84ms]
+(pass) Promise instance configuration failure admits nothing, preserves healthy instances, and can be retried [1083.36ms]
+(pass) Promise instance plugin setup failure admits nothing, preserves healthy instances, and can be retried [1579.05ms]
+(pass) Promise instances reconstruct callbacks for persisted Sessions only on a cold prompt [1290.68ms]
+(pass) Promise instance plugin ID collisions reject admission and reconstruct on retry [904.92ms]
+
+test/worktree.test.ts:
+(pass) embedded worktree APIs use project IDs and SDK-registered strategies [512.73ms]
+
+test/embedded.test.ts:
+(pass) generate.text uses configured providers with explicit model selection [809.74ms]
+(pass) generate.text uses configured providers with default model selection [594.30ms]
+(pass) seeds host plugins from CreateOptions and loads delayed model plugins without self-deadlock [524.23ms]
+(pass) OpenCodeWorkerd seeds plugins before cold model resolution [827.60ms]
+(pass) embedded client uses the real router and handlers [714.53ms]
+(pass) embedded client exposes plugin-backed web search [317.41ms]
+(pass) Location-owned runner events reach the ready global client [4145.44ms]
+(pass) independent embedded hosts do not share live notifications [275.40ms]
+(pass) embedded client is available as a Layer service [50.99ms]
+(pass) configures workspace providers through the SDK facade [34.09ms]
+(pass) starts model execution while eager workspace provisioning is blocked [602.30ms]
+(pass) starts model execution without provisioning a lazy workspace [884.73ms]
+(pass) blocks the model-selected first tool on lazy provisioning [700.11ms]
+(pass) preserves unknown workspace provider errors [27.75ms]
+
+test/instances-lifecycle.test.ts:
+(pass) a cancelled borrower cannot strand a later failed instance construction [396.17ms]
+
+test/instances-effect.test.ts:
+(pass) reconstructs configured instances before automatic recovery executes tools [1172.88ms]
+(pass) qualifies application keys by workspace and reselects a moved Session [1316.64ms]
+(pass) configures instances from services provided to the SDK layer [678.37ms]
+
+test/import-boundaries.test.ts:
+(pass) bundles the Promise and Effect clients with the in-memory host [2506.64ms]
+
+test/contract-identity.test.ts:
+(pass) re-exports canonical contracts directly from Schema [0.13ms]
+(pass) Core and Server reuse the authoritative Schema and Protocol values [0.23ms]
+(pass) client and Server contracts generate identically [641.10ms]
+(pass) re-exports workspace and environment driver contracts from @opencode/sdk/effect [0.09ms]
+
+ 40 pass
+ 0 fail
+ 611 expect() calls
+Ran 40 tests across 11 files. [29.63s]

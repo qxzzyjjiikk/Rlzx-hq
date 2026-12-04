@@ -1,0 +1,17 @@
+{
+  "name": "rlzx-harness-inspection-metrics",
+  "cwd": "/workspace/rlzx-hq/packages/rlzx-harness",
+  "command": [
+    "bun",
+    "run",
+    "script/measure.ts",
+    "/workspace/rlzx-hq"
+  ],
+  "started_at_utc": "2026-11-24T18:05:27.899218+00:00",
+  "finished_at_utc": "2026-11-24T18:05:28.414743+00:00",
+  "duration_seconds": 0.516,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-harness-inspection-metrics.log",
+  "provider_credentials_removed": true
+}

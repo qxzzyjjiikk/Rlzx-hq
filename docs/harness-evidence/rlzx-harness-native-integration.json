@@ -1,0 +1,17 @@
+{
+  "name": "rlzx-harness-native-integration",
+  "cwd": "/workspace/rlzx-hq/packages/core",
+  "command": [
+    "bun",
+    "run",
+    "script/test.ts",
+    "test/plugin/rlzx-harness.test.ts"
+  ],
+  "started_at_utc": "2026-11-24T18:05:25.105673+00:00",
+  "finished_at_utc": "2026-11-24T18:05:26.685679+00:00",
+  "duration_seconds": 1.58,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-harness-native-integration.log",
+  "provider_credentials_removed": true
+}

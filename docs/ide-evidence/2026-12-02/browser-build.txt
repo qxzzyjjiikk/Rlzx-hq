@@ -1,0 +1,166 @@
+[19:45:17.600] INFO (#2): database schema bootstrap started {
+  migrations: 64,
+}
+[19:45:17.616] INFO (#2): database schema bootstrap completed {
+  migrations: 64,
+  durationMs: 16,
+}
+[19:45:20.106] INFO (#214) http.span=323ms: location services booted {
+  directory: "/workspace/rlzx-hq",
+  workspaceID: undefined,
+  durationMs: 321,
+}
+[19:45:21.799] INFO (#200): session search build started
+[19:45:21.842] INFO (#200): session search build finished {
+  ms: 43,
+  chunks: 2,
+  slowestChunkMs: 5,
+  skipped: 0,
+}
+[19:45:21.858] INFO (#867) http.span=133ms: location services booted {
+  directory: "/dev/shm/rlzx-build-browser-l2ClWT/project",
+  workspaceID: undefined,
+  durationMs: 130,
+}
+[19:45:21.869] INFO (#885) http.span=134ms: Sent HTTP response {
+  "http.method": "POST",
+  "http.url": "/api/rpc/opencode.goal/get",
+  "http.status": 400,
+}
+[19:45:22.935] INFO (#1056) http.span=1210ms: event {
+  event: {
+    id: "evt_2384a4bf7001EzxST4KS3o0NAO",
+    created: 1796240722935,
+    type: "provider.updated",
+    location: {
+      directory: "/dev/shm/rlzx-build-browser-l2ClWT/project",
+      workspaceID: undefined,
+    },
+    data: {},
+  },
+}
+[19:45:22.964] INFO (#1060) http.span=1239ms: event {
+  event: {
+    id: "evt_2384a4c13001iPNymuT352SPbg",
+    created: 1796240722963,
+    type: "model.updated",
+    location: {
+      directory: "/dev/shm/rlzx-build-browser-l2ClWT/project",
+      workspaceID: undefined,
+    },
+    data: {},
+  },
+}
+[19:45:22.970] INFO (#1319) http.span=1245ms: event {
+  event: {
+    id: "evt_2384a4c1a001PKV57lMxdZiwLF",
+    created: 1796240722970,
+    type: "agent.updated",
+    location: {
+      directory: "/dev/shm/rlzx-build-browser-l2ClWT/project",
+      workspaceID: undefined,
+    },
+    data: {},
+  },
+}
+[19:45:22.971] INFO (#1319) http.span=1246ms: event {
+  event: {
+    id: "evt_2384a4c1a002LLoY7d95Z7PDZd",
+    created: 1796240722970,
+    type: "command.updated",
+    location: {
+      directory: "/dev/shm/rlzx-build-browser-l2ClWT/project",
+      workspaceID: undefined,
+    },
+    data: {},
+  },
+}
+[19:45:23.147] WARN (#1531) http.span=422ms: worktree discovery failed {
+  directory: "/dev/shm/rlzx-build-browser-l2ClWT/project",
+  strategy: "git",
+  error: {
+    _tag: "Worktree.DirectoryUnavailableError",
+    directory: "/dev/shm/rlzx-build-browser-l2ClWT/project",
+  },
+}
+[19:45:23.187] INFO (#426) http.span=3404ms: event {
+  event: {
+    id: "evt_2384a4cf3001vmZMJJMO63o7xy",
+    created: 1796240723187,
+    type: "provider.updated",
+    location: {
+      directory: "/workspace/rlzx-hq",
+      workspaceID: undefined,
+    },
+    data: {},
+  },
+}
+[19:45:23.212] INFO (#430) http.span=3429ms: event {
+  event: {
+    id: "evt_2384a4d0b001yU09frWmeexg1i",
+    created: 1796240723212,
+    type: "model.updated",
+    location: {
+      directory: "/workspace/rlzx-hq",
+      workspaceID: undefined,
+    },
+    data: {},
+  },
+}
+[19:45:23.286] INFO (#693) http.span=3503ms: event {
+  event: {
+    id: "evt_2384a4d56001CSVMOiY4WcOEF9",
+    created: 1796240723286,
+    type: "agent.updated",
+    location: {
+      directory: "/workspace/rlzx-hq",
+      workspaceID: undefined,
+    },
+    data: {},
+  },
+}
+[19:45:23.286] INFO (#693) http.span=3503ms: event {
+  event: {
+    id: "evt_2384a4d56002y4z5tQNEWlUNbP",
+    created: 1796240723286,
+    type: "command.updated",
+    location: {
+      directory: "/workspace/rlzx-hq",
+      workspaceID: undefined,
+    },
+    data: {},
+  },
+}
+[19:45:24.304] INFO (#209) http.span=4849ms: Sent HTTP response {
+  "http.method": "GET",
+  "http.url": "/api/event",
+  "http.status": 200,
+}
+[19:45:25.400] WARN (#1728) http.span=4ms: worktree discovery failed {
+  directory: "/dev/shm/rlzx-build-browser-l2ClWT/project",
+  strategy: "git",
+  error: {
+    _tag: "Worktree.DirectoryUnavailableError",
+    directory: "/dev/shm/rlzx-build-browser-l2ClWT/project",
+  },
+}
+[19:45:27.317] WARN (#1782) http.span=34ms: worktree discovery failed {
+  directory: "/dev/shm/rlzx-build-browser-l2ClWT/project",
+  strategy: "git",
+  error: {
+    _tag: "Worktree.DirectoryUnavailableError",
+    directory: "/dev/shm/rlzx-build-browser-l2ClWT/project",
+  },
+}
+PASS real UI build, script approval guard, log, exact artifact download, reload history and touch mobile layout
+{"elapsedMs":11057,"peakRss":455968,"paidModelTrials":"not run"}
+[19:45:28.599] INFO (#1737) http.span=1962ms: Sent HTTP response {
+  "http.method": "GET",
+  "http.url": "/api/event",
+  "http.status": 200,
+}
+[19:45:28.627] INFO (#1675) http.span=3948ms: Sent HTTP response {
+  "http.method": "GET",
+  "http.url": "/api/event",
+  "http.status": 200,
+}

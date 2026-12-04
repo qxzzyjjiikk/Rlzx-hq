@@ -1,0 +1,19 @@
+{
+  "source_commit": "f25b09005e1b1559146e1bd164284c6ec8599959",
+  "desktop_output": "/dev/shm/rlzx-desktop-out",
+  "desktop_cli_matches_source_build": true,
+  "artifacts": [
+    {
+      "path": "/dev/shm/rlzx-cli-dist/cli-linux-x64-baseline/bin/opencode",
+      "bytes": 278841520,
+      "sha256": "9c0ce7fd2bee4246f67b1b8c9ed703c1e17ac7091a4912cfc1ff427a9bf8b4cd",
+      "volatile": true
+    },
+    {
+      "path": "/dev/shm/rlzx-desktop-cli",
+      "bytes": 278841520,
+      "sha256": "9c0ce7fd2bee4246f67b1b8c9ed703c1e17ac7091a4912cfc1ff427a9bf8b4cd",
+      "volatile": true
+    }
+  ]
+}

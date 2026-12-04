@@ -1,0 +1,19 @@
+{
+  "name": "rlzx-harness-unit-stability",
+  "cwd": "/workspace/rlzx-hq/packages/rlzx-harness",
+  "command": [
+    "bun",
+    "test",
+    "src",
+    "--rerun-each",
+    "10",
+    "--only-failures"
+  ],
+  "started_at_utc": "2026-11-24T18:06:10.648783+00:00",
+  "finished_at_utc": "2026-11-24T18:06:19.232061+00:00",
+  "duration_seconds": 8.583,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-harness-unit-stability.log",
+  "provider_credentials_removed": true
+}

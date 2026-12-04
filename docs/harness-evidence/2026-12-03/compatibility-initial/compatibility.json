@@ -1,0 +1,151 @@
+{
+  "status": "passed",
+  "baseline": "f25b09005e1b1559146e1bd164284c6ec8599959",
+  "head": "f25b09005e1b1559146e1bd164284c6ec8599959",
+  "sourceUnchangedDuringVerification": true,
+  "sourceRevisions": {
+    "packages/core/src/file-mutation.ts": "79a214c911edf2f0245fbc89c6048e30cd18b000584700d168f6f90868213024",
+    "packages/core/src/file-write.ts": "a9239111b4321b7fd6fe169f3738963d508f7e13d9f3f145c95c95b04a94113e",
+    "packages/core/src/session/runner/llm.ts": "7a24c4cccbea940e89ea4f2f897132da08c6440de3d9d42def1e85cec47517a8",
+    "packages/core/src/session/runner/progress.ts": "78d78813f4db805675cbc4f3db0b0d0960da57d3a1553d02788c2510bb64990a",
+    "packages/core/src/session/runner/step.ts": "c2fc8b9eb30c4ca1f88b58b0ec7238665f1e677bc804a3fc65ca996e6d0ee4a9",
+    "packages/core/src/tool/plugin/edit.ts": "f66170608f6a7adcfa59911ed9801b877a58d8bced256420c7f0ec2acf732655",
+    "packages/core/src/tool/plugin/patch.ts": "0c61b971d20ad24da862e7b96da6b55bf4ac2d2a712c5ee2dc7d6b9ccd735efb",
+    "packages/rlzx-harness/src/checks.ts": "31b51de13e9e7ca141b3c1c9acdac56d2eee63779c32b6a0e8d1c8592044ff44",
+    "packages/rlzx-harness/src/evidence.ts": "c194e881f50c4ead2769a0a5aff450ccbd983f6bc3aae868d1a19c88a3907c4b",
+    "packages/rlzx-harness/src/experience.test.ts": "245ffdc4ceaaad8d39e2045dd736e73f595089bb1ba25a71e1a9d8dd394c3635",
+    "packages/rlzx-harness/src/experience.ts": "761c05a86ee3d8ccd2310183dcd605fc892c28addb851dc23a372164074e72b2",
+    "packages/rlzx-harness/src/harness.test.ts": "ae07bf064c47774f2bbead83331e441b5e67300ad7bc6e215449fe6a4bba703c",
+    "packages/rlzx-harness/src/impact.ts": "d0ed6f10ce8af4622bd523ddc6987b2d101d328a616540ad288e8293c97039d6",
+    "packages/rlzx-harness/src/index.ts": "b46b42a9ce571b77212cd86b9a4e6232db6bb89a9810f07b31e54a559cd5a804",
+    "packages/rlzx-harness/src/intelligence.test.ts": "69d0e8b504eec9988759531476d7a7a605696aad763a20a5ae783a2a17951d7d",
+    "packages/rlzx-harness/src/intelligence.ts": "96bdaae7c5f89268eabb9cc52f4709329519a70299ce46ccfa0948f0badfe435",
+    "packages/rlzx-harness/src/loop.test.ts": "07f8c0e949a07eae9fdccc18afd7821ea1a13abed3ecbe9fc0359f333109ef7f",
+    "packages/rlzx-harness/src/loop.ts": "f3618c3cacf9402f4031f72fc78b71fe4a5b4663b62eaaced5479d9c86e7c3cc",
+    "packages/rlzx-harness/src/memory.test.ts": "1358b9081e0c900a76164b76da9a0720bf98c18638a2359bbe0b23c671a26b7d",
+    "packages/rlzx-harness/src/memory.ts": "18734da0e79ec247bfb81c3314f37743ad7931d5dab4541416abaa15ab38222d",
+    "packages/rlzx-harness/src/relations.ts": "6c2c03b48b900d359a89329e015cdabbd741088f719c9d9eba4bd7d647f24985",
+    "packages/rlzx-harness/src/repository.ts": "a05102b14233a5630db5ae5808240c053c4ecab6c9dd6669d31d473be06335f1",
+    "packages/rlzx-harness/src/retrieval.test.ts": "52dd8e5c2a3b8beed125ad514f09cfa3249b478efbcc19216de84a851597cc69",
+    "packages/rlzx-harness/src/retrieval.ts": "8f20e37c75ed7dbcf23d1c0df66f9b406323c13d235ec64233d05a5ca0240280",
+    "packages/rlzx-harness/src/source.ts": "9e6fa8284efdd2f7c9154b3b2c3f3318b7fc6db0089cfc119bf6165a960fba26",
+    "packages/rlzx-harness/src/symbols.ts": "cd6dfffd9bf3f4c667327b7e9ffc2b6495562356c4fe03148a8544b68f02a18c",
+    "packages/rlzx-harness/src/task.test.ts": "ac2c034e9475e60f3902f9b03c5b48c07267216d14d4e91e21d484dcd476dbf7",
+    "packages/rlzx-harness/src/task.ts": "58811f7ceaba0d66236f0ecfa001f6d0b441326abfc8c0db894396b145c21303",
+    "packages/schema/src/config/flag.ts": "460b44884c063846d6725ad938ebba912ffa2bbe8578e4c64576b89b3c30d41b",
+    "script/verify-harness-compatibility.ts": "ecbbf66f886ab1e8fea89f28c5ef2c2f59df21e6f97d35b5c391f6f4efced189"
+  },
+  "results": [
+    {
+      "id": "harness",
+      "cwd": "packages/rlzx-harness",
+      "command": [
+        "bun",
+        "run",
+        "test"
+      ],
+      "exitCode": 0,
+      "durationMs": 1194,
+      "bytes": 138,
+      "limit": null
+    },
+    {
+      "id": "native-contracts",
+      "cwd": "packages/core",
+      "command": [
+        "bun",
+        "run",
+        "test",
+        "test/plugin/rlzx-harness.test.ts",
+        "test/session-progress.test.ts",
+        "test/session-runner.test.ts",
+        "test/session-step.test.ts",
+        "test/session-runner-retry.test.ts",
+        "test/tool-model-policy.test.ts",
+        "test/session-compaction.test.ts",
+        "test/tool-write.test.ts",
+        "test/tool-edit.test.ts",
+        "test/tool-patch.test.ts",
+        "test/file-mutation.test.ts",
+        "test/skill.test.ts",
+        "test/tool-skill.test.ts",
+        "test/skill/instructions.test.ts",
+        "test/plugin/goal.test.ts",
+        "test/plugin/goal-watchdog.test.ts",
+        "test/job.test.ts",
+        "test/filesystem/filesystem.test.ts"
+      ],
+      "exitCode": 0,
+      "durationMs": 25210,
+      "bytes": 631,
+      "limit": null
+    },
+    {
+      "id": "build-regression",
+      "cwd": "packages/server",
+      "command": [
+        "bun",
+        "test",
+        "test/build.test.ts",
+        "--only-failures"
+      ],
+      "exitCode": 0,
+      "durationMs": 4113,
+      "bytes": 99,
+      "limit": null
+    },
+    {
+      "id": "core-types",
+      "cwd": "packages/core",
+      "command": [
+        "bun",
+        "run",
+        "typecheck:tsc"
+      ],
+      "exitCode": 0,
+      "durationMs": 4244,
+      "bytes": 43,
+      "limit": null
+    },
+    {
+      "id": "harness-types",
+      "cwd": "packages/rlzx-harness",
+      "command": [
+        "bun",
+        "run",
+        "typecheck:tsc"
+      ],
+      "exitCode": 0,
+      "durationMs": 1426,
+      "bytes": 15,
+      "limit": null
+    },
+    {
+      "id": "workspace-check",
+      "cwd": ".",
+      "command": [
+        "bun",
+        "run",
+        "check"
+      ],
+      "exitCode": 0,
+      "durationMs": 85869,
+      "bytes": 129915,
+      "limit": null
+    },
+    {
+      "id": "plugin-bundle",
+      "cwd": "packages/rlzx-harness",
+      "command": [
+        "bun",
+        "run",
+        "build"
+      ],
+      "exitCode": 0,
+      "durationMs": 249,
+      "bytes": 216,
+      "limit": null
+    }
+  ],
+  "scope": "Offline native compatibility/regression checks on the recorded dirty-tree revisions. No live-model quality, platform certification or future upstream compatibility is inferred."
+}

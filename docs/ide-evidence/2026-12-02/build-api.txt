@@ -1,0 +1,10 @@
+bun test v1.4.4 (38afee6c8)
+
+test/build.test.ts:
+(pass) build API executes reviewed scripts, retains evidence and downloads fresh artifacts [2988.81ms]
+(pass) build history and artifacts survive server restart without replaying interrupted commands [658.37ms]
+
+ 2 pass
+ 0 fail
+ 25 expect() calls
+Ran 2 tests across 1 file. [4.79s]

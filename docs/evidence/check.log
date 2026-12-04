@@ -1,0 +1,5 @@
+$ bun run lint && bun run typecheck
+$ oxlint && ast-grep scan -c script/ast-grep/gui-plugins/sgconfig.yml && ast-grep scan --rule script/ast-grep/dialog-size.yml packages && bun script/sdk-docs.ts && bun script/check-greys.ts
+/usr/bin/bash: line 1: oxlint: command not found
+error: script "lint" exited with code 127
+error: script "check" exited with code 127

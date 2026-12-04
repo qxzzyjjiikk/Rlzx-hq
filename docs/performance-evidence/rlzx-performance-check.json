@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-performance-check",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bun",
+    "run",
+    "check"
+  ],
+  "started_at_utc": "2026-11-25T08:21:42.705977+00:00",
+  "finished_at_utc": "2026-11-25T08:21:58.574133+00:00",
+  "duration_seconds": 15.868,
+  "exit_code": 1,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-performance-check.log",
+  "provider_credentials_removed": true
+}

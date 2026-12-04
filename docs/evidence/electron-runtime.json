@@ -1,0 +1,17 @@
+{
+  "name": "electron-runtime",
+  "cwd": "/workspace/rlzx-hq/node_modules/.bun/electron@44.9.1+759ce506b1ed1a42/node_modules/electron",
+  "command": [
+    "env",
+    "electron_config_cache=/dev/shm/rlzx-electron-cache",
+    "node",
+    "install.js"
+  ],
+  "started_at_utc": "2026-11-24T08:17:38.004661+00:00",
+  "finished_at_utc": "2026-11-24T08:17:44.036590+00:00",
+  "duration_seconds": 6.032,
+  "exit_code": 1,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/electron-runtime.log",
+  "provider_credentials_removed": true
+}

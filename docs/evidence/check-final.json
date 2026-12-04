@@ -1,0 +1,16 @@
+{
+  "name": "check-final",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bun",
+    "run",
+    "check"
+  ],
+  "started_at_utc": "2026-11-24T08:38:41.772860+00:00",
+  "finished_at_utc": "2026-11-24T08:38:56.785603+00:00",
+  "duration_seconds": 15.013,
+  "exit_code": 1,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/check-final.log",
+  "provider_credentials_removed": true
+}

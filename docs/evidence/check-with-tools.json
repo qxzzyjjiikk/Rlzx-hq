@@ -1,0 +1,16 @@
+{
+  "name": "check-with-tools",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bun",
+    "run",
+    "check"
+  ],
+  "started_at_utc": "2026-11-24T08:16:29.996412+00:00",
+  "finished_at_utc": "2026-11-24T08:16:50.683883+00:00",
+  "duration_seconds": 20.687,
+  "exit_code": 1,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/check-with-tools.log",
+  "provider_credentials_removed": true
+}

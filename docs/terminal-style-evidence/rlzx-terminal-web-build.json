@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-terminal-web-build",
+  "cwd": "/workspace/rlzx-hq/packages/app",
+  "command": [
+    "bun",
+    "run",
+    "build"
+  ],
+  "started_at_utc": "2026-11-24T18:26:35.045210+00:00",
+  "finished_at_utc": "2026-11-24T18:27:12.241168+00:00",
+  "duration_seconds": 37.196,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-terminal-web-build.log",
+  "provider_credentials_removed": true
+}

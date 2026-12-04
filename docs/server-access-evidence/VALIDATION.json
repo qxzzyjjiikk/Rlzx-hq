@@ -1,0 +1,92 @@
+{
+  "upstream_commit": "f25b09005e1b1559146e1bd164284c6ec8599959",
+  "new_unit_tests": 11,
+  "existing_pairing_regression_tests": 7,
+  "native_browser_smoke": "passed",
+  "thai_mobile_touch_ui": "passed",
+  "provider_prompts_sent": 0,
+  "physical_phone_tested": false,
+  "windows_installer_built": false,
+  "compiled_cli": {
+    "path": "/dev/shm/rlzx-server-cli-dist/cli-linux-x64-baseline/bin/opencode",
+    "sha256": "483a8c3e61763cf468d814b63ce803d7bbef7a6a9a712cae01663479e1f7e5fd"
+  },
+  "files": [
+    {
+      "path": "desktop.png",
+      "sha256": "76b0b2c7a713cce010ebf07b0045ef702042abc93495831fa88f12b183e35bb6"
+    },
+    {
+      "path": "mobile-thai.png",
+      "sha256": "2b775e8a4774223a0934f464350df3d22207793d9a004f2162e4b61e21fbccd5"
+    },
+    {
+      "path": "mobile.png",
+      "sha256": "167dee4d04ced43030caf49b2cfe38ac456a51674911c1994d4e0532e30317a7"
+    },
+    {
+      "path": "result.json",
+      "sha256": "1385a4ca959dfa3f88fa4c3a9a71a1e9594c14872572e998cacee198fb9c7865"
+    },
+    {
+      "path": "rlzx-server-browser.json",
+      "sha256": "1bbbca051c97613826429a8e78e6e1d989dcff4b495eea73016fab23864ce553"
+    },
+    {
+      "path": "rlzx-server-browser.log",
+      "sha256": "1385a4ca959dfa3f88fa4c3a9a71a1e9594c14872572e998cacee198fb9c7865"
+    },
+    {
+      "path": "rlzx-server-button-types.json",
+      "sha256": "589bb851c6fa044a8753c2cea1c204a73e6d987f9d5aca726110b36179ee66da"
+    },
+    {
+      "path": "rlzx-server-button-types.log",
+      "sha256": "faeaa94bcf7012d86f91ca647580449f56a263fb7eaf572c54789764f60a9b8f"
+    },
+    {
+      "path": "rlzx-server-cli-build.json",
+      "sha256": "98a18e90e446c4506296ccc37cf3a8bea2211569f487e5221cce98ca401200d3"
+    },
+    {
+      "path": "rlzx-server-cli-build.log",
+      "sha256": "4025c204d21b680815bdf41fb11bc5da0be238d4cba09b252ba0aab275afbef8"
+    },
+    {
+      "path": "rlzx-server-lint.json",
+      "sha256": "50d0c326f07569ce7d5faa46f3664221450744a0fa0ca8c8a7831c5b9d8f1706"
+    },
+    {
+      "path": "rlzx-server-lint.log",
+      "sha256": "d107dc08151958c1231797fc0181c9ac6edb1ee48d5c58e91ebaa0458b0e3411"
+    },
+    {
+      "path": "rlzx-server-native-browser.json",
+      "sha256": "0d75ffb26643f9e6c80df152a7fe3c62d40f1e7abbd1f78a1cdfe636fc864497"
+    },
+    {
+      "path": "rlzx-server-native-browser.log",
+      "sha256": "1385a4ca959dfa3f88fa4c3a9a71a1e9594c14872572e998cacee198fb9c7865"
+    },
+    {
+      "path": "rlzx-server-unit.json",
+      "sha256": "c962bc971cf1186044fb3a38d1bc6437bf4a3787847186691f7ec8a8f95f5463"
+    },
+    {
+      "path": "rlzx-server-unit.log",
+      "sha256": "2a583aa96f8fdb8dbe4f335753d633aad973abe8a552526db8c977762ffcea1a"
+    },
+    {
+      "path": "rlzx-server-web-build.json",
+      "sha256": "5952565123d5401e0ed300e751e37a16aa858d53c6dddd14f3dc0e03f37ed14c"
+    },
+    {
+      "path": "rlzx-server-web-build.log",
+      "sha256": "3907ced3af12070bcf72e9bc976cd26c7b4b67679e9b7add36462978b102ad2a"
+    },
+    {
+      "path": "server-button-smoke.ts",
+      "sha256": "18ca24c773b7e8497e1ed1e1bc865ab751fed3f0a8899bfe96939b1800f58f84"
+    }
+  ]
+}

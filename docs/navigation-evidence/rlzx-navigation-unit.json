@@ -1,0 +1,22 @@
+{
+  "name": "rlzx-navigation-unit",
+  "cwd": "/workspace/rlzx-hq/packages/app",
+  "command": [
+    "bun",
+    "test",
+    "--conditions=solid",
+    "--preload",
+    "../ui/test/solid-jsx.ts",
+    "--preload",
+    "./happydom.ts",
+    "src/shell/titlebar/mobile-tabs-machine.test.ts",
+    "src/rlzx/server-machine.test.ts"
+  ],
+  "started_at_utc": "2026-11-24T19:30:00.812130+00:00",
+  "finished_at_utc": "2026-11-24T19:30:01.327599+00:00",
+  "duration_seconds": 0.515,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-navigation-unit.log",
+  "provider_credentials_removed": true
+}

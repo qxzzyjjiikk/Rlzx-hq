@@ -1,0 +1,225 @@
+[1A[2K[2m[WebServer] [22m[0m[2m[35m$[0m [2m[1mvite --port 6006 --port "6223" --strictPort[0m
+
+[1A[2K[2m[WebServer] [22m(node:2924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22m
+[2m[WebServer] [22m  VITE v7.3.7  ready in 604 ms
+[2m[WebServer] [22m
+
+[1A[2K[2m[WebServer] [22m  ➜  Local:   http://127.0.0.1:6223/
+
+
+Running 50 tests using 2 workers
+
+[1A[2K(node:2957) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:2958) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:2957) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:2958) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/50] [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the shared renderer's supplied reasoning in a bottom sheet and dismisses cleanly
+[1A[2K[2/50] [components] › component-tests/reasoning-activity.spec.ts:49:1 › updates elapsed time from the supplied start time and freezes at completion
+[1A[2K[3/50] [components] › component-tests/reasoning-activity.spec.ts:71:1 › keeps full reasoning inline and does not open a modal automatically
+[1A[2K[4/50] [components] › component-tests/reasoning-activity.spec.ts:77:1 › does not invent a duration or reasoning text when the provider supplies neither
+[1A[2K[5/50] [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed
+[1A[2K(node:3428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:3428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[6/50] [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the shared renderer's supplied reasoning in a bottom sheet and dismisses cleanly
+[1A[2K(node:3591) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:3591) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[7/50] [components] › component-tests/reasoning-activity.spec.ts:49:1 › updates elapsed time from the supplied start time and freezes at completion
+[1A[2K[8/50] [components] › component-tests/reasoning-activity.spec.ts:71:1 › keeps full reasoning inline and does not open a modal automatically
+[1A[2K[9/50] [components] › component-tests/reasoning-activity.spec.ts:77:1 › does not invent a duration or reasoning text when the provider supplies neither
+[1A[2K[10/50] [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed
+[1A[2K(node:3897) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:3906) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:3897) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[11/50] [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the shared renderer's supplied reasoning in a bottom sheet and dismisses cleanly
+[1A[2K(node:3906) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[12/50] [components] › component-tests/reasoning-activity.spec.ts:49:1 › updates elapsed time from the supplied start time and freezes at completion
+[1A[2K[13/50] [components] › component-tests/reasoning-activity.spec.ts:71:1 › keeps full reasoning inline and does not open a modal automatically
+[1A[2K[14/50] [components] › component-tests/reasoning-activity.spec.ts:77:1 › does not invent a duration or reasoning text when the provider supplies neither
+[1A[2K[15/50] [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed
+[1A[2K(node:4346) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:4346) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[16/50] [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the shared renderer's supplied reasoning in a bottom sheet and dismisses cleanly
+[1A[2K(node:4526) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:4526) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[17/50] [components] › component-tests/reasoning-activity.spec.ts:49:1 › updates elapsed time from the supplied start time and freezes at completion
+[1A[2K[18/50] [components] › component-tests/reasoning-activity.spec.ts:71:1 › keeps full reasoning inline and does not open a modal automatically
+[1A[2K[19/50] [components] › component-tests/reasoning-activity.spec.ts:77:1 › does not invent a duration or reasoning text when the provider supplies neither
+[1A[2K[20/50] [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed
+[1A[2K(node:4852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:4852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[21/50] [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the shared renderer's supplied reasoning in a bottom sheet and dismisses cleanly
+[1A[2K(node:4861) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:4861) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[22/50] [components] › component-tests/reasoning-activity.spec.ts:49:1 › updates elapsed time from the supplied start time and freezes at completion
+[1A[2K[23/50] [components] › component-tests/reasoning-activity.spec.ts:71:1 › keeps full reasoning inline and does not open a modal automatically
+[1A[2K[24/50] [components] › component-tests/reasoning-activity.spec.ts:77:1 › does not invent a duration or reasoning text when the provider supplies neither
+[1A[2K[25/50] [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed
+[1A[2K(node:5311) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:5311) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[26/50] [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the shared renderer's supplied reasoning in a bottom sheet and dismisses cleanly
+[1A[2K(node:5466) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:5466) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[27/50] [components] › component-tests/reasoning-activity.spec.ts:49:1 › updates elapsed time from the supplied start time and freezes at completion
+[1A[2K[28/50] [components] › component-tests/reasoning-activity.spec.ts:71:1 › keeps full reasoning inline and does not open a modal automatically
+[1A[2K[29/50] [components] › component-tests/reasoning-activity.spec.ts:77:1 › does not invent a duration or reasoning text when the provider supplies neither
+[1A[2K[30/50] [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed
+[1A[2K(node:5766) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:5766) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[31/50] [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the shared renderer's supplied reasoning in a bottom sheet and dismisses cleanly
+[1A[2K(node:5776) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:5776) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[32/50] [components] › component-tests/reasoning-activity.spec.ts:49:1 › updates elapsed time from the supplied start time and freezes at completion
+[1A[2K[33/50] [components] › component-tests/reasoning-activity.spec.ts:71:1 › keeps full reasoning inline and does not open a modal automatically
+[1A[2K[34/50] [components] › component-tests/reasoning-activity.spec.ts:77:1 › does not invent a duration or reasoning text when the provider supplies neither
+[1A[2K[35/50] [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed
+[1A[2K(node:6255) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:6255) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[36/50] [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the shared renderer's supplied reasoning in a bottom sheet and dismisses cleanly
+[1A[2K(node:6409) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:6409) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[37/50] [components] › component-tests/reasoning-activity.spec.ts:49:1 › updates elapsed time from the supplied start time and freezes at completion
+[1A[2K[38/50] [components] › component-tests/reasoning-activity.spec.ts:71:1 › keeps full reasoning inline and does not open a modal automatically
+[1A[2K[39/50] [components] › component-tests/reasoning-activity.spec.ts:77:1 › does not invent a duration or reasoning text when the provider supplies neither
+[1A[2K[40/50] [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed
+[1A[2K(node:6748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:6755) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:6755) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:6748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[41/50] [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the shared renderer's supplied reasoning in a bottom sheet and dismisses cleanly
+[1A[2K[42/50] [components] › component-tests/reasoning-activity.spec.ts:49:1 › updates elapsed time from the supplied start time and freezes at completion
+[1A[2K[43/50] [components] › component-tests/reasoning-activity.spec.ts:71:1 › keeps full reasoning inline and does not open a modal automatically
+[1A[2K[44/50] [components] › component-tests/reasoning-activity.spec.ts:77:1 › does not invent a duration or reasoning text when the provider supplies neither
+[1A[2K[45/50] [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed
+[1A[2K(node:7211) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:7211) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[46/50] [components] › component-tests/reasoning-activity.spec.ts:6:3 › phone reasoning activity › opens the shared renderer's supplied reasoning in a bottom sheet and dismisses cleanly
+[1A[2K(node:7362) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:7362) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[47/50] [components] › component-tests/reasoning-activity.spec.ts:49:1 › updates elapsed time from the supplied start time and freezes at completion
+[1A[2K[48/50] [components] › component-tests/reasoning-activity.spec.ts:71:1 › keeps full reasoning inline and does not open a modal automatically
+[1A[2K[49/50] [components] › component-tests/reasoning-activity.spec.ts:77:1 › does not invent a duration or reasoning text when the provider supplies neither
+[1A[2K[50/50] [components] › component-tests/reasoning-activity.spec.ts:86:1 › closes the sheet when its source row is removed
+[1A[2K  50 passed (2.1m)

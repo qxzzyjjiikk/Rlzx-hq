@@ -1,0 +1,16 @@
+{
+  "result": "passed",
+  "version": "0.0.0-rlzx-harness-20261203",
+  "unauthenticatedAPI": 401,
+  "authenticatedAPI": 200,
+  "embeddedWebUI": 200,
+  "harnessPlugin": "active",
+  "runtimeControl": true,
+  "buildProfile": "build",
+  "paidModelTrials": "not run",
+  "providerCredentials": "not inherited",
+  "observedSmokeDurationMs": 1780,
+  "serverProcessPeakRSSBytes": 414052352,
+  "serverProcessCPUMs": 3300,
+  "performanceScope": "One isolated Linux startup/HTTP smoke, no inference; excludes child processes and is not a controlled task-speed benchmark"
+}

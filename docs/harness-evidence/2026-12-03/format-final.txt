@@ -1,0 +1,9 @@
+packages/rlzx-harness/src/index.ts 205ms
+packages/rlzx-harness/src/experience.test.ts 28ms (unchanged)
+packages/core/src/file-mutation.ts 32ms
+packages/core/src/file-write.ts 22ms
+packages/core/src/session/to-session-error.ts 17ms
+packages/core/test/tool-edit.test.ts 165ms (unchanged)
+packages/core/test/tool-write.test.ts 59ms
+packages/core/test/tool-patch.test.ts 191ms
+script/verify-harness-compatibility.ts 9ms (unchanged)

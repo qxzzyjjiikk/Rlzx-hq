@@ -1,0 +1,799 @@
+$ bun test --timeout 30000
+bun test v1.4.4 (38afee6c8)
+
+electron-builder.config.test.ts:
+(pass) channel identity for dev [1.40ms]
+(pass) channel identity for beta [0.09ms]
+(pass) channel identity for prod [0.03ms]
+(pass) Electron fuses for dev [0.04ms]
+(pass) Electron fuses for beta [0.06ms]
+(pass) Electron fuses for prod [0.05ms]
+(pass) legacy Linux launcher stays hidden [1.07ms]
+(pass) macOS bundle for dev [0.15ms]
+(pass) macOS bundle for beta [0.18ms]
+(pass) macOS bundle for prod [0.04ms]
+(pass) the production Icon Composer package references its bundled artwork [0.40ms]
+(pass) shared packaging defaults [0.14ms]
+(pass) trims external dependencies without excluding runtime files [87.36ms]
+(pass) packaging darwin/arm64 requires its unpacked preview addon, darwin-arm64 the loader [8.63ms]
+(pass) packaging darwin/x64 requires its unpacked preview addon, darwin-x64 the loader [0.95ms]
+(pass) packaging win32/arm64 requires its unpacked preview addon, win32-arm64-msvc the loader [1.57ms]
+(pass) packaging win32/x64 requires its unpacked preview addon, win32-x64-msvc the loader [1.13ms]
+(pass) packaging win32/x64 requires its unpacked preview addon, win32-x64-msvc the loader [5.91ms]
+(pass) packaging darwin/arm64 requires its unpacked preview addon, darwin-arm64 the loader [1.11ms]
+(pass) packaging linux/arm64 needs no preview addon [0.24ms]
+(pass) packaging linux/x64 needs no preview addon [0.08ms]
+(pass) the trimmed Zip.js package can still export compressed logs [180.22ms]
+
+electron.vite.config.test.ts:
+(pass) minifies only builds, previews onboarding only in development, and ships sourcemaps and public assets [2.23ms]
+(pass) bundles one Effect runtime and Drizzle while keeping native dependencies external [4403.02ms]
+
+script/windows-installer.test.ts:
+(skip) installer grants sandbox access without changing unrelated permissions
+(skip) installs a staged update only into an emptied install directory
+(skip) installs each channel into a directory named after its app ID
+(skip) stops only the processes that run from the install directory
+
+script/picker.test.ts:
+(pass) serves browser-loadable picker scripts with bundled dev = %s [178.46ms]
+(pass) serves browser-loadable picker scripts with bundled dev = %s [208.77ms]
+
+src/shared/window-bootstrap.test.ts:
+(pass) window bootstrap > round-trips through argv and keeps unknown values absent [0.24ms]
+
+src/renderer/html.test.ts:
+(pass) index.html references local resources by relative path and has no web manifest [4.79ms]
+(pass) the renderer entry renders while optional telemetry is still loading [8.02ms]
+
+src/renderer/ipc-client-machine.test.ts:
+(pass) IPC client machine > fails waiting requests when main never posts the port [0.68ms]
+(pass) IPC client machine > connects a port that arrives after the handshake timed out [0.15ms]
+(pass) IPC client machine > never sends a request aborted before the port arrives [0.11ms]
+(pass) IPC client machine > posts a connected request in the same turn and interrupts it on abort [0.07ms]
+(pass) IPC client machine > settles each request once from its exit [0.08ms]
+(pass) IPC client machine > streams chunks only to a pending request [0.03ms]
+(pass) IPC client machine > fails every pending request on a server defect [0.05ms]
+(pass) IPC client machine > closes on pagehide while connected and fails what is unsettled [0.18ms]
+(pass) IPC client machine > closes on pagehide while still waiting for its port and fails what is unsettled [0.05ms]
+(pass) IPC client machine > ignores a timer that fires after the port arrived [0.05ms]
+
+src/renderer/plugins-machine.test.ts:
+(pass) menubar seed > a reply to an earlier attachment cannot overwrite the items a reattached window was given [0.88ms]
+(pass) menubar seed > a subscriber that registers after the seed gets the current items [0.20ms]
+(pass) menubar seed > main's push wins over the seed still on its way [0.10ms]
+(pass) menubar seed > a failed seed is asked again when the next subscriber registers, without attaching twice [0.49ms]
+(pass) attachment > the same callback registered twice stays attached until both registrations stop [0.38ms]
+(pass) attachment > disposal detaches and ignores everything after it [0.20ms]
+
+src/renderer/migration-status-machine.test.ts:
+(pass) migration status poll > keeps the running toast and retries with backoff after a transport failure [0.43ms]
+(pass) migration status poll > reports a migration error answer and stops [0.04ms]
+(pass) migration status poll > aborts a hung request and ignores its late answer [0.04ms]
+(pass) migration status poll > ignores stale timers and cancels work when disposed [0.03ms]
+
+src/main/identity.test.ts:
+(pass) identity for dev (packaged=true) isolates unpackaged AUMID from installed channels [0.08ms]
+(pass) identity for beta (packaged=true) isolates unpackaged AUMID from installed channels
+(pass) identity for prod (packaged=true) isolates unpackaged AUMID from installed channels
+(pass) identity for local (packaged=false) isolates unpackaged AUMID from installed channels
+(pass) identity for dev (packaged=false) isolates unpackaged AUMID from installed channels
+(pass) isCollidingDevShortcut returns true for unpackaged Electron.lnk claiming the installed dev AUMID [0.06ms]
+(pass) isCollidingDevShortcut returns true for case-insensitive AUMID match
+(pass) isCollidingDevShortcut returns false for unpackaged Electron.lnk with the isolated local AUMID
+(pass) isCollidingDevShortcut returns false for unrelated app shortcut
+(pass) isCollidingDevShortcut returns false for shortcut without an AUMID
+(pass) isCollidingDevShortcut returns false for shortcut targeting the installed executable itself
+
+src/main/ipc-transport.test.ts:
+(pass) desktop RPC transport > decodes renderer payloads whose optional fields are undefined [32.34ms]
+(pass) desktop RPC transport > omitting undefined fields leaves bytes and defined values alone [0.27ms]
+(pass) desktop RPC transport > keeps multiple renderer ports independent [13.49ms]
+(pass) desktop RPC transport > delivers events sent between a window's snapshot and its port binding [7.09ms]
+(pass) desktop RPC transport > lets a reloading window's old port finish its flush while events wait for the new document [33.63ms]
+
+src/main/ipc-machine.test.ts:
+(pass) IPC transport machine > holds a new window's events from its storage snapshot until its port binds [0.11ms]
+(pass) IPC transport machine > moves events sent during a reload to the new document and drains the old port [0.12ms]
+(pass) IPC transport machine > keeps a reload's events when the old port closes before the new one binds [0.22ms]
+(pass) IPC transport machine > replaces a bound port that is rebound without a snapshot [0.05ms]
+(pass) IPC transport machine > forgets a window whose bound port closes [0.03ms]
+(pass) IPC transport machine > releases a destroyed window that is bound [0.07ms]
+(pass) IPC transport machine > releases a destroyed window that is awaiting its first port [0.05ms]
+(pass) IPC transport machine > releases a destroyed window that is draining a reload [0.02ms]
+(pass) IPC transport machine > caps the events held for a window [7.74ms]
+(pass) IPC transport machine > ignores stale and repeated events [0.13ms]
+(pass) IPC transport machine > closes everything on dispose and refuses later ports [0.15ms]
+
+src/renderer/onboarding/machine.test.ts:
+(pass) first-launch onboarding > adds the default project and opens a draft in it behind the splash [0.14ms]
+(pass) first-launch onboarding > settles without a project when the window does not trigger onboarding [0.11ms]
+(pass) first-launch onboarding > does not navigate when the app shows while the project is added [0.02ms]
+(pass) first-launch onboarding > does not navigate when a deep link opens a tab while the project is added
+(pass) first-launch onboarding > does not navigate when the app shows while the draft opens
+(pass) first-launch onboarding > shows the error page before the app shows, and a toast after, when main fails to finish [0.04ms]
+(pass) first-launch onboarding > shows the error page before the app shows, and a toast after, when adding the project fails
+(pass) first-launch onboarding > shows the error page before the app shows, and a toast after, when opening the draft fails
+(pass) first-launch onboarding > ignores every late result once disposed while waiting for tabs [0.06ms]
+(pass) first-launch onboarding > ignores every late result once disposed while finishing [0.02ms]
+(pass) first-launch onboarding > ignores every late result once disposed while adding the project
+(pass) first-launch onboarding > ignores every late result once disposed while opening the draft [0.01ms]
+(pass) first-launch onboarding > ignores results for a step it is not in [0.03ms]
+
+src/renderer/window/fullscreen-machine.test.ts:
+(pass) a late boot read cannot undo leaving fullscreen [0.12ms]
+(pass) a late boot read cannot undo entering fullscreen
+(pass) the boot read seeds the window
+(pass) a failed boot read draws the window windowed until main reports a change
+(pass) events after a failed boot read still apply
+(pass) a repeated value keeps the same state so the signal is not written [0.02ms]
+
+src/renderer/window/route-storage.test.ts:
+(pass) desktop last active route > restores current desktop routes and falls back for invalid saved routes [0.14ms]
+
+src/renderer/window/zoom-machine.test.ts:
+(pass) zoom requests > rolls a refused level back so the next step starts from the real zoom [0.09ms]
+(pass) zoom requests > keeps a reset to 1 when the boot read of the reloaded window's zoom lands later [0.03ms]
+(pass) zoom requests > keeps the newest step pending while main reports an earlier one [0.03ms]
+(pass) zoom requests > restores the pinch setting and wheel listener when main refuses it [0.06ms]
+(pass) wheel pinch > waits for the threshold, then zooms from the zoom at that point [0.10ms]
+(pass) wheel pinch > ends the gesture when a keyboard step or another window changes the zoom [0.05ms]
+(pass) wheel pinch > returns the same state for a zero delta or while pinch zoom is off [0.02ms]
+
+src/renderer/startup/locale.test.ts:
+(pass) desktop stored locale > extracts the current locale field and ignores missing locale data [0.07ms]
+
+src/renderer/startup/machine.test.ts:
+(pass) desktop startup > shows the error page when the local server never answers [0.36ms]
+(pass) desktop startup > shows the window with the error page when a fresh install never learns whether to onboard [0.05ms]
+(pass) desktop startup > shows the app with the server it has when plugin servers never settle [0.08ms]
+(pass) desktop startup > shows the app with the server it has when the locale never settle [0.02ms]
+(pass) desktop startup > shows the app with the server it has when the route never settle [0.11ms]
+(pass) desktop startup > shows the app with the server it has when tabs never settle [0.02ms]
+(pass) desktop startup > shows the app when onboarding or the preview wordmark never finishes [0.09ms]
+(pass) desktop startup > removes the overlay when its transition never ends [0.10ms]
+(pass) desktop startup > skips the fade under reduced motion [0.06ms]
+(pass) desktop startup > ignores the wordmark animation outside the onboarding preview [0.02ms]
+(pass) desktop startup > waits for the preview wordmark to draw once the window is focused [0.08ms]
+(pass) desktop startup > falls back to English when the stored locale fails to load [0.15ms]
+(pass) desktop startup > onboards a fresh install on the new-session route [0.09ms]
+(pass) desktop startup > follows a sidecar that moves before or after the window's own answer [0.06ms]
+(pass) desktop startup > shows the error page when the local server fails [0.03ms]
+(pass) desktop startup > shows the error page when onboarding fails [0.04ms]
+(pass) desktop startup > keeps the app when a late failure arrives while it is fading in [0.05ms]
+(pass) desktop startup > keeps the app when a late failure arrives while it is shown [0.02ms]
+(pass) desktop startup > stops its timer when the error boundary catches a render error [0.03ms]
+(pass) desktop startup > ignores timers from a phase it has left [0.03ms]
+(pass) desktop startup > cancels its timer on dispose and ignores everything after [0.04ms]
+
+src/renderer/startup/initialization.test.ts:
+(pass) desktop renderer initialization > keeps the original initialization error, marked as a local server startup [0.04ms]
+(pass) desktop renderer initialization > refreshes the managed sidecar endpoint [0.19ms]
+(pass) desktop renderer initialization > keeps the current sidecar when reconnection resolves the same endpoint [0.07ms]
+(pass) desktop renderer initialization > does not publish a sidecar resolved after cancellation, and cancels the wait in main [0.10ms]
+
+src/renderer/startup/deep-links.test.ts:
+(pass) renderer deep links > links that reach the window before the app listens are delivered to its first listener once [0.18ms]
+
+src/renderer/platform/storage-machine.test.ts:
+(pass) preload snapshot seed > a change made before the window opened its namespace reaches the first read [0.43ms]
+(pass) preload snapshot seed > changes that arrive before the snapshot fold in only when newer than it [0.14ms]
+(pass) preload snapshot seed > a change older than the seed leaves it alone [0.03ms]
+(pass) preload snapshot seed > a namespace the snapshot lacks is read from main, never from its changes alone [0.03ms]
+(pass) preload snapshot seed > an opened namespace hears every change, before and after the snapshot [0.04ms]
+(pass) disposal > rejects the reads still waiting for the snapshot and every later one [0.06ms]
+
+src/renderer/platform/files.test.ts:
+(pass) desktop attachment files > returns the native browser launch result and forwards clipboard text [0.17ms]
+(pass) desktop attachment files > reads selected files sequentially and releases the token [0.29ms]
+(pass) desktop attachment files > returns picked paths without reading the files, and releases the token [0.11ms]
+(pass) desktop attachment files > releases the token when a selected file callback fails [0.15ms]
+
+src/renderer/platform/notifications.test.ts:
+(pass) desktop notifications > shows and focuses the window on click, runs the callback, and closes the notification [0.41ms]
+(pass) desktop notifications > releases the Notification handlers when close fires without a click [0.10ms]
+(pass) desktop notifications > releases the Notification handlers when error fires without a click [0.01ms]
+(pass) desktop notifications > suppresses desktop notifications while the window is already focused [0.06ms]
+(pass) desktop notifications > on windows a tagged notification is a toast main posts, with its detail line; a click runs the callback and an answer takes it back, also one another window posted [0.25ms]
+(pass) desktop notifications > on macos a tagged notification stays a page notification [0.06ms]
+
+src/renderer/platform/menu-machine.test.ts:
+(pass) renderer menu command routing > commands chosen during the startup splash run in order once the app interface binds [0.22ms]
+(pass) renderer menu command routing > an unmounted interface no longer receives commands, and a stale unbind keeps the next one bound [0.03ms]
+(pass) renderer menu command routing > commands pressed after the interface unmounted are dropped, not replayed on the next mount [0.03ms]
+(pass) renderer menu command routing > binding the same handler again changes nothing [0.02ms]
+
+src/main/deep-links/machine.test.ts:
+(pass) deep link delivery > never hands an acknowledged link to a reloaded or new window [0.57ms]
+(pass) deep link delivery > queues a link until the first window is ready [0.06ms]
+(pass) deep link delivery > waits for the window a console return names instead of the focused one [0.05ms]
+(pass) deep link delivery > splits one arrival into a batch and attempt per window [0.09ms]
+(pass) deep link delivery > delivers an unacknowledged link again to the next renderer and ignores stale replies [0.12ms]
+(pass) deep link delivery > sends links for a closed window to the focused one, as before [0.08ms]
+(pass) deep link delivery > follows focus to a ready window while the focused one loads [0.07ms]
+(pass) deep link delivery > adopts a window whose renderer reports ready before it registers [0.05ms]
+
+src/main/service/shell-env.test.ts:
+(pass) shell env > parseShellEnv reads null-delimited pairs and ignores invalid entries [0.08ms]
+(pass) shell env > resolveUserShell falls back to the login shell before /bin/sh [0.03ms]
+(pass) shell env > isNushell handles path and binary name [1.05ms]
+[08:30:57.516] WARN (#81): [server] Shell env probe exited with non-zero status for /tmp/opencode-shell-env-DsLyAC/shell -il
+[08:30:57.521] INFO (#81): [server] Loaded shell environment with -l (82 vars)
+(pass) shell env > loadShellEnv falls back to -l without blocking the event loop [9.15ms]
+
+src/main/service/background-service-machine.test.ts:
+(pass) background service connection > starts the initial connect at once [0.03ms]
+(pass) background service connection > windows that reconnect together share one attempt and all move to its service [0.20ms]
+(pass) background service connection > a reconnect that finds the same service publishes nothing [0.05ms]
+(pass) background service connection > a probed service is adopted at once and replaced by the one its verification settles on [0.11ms]
+(pass) background service connection > a failed verification keeps the probed service [0.05ms]
+(pass) background service connection > a failed initial connect is retried by the next window instead of replayed [0.11ms]
+(pass) background service connection > a failed reconnect keeps the last service and retries as a reconnect [0.09ms]
+(pass) background service connection > a window that opens during a reconnect that fails still gets the last service [0.08ms]
+(pass) background service connection > without a previous service, every caller of a failed attempt gets the error [0.04ms]
+(pass) background service connection > ignores results of an attempt a reconnect superseded [0.14ms]
+(pass) background service connection > a window that closes while it waits for a reconnect is not answered [0.15ms]
+(pass) background service connection > a window that stops waiting leaves the attempt to the others [0.09ms]
+(pass) background service connection > disposal rejects every waiter and every later caller [0.15ms]
+(pass) background service driver > callers wait for the initial connect [2.27ms]
+[08:30:57.528] ERROR (#90): v2 CLI background service failed {
+  event: {
+    type: "connect.failed",
+    attempt: 1,
+    error: 316 |             ensure: (mode) =>
+317 |               Effect.suspend(() => {
+318 |                 attempts.push(mode)
+319 | 
+320 |                 return attempts.length === 1
+321 |                   ? Deferred.await(gate).pipe(Effect.andThen(Effect.die(new Error("CLI missing"))))
+                                                                                  ^
+error: CLI missing
+      at <anonymous> (/workspace/rlzx-hq/packages/desktop/src/main/service/background-service-machine.test.ts:321:77)
+      at runLoop (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:476:88)
+      at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:425:23)
+      at <anonymous> (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:2504:9)
+      at <anonymous> (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/FiberSet.js:405:19)
+      at perform (/workspace/rlzx-hq/packages/desktop/src/main/service/background-service-machine.ts:302:19)
+      at forEach (1:11)
+      at <anonymous> (/workspace/rlzx-hq/packages/desktop/src/main/service/background-service-machine.ts:345:20)
+      at ~effect/Effect/successCont (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:1017:28)
+      at runLoop (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:476:88)
+      at evaluate (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:425:23)
+      at <anonymous> (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:2504:9)
+      at <anonymous> (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:2556:19)
+      at <anonymous> (/workspace/rlzx-hq/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:2567:31)
+      at <anonymous> (/workspace/rlzx-hq/packages/desktop/src/main/service/background-service-machine.test.ts:308:33)
+,
+  },
+}
+(pass) background service driver > a connect that dies fails its callers, and the next caller connects again [1.38ms]
+(pass) background service driver > concurrent reconnects run one ensure and publish each new service once [1.71ms]
+(pass) background service driver > adopts a probed service and moves to the one its verification starts [0.92ms]
+
+src/main/service/desktop-cli-state.test.ts:
+(pass) a lookup that fails is looked up again by the next caller, and a success is kept [1.97ms]
+(pass) a lookup that dies is looked up again by the next caller, and a success is kept [0.23ms]
+(pass) a caller that gives up does not interrupt the lookup another caller waits on [0.81ms]
+(pass) closing the scope interrupts the lookup in flight and starts none after [0.49ms]
+
+src/main/service/cli-version.test.ts:
+(pass) cli-version > serviceVersion(beta, isolated=false) -> $expected [0.04ms]
+(pass) cli-version > serviceVersion(beta, isolated=true) -> 0.0.0-beta-2
+(pass) cli-version > serviceVersion(prod, isolated=false) -> 2.0.32
+(pass) cli-version > keptStages(0.0.0-beta-2, 0.0.0-beta-1) [0.17ms]
+(pass) cli-version > keptStages(0.0.0-beta-2, 0.0.0-beta-2)
+(pass) cli-version > keptStages(2.0.32, $running
+(pass) cli-version > shouldRetryEnsure($version Background service failed to start) -> true [0.03ms]
+(pass) cli-version > shouldRetryEnsure($version Timed out waiting for the background service to start) -> true
+(pass) cli-version > shouldRetryEnsure($version Background service uses an incompatible health protocol. Update this client or explicitly restart the service.) -> false
+(pass) cli-version > shouldRetryEnsure(2.0.32, Background service failed to start) -> false
+
+src/main/service/cli-stages.test.ts:
+(pass) cleanStages > keeps only the current and adopted staged CLIs after upgrade [3.85ms]
+(pass) cleanStages > keeps only the current and adopted staged CLIs after downgrade [1.30ms]
+(pass) cleanStages > keeps only the current and adopted staged CLIs after prerelease [1.59ms]
+(pass) cleanStages > keeps only the current and adopted staged CLIs after adopted server [1.64ms]
+
+src/main/service/sidecar-credentials.test.ts:
+(pass) sidecar authorization > adds the Basic credential only for the sidecar origin [0.07ms]
+(pass) sidecar authorization > hands the renderer the origin only [0.02ms]
+
+src/main/windows/registry.test.ts:
+(pass) window registry > restores persisted ids and ignores malformed entries [0.16ms]
+(pass) window registry > registers each id once and forgets a deliberately closed window [0.11ms]
+(pass) window registry > keeps ids for relaunch when the last window closes or the app quits [0.03ms]
+(pass) window registry > tracks the last focused window and falls back on close [0.04ms]
+
+src/main/windows/attention.test.ts:
+(pass) flashInfo > lays out FLASHWINFO for 64-bit Windows: two tray flashes, then lit until the window comes forward [0.13ms]
+(pass) requestAttention > never reads the native handle for macOS [0.32ms]
+(pass) requestAttention > never reads the native handle for Linux
+(pass) requestAttention > never reads the native handle for a focused Windows window [0.02ms]
+(pass) requestAttention > never reads the native handle for a destroyed Windows window
+
+src/main/windows/headers.test.ts:
+(pass) renderer response headers > keeps the server's exact allow-headers list so Chromium can reuse the cached preflight [0.30ms]
+(pass) renderer response headers > fills CORS headers for servers that send none, naming authorization explicitly [0.06ms]
+(pass) renderer response headers > adds the crash-report document policy only to renderer documents [0.17ms]
+
+src/main/windows/early-machine.test.ts:
+(pass) early window > adopts the early window when the persisted list is ["","win-2"] [0.31ms]
+(pass) early window > adopts the early window when the persisted list is [42,"win-2"] [0.02ms]
+(pass) early window > adopts the early window when the persisted list is [""] [0.01ms]
+(pass) early window > adopts the early window when the persisted list is "junk"
+(pass) early window > quits and restores no window when the early window closes before adoption [0.06ms]
+(pass) early window > quits and restores no window when the early window is destroyed before adoption [0.01ms]
+(pass) early window > opens external links directly, then through the logged handler once adopted [0.07ms]
+(pass) early window > discards the early window when its id is no longer persisted [0.05ms]
+(pass) early window > creates every window when none is pending, as the macOS dock reopens them [0.06ms]
+(pass) early window > ignores events for another window or after the early window closed [0.05ms]
+
+src/main/windows/taskbar-progress.test.ts:
+(pass) taskbar progress > a waiting request wins over a failure and a running session [0.06ms]
+(pass) taskbar progress > a failure wins over a running session
+(pass) taskbar progress > a running session alone
+(pass) taskbar progress > nothing to show
+(pass) taskbar progress > on win32 an idle launch makes no call and repeats are skipped [0.14ms]
+(pass) taskbar progress > on darwin it never touches the window [0.03ms]
+(pass) taskbar progress > on linux it never touches the window
+
+src/main/windows/window-state.test.ts:
+(pass) window state > keeps bounds that still fit on a display, including negative-coordinate monitors [0.25ms]
+(pass) window state > maximizes on the saved display when it is above the primary and the normal bounds stayed on the primary [0.08ms]
+(pass) window state > maximizes on the saved display when it is shorter than the normal bounds [0.01ms]
+(pass) window state > falls back to the default size on the primary display when the saved display is gone [0.06ms]
+(pass) window state > uses defaults without a position when nothing usable was saved [0.03ms]
+(pass) window state > keeps a maximized flag even without bounds [0.02ms]
+(pass) window state > reads the file electron-window-state wrote and ignores an unreadable or non-object one [1.62ms]
+(pass) window state > on win32 a window snapped to the primary display's left edge is kept [0.07ms]
+(pass) window state > on linux a window snapped to the primary display's left edge is reset [0.01ms]
+(pass) window state > on win32 a maximized window keeps the frame Windows restores it to [0.72ms]
+(pass) window state > on win32 a minimized window keeps how it was shown [0.23ms]
+
+src/main/windows/reveal-machine.test.ts:
+(pass) window reveal > shows a window whose theme never arrives once the fallback expires [0.16ms]
+(pass) window reveal > shows a loading window before its recovery dialog [0.04ms]
+(pass) window reveal > shows a content-ready window before its recovery dialog
+(pass) window reveal > shows a theme-ready window before its recovery dialog
+(pass) window reveal > waits for content and theme, content first [0.02ms]
+(pass) window reveal > waits for content and theme, theme first
+(pass) window reveal > ignores the second content readiness Linux reports [0.08ms]
+(pass) window reveal > never shows the early window again, including after a dev reload [0.04ms]
+(pass) window reveal > cancels the fallback when a loading window closes [0.03ms]
+(pass) window reveal > cancels the fallback when a content-ready window closes
+(pass) window reveal > cancels the fallback when a theme-ready window closes
+(pass) window reveal > ignores every event after the window closes [0.09ms]
+(pass) window reveal driver > shows a hidden window once when the fallback expires [0.26ms]
+(pass) window reveal driver > does not fire the fallback after a ready reveal or a close [0.07ms]
+(pass) window reveal driver > arms no fallback for the early window [0.03ms]
+
+src/main/windows/protocol-machine.test.ts:
+(pass) renderer asset burst > waits a quiet window after a slow HTML read before the bundle loads [0.22ms]
+(pass) renderer asset burst > settles once the last wave of requests has been quiet [0.09ms]
+(pass) renderer asset burst > ignores the quiet timer of a window a new request interrupted [0.04ms]
+(pass) renderer asset burst > starts from where the burst stands when the wait begins [0.06ms]
+(pass) renderer asset burst > loads the bundle at the cap when the renderer never asks [0.03ms]
+(pass) renderer asset burst > loads the bundle at the cap when the burst never goes quiet
+(pass) renderer asset burst > loads the bundle at the cap when the quiet window never elapses [0.03ms]
+(pass) renderer asset burst > stops waiting at once when the first window closes while waiting for the first request [0.05ms]
+(pass) renderer asset burst > stops waiting at once when the first window closes while serving
+(pass) renderer asset burst > stops waiting at once when the first window closes while quiet
+(pass) renderer asset burst > stops tracking requests once settled and answers a late wait at once [0.12ms]
+
+src/main/windows/state.test.ts:
+(pass) a crashed page at "https://alex:pa55word@mail.example.com:8443/inbox/42?token=s3cret#message-7" is logged as "https://mail.example.com:8443" [0.10ms]
+(pass) a crashed page at "http://localhost:3000/callback?code=s3cret" is logged as "http://localhost:3000"
+(pass) a crashed page at "file:///C:/Users/alex/Documents/payroll.html" is logged as "file:"
+(pass) a crashed page at "oc-preview://grant-7f3a9c/C:/Users/alex/repo/report.html" is logged as "oc-preview:"
+(pass) a crashed page at "blob:https://mail.example.com/5f0c7f3a-s3cret" is logged as "blob:"
+(pass) a crashed page at "data:text/html,<p>alex s3cret</p>" is logged as "data:"
+(pass) a crashed page at "about:blank" is logged as "about:"
+(pass) a crashed page at "" is logged as "<destroyed>"
+(pass) a crashed page at "alex s3cret is not an address" is logged as "<destroyed>"
+(pass) a destroyed page has no address to log [0.02ms]
+
+src/main/windows/taskbar-badge-icon.test.ts:
+(pass) taskbar badge > draws a red disc with a distinct white glyph for 1 to 9 and 9+ [16.30ms]
+
+src/main/windows/security.test.ts:
+(pass) retains permissions across all live windows on a shared session and revokes closed ones [0.65ms]
+(pass) hands the plugin port only to the app's own document, never to a page the window went to [0.26ms]
+
+src/main/windows/recovery-machine.test.ts:
+(pass) window recovery > a crash replaces an open unresponsive dialog and drops its late answer [0.17ms]
+(pass) window recovery > a load failure replaces an unresponsive dialog [0.04ms]
+(pass) window recovery > a crash replaces a load-failure dialog [0.01ms]
+(pass) window recovery > a crash replaces an unresponsive dialog
+(pass) window recovery > ignores a hang during a load-failure dialog [0.02ms]
+(pass) window recovery > ignores a hang during a crash dialog
+(pass) window recovery > ignores a load failure during a crash dialog
+(pass) window recovery > ignores a second hang during an unresponsive dialog
+(pass) window recovery > ignores a second load failure during a load-failure dialog
+(pass) window recovery > a crash during a log export opens the crash dialog once the export settles [0.07ms]
+(pass) window recovery > a renderer that recovers during a log export gets no dialog or sampler afterwards [0.05ms]
+(pass) window recovery > a still-hung renderer reopens its dialog after a log export and restarts the sampler [0.09ms]
+(pass) window recovery > a still-hung renderer reopens its dialog after a log export and skips the sampler with DevTools open [0.01ms]
+(pass) window recovery > closes the unresponsive dialog when the renderer recovers [0.02ms]
+(pass) window recovery > keeps the load-failure dialog open when the renderer reports responsive [0.02ms]
+(pass) window recovery > keeps the crash dialog open when the renderer reports responsive
+(pass) window recovery > drops a stack from an earlier hang that resolves during the next one [0.12ms]
+(pass) window recovery > a failed log export logs and reopens the dialog [0.08ms]
+(pass) window recovery > a hung log export times out, reopens the dialog and drops the late result [0.14ms]
+(pass) window recovery > keeps sampling after Keep Waiting and logs the stacks when the sampling period ends [0.16ms]
+(pass) window recovery > a log export after the sampling period ended does not start another sampler [0.07ms]
+(pass) window recovery > ignores a sub-frame load failure [0.32ms]
+(pass) window recovery > ignores an aborted navigation
+(pass) window recovery > Relaunch ends recovery and ignores every later event [0.15ms]
+(pass) window recovery > Quit ends recovery and ignores every later event [0.02ms]
+(pass) window recovery > a window that closes during an unresponsive dialog stops its work [0.11ms]
+(pass) window recovery > a window that closes during sampling after Keep Waiting stops its work [0.06ms]
+(pass) window recovery > a window that closes during a log export stops its work
+(pass) window recovery driver > reveals the window first and opens a crash dialog only after the replaced one dismissed [1.33ms]
+(pass) window recovery driver > does not quit the app when the window closing dismisses a crash dialog [0.29ms]
+(pass) window recovery driver > samples once a second and logs the stacks when the sampling period ends [0.92ms]
+(pass) window recovery driver > reopens the dialog when a log export hangs [0.35ms]
+(pass) window recovery driver > stops sampling and closes the dialog when the renderer recovers [1.12ms]
+(pass) window recovery driver > stops sampling and closes the dialog when the window closes [0.21ms]
+
+src/main/native/jump-list.test.ts:
+(pass) each task starts the app with a flag that a second instance reads back as that task [0.36ms]
+(pass) task titles follow the app language [0.04ms]
+
+src/main/native/logging-machine.test.ts:
+(pass) logging machine > exports while NetLog runs stop it once, write one archive, settle every caller and restart it once [0.07ms]
+(pass) logging machine > NetLog asked for during an export starts once the archive is written, not while it reads the files [0.04ms]
+(pass) logging machine > an export asked for while NetLog starts waits for it, then stops it before archiving [0.09ms]
+(pass) logging machine > a NetLog that never started is not stopped and not named in the manifest [0.02ms]
+(pass) logging machine > a failed or timed-out archive rejects its callers and still restarts NetLog [0.03ms]
+(pass) logging machine > a caller that leaves keeps the export running for the others [0.05ms]
+(pass) logging machine > a NetLog result while idle is ignored [0.01ms]
+(pass) logging machine > an archive result from an earlier attempt is ignored
+(pass) logging machine > a stop result while archiving is ignored
+(pass) logging machine > a repeated NetLog request while it runs is ignored
+(pass) logging machine > disposal rejects pending exports, and later exports and results [0.24ms]
+
+src/main/native/install-cli-machine.test.ts:
+(pass) CLI install machine > a second click while the installer runs or its dialog is open starts no second installer [0.16ms]
+(pass) CLI install machine > a failure, timeout or resolve defect shows the error dialog and then accepts a retry [0.03ms]
+(pass) CLI install machine > a result while idle is ignored [0.01ms]
+(pass) CLI install machine > a result from an earlier attempt is ignored
+(pass) CLI install machine > a dismissal while installing is ignored
+(pass) CLI install machine > a second result while presenting is ignored
+(pass) CLI install machine > disposal while idle ignores every later event [0.04ms]
+(pass) CLI install machine > disposal while installing ignores every later event
+(pass) CLI install machine > disposal while presenting ignores every later event [0.11ms]
+
+src/main/native/spellcheck-languages.test.ts:
+(pass) system languages [ "de-DE" ] use dictionaries [ "de-DE", "en-US" ] [0.16ms]
+(pass) system languages [ "de-DE", "de", "en-US", "en" ] use dictionaries [ "de-DE", "en-US" ] [0.02ms]
+(pass) system languages [ "de-AT", "fr-CA" ] use dictionaries [ "de", "fr", "en-US" ] [0.06ms]
+(pass) system languages [ "en-GB", "de-DE" ] use dictionaries [ "en-GB", "de-DE" ] [0.04ms]
+(pass) system languages [ "en-NZ" ] use dictionaries [ "en" ]
+(pass) system languages [ "es-MX", "es-ES" ] use dictionaries [ "es-MX", "en-US" ] [0.01ms]
+(pass) system languages [ "pt-AO" ] use dictionaries [ "pt", "en-US" ] [0.38ms]
+(pass) system languages [ "DE-de" ] use dictionaries [ "de-DE", "en-US" ]
+(pass) system languages [ "ja-JP" ] use dictionaries [ "en-US" ]
+(pass) system languages [] use dictionaries [ "en-US" ]
+
+src/main/native/force-focus-machine.test.ts:
+(pass) force focus debugger > turning off while turning on waits for the enable instead of detaching under it [0.37ms]
+(pass) force focus debugger > a failed enable detaches the debugger it attached [0.08ms]
+(pass) force focus debugger > a failed enable clears the nodes an earlier enable forced on a debugger it does not own [0.04ms]
+(pass) force focus debugger > on, off and on again while enabling settles on without another command [0.05ms]
+(pass) force focus debugger > turning on while turning off enables again once the disable settles [0.04ms]
+(pass) force focus debugger > a timed out command rolls back and answers every request [0.41ms]
+(pass) force focus debugger > ignores results of other attempts [0.09ms]
+(pass) force focus debugger > an external detach ends force focus [0.09ms]
+(pass) force focus debugger > a closed window answers pending and later requests [0.18ms]
+
+src/main/native/menu-machine.test.ts:
+(pass) native menu install > a language change before the menu is installed builds nothing [0.05ms]
+(pass) native menu install > plugin entries recorded before install are in the first build, and later changes rebuild [0.07ms]
+(pass) native menu install > with no focused window and detached DevTools hold focus, a menu action reaches a window: true [0.05ms]
+(pass) native menu install > with no focused window and its window minimized, a menu action reaches a window: false
+(pass) native menu install > with no focused window and the DevTools' window is minimized, a menu action reaches a window: false
+(pass) native menu install > with no focused window and the DevTools' window is hidden, a menu action reaches a window: false
+(pass) native menu install > a menu action reaches the focused window [0.02ms]
+(pass) native menu install > a disposed menu keeps its contributions but no longer rebuilds [0.02ms]
+
+src/main/plugin/host-machine.test.ts:
+(pass) plugin host follow > never applies a listing from an endpoint the server already left [0.64ms]
+(pass) plugin host follow > coalesces changes during a listing into one more listing [0.39ms]
+(pass) plugin host follow > retries an ended stream after a pause and ignores events from the old one [0.07ms]
+(pass) plugin host follow > a reconnect on the same endpoint follows anew and keeps the running listing [0.06ms]
+(pass) plugin host follow > stops following on stop and starts again on resume [0.08ms]
+(pass) plugin host menubar > publishes once per queued flush and keeps the menu while quitting [0.03ms]
+(pass) plugin host menubar > does not start following while the app quits, and drops a listing that lands during the quit [0.50ms]
+(pass) plugin host catalogs > keeps the locale the user switched to while a plugin's first locale still loads [0.60ms]
+(pass) plugin host catalogs > applies only the newest locale and publishes the menubar once it loaded [0.36ms]
+(pass) plugin host catalogs > ignores the first load when the locale switches away and back [0.12ms]
+(pass) plugin host catalogs > runs setup in English when a plugin's first locale fails [0.06ms]
+(pass) plugin host catalogs > runs setup in English when a plugin's first locale hangs [0.02ms]
+(pass) plugin host catalogs > keeps a running plugin's copy until its locale loads, and falls back to English when it fails [0.07ms]
+(pass) plugin host catalogs > lets setup go and drops a late load when the plugin stops while its locale loads [0.04ms]
+(pass) plugin host catalogs > keeps catalogs across a stop of the server follow [0.04ms]
+
+src/main/plugin/machine.test.ts:
+(pass) plugin host machine > drops a late result for load 1 when a newer load is in flight [0.04ms]
+(pass) plugin host machine > drops a late result for load 1 when a stop dropped the load
+(pass) plugin host machine > drops a late result for load 1 when the app disposed the host [0.02ms]
+(pass) plugin host machine > a loaded host stays reachable through a stop, for the plugin a restart handoff keeps [0.06ms]
+(pass) plugin host machine > disposal hides the host and refuses later loads [0.04ms]
+(pass) plugin host driver > a boot start that failed to load activates main plugins once a later use loads the host [0.46ms]
+(pass) plugin host driver > a subscription made while the load failed activates its plugin once a later load succeeds [0.13ms]
+(pass) plugin host driver > a boot load that times out still activates main plugins when the CLI lookup finishes late [0.57ms]
+(pass) plugin host driver > a hung load times out, and the next use loads again without building the hung one [0.15ms]
+(pass) plugin host driver > a quit during the load never builds the host and does not wait for the load [0.12ms]
+(pass) plugin host driver > a quit before any load refuses later uses until the plugins resume, then starts what boot asked for [0.24ms]
+
+src/main/plugin/lifecycle-machine.test.ts:
+(pass) plugin instance lifecycle > a restart handoff cancels the reload of the instance it keeps, so a late load never replaces it [1.07ms]
+(pass) plugin instance lifecycle > a reload during the handoff leaves the kept preparing instance alone, and a real quit stops it [0.25ms]
+(pass) plugin instance lifecycle > a reload during the handoff leaves the kept setting-up instance alone, and a real quit stops it [0.05ms]
+(pass) plugin instance lifecycle > a reload during the handoff leaves the kept active instance alone, and a real quit stops it [0.05ms]
+(pass) plugin instance lifecycle > a fallback whose setup fails too leaves nothing for the next failed reload to bring back [0.26ms]
+(pass) plugin instance lifecycle > a failed reload returns to the last good revision and keeps the failure for Settings [0.26ms]
+(pass) plugin instance lifecycle > results of a step that was superseded change nothing, and an orphaned instance is disposed [0.37ms]
+(pass) plugin instance lifecycle > a deactivate runs its `after` once the instance is gone, before what waited behind it starts [0.24ms]
+(pass) plugin instance lifecycle > an activation cancelled at start settles stopped [0.12ms]
+(pass) plugin instance lifecycle > an activation cancelled after load settles stopped [0.05ms]
+
+src/main/plugin/module.test.ts:
+(pass) main runs a plugin's main setup, with the window-only modules inert and Node built-ins real [128.30ms]
+(pass) main runs nothing for a plugin with only a window setup [0.36ms]
+
+src/main/plugin/lifecycle.test.ts:
+(pass) plugin lifecycle contracts > reload during async setup stops the instance at once and starts the next after its late cleanup [2.98ms]
+(pass) plugin lifecycle contracts > disable then enable during async setup stops the instance at once and starts the next after its late cleanup [1.78ms]
+(pass) plugin lifecycle contracts > reinstall during async setup stops the instance at once and starts the next after its late cleanup [0.43ms]
+(pass) plugin lifecycle contracts > operations on one plugin run in call order, each after the previous one settled [0.93ms]
+(pass) plugin lifecycle contracts > a hung cleanup holds the queue only until the deadline [0.93ms]
+(pass) plugin lifecycle contracts > quitting while loading settles by the deadline and leaves nothing behind [4.93ms]
+(pass) plugin lifecycle contracts > quitting while preparing settles by the deadline and leaves nothing behind [0.99ms]
+(pass) plugin lifecycle contracts > quitting while setting up settles by the deadline and leaves nothing behind [1.55ms]
+(pass) plugin lifecycle contracts > quitting while an activation waits behind a hung setup settles by the deadline and leaves nothing behind [1.37ms]
+(pass) plugin lifecycle contracts > quitting while tearing down settles by the deadline and leaves nothing behind [0.47ms]
+(pass) plugin lifecycle contracts > a restart handoff keeps its scope's instance, and a failed one starts the others again [2.21ms]
+(pass) plugin lifecycle contracts > a restart handoff rejects a scope that is not an instance's [0.20ms]
+(pass) plugin lifecycle contracts > a restart handoff ends the reload of the instance it keeps, so a failed handoff leaves that instance running [12.44ms]
+(pass) plugin lifecycle contracts > a reload that fails to load leaves the last good revision running [0.76ms]
+(pass) plugin lifecycle contracts > a reload that fails to set up leaves the last good revision running [0.60ms]
+(pass) plugin lifecycle contracts > a reload that succeeds leaves the last good revision running [0.63ms]
+(pass) plugin lifecycle contracts > a failed reload with no good revision leaves the plugin stopped and failed [0.86ms]
+(pass) plugin lifecycle contracts > a reload that clears a failure tells the host, so Settings drops the error [0.38ms]
+(pass) plugin lifecycle contracts > a setup that hangs is logged once [0.47ms]
+(pass) plugin lifecycle contracts > a setup that finishes before the stall deadline is not logged [0.19ms]
+(pass) lifecycle invariants hold over 1000 random operation sequences [1287.69ms]
+
+src/main/plugin/manager.test.ts:
+(pass) both hosts resolve no setting from real database rows, and a new setting wins [6.96ms]
+(pass) both hosts resolve a disabled setting from real database rows, and a new setting wins [1.83ms]
+(pass) both hosts resolve an enabled setting from real database rows, and a new setting wins [2.28ms]
+(pass) both hosts resolve another plugin's setting from real database rows, and a new setting wins [0.79ms]
+(pass) both hosts run a built-in whatever setting is saved under its id, and main saves none for it [0.91ms]
+
+src/main/plugin/storage.test.ts:
+(pass) main plugin storage > update reaches the database before it returns, and the open store reads it [53.76ms]
+(pass) main plugin storage > set copies a list reaches the database before it returns, and the open store reads it [10.86ms]
+(pass) main plugin storage > remove reaches the database before it returns, and the open store reads it [11.88ms]
+(pass) main plugin storage > an update through another store on the key reaches the database before it returns, and the open store reads it [7.68ms]
+(pass) main plugin storage > update rejects a returned replacement reaches the database before it returns, and the open store reads it [6.38ms]
+(pass) main plugin storage > set and update retain call order reaches the database before it returns, and the open store reads it [10.88ms]
+(pass) main plugin storage > set persists the primitive 7 immediately [8.76ms]
+(pass) main plugin storage > set persists the primitive null immediately [40.73ms]
+(pass) main plugin storage > imports a key of the app's settings file once, and remove forgets every home [9.56ms]
+(pass) main plugin storage > imports a key of another settings file once, and remove forgets every home [13.50ms]
+(pass) main plugin storage > imports a key of another state namespace once, and remove forgets every home [14.29ms]
+(pass) main plugin storage > imports the namespace from before the plugin rename, ahead of every declared home once, and remove forgets every home [13.95ms]
+(pass) main plugin storage > imports the newest home of a list that holds a value once, and remove forgets every home [11.23ms]
+(pass) main plugin storage > imports the next home of a list when the first holds a value the schema rejects once, and remove forgets every home [45.85ms]
+(pass) main plugin storage > imports the first home of a list when several hold a value once, and remove forgets every home [11.64ms]
+(pass) main plugin storage > a plugin that is not a built-in never imports the namespace from before the plugin rename [10.83ms]
+
+src/main/lifecycle/machine.test.ts:
+(pass) app lifecycle machine > a failed handoff starts the stopped plugins again before it rejects, and a retry stops them again [0.55ms]
+(pass) app lifecycle machine > a successful handoff lets the quit through when the handoff settles first (macOS) [0.21ms]
+(pass) app lifecycle machine > a successful handoff lets the quit through when quitAndInstall quits first (Windows, Linux) [0.02ms]
+(pass) app lifecycle machine > a restart without a handoff relaunches once the other plugins stopped [2.41ms]
+(pass) app lifecycle machine > a quit holds Electron until the plugins stopped, and a relaunch asked meanwhile still relaunches [0.12ms]
+(pass) app lifecycle machine > exit.requested while suspending stops every plugin, settles the restart and drops the superseded step [0.12ms]
+(pass) app lifecycle machine > will.quit while suspending stops every plugin, settles the restart and drops the superseded step [0.04ms]
+(pass) app lifecycle machine > before.quit while suspending stops every plugin, settles the restart and drops the superseded step
+(pass) app lifecycle machine > session.ending while suspending stops every plugin, settles the restart and drops the superseded step [0.01ms]
+(pass) app lifecycle machine > exit.requested while handing-off stops every plugin, settles the restart and drops the superseded step [0.01ms]
+(pass) app lifecycle machine > will.quit while handing-off stops every plugin, settles the restart and drops the superseded step
+(pass) app lifecycle machine > before.quit while handing-off stops every plugin, settles the restart and drops the superseded step
+(pass) app lifecycle machine > session.ending while handing-off stops every plugin, settles the restart and drops the superseded step
+(pass) app lifecycle machine > exit.requested while resuming stops every plugin, settles the restart and drops the superseded step [1.32ms]
+(pass) app lifecycle machine > will.quit while resuming stops every plugin, settles the restart and drops the superseded step [0.04ms]
+(pass) app lifecycle machine > before.quit while resuming stops every plugin, settles the restart and drops the superseded step [0.01ms]
+(pass) app lifecycle machine > session.ending while resuming stops every plugin, settles the restart and drops the superseded step [0.10ms]
+(pass) app lifecycle machine > Windows ending the session stops every plugin once, however many windows report it [0.11ms]
+(pass) app lifecycle machine > Windows ending the session turns a pending relaunch into a quit [0.04ms]
+(pass) app lifecycle machine > a repeated quit while stopping keeps the same state [0.17ms]
+(pass) app lifecycle machine > a second restart while suspending is rejected and changes nothing [0.24ms]
+(pass) app lifecycle machine > a second restart while handing-off is rejected and changes nothing [0.01ms]
+(pass) app lifecycle machine > a second restart while resuming is rejected and changes nothing
+(pass) app lifecycle machine > a second restart while stopping is rejected and changes nothing
+(pass) app lifecycle machine > a second restart while quitting is rejected and changes nothing
+(pass) app lifecycle machine > the macOS dock reopens windows while running: true [0.02ms]
+(pass) app lifecycle machine > the macOS dock reopens windows while suspending: true
+(pass) app lifecycle machine > the macOS dock reopens windows while handing-off: true
+(pass) app lifecycle machine > the macOS dock reopens windows while resuming: true
+(pass) app lifecycle machine > the macOS dock reopens windows while stopping: false
+(pass) app lifecycle machine > the macOS dock reopens windows while quitting: false
+(pass) app lifecycle machine > closing the last window quits on macOS only once a quit started (running) [0.03ms]
+(pass) app lifecycle machine > closing the last window quits on macOS only once a quit started (stopping)
+(pass) app lifecycle machine > closing the last window quits on macOS only once a quit started (quitting)
+
+src/main/lifecycle/onboarding-machine.test.ts:
+(pass) first-launch onboarding in main > creates the default project once when two windows finish together [0.17ms]
+(pass) first-launch onboarding in main > tells a window opened while another finishes not to onboard [0.04ms]
+(pass) first-launch onboarding in main > releases the claim when creating the project fails, and ignores the failed attempt after a retry [0.43ms]
+(pass) first-launch onboarding in main > completes without a project when the window does not create one [0.05ms]
+(pass) first-launch onboarding in main > does nothing on a launch that already onboarded [0.03ms]
+
+src/main/lifecycle/deep-link.test.ts:
+(pass) Console return deep links > reads the originating Desktop window [0.05ms]
+(pass) Console return deep links > rejects unrelated and malformed links [0.04ms]
+
+src/main/diagnostics/options.test.ts:
+(pass) dev applies its policy to explicit Chromium launch switches too [0.07ms]
+(pass) beta applies its policy to explicit Chromium launch switches too
+(pass) packagedDev applies its policy to explicit Chromium launch switches too
+(pass) stable applies its policy to explicit Chromium launch switches too
+(pass) dev remote port %s opens 9222 [0.01ms]
+(pass) dev remote port 9333 opens 9333 [0.04ms]
+(pass) dev remote port 0 opens 0
+(pass) beta remote port %s opens %s
+(pass) beta remote port 9333 opens 9333
+(pass) beta remote port 0 opens 0
+(pass) beta remote port  opens %s
+(pass) beta remote port 65536 opens %s
+(pass) beta remote port 9222junk opens %s
+(pass) beta remote port 127.0.0.1:9222 opens %s
+(pass) stable remote port %s opens %s
+(pass) stable remote port 9333 opens %s
+(pass) packagedDev remote port 9333 opens %s
+
+src/main/storage/drafts.test.ts:
+(pass) draft store > queues documents and reads them back before and after flush [3.87ms]
+(pass) draft store > stores blobs by content hash and collects unreferenced ones shortly after open [52.64ms]
+(pass) draft store > collects a retired chunk only once it is unreferenced and past the grace period [6.34ms]
+(pass) draft store > a document that republishes a cached chunk id refreshes the chunk without an upload [4.42ms]
+(pass) draft store > set reports referenced blobs the store does not hold so the renderer can upload them again [2.50ms]
+(pass) draft store > an uploaded attachment survives a due collection before its document is written [4.99ms]
+(pass) draft store > a draft deleted after a sweep that kept its image referenced has the image collected without an upload [3.42ms]
+(pass) draft store > an image a sweep kept inside the grace period is collected once the grace passes [1.96ms]
+(pass) draft store > a failed sweep is reported once and does not fail the committed draft write [1.74ms]
+
+src/main/storage/database.test.ts:
+(pass) database > bootstraps every table on a fresh database and is idempotent [0.74ms]
+(pass) database > adopts a drafts.sqlite created before the journal existed [1.58ms]
+(pass) database > dropping archive files keeps every saved enable state and the columns older versions read [0.85ms]
+(pass) database > moves aside a drafts.sqlite that is the CLI database (symlink) without writing to it [8.78ms]
+(pass) database > moves aside a drafts.sqlite that is the CLI database (copy) without writing to it [12.16ms]
+(pass) database > a failed migration rolls back the journal without losing existing data [0.57ms]
+(pass) database > rendered registry matches the drizzle-kit output on disk [2.25ms]
+
+src/main/storage/store.test.ts:
+(pass) settings store > reads the tab-indented file electron-store wrote and rewrites it in the same shape [35.81ms]
+(pass) settings store > starts empty without a file, creates it on the first write, and refuses undefined [0.52ms]
+(pass) settings store > sets an unreadable file aside instead of failing [0.59ms]
+
+src/main/storage/draft-gc-machine.test.ts:
+(pass) draft blob GC machine > the startup sweep runs once the delay passes and leaves nothing armed when no orphan remains [0.02ms]
+(pass) draft blob GC machine > a document write after a clean sweep collects again, though no blob was uploaded [0.03ms]
+(pass) draft blob GC machine > a document write within the interval schedules the sweep for when the interval ends [0.15ms]
+(pass) draft blob GC machine > an orphan kept inside the grace period keeps a sweep armed for when the grace ends [0.06ms]
+(pass) draft blob GC machine > a typing burst inside the interval leaves the armed sweep alone [0.10ms]
+(pass) draft blob GC machine > an upload after a clean sweep arms a sweep for when its grace ends [0.04ms]
+(pass) draft blob GC machine > a failed sweep reports the error and retries after the interval [0.04ms]
+(pass) draft blob GC machine > a timer from a replaced schedule is ignored [0.01ms]
+(pass) draft blob GC machine > a sweep result while scheduled is ignored [0.05ms]
+(pass) draft blob GC machine > a timer while clean is ignored
+(pass) draft blob GC machine > a stale sweep result is ignored
+(pass) draft blob GC machine > closing cancels the armed sweep, and the final flush then collects nothing [0.04ms]
+
+src/main/storage/install-state.test.ts:
+(pass) hasExistingAppState > recognizes state from an earlier OpenCode launch but not files Electron creates on a fresh install [0.35ms]
+
+src/main/storage/write-behind-machine.test.ts:
+(pass) write-behind machine > schedules a retry for a failed write instead of leaving the rows waiting for another set [1.04ms]
+(pass) write-behind machine > backs off up to 64 times the delay, then resets after a success [0.26ms]
+(pass) write-behind machine > refuses a set after close [0.07ms]
+(pass) write-behind machine > ignores a flush after close
+(pass) write-behind machine > writes queued rows on close and refuses rows set while that write runs [0.05ms]
+(pass) write-behind machine > closes without a retry when the last write fails [0.05ms]
+(pass) write-behind machine > ignores a timer or write result from another attempt [0.15ms]
+(pass) write-behind machine > a row set during a write wins over the failed one and is written next [0.13ms]
+(pass) write-behind machine > queues rows set during a successful write for the next flush [0.05ms]
+(pass) write-behind machine > stops the timer when a drop clears every queued row [0.12ms]
+(pass) write-behind machine > a row dropped during a write is not written again when it fails [0.04ms]
+
+src/main/storage/legacy.test.ts:
+(pass) legacy store import > copies every namespace into state and removes the files [10.51ms]
+(pass) legacy store import > does not overwrite state that already exists [4.25ms]
+[00:00:00.000] WARN (#202): legacy store is not readable, leaving it in place {
+  name: "opencode.global.dat",
+}
+(pass) legacy store import > leaves unreadable files in place [2.91ms]
+(pass) legacy store import > applies draft retention: skips empty, stale, and excess draft files [32.62ms]
+
+src/main/storage/write-behind.test.ts:
+(pass) write-behind > coalesces a burst into one batch with the latest value per key [0.28ms]
+(pass) write-behind > flush writes immediately and close refuses later writes [0.11ms]
+(pass) write-behind > retries a failed write on its own, backing off until it succeeds [0.13ms]
+(pass) write-behind > keeps the retry scheduled when reporting the failure throws [0.07ms]
+(pass) write-behind > stops the timer when every queued row is dropped [0.07ms]
+
+src/main/storage/window-snapshot.test.ts:
+(pass) a $s database distinguishes default enable state from unknown [0.70ms]
+(pass) a $s database distinguishes default enable state from unknown [3.82ms]
+(pass) the early snapshot keeps explicit rows even with legacy files: %s [15.50ms]
+(pass) the early snapshot keeps explicit rows even with legacy files: %s [8.15ms]
+
+src/main/storage/state.test.ts:
+(pass) state store > reads its own queued set and delete before they reach the database [2.79ms]
+(pass) state store > items merges stored rows with queued changes and update returns a rising revision [1.27ms]
+(pass) state store > clear drops a namespace including queued writes and leaves others alone [1.00ms]
+(pass) state store > a failed flush keeps every acknowledged write until a later flush succeeds [1.38ms]
+(pass) state store > refuses updates after close without handing out a revision [2.41ms]
+(pass) state store > survives close and reopen on disk [8.23ms]
+
+src/main/files/picker-start.test.ts:
+(pass) no request opens at home, never the system's default [0.06ms]
+(pass) a blank request is no folder
+(pass) a relative request is no folder
+(pass) an explicit folder is tried first, then home
+(pass) a save picker checks the suggested file's folder and keeps its name at home
+
+src/main/files/hex.test.ts:
+(pass) uses Rune's per-platform installation paths [0.21ms]
+(pass) a stale version marker is ignored; a discovery document or the selected exe counts [5.62ms]
+
+src/main/files/external-url.test.ts:
+(pass) external URLs > opens only web and mail URLs externally [0.08ms]
+
+src/main/files/attachment-picker.test.ts:
+(pass) attachment size limit > rejects the selection before files are read when its total exceeds the limit [0.49ms]
+(pass) attachment size limit > reads an approved file and rejects an oversized one before allocating its contents [7.70ms]
+(pass) picked file authorizations > keeps concurrent picker selections isolated [2.35ms]
+(pass) picked file authorizations > releases unread files for one picker without affecting another [0.56ms]
+(pass) picked file authorizations > keeps picker tokens scoped to their renderer [32.99ms]
+(pass) picked file authorizations > lets the renderer retry a file whose read failed, then reads it only once [1.00ms]
+(pass) picked file authorizations > drops a renderer's selections and open dialogs once it reloads or closes [0.59ms]
+(pass) picked file authorizations > charges actual reads against the selection budget [0.42ms]
+
+src/main/files/attachment-picker-machine.test.ts:
+(pass) picked file authorizations > claims a file while it reads and refuses a second read of it [0.33ms]
+(pass) picked file authorizations > gives a file back without charging the budget when its read fails or is cancelled [1.09ms]
+(pass) picked file authorizations > keeps concurrent reads of one selection within its budget [0.12ms]
+(pass) picked file authorizations > drops a reloaded renderer's selections and dialogs and keeps other renderers' [0.11ms]
+(pass) picked file authorizations > unwatches every renderer and refuses late results once disposed [0.08ms]
+(pass) picked file authorizations > ignores a release from another renderer and stale results [0.03ms]
+
+src/main/files/apps.test.ts:
+(skip) Windows app detection > finds an app that is not on the PATH in its installer's folder, and reports a missing one as absent
+
+src/main/ipc-handlers/window.test.ts:
+(pass) window show and focus handlers > showWindow with minimized=false restores before showing [0.08ms]
+(pass) window show and focus handlers > showWindow with minimized=true restores before showing [0.01ms]
+(pass) window show and focus handlers > focusWindow on darwin with minimized=false restores and activates the app before focusing [0.07ms]
+(pass) window show and focus handlers > focusWindow on darwin with minimized=true restores and activates the app before focusing
+(pass) window show and focus handlers > focusWindow on linux with minimized=false restores and activates the app before focusing
+(pass) window show and focus handlers > focusWindow on linux with minimized=true restores and activates the app before focusing
+(pass) window show and focus handlers > focusWindow on win32 with minimized=true restores and activates the app before focusing
+
+5 tests skipped:
+(skip) installer grants sandbox access without changing unrelated permissions
+(skip) installs a staged update only into an emptied install directory
+(skip) installs each channel into a directory named after its app ID
+(skip) stops only the processes that run from the install directory
+(skip) Windows app detection > finds an app that is not on the PATH in its installer's folder, and reports a missing one as absent
+
+ 590 pass
+ 5 skip
+ 0 fail
+ 1872 expect() calls
+Ran 595 tests across 77 files. [11.29s]

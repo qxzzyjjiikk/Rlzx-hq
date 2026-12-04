@@ -1,0 +1,14 @@
+{
+  "version": "0.0.0-rlzx-hq-ui",
+  "cli": {
+    "path": "/dev/shm/rlzx-hq-cli-dist/cli-linux-x64-baseline/bin/opencode",
+    "sha256": "49fd7e42320e9592e5bf95147b621522844a8209b7c30729fb7e364ee75eef0c",
+    "bytes": 278669488
+  },
+  "desktop_output": "/dev/shm/rlzx-hq-desktop-out",
+  "desktop_bundled_cli_matches": true,
+  "volatile_outputs": true,
+  "windows_installer_built": false,
+  "browser_visual_qa_performed": false,
+  "paid_model_calls": 0
+}

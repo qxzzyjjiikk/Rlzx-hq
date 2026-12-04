@@ -1,0 +1,16 @@
+{
+  "name": "rlzx-navigation-browser",
+  "cwd": "/workspace",
+  "command": [
+    "bun",
+    "run",
+    "/workspace/rlzx-evidence/navigation-smoke.ts"
+  ],
+  "started_at_utc": "2026-11-24T19:39:24.790680+00:00",
+  "finished_at_utc": "2026-11-24T19:39:41.240148+00:00",
+  "duration_seconds": 16.45,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-navigation-browser.log",
+  "provider_credentials_removed": true
+}

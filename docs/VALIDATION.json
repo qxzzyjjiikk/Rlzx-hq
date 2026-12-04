@@ -1,0 +1,23 @@
+{
+  "recorded_at_utc": "2026-11-24T08:41:20.817663+00:00",
+  "passed": true,
+  "required_documents": [
+    "ARCHITECTURE.md",
+    "UPSTREAM_ANALYSIS.md",
+    "FEATURE_INVENTORY.md",
+    "TECHNICAL_DEBT.md",
+    "DEVELOPMENT_PLAN.md",
+    "BENCHMARK_PLAN.md",
+    "PROGRESS.md"
+  ],
+  "local_links_checked": 267,
+  "evidence_hashes_verified": 70,
+  "helper_scripts_syntax_checked": 2,
+  "upstream_tracked_changes": [],
+  "working_tree_status": "?? docs/",
+  "original_checkout_clean": true,
+  "license_unchanged": true,
+  "lockfile_unchanged": true,
+  "runtime_api_changes": false,
+  "errors": []
+}

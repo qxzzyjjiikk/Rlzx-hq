@@ -1,0 +1,95 @@
+{
+  "fixture_preview": true,
+  "provider_prompts_sent": 0,
+  "component_tests_passed": 9,
+  "app_types_passed": true,
+  "web_build_passed": true,
+  "root_lint_passed": true,
+  "performance_comparison": "blocked_no_headed_display",
+  "files": [
+    {
+      "path": "desktop.png",
+      "sha256": "a4ef9d84cf32681744494022a832844f7a49965b62d1e2755cb3ee6e93a1d6c3"
+    },
+    {
+      "path": "mobile-light.png",
+      "sha256": "748cee7f8f412e4f57b04ba128792e10fce1de057d4e3e487e3771805fffe745"
+    },
+    {
+      "path": "mobile.png",
+      "sha256": "2912f4f2aa15115dac989528eee131f1efa6609b81e6dcdd54897194208b3d8b"
+    },
+    {
+      "path": "preview-result.json",
+      "sha256": "4ce2fae8998bf01d85336618cf275d73817dcc27280d9f167e6a3a9861d98077"
+    },
+    {
+      "path": "rlzx-terminal-components-warm.json",
+      "sha256": "c70270bb034f87ce0a0ca6988ab1dc5ebb984df8961785cb636368b6400fb1ca"
+    },
+    {
+      "path": "rlzx-terminal-components-warm.log",
+      "sha256": "7ab1de04f6f5881d15a88974ab25427eb816b0598ee3d68d84f380b9e514db33"
+    },
+    {
+      "path": "rlzx-terminal-components.json",
+      "sha256": "922ba71a314ca0d4a019b9156bf626b3d334d58807246653e85bd7e9b973759d"
+    },
+    {
+      "path": "rlzx-terminal-components.log",
+      "sha256": "faae1437944d2ae00b4721e96334a690ab0111723a0d020dfc4751c509ac8f37"
+    },
+    {
+      "path": "rlzx-terminal-lint.json",
+      "sha256": "9bfa7472181ce7b653b0f65645a22d049ffadca9fc9398ee9bddb76d66f2642c"
+    },
+    {
+      "path": "rlzx-terminal-lint.log",
+      "sha256": "6d48e3aad8299a20bf025829f98a32e88fbbc0cd91d5598b46f663dafb5a6e31"
+    },
+    {
+      "path": "rlzx-terminal-preview.json",
+      "sha256": "a50c94661730ee3866751e048346d456898c3f16adfb635c91ceb0f95a20f45c"
+    },
+    {
+      "path": "rlzx-terminal-preview.log",
+      "sha256": "6619a99f3afc02a5828bcde93d5fed5b53be71f6d49e181c12c931d5cd18d2d2"
+    },
+    {
+      "path": "rlzx-terminal-strobe.json",
+      "sha256": "889a3c3d8158fbc4f6a24a3987d77fad6668cd645ace3ab1d7ea401083cb5079"
+    },
+    {
+      "path": "rlzx-terminal-strobe.log",
+      "sha256": "d7e843a5214fbccfdc2ba03c62d51c33c9ae35dbbd8f5d77a9ad343b8ffafb86"
+    },
+    {
+      "path": "rlzx-terminal-types-sequential.json",
+      "sha256": "6ff6b412f55fc77f8d43fb375450aaf7592737e4d297c322e9389cc198306608"
+    },
+    {
+      "path": "rlzx-terminal-types-sequential.log",
+      "sha256": "faeaa94bcf7012d86f91ca647580449f56a263fb7eaf572c54789764f60a9b8f"
+    },
+    {
+      "path": "rlzx-terminal-types.json",
+      "sha256": "504c95e3ba00ae1ae440a99013a6a6204518d621888207d27a6518b34edfaf3b"
+    },
+    {
+      "path": "rlzx-terminal-types.log",
+      "sha256": "76c43344ceaa68ea704b20b71488497278bd97c9a43a911409d15ff24844bc1f"
+    },
+    {
+      "path": "rlzx-terminal-web-build.json",
+      "sha256": "44f2630b446c2640b786c6a64090798bc4f403824b8bb29ee7031460ef0b47e3"
+    },
+    {
+      "path": "rlzx-terminal-web-build.log",
+      "sha256": "2d3e4984945318701d5bd6603a833ed031bd98f3feaf2cc8c98359fd302ff425"
+    },
+    {
+      "path": "terminal-preview.ts",
+      "sha256": "803844d2668df48d9354110fccf4419ee313b576b1313cc9478fe029f6ddaf9a"
+    }
+  ]
+}

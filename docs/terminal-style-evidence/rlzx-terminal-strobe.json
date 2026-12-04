@@ -1,0 +1,22 @@
+{
+  "name": "rlzx-terminal-strobe",
+  "cwd": "/workspace/rlzx-hq",
+  "command": [
+    "bunx",
+    "--no-install",
+    "strobe",
+    "bench",
+    "packages/app/perf/timeline.bench.ts",
+    "--base",
+    "origin/dev",
+    "--head",
+    "."
+  ],
+  "started_at_utc": "2026-11-24T18:22:46.287372+00:00",
+  "finished_at_utc": "2026-11-24T18:22:49.362032+00:00",
+  "duration_seconds": 3.075,
+  "exit_code": 4,
+  "timed_out": false,
+  "log": "/workspace/rlzx-evidence/rlzx-terminal-strobe.log",
+  "provider_credentials_removed": true
+}
