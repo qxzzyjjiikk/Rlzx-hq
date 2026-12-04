@@ -527,8 +527,9 @@ it.live("RLZX registers and executes through the native tool registry", () =>
     const reusedContent =
       typeof reused.content === "string" ? reused.content : reused.content?.find((part) => part.type === "text")?.text
     expect(JSON.parse(reusedContent!).cacheHit).toBe(true)
-    for (const suffix of ["second", "third"])
-      yield* snapshot.execute({
+    const loopResults: string[] = []
+    for (const suffix of ["second", "third"]) {
+      const result = yield* snapshot.execute({
         sessionID: Session.ID.make("ses_rlzx_inspect"),
         agent: Agent.ID.make("build"),
         messageID: SessionMessage.ID.make(`msg_rlzx_relations_${suffix}`),
@@ -539,6 +540,16 @@ it.live("RLZX registers and executes through the native tool registry", () =>
           input: { action: "relations", path: "symbols.ts", related: ["dependency.ts"] },
         },
       })
+      loopResults.push(
+        typeof result.content === "string"
+          ? result.content
+          : (result.content ?? []).map((part) => (part.type === "text" ? part.text : "")).join("\n"),
+      )
+    }
+    // The third identical outcome carries the notice in its own result; the second does not.
+    expect(loopResults[0]).not.toContain("same result three times")
+    expect(loopResults[1]).toContain("same result three times")
+    expect(JSON.parse(loopResults[1].split("\n")[0]).cacheHit).toBe(true)
     const context: SessionHooks["context"] = {
       sessionID: Session.ID.make("ses_rlzx_inspect"),
       agent: Agent.ID.make("build"),
@@ -548,14 +559,15 @@ it.live("RLZX registers and executes through the native tool registry", () =>
       options: {},
       tools: {},
     }
+    // The warning must never enter the system prompt: a system change mid-session breaks the provider's prompt cache.
     yield* hooks.trigger("session", "context", context)
-    expect(context.system.some((part) => part.text.includes("same result three times"))).toBe(true)
+    expect(context.system.map((part) => part.text)).toEqual([guidance])
     context.messages = [{ id: "user-before", role: "user", content: [{ type: "text", text: "first task" }] }]
     yield* hooks.trigger("session", "context", context)
     context.messages = [{ id: "user-after", role: "user", content: [{ type: "text", text: "new task" }] }]
     context.system = []
     yield* hooks.trigger("session", "context", context)
-    expect(context.system.some((part) => part.text.includes("same result three times"))).toBe(false)
+    expect(context.system.map((part) => part.text)).toEqual([guidance])
   }),
 )
 
@@ -723,5 +735,50 @@ it.live("RLZX inspector uses native usage and skill discovery without returning 
     const ranked = yield* invoke("inspector_skills", { action: "skill-search", query: "debug" })
     expect(JSON.parse(ranked)).toMatchObject({ results: [{ id: "rlzx-debug" }] })
     expect(ranked).not.toContain("private-skill-body-must-not-appear")
+  }),
+)
+
+const repeatedPaths = (flag: string | undefined) =>
+  Effect.gen(function* () {
+    const previous = process.env.RLZX_LOOP_WARNING
+    if (flag === undefined) delete process.env.RLZX_LOOP_WARNING
+    else process.env.RLZX_LOOP_WARNING = flag
+    try {
+      const plugins = yield* Plugin.Service
+      const tools = yield* Tool.Service
+      yield* PluginPromise.fromPromise(harness).effect(yield* PluginHost.make(plugins, "rlzx.harness"))
+      const registry = yield* tools.snapshot()
+      const results: string[] = []
+      for (let index = 0; index < 4; index++) {
+        const result = yield* registry.execute({
+          sessionID: Session.ID.make("ses_rlzx_flag"),
+          agent: Agent.ID.make("build"),
+          messageID: SessionMessage.ID.make(`msg_rlzx_flag_${index}`),
+          call: { type: "tool-call", id: `call_rlzx_flag_${index}`, name: "rlzx", input: { action: "paths" } },
+        })
+        results.push(
+          typeof result.content === "string"
+            ? result.content
+            : (result.content ?? []).map((part) => (part.type === "text" ? part.text : "")).join("\n"),
+        )
+      }
+      return results
+    } finally {
+      if (previous === undefined) delete process.env.RLZX_LOOP_WARNING
+      else process.env.RLZX_LOOP_WARNING = previous
+    }
+  })
+
+it.live("RLZX loop notice rides on the third identical result by default and can be switched off", () =>
+  Effect.gen(function* () {
+    const results = yield* repeatedPaths(undefined)
+    expect(results.map((text) => text.includes("same result three times"))).toEqual([false, false, true, false])
+  }),
+)
+
+it.live("RLZX_LOOP_WARNING=0 never adds the notice", () =>
+  Effect.gen(function* () {
+    const results = yield* repeatedPaths("0")
+    expect(results.some((text) => text.includes("same result three times"))).toBe(false)
   }),
 )

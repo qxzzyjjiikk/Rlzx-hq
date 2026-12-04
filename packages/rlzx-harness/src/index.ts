@@ -4,7 +4,8 @@ import { realpath } from "node:fs/promises"
 import { relative, resolve } from "node:path"
 import { createEvidence } from "./evidence"
 import { inspect, listPaths } from "./repository"
-import { createLoopDetector } from "./loop"
+import { attachLoopWarning, createLoopDetector } from "./loop"
+import { readFlags } from "./flags"
 import { createMemory } from "./memory"
 import { namespace } from "./evidence"
 import { TaskRequest } from "./task"
@@ -66,6 +67,7 @@ export default Plugin.define({
       throw new Error(
         "RLZX host source intelligence is unavailable in sandbox/remote workspace placements; use native workspace file tools. No server-host path was read.",
       )
+    const flags = readFlags()
     const root = await realpath(ctx.location.directory)
     // Native internal read policies match location-relative resources. Keep absolute
     // forms too so a canonical-path deny cannot be bypassed through an alias.
@@ -361,16 +363,8 @@ export default Plugin.define({
         fail(event.sessionID)
       }
     })
-    await ctx.tool.hook("execute.after", async (event) => {
-      // Best-effort diagnostic: never change native tool success or permissions.
-      loops.observe({
-        session: event.sessionID,
-        id: event.id,
-        tool: event.tool,
-        input: event.input,
-        status: event.status,
-        output: event.status === "error" ? event.error.message : event.result.content,
-      })
+    type After = Parameters<Parameters<typeof ctx.tool.hook<"execute.after">>[1]>[0]
+    const recordShellEvidence = async (event: After) => {
       if (event.tool !== "shell") return
       try {
         if (event.status === "error")
@@ -393,6 +387,23 @@ export default Plugin.define({
       } catch {
         fail(event.sessionID)
       }
+    }
+    await ctx.tool.hook("execute.after", async (event) => {
+      // Best-effort diagnostic: never change native tool success or permissions.
+      // The signal is computed from the untouched result, so the warning can never alter its own signature.
+      const looping =
+        flags.RLZX_LOOP_WARNING &&
+        loops.observe({
+          session: event.sessionID,
+          id: event.id,
+          tool: event.tool,
+          input: event.input,
+          status: event.status,
+          output: event.status === "error" ? event.error.message : event.result.content,
+        })
+      // Evidence for shell checks is recorded from the original result first; the warning is attached last.
+      await recordShellEvidence(event)
+      if (looping && event.status === "completed") event.result = attachLoopWarning(event.result)
     })
     await ctx.session.hook("context", (event) => {
       const user = event.messages.filter((message) => message.role === "user").at(-1)
@@ -400,9 +411,6 @@ export default Plugin.define({
       if (active.size > 256) active.delete(active.keys().next().value!)
       loops.begin(event.sessionID, user?.id)
       if (!event.system.some((part) => part.text === guidance)) event.system.push({ type: "text", text: guidance })
-      const warning = loops.warning(event.sessionID)
-      if (warning && !event.system.some((part) => part.text === warning))
-        event.system.push({ type: "text", text: warning })
     })
     return async () => {
       controller.abort()

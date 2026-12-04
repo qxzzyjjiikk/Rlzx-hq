@@ -81,3 +81,15 @@ Package graph parsing is limited to 200 manifests, 20 summaries and 40 reported 
 Evidence hook/storage errors preserve native execution and mark the session's evidence unhealthy; restart/reinitialize and rerun verification rather than trusting missing records. A background process whose exit event was missed across a server restart remains unverified. Same-source failures followed by passes are reported inconsistent until investigated; changing source and preparing again creates a new evidence generation. Record scans are bounded at 2,000 attempts and report incomplete history rather than a false pass. Durable evidence separation does not provide the requested multi-user authentication or workspace process isolation.
 
 The extension is not yet bundled into a rebuilt portable Windows installer. Free-cloud inference remains blocked on an OpenRouter key. Controlled coding/analysis/terminal-task trials, measured API cost and context efficiency, complete semantic indexing, task-budget enforcement and team isolation remain outstanding; see [upgrade plan](ENGINE_UPGRADE_PLAN.md) and [benchmark protocol](BENCHMARK_PLAN.md).
+
+## Prompt overhead and ablation switches
+
+`bun packages/rlzx-harness/script/overhead.ts` reports the static bytes the plugin adds to every request (guidance, tool descriptions, Core-converted input schemas) from the real registered tools; it runs no action and calls no provider. Bytes are not tokens and say nothing about prompt-cache hit rate. Baseline at `74d5153`: guidance 1,534 + description 1,788 + schema 1,343 = 4,665 bytes; guidance + full tool definition 4,726 bytes.
+
+Behavior changes are switchable for ablation. Switches are read once at plugin setup (`1` on, `0` off; any other value turns that feature off and logs its name), so a change needs a plugin reload.
+
+| Switch | Default | Effect |
+| --- | --- | --- |
+| `RLZX_LOOP_WARNING` | 1 | Notice after the third identical tool outcome in a row |
+
+**Loop notice moved out of the system prompt.** The notice used to be pushed into `system` on later turns, so the system prompt changed mid-session and invalidated the provider's prompt cache for the whole conversation. It is now appended to the result of the third identical completed call, and `system` carries only the constant guidance. The notice is reported once per streak; a call that ended in `error` keeps its original error; the signal is computed from the original result before the notice is appended.

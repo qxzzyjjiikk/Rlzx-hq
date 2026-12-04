@@ -11,9 +11,14 @@ type Observation = {
 
 const maxSessions = 256
 const maxResultBytes = 128 * 1024
-const message = "The last tool call returned the same result three times. Reinspect the evidence and change approach or explain the blocker before repeating it. Keep the current permissions and user constraints."
+export const loopWarning = "The last tool call returned the same result three times. Reinspect the evidence and change approach or explain the blocker before repeating it. Keep the current permissions and user constraints."
 
-/** Session-local, bounded no-progress signal. Only hashes are retained; native tools are never blocked. */
+/**
+ * Session-local, bounded no-progress signal. Only hashes are retained; native tools are never blocked.
+ * `observe` returns true exactly once per streak, on the call that makes the third identical outcome in a row.
+ * The caller attaches the warning to that call's result, never to the system prompt, which must stay byte-stable
+ * so the provider's prompt cache keeps matching.
+ */
 export function createLoopDetector() {
   const sessions = new Map<string, { signature: string; count: number; id: string }>()
   const users = new Map<string, string>()
@@ -26,13 +31,13 @@ export function createLoopDetector() {
       if (users.size >= maxSessions) users.delete(users.keys().next().value!)
       users.set(session, userMessage)
     },
-    observe(event: Observation) {
+    observe(event: Observation): boolean {
       const prior = sessions.get(event.session)
-      if (prior?.id === event.id) return
+      if (prior?.id === event.id) return false
       // Avoid turning large tool output into another large allocation just for this diagnostic.
       if (typeof event.output === "string" && event.output.length > maxResultBytes) {
         sessions.delete(event.session)
-        return
+        return false
       }
       let serialized: string | undefined
       try {
@@ -47,17 +52,27 @@ export function createLoopDetector() {
           return value
         })
       }
-      catch { sessions.delete(event.session); return }
+      catch { sessions.delete(event.session); return false }
       if (!serialized || Buffer.byteLength(serialized) > maxResultBytes) {
         sessions.delete(event.session)
-        return
+        return false
       }
       const signature = digest(serialized)
       const count = prior?.signature === signature ? Math.min(prior.count + 1, 3) : 1
       sessions.delete(event.session)
       if (sessions.size >= maxSessions) sessions.delete(sessions.keys().next().value!)
       sessions.set(event.session, { signature, count, id: event.id })
+      return count === 3 && prior?.signature === signature && prior.count === 2
     },
-    warning(session: string) { return sessions.get(session)?.count === 3 ? message : undefined },
   }
+}
+
+/** Append the loop notice to a completed result, leaving its other fields untouched. Never used on the system prompt. */
+export const attachLoopWarning = <Result extends { readonly content?: string | ReadonlyArray<unknown> }>(
+  result: Result,
+): Result => {
+  const content = result.content
+  if (typeof content === "string") return { ...result, content: `${content}\n\n${loopWarning}` }
+  if (Array.isArray(content)) return { ...result, content: [...content, { type: "text", text: loopWarning }] }
+  return result
 }
