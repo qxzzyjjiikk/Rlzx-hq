@@ -130,6 +130,7 @@ export const dict = {
   "ui.promptInput.shell": "คำสั่งเชลล์",
   "ui.promptInput.chooseAgent": "เลือกเอเจนต์",
   "ui.promptInput.chooseModel": "เลือกโมเดล",
+  "ui.promptInput.variantHint": "ความพยายามที่สูงขึ้นหมายถึงการตอบที่ละเอียดถี่ถ้วนมากขึ้น แต่ใช้เวลานานกว่าและใช้ขีดจำกัดของคุณเร็วขึ้น",
   "ui.promptInput.chooseVariant": "เลือกรูปแบบโมเดล",
   "ui.promptInput.send": "ส่ง",
   "ui.promptInput.stop": "หยุด",

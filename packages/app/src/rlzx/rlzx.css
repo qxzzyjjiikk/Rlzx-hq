@@ -564,3 +564,17 @@
   font-size: 12px;
   line-height: var(--line-height-compact);
 }
+
+/* Mobile option sheets (effort, agent, speed): roomier rows in a rounded card, with the choice marked in the accent. */
+[data-slot="composer-option-sheet"] {
+  border-radius: 16px;
+  border-color: var(--v2-border-border-muted);
+}
+
+[data-slot="composer-option-sheet"] > button[data-state="pressed"] [data-slot="icon-svg"] {
+  color: var(--v2-text-text-accent);
+}
+
+[data-slot="composer-option-hint"] {
+  line-height: var(--line-height-base);
+}

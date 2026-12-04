@@ -525,7 +525,10 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
         options: () => {
           const preview = adapter.controls().model.preview
 
-          return (preview ? ["default", ...preview.variants] : variants()).map((value) => ({ id: value, label: value }))
+          return (preview ? ["default", ...preview.variants] : variants()).map((value) => ({
+            id: value,
+            label: variantLabel(language, value),
+          }))
         },
         current: () =>
           adapter.controls().model.preview?.variant ??
@@ -684,4 +687,20 @@ function openComment(
   // It opens first, so a preview it replaces unmounts before the request, which then waits for the view to answer.
   links.open({ href: item.path, origin: item.commentOrigin, exact: true, background: true, session })
   comments.open({ file: item.path, id: item.commentID })
+}
+
+const variantKeys = {
+  default: "composer.variant.default",
+  minimal: "composer.variant.minimal",
+  low: "composer.variant.low",
+  medium: "composer.variant.medium",
+  balanced: "composer.variant.balanced",
+  high: "composer.variant.high",
+  xhigh: "composer.variant.xhigh",
+  max: "composer.variant.max",
+} as const
+
+/** The effort levels providers commonly report have a translation; any other id shows as the provider named it. */
+function variantLabel(language: ReturnType<typeof useLanguage>, id: string) {
+  return Object.hasOwn(variantKeys, id) ? language.t(variantKeys[id as keyof typeof variantKeys]) : id
 }

@@ -246,6 +246,7 @@ const source = {
   "ui.promptInput.shell": "Shell command",
   "ui.promptInput.chooseAgent": "Choose agent",
   "ui.promptInput.chooseModel": "Choose model",
+  "ui.promptInput.variantHint": "Higher effort gives more thorough answers, but takes longer and uses your limit faster.",
   "ui.promptInput.chooseVariant": "Choose model variant",
   "ui.promptInput.chooseSpeed": "Choose model speed",
   "ui.promptInput.send": "Send",
