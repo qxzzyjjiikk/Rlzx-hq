@@ -10,6 +10,8 @@ import { addShellDescription } from "./describe"
 import { requestedThinkLanguage, thaiThinking } from "./language"
 import { shapeShellResult, shapesCommand } from "./shape"
 import { createReadDedup } from "./dedup"
+import { changedPaths, createVerifyGate, declinesChecks, latestUserText, runGate } from "./gate"
+import { checks } from "./checks"
 import { buildGuidance } from "./guidance"
 import {
   descriptions,
@@ -82,7 +84,7 @@ export default Plugin.define({
         const { createExperience } = await import("./experience")
         return createExperience(root, ctx.storage)
       })())
-    const active = new Map<string, { user?: string; model: Model.Ref }>()
+    const active = new Map<string, { user?: string; model: Model.Ref; declined: boolean }>()
     const modeKey = (session: string) => `${namespace(root, session)}/assessment`
     const modelInfo = async (session: string, resolveSession = false) => {
       const selected =
@@ -104,6 +106,7 @@ export default Plugin.define({
       return contextBudget(mode, info.model, explicit)
     }
     const reads = createReadDedup()
+    const gate = createVerifyGate()
     const unhealthy = new Set<string>()
     const exited = new Map<string, { exit?: number; status: string }>()
     const controller = new AbortController()
@@ -130,6 +133,7 @@ export default Plugin.define({
         await memory.clear(event.data.sessionID)
         active.delete(event.data.sessionID)
         reads.clear(event.data.sessionID)
+        gate.clear(event.data.sessionID)
         await ctx.storage.remove(modeKey(event.data.sessionID))
         await (await experienceInbox()).clear(event.data.sessionID)
       }
@@ -391,6 +395,9 @@ export default Plugin.define({
           status: event.status,
           output: event.status === "error" ? event.error.message : (event.result.content ?? event.result.output),
         })
+      // The verify gate only needs to know which files a finished edit changed.
+      if (flags.RLZX_VERIFY_GATE && !event.codemode && event.status === "completed")
+        gate.edited(event.sessionID, changedPaths(event.tool, event.input))
       // Evidence for shell checks is recorded from the original result first; the warning is attached last.
       await recordShellEvidence(event)
       // Shaping and dedup are optimizations: if one throws, the executed tool call must still return its result.
@@ -428,7 +435,12 @@ export default Plugin.define({
     })
     await ctx.session.hook("context", (event) => {
       const user = event.messages.filter((message) => message.role === "user").at(-1)
-      active.set(event.sessionID, { user: user?.id, model: event.model })
+      active.set(event.sessionID, {
+        user: user?.id,
+        model: event.model,
+        declined: declinesChecks(latestUserText(event.messages)),
+      })
+      gate.begin(event.sessionID, user?.id)
       if (active.size > 256) active.delete(active.keys().next().value!)
       loops.begin(event.sessionID, user?.id)
       if (flags.RLZX_READ_DEDUP) reads.verify(event.sessionID, event.messages)
@@ -444,6 +456,24 @@ export default Plugin.define({
       if (flags.RLZX_STEP_DESCRIPTIONS)
         addShellDescription(event.tools, flags.RLZX_THINK_LANGUAGE && requestedThinkLanguage(event.messages) === "th")
     })
+    // Before the session goes idle after code changes nothing has checked, ask the model to run the project's checks.
+    if (flags.RLZX_VERIFY_GATE)
+      await ctx.session.hook("experimental.idle", async (event) => {
+        await runGate(gate, {
+          session: event.sessionID,
+          background: event.background,
+          declined: active.get(event.sessionID)?.declined ?? false,
+          verified: async () =>
+            (await evidence.report(event.sessionID, !unhealthy.has(event.sessionID) && eventsHealthy)).status === "passed",
+          discover: async (file) => {
+            const found = await checks(root, file)
+            // Preparing records the plan, so the commands the reminder names are tracked as evidence when the model runs them.
+            if (found.checks.length) await evidence.prepare(event.sessionID, file)
+            return found.checks
+          },
+          remind: (text) => ctx.session.synthetic({ sessionID: event.sessionID, text, description: "RLZX: verify changes" }),
+        })
+      })
     return async () => {
       controller.abort()
       await Promise.all([observing, memoryCleanup])
