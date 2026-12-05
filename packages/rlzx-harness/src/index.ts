@@ -282,7 +282,7 @@ export default Plugin.define({
     }
 
     const verifyHandlers: Handlers<(typeof verifyActions)[number], typeof VerifyInput.Type> = {
-      prepare: (input, call) => evidence.prepare(call.sessionID, input.path ?? ".", call.signal),
+      prepare: (input, call) => evidence.prepare(call.sessionID, input.path ?? ".", call.signal, gate.code(call.sessionID)),
       report: (_input, call) => evidenceReport(call),
       status: async (_input, call) => {
         const { inspectSession } = await import("./intelligence")
@@ -528,10 +528,10 @@ export default Plugin.define({
           declined: active.get(event.sessionID)?.declined ?? false,
           verified: async () =>
             (await evidence.report(event.sessionID, !unhealthy.has(event.sessionID) && eventsHealthy)).status === "passed",
-          discover: async (file) => {
-            const found = await checks(root, file)
+          discover: async (files) => {
+            const found = await checks(root, files[0]!, files)
             // Preparing records the plan, so the commands the reminder names are tracked as evidence when the model runs them.
-            if (found.checks.length) await evidence.prepare(event.sessionID, file)
+            if (found.checks.length) await evidence.prepare(event.sessionID, files[0]!, undefined, files)
             return found.checks
           },
           remind: (text) => ctx.session.synthetic({ sessionID: event.sessionID, text, description: "RLZX: verify changes" }),

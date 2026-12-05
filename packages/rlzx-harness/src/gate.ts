@@ -122,8 +122,8 @@ export type GateInput = {
   declined: boolean
   /** Whether a fresh, passing report already covers the current source. */
   verified: () => Promise<boolean>
-  /** The checks that apply to this file, in the order to run them. */
-  discover: (file: string) => Promise<readonly Command[]>
+  /** The checks that apply to the changed files, in the order to run them. */
+  discover: (files: readonly string[]) => Promise<readonly Command[]>
   remind: (text: string) => Promise<unknown>
 }
 
@@ -141,7 +141,7 @@ export async function runGate(gate: Gate, input: GateInput): Promise<GateOutcome
       gate.settle(input.session)
       return "verified"
     }
-    const commands = await input.discover(files[0]!)
+    const commands = await input.discover(files)
     if (!commands.length) return "no-checks"
     if (!gate.claim(input.session)) return "exhausted"
     await input.remind(nudgeText(files, commands))
