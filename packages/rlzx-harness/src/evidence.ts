@@ -40,8 +40,8 @@ export function createEvidence(root: string, storage: Storage) {
   const callKey = (session: string, generation: string, id: string) => `${key(session)}/calls/${generation}/${id}`
 
   return {
-    async prepare(session: string, path: string, signal?: AbortSignal) {
-      const found = await checks(root, path)
+    async prepare(session: string, path: string, signal?: AbortSignal, changed: readonly string[] = []) {
+      const found = await checks(root, path, changed)
       const state = await snapshot(root, signal)
       const previous = await readPlan(session)
       // Older records did not observe the source at command execution boundaries.

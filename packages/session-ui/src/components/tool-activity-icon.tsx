@@ -1,4 +1,5 @@
 import { Icon, type IconProps } from "@opencode/ui/icon"
+import { Spinner } from "@opencode/ui/spinner"
 import "./tool-activity-icon.css"
 
 /** The glyph stays identifiable while its existing execution state controls motion. */
@@ -21,7 +22,7 @@ export function ToolActivityIcon(props: { name: IconProps["name"]; active: boole
   )
 }
 
-/** A small activity cue beside the label, leaving the tool glyph legible. */
+/** A small orbiting activity cue beside the label, leaving the tool glyph legible. One element, no CSS animation. */
 export function ToolActivityDots() {
-  return <span data-component="tool-activity-dots" aria-hidden="true"><i /><i /><i /></span>
+  return <Spinner variant="orbit" data-component="tool-activity-dots" width={14} aria-hidden="true" />
 }

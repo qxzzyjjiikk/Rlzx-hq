@@ -190,8 +190,11 @@ export async function openSettings(page: Page, input: WorkspaceInput) {
   const workspace = await mockWorkspace(page, { sessions: [], ...input })
   await page.goto("/")
 
-  if ((page.viewportSize()?.width ?? 1280) < 800) await page.getByRole("button", { name: "Tabs", exact: true }).click()
-  await page.getByRole("button", { name: "Settings", exact: true }).click()
+  const narrow = (page.viewportSize()?.width ?? 1280) < 800
+
+  if (narrow) await page.getByRole("button", { name: "Tabs", exact: true }).click()
+  // The side tabs list has a Settings button of its own, so on a wide screen the one on Home's page is the target.
+  await (narrow ? page : page.getByRole("main")).getByRole("button", { name: "Settings", exact: true }).click()
   const settings = page.getByTestId("settings-screen")
   await expect(settings).toBeFocused({ timeout: APP_READY_TIMEOUT })
 

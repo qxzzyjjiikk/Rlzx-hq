@@ -1,0 +1,28 @@
+/* Scoped to the New timeline, as every style in this folder must be. */
+[data-timeline="next"] [data-component="search-sources"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 0 2px 28px;
+
+  [data-slot="search-source"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    height: 24px;
+    padding: 0 10px 0 3px;
+    border: 1px solid var(--v2-border-border-muted);
+    border-radius: 999px;
+    color: var(--v2-text-text-muted);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-compact);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &:not(:has([data-component="site-icon"])) {
+      padding-inline-start: 10px;
+    }
+  }
+}

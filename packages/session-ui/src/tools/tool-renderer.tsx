@@ -1862,7 +1862,7 @@ ToolRegistry.register({
     return (
       <BasicTool
         {...props}
-        icon="magnifying-glass"
+        icon="globe"
         trigger={{
           title: title(),
           subtitle: query(),

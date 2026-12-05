@@ -23,6 +23,9 @@ const contributors = "https://api.github.com/repos/anomalyco/opencode/contributo
 
 test.use({ serviceWorkers: "block" })
 
+// This fork opens with side tabs; these tests cover the layout that upstream opens with.
+const topTabs = { settings: { appearance: { tabLayout: "horizontal" } } }
+
 // One project with 12 worktrees, each with one session, and a configured zsh shell.
 function open(page: Page, input: Partial<WorkspaceInput> = {}) {
   return openSettings(page, {
@@ -219,7 +222,7 @@ test("request events use real Questions settings without disabling Permissions a
 
   await transport.waitForConnection()
   await page.getByRole("button", { name: "Home", exact: true }).click()
-  await page.getByRole("button", { name: "Settings", exact: true }).click()
+  await page.getByRole("main").getByRole("button", { name: "Settings", exact: true }).click()
   const settings = page.getByTestId("settings-screen")
 
   await settings.getByRole("tab", { name: "Notifications", exact: true }).click()
@@ -2757,7 +2760,7 @@ test("a pairing code with several addresses keeps the first one that works with 
 })
 
 test("the Side tabs interface mode switches to vertical tabs and survives reload", async ({ page }) => {
-  const { settings } = await open(page)
+  const { settings } = await open(page, { seed: topTabs })
   const layout = settings.getByRole("group", { name: "Interface layout", exact: true })
   await expect(layout.getByRole("radio", { name: "Top tabs", exact: true })).toBeChecked()
   await layout.getByText("Side tabs", { exact: true }).click()
@@ -2772,7 +2775,7 @@ test("the Side tabs interface mode switches to vertical tabs and survives reload
 })
 
 test("settings lines its sidebar and content up with Home's columns", async ({ page }) => {
-  await mockWorkspace(page, { name: "SettingsAlign", sessions: [] })
+  await mockWorkspace(page, { name: "SettingsAlign", sessions: [], seed: topTabs })
   await page.goto("/")
 
   const entry = page
@@ -2809,7 +2812,7 @@ for (const viewport of [
     await page.route("https://api.github.com/repos/anomalyco/opencode/contributors?*", (route) =>
       route.fulfill({ json: [] }),
     )
-    const { settings } = await open(page)
+    const { settings } = await open(page, { seed: topTabs })
     await page.setViewportSize(viewport)
     const panel = settings.locator(".settings-content > .settings-panel:visible")
     // The wide layout scrolls the whole view beside a sticky sidebar; the narrow one scrolls the page's own panel.
@@ -2833,9 +2836,13 @@ for (const viewport of [
       await page.mouse.wheel(0, 200)
       await expect.poll(() => scroller.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
       const top = await scroller.evaluate((element) => element.scrollTop)
+      // This fork lists more pages than fit at this height, so the list scrolls itself and keeps the wheel inside at its
+      // edges. A list that fits hands the wheel to the page instead.
+      const list = settings.locator(".settings-nav-groups")
       await settings.getByRole("tab", { name: "Preferences", exact: true }).hover()
       await page.mouse.wheel(0, 200)
-      await expect.poll(() => scroller.evaluate((element) => element.scrollTop)).toBeGreaterThan(top)
+      await expect.poll(() => list.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
+      expect(await scroller.evaluate((element) => element.scrollTop)).toBe(top)
       await expect(settings.getByRole("button", { name: "Back to app" })).toBeInViewport()
     }
 
@@ -2857,8 +2864,8 @@ for (const viewport of [
       if (viewport.width >= 816) await settings.getByRole("tab", { name, exact: true }).click()
 
       if (viewport.width < 816) {
-        await settings.getByRole("button", { name: pages[Math.max(0, index - 1)], exact: true }).click()
-        await page.getByRole("menuitemradio", { name, exact: true }).click()
+        await settings.getByRole("button", { name: "All settings", exact: true }).click()
+        await page.getByRole("button", { name, exact: true }).click()
       }
 
       if (name === "About") await expect(panel.getByText("Released under the MIT License")).toBeVisible()

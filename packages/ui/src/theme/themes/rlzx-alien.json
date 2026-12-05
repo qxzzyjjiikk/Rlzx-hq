@@ -1,0 +1,97 @@
+{
+  "$schema": "https://opencode.ai/desktop-theme.json",
+  "name": "RLZX Alien",
+  "id": "rlzx-alien",
+  "light": {
+    "palette": {
+      "neutral": "#f2fbf6",
+      "ink": "#0b2a1c",
+      "primary": "#1f7a3a",
+      "success": "#1f7a3a",
+      "warning": "#ffdc17",
+      "error": "#fc533a",
+      "info": "#0f766e",
+      "interactive": "#1f7a3a",
+      "diffAdd": "#9ff29a",
+      "diffDelete": "#fc533a",
+      "accent": "#1f7a3a"
+    },
+    "overrides": {
+      "background-base": "#f2fbf6",
+      "background-stronger": "#e6f5ec",
+      "surface-base": "#ffffff",
+      "surface-raised-base": "#ffffff",
+      "text-strong": "#0b2a1c",
+      "text-base": "#0b2a1c",
+      "text-weak": "#3f6b55",
+      "icon-base": "#3f6b55"
+    },
+    "v2Overrides": {
+      "v2-background-bg-base": "#f2fbf6",
+      "v2-background-bg-deep": "#e6f5ec",
+      "v2-background-bg-layer-01": "#e6f5ec",
+      "v2-background-bg-layer-02": "#ffffff",
+      "v2-background-bg-layer-03": "#d9eee2",
+      "v2-background-bg-layer-04": "#c9e4d6",
+      "v2-background-bg-accent": "#1f7a3a",
+      "v2-text-text-base": "#0b2a1c",
+      "v2-text-text-muted": "#3f6b55",
+      "v2-text-text-faint": "#4a7560",
+      "v2-text-text-accent": "#1f7a3a",
+      "v2-text-text-accent-hover": "#166534",
+      "v2-icon-icon-accent": "#1f7a3a",
+      "v2-icon-icon-accent-hover": "#166534",
+      "v2-border-border-muted": "#cfe8d9",
+      "v2-border-border-base": "#b9d9c7",
+      "v2-border-border-strong": "#8dbba3",
+      "v2-border-border-focus": "#1f7a3a",
+      "v2-text-text-contrast": "#ffffff"
+    }
+  },
+  "dark": {
+    "palette": {
+      "neutral": "#050b12",
+      "ink": "#eafff5",
+      "primary": "#7ed321",
+      "success": "#3ee08f",
+      "warning": "#fcd53a",
+      "error": "#fc533a",
+      "info": "#7cf7e4",
+      "interactive": "#7ed321",
+      "diffAdd": "#c8ffc4",
+      "diffDelete": "#fc533a",
+      "accent": "#a3f046"
+    },
+    "overrides": {
+      "background-base": "#050b12",
+      "background-stronger": "#071513",
+      "surface-base": "#0b1d1d",
+      "surface-raised-base": "#0b1d1d",
+      "text-strong": "#eafff5",
+      "text-base": "#eafff5",
+      "text-weak": "#9cc9b8",
+      "icon-base": "#9cc9b8"
+    },
+    "v2Overrides": {
+      "v2-background-bg-base": "#050b12",
+      "v2-background-bg-deep": "#071513",
+      "v2-background-bg-layer-01": "#071513",
+      "v2-background-bg-layer-02": "#0b1d1d",
+      "v2-background-bg-layer-03": "#10292a",
+      "v2-background-bg-layer-04": "#16403a",
+      "v2-background-bg-accent": "#7ed321",
+      "v2-text-text-base": "#eafff5",
+      "v2-text-text-muted": "#9cc9b8",
+      "v2-text-text-faint": "#6fa391",
+      "v2-text-text-accent": "#a3f046",
+      "v2-text-text-accent-hover": "#c6ff4d",
+      "v2-icon-icon-accent": "#a3f046",
+      "v2-icon-icon-accent-hover": "#c6ff4d",
+      "v2-border-border-muted": "#16403a",
+      "v2-border-border-base": "#1d554c",
+      "v2-border-border-strong": "#2f8a76",
+      "v2-border-border-focus": "#a3f046",
+      "v2-text-text-contrast": "#04210f"
+    }
+  }
+}

@@ -10,6 +10,7 @@ import { selectionFromLines, type SelectedLineRange, useFile } from "@/workspace
 import { useComments } from "@/composer/comments"
 import { useCommand } from "@/shell/commands/command"
 import { useLanguage } from "@/runtime/i18n/language"
+import { useSettings } from "@/settings/model"
 import { orderedSpeeds } from "@/providers/models/speed"
 import { usePluginHost } from "@/runtime/plugin/host"
 import { usePluginAttachment } from "@/runtime/plugin/host-apis"
@@ -63,6 +64,7 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
   const dialog = useDialog()
   const command = useCommand()
   const language = useLanguage()
+  const settings = useSettings()
   const platform = usePlatform()
   const serverSDK = useServerSDK()
   const tabs = useTabs()
@@ -316,6 +318,8 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
     },
     queueFirst: (inboxID) => options?.queue?.first(inboxID),
     ready: (sessionID) => plugins.ready(server.key, sessionID),
+    // The RLZX harness reads this from the latest prompt and asks the model to reason in Thai.
+    metadata: () => (settings.general.thinkInThai() ? { rlzx: { thinkLanguage: "th" } } : undefined),
     notify: {
       missingSelection: () =>
         showToast({
@@ -521,7 +525,10 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
         options: () => {
           const preview = adapter.controls().model.preview
 
-          return (preview ? ["default", ...preview.variants] : variants()).map((value) => ({ id: value, label: value }))
+          return (preview ? ["default", ...preview.variants] : variants()).map((value) => ({
+            id: value,
+            label: variantLabel(language, value),
+          }))
         },
         current: () =>
           adapter.controls().model.preview?.variant ??
@@ -680,4 +687,20 @@ function openComment(
   // It opens first, so a preview it replaces unmounts before the request, which then waits for the view to answer.
   links.open({ href: item.path, origin: item.commentOrigin, exact: true, background: true, session })
   comments.open({ file: item.path, id: item.commentID })
+}
+
+const variantKeys = {
+  default: "composer.variant.default",
+  minimal: "composer.variant.minimal",
+  low: "composer.variant.low",
+  medium: "composer.variant.medium",
+  balanced: "composer.variant.balanced",
+  high: "composer.variant.high",
+  xhigh: "composer.variant.xhigh",
+  max: "composer.variant.max",
+} as const
+
+/** The effort levels providers commonly report have a translation; any other id shows as the provider named it. */
+export function variantLabel(language: ReturnType<typeof useLanguage>, id: string) {
+  return Object.hasOwn(variantKeys, id) ? language.t(variantKeys[id as keyof typeof variantKeys]) : id
 }

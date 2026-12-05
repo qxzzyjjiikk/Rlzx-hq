@@ -217,7 +217,7 @@ async function serveChangelog(page: Page, body: typeof changelog | typeof cliOnl
 async function start(page: Page, seed: SeedInput) {
   await mockWorkspace(page, { name: "Whats New", sessions: [], seed })
   await page.goto("/")
-  await expectAppVisible(page.getByRole("button", { name: "Settings", exact: true }))
+  await expectAppVisible(page.getByRole("main").getByRole("button", { name: "Settings", exact: true }))
 }
 
 /**

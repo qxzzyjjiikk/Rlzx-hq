@@ -23,4 +23,14 @@ describe("RLZX HQ theme accessibility", () => {
     expect(contrastRatio("#ffffff", tokens.dark["v2-background-bg-accent"] as HexColor)).toBeGreaterThanOrEqual(4.5)
     expect(contrastRatio("#ffffff", tokens.light["v2-background-bg-accent"] as HexColor)).toBeGreaterThanOrEqual(4.5)
   })
+
+  test("red is only for errors: the accent is not the old red", () => {
+    for (const mode of ["light", "dark"] as const) {
+      const palette = theme[mode]?.palette
+
+      expect(palette?.accent).toBe("#7c3aed")
+      expect(palette?.primary).toBe("#7c3aed")
+      expect(palette?.error).toBe("#fc533a")
+    }
+  })
 })

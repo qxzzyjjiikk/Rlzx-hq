@@ -3,6 +3,7 @@
 @import "@opencode/ui/styles/tokens";
 @import "tw-animate-css";
 @import "./rlzx/rlzx.css";
+@import "./rlzx/alien-theme.css";
 
 /* The supplied reference separates reading typography from interface chrome.
    Explicit UI font preferences still take precedence through Settings. */

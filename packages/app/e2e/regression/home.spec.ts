@@ -777,3 +777,18 @@ for (const state of [
     ).toBeVisible()
   })
 }
+
+test("an empty Home offers to open a project, start the Code IDE or ask the AI", async ({ page }) => {
+  const workspace = await mockWorkspace(page, { name: "HomeStart", sessions: [], seed: { tabs: [] } })
+
+  await seed(page, { usedProjects: { local: [workspace.projectID] } })
+  await page.goto("/")
+
+  const start = page.locator('[data-component="home-start"]')
+  await expect(start).toBeVisible({ timeout: APP_READY_TIMEOUT })
+  await expect(start.getByRole("button", { name: /^Open a project/ })).toBeVisible()
+  await expect(start.getByRole("button", { name: /^Ask the AI/ })).toBeVisible()
+
+  await start.getByRole("button", { name: /^Code IDE/ }).click()
+  await expect(page.getByRole("dialog", { name: "Choose a folder to code in", exact: true })).toBeVisible()
+})
