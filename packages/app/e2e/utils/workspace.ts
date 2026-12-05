@@ -192,7 +192,7 @@ export async function openSettings(page: Page, input: WorkspaceInput) {
 
   const narrow = (page.viewportSize()?.width ?? 1280) < 800
 
-  if (narrow) await page.getByRole("button", { name: "Tabs", exact: true }).click()
+  if (narrow) await page.getByRole("button", { name: "Open navigation", exact: true }).click()
   // The side tabs list has a Settings button of its own, so on a wide screen the one on Home's page is the target.
   await (narrow ? page : page.getByRole("main")).getByRole("button", { name: "Settings", exact: true }).click()
   const settings = page.getByTestId("settings-screen")

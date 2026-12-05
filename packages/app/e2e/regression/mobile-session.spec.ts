@@ -16,9 +16,7 @@ async function openStress(page: Page, extra: SeedInput = {}) {
 }
 
 for (const position of ["top", "bottom"] as const) {
-  test(`mobile session tabs switch views and work with ${position} navigation`, async ({
-    page,
-  }) => {
+  test(`mobile session tabs switch views and work with ${position} navigation`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await mockStressTimeline(page, { fileList: () => [] })
     await openStress(page, {
@@ -75,7 +73,7 @@ for (const position of ["top", "bottom"] as const) {
       .toBe(true)
     await expect(page.locator("[data-session-title]")).toHaveCount(0)
     await expect(page.locator('[data-slot="mobile-tabs-trigger"]')).toContainText(fixture.expected.targetTitle)
-    await page.getByRole("button", { name: "Tabs", exact: true }).click()
+    await page.getByRole("button", { name: "Open navigation", exact: true }).click()
     const drawer = page.getByRole("dialog", { name: "Tabs", exact: true })
     await expect(drawer).toHaveAttribute("data-open", "")
     await expect(drawer).not.toHaveAttribute("data-transitioning")
@@ -83,7 +81,7 @@ for (const position of ["top", "bottom"] as const) {
     await drawer.getByRole("button", { name: "Settings", exact: true }).click()
     await expect(page.getByTestId("settings-screen")).toBeVisible()
     await page.getByRole("button", { name: "Back to app", exact: true }).click()
-    await page.getByRole("button", { name: "Tabs", exact: true }).click()
+    await page.getByRole("button", { name: "Open navigation", exact: true }).click()
     await expect(drawer).not.toHaveAttribute("data-transitioning")
     await expect(drawer.getByRole("button", { name: "Settings", exact: true })).toBeInViewport()
     await page.keyboard.press("Escape")
@@ -329,6 +327,8 @@ test.describe("touch", () => {
     await expect(drawer).toBeHidden()
     await expect(trigger).toContainText(fixture.expected.sourceTitle)
     await expect(trigger).toBeFocused()
+    // The composer takes focus once the session opens, and focus leaving the drawer closes it.
+    await expect(page.locator('[data-component="composer-editor"]')).toBeFocused()
     await trigger.click()
     await drawer.getByRole("button", { name: "Home", exact: true }).click()
     await expect(page).toHaveURL("/")
@@ -343,24 +343,28 @@ test.describe("touch", () => {
       .getByRole("button", { name: "Settings", exact: true })
       .click()
     const settings = page.getByTestId("settings-screen")
-    const menu = settings.getByRole("button", { name: "Preferences", exact: true })
+    const menu = settings.getByRole("button", { name: "All settings", exact: true })
     const panel = settings.getByRole("tabpanel")
+    const chooser = page.getByRole("dialog", { name: "Settings", exact: true })
     await expect(settings.getByRole("heading", { name: "General", exact: true })).toBeVisible()
     await expect(page).toHaveURL("/settings")
     await expect(menu).toBeVisible()
     await menu.click()
-    await expect(page.getByRole("menuitemradio", { name: "Preferences", exact: true })).toBeChecked()
+    await expect(chooser.getByRole("button", { name: "Preferences", exact: true })).toHaveAttribute(
+      "aria-current",
+      "page",
+    )
     await page.keyboard.press("Escape")
-    await expect(page.getByRole("menuitemradio", { name: "Preferences", exact: true })).toBeHidden()
+    await expect(chooser).toBeHidden()
     await expect(settings).toBeVisible()
     await menu.click()
-    await page.getByRole("menuitemradio", { name: "Models", exact: true }).click()
+    await chooser.getByRole("button", { name: "Models", exact: true }).click()
+    await expect(chooser).toBeHidden()
     await expect(settings.getByRole("heading", { name: "Models", exact: true })).toBeVisible()
-    await expect(settings.getByRole("button", { name: "Models", exact: true })).toBeVisible()
     await expect(settings.getByRole("switch", { name: "Claude Opus 4.6", exact: true })).toBeAttached()
     await expect
       .poll(async () => {
-        const navigation = await settings.getByRole("button", { name: "Models", exact: true }).boundingBox()
+        const navigation = await menu.boundingBox()
         const content = await panel.boundingBox()
 
         return !!navigation && !!content && navigation.y + navigation.height <= content.y
