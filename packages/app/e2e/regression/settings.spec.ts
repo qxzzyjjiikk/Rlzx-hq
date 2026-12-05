@@ -2836,9 +2836,13 @@ for (const viewport of [
       await page.mouse.wheel(0, 200)
       await expect.poll(() => scroller.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
       const top = await scroller.evaluate((element) => element.scrollTop)
+      // This fork lists more pages than fit at this height, so the list scrolls itself and keeps the wheel inside at its
+      // edges. A list that fits hands the wheel to the page instead.
+      const list = settings.locator(".settings-nav-groups")
       await settings.getByRole("tab", { name: "Preferences", exact: true }).hover()
       await page.mouse.wheel(0, 200)
-      await expect.poll(() => scroller.evaluate((element) => element.scrollTop)).toBeGreaterThan(top)
+      await expect.poll(() => list.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
+      expect(await scroller.evaluate((element) => element.scrollTop)).toBe(top)
       await expect(settings.getByRole("button", { name: "Back to app" })).toBeInViewport()
     }
 
@@ -2860,8 +2864,8 @@ for (const viewport of [
       if (viewport.width >= 816) await settings.getByRole("tab", { name, exact: true }).click()
 
       if (viewport.width < 816) {
-        await settings.getByRole("button", { name: pages[Math.max(0, index - 1)], exact: true }).click()
-        await page.getByRole("menuitemradio", { name, exact: true }).click()
+        await settings.getByRole("button", { name: "All settings", exact: true }).click()
+        await page.getByRole("button", { name, exact: true }).click()
       }
 
       if (name === "About") await expect(panel.getByText("Released under the MIT License")).toBeVisible()
