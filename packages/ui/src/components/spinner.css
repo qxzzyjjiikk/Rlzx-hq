@@ -36,3 +36,18 @@
   mask-image: var(--spinner-still);
   mask-size: 100% 100%;
 }
+
+/* Orbit paints one full-size APNG, with no grid to cut dots out of: the frames already hold the round shapes. */
+[data-slot="spinner-dots"][data-variant="orbit"] {
+  mask-image: none;
+}
+
+[data-slot="spinner-dots"][data-variant="orbit"]::before {
+  mask-image: var(--spinner-orbit-frames);
+  mask-size: 100% 100%;
+}
+
+:root[data-motion="reduce"] [data-slot="spinner-dots"][data-variant="orbit"]::before {
+  mask-image: var(--spinner-orbit-still);
+  mask-size: 100% 100%;
+}

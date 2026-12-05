@@ -4,6 +4,7 @@ import { TextShimmer } from "@opencode/ui/text-shimmer"
 import { createMemo, Show } from "solid-js"
 import { BasicTool } from "../../components/basic-tool"
 import { displayFolder, ExaOutput, toolInput, urls, type ToolProps } from "../../tools/tool-renderer"
+import { SearchSources } from "./search-sources"
 
 /**
  * The New timeline's exploring tools. A search shows what was searched, never the raw list it returned, so it has
@@ -71,7 +72,7 @@ export function WebFetchTool(props: ToolProps) {
     <BasicTool
       {...props}
       hideDetails
-      icon="select-element"
+      icon="link"
       trigger={
         <div data-slot="basic-tool-tool-info-structured">
           <div data-slot="basic-tool-tool-info-main">
@@ -103,17 +104,22 @@ export function WebSearchTool(props: ToolProps) {
   const i18n = useI18n()
 
   return (
-    <BasicTool
-      {...props}
-      icon="magnifying-glass"
-      hasContent={urls(props.output).length > 0}
-      trigger={{
-        title: i18n.t("ui.tool.searchWeb"),
-        subtitle: toolInput(props.input).query ?? "",
-        subtitleClass: "exa-tool-query",
-      }}
-    >
-      <ExaOutput output={props.output} />
-    </BasicTool>
+    <>
+      <BasicTool
+        {...props}
+        icon="globe"
+        hasContent={urls(props.output).length > 0}
+        trigger={{
+          title: i18n.t("ui.tool.searchWeb"),
+          subtitle: toolInput(props.input).query ?? "",
+          subtitleClass: "exa-tool-query",
+        }}
+      >
+        <ExaOutput output={props.output} />
+      </BasicTool>
+      <Show when={props.status === "completed"}>
+        <SearchSources urls={urls(props.output)} />
+      </Show>
+    </>
   )
 }

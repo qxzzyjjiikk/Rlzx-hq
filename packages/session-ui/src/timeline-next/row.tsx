@@ -29,6 +29,8 @@ import { Dynamic } from "solid-js/web"
 import type { SessionUserActions, SessionUserAttachmentReference, SessionUserComment } from "../actions"
 import { useData } from "../context"
 import { useSources } from "../context/sources"
+import { useTokenUsage } from "../context/token-usage"
+import { turnUsage } from "../message/token-usage"
 import { turnSources } from "../sources/sources"
 import { SessionReadToolGroup, SessionUserMessage } from "../message/current-message"
 import { FileChangeRuns, fileRuns, runDisclosureKey, ScriptChanges, taskAgentName } from "../tools/tool-renderer"
@@ -108,6 +110,7 @@ export function createNextTimelineRowRenderer(input: {
   const i18n = useI18n()
   const data = useData()
   const sourcesHost = useSources()
+  const tokenUsageHost = useTokenUsage()
   // Cached timelines retain file-change subgroup identities alongside their disclosure choices.
   const patchGroupKeys = input.disclosure.patchGroupKeys ?? new Map<string, string>()
   const patchPartKeys = new WeakMap<SessionMessageAssistant["content"][number], string>()
@@ -647,6 +650,14 @@ export function createNextTimelineRowRenderer(input: {
       })
     })
 
+    const turnUsageValue = createMemo(() => {
+      const current = ref()
+
+      if (!tokenUsageHost?.enabled || !current || copyContentID(row().userMessageID) !== current.partID) return undefined
+
+      return turnUsage(input.projection.assistantMessagesByParent().get(row().userMessageID) ?? emptyAssistantMessages)
+    })
+
     const disclosureKey = () => (content()?.type === "reasoning" ? ref()!.partID : row().group.key)
 
     return (
@@ -663,6 +674,7 @@ export function createNextTimelineRowRenderer(input: {
                 turnDurationMs={duration(row().userMessageID)}
                 turnTokensPerSecond={turnTokensPerSecond()}
                 sources={turnSourcesValue()}
+                turnUsage={turnUsageValue()}
                 onOpenSources={() => sourcesHost?.open(row().userMessageID)}
                 defaultOpen={defaultOpen()}
                 toolOpen={input.disclosure.value(disclosureKey()) ?? defaultOpen()}

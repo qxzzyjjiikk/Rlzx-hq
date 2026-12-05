@@ -44,7 +44,7 @@ describe("mobile tabs drawer", () => {
     for (const cancel of [opened, { type: "disposed" }] satisfies MobileTabsEvent[]) {
       const result = replay([
         opened,
-        { type: "action.requested", action: "tools" },
+        { type: "action.requested", action: "extensions" },
         cancel,
         gone,
         { type: "close.timed-out", attempt: 1 },

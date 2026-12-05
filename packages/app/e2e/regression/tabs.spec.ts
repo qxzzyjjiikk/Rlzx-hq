@@ -618,7 +618,10 @@ for (const row of [
       await page.goto(sessionHref(a.id))
       await page.locator("html").evaluate((element, direction) => element.setAttribute("dir", direction), row.direction)
       // The session location bar also names the "Tabs" project, so scope to the titlebar.
-      await page.locator('[data-slot="titlebar-v2"]').getByRole("button", { name: "Tabs", exact: true }).click()
+      await page
+        .locator('[data-slot="titlebar-v2"]')
+        .getByRole("button", { name: "Open navigation", exact: true })
+        .click()
 
       const drawer = page.locator('[data-slot="mobile-tabs-drawer"]')
       const tabA = drawer.locator(`[data-titlebar-tab-slot]:has(a[href="${sessionHref(a.id)}"])`)
@@ -2359,7 +2362,9 @@ test("renaming an inbox card updates the same session on Home", async ({ page })
   await expect(home).toContainText("Renamed inbox title")
 })
 
-test("the inbox lists archived sessions in a collapsed section and pins sessions at the top of Recent", async ({ page }) => {
+test("the inbox lists archived sessions in a collapsed section and pins sessions at the top of Recent", async ({
+  page,
+}) => {
   await page.clock.install({ time: T0 + 41 * 60_000 })
   await mockWorkspace(page, {
     name: "ArchivedInbox",
@@ -2460,7 +2465,10 @@ test("the inbox list's own menu moves Working between the bottom shelf and above
   ])
 
   // A card's own menu stays the card's.
-  await list.locator('[data-slot="sidebar-inbox-item"]').filter({ hasText: "Read inbox session" }).click({ button: "right" })
+  await list
+    .locator('[data-slot="sidebar-inbox-item"]')
+    .filter({ hasText: "Read inbox session" })
+    .click({ button: "right" })
   await expect(page.getByRole("menuitemradio")).toHaveCount(0)
   await page.keyboard.press("Escape")
 
@@ -2926,7 +2934,9 @@ test("tab groups reorder without color drift, collapse and auto-expand on naviga
   const sidebar = page.locator('[data-slot="vertical-tabs-sidebar"]')
   const localHeader = sidebar.locator(`[data-tab-group-header][data-group-key="server:${SERVER}"]`)
   const remoteHeader = sidebar.locator(`[data-tab-group-header][data-group-key="server:${REMOTE_SERVER}"]`)
-  const remoteTab = sidebar.locator(`[data-titlebar-tab-slot]:has(a[href="${sessionHref(remoteOne.id, REMOTE_SERVER)}"])`)
+  const remoteTab = sidebar.locator(
+    `[data-titlebar-tab-slot]:has(a[href="${sessionHref(remoteOne.id, REMOTE_SERVER)}"])`,
+  )
 
   await expect(sidebar.locator("[data-tab-group]")).toHaveCount(2)
   await expect(remoteTab).toBeVisible()

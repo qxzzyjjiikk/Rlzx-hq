@@ -3,7 +3,23 @@ import { AnimatedNumber } from "@opencode/ui/animated-number"
 import { Badge } from "@opencode/ui/badge"
 import { type UiI18n, useI18n } from "@opencode/ui/context/i18n"
 import { TextShimmer } from "@opencode/ui/text-shimmer"
-import { createMemo, For, Index, Match, Show, Switch } from "solid-js"
+import { createMediaQuery } from "@solid-primitives/media"
+import { useDialog } from "@opencode/ui/context/dialog"
+import { Dialog, DialogHeader, DialogTitle } from "@opencode/ui/dialog"
+import {
+  createMemo,
+  createRoot,
+  createUniqueId,
+  For,
+  getOwner,
+  Index,
+  Match,
+  onCleanup,
+  Show,
+  Switch,
+  type JSX,
+  type Owner,
+} from "solid-js"
 import { BasicTool } from "../../components/basic-tool"
 import {
   currentToolError,
@@ -30,6 +46,7 @@ import { activityLabel, activityText, usedLabel } from "./activity-label"
 import { FileGroup } from "./file-group"
 import { ThoughtRow } from "./thought"
 import { ToolDisplay } from "./tool-display"
+import "../../components/shell-activity-sheet.css"
 
 /** A part of an activity group: a call, a thought, a notice, or background work reporting back. */
 export type ActivityGroupPart = ContextGroupPart | { type: "event"; id: string; event: TimelineEvent }
@@ -65,63 +82,39 @@ export function ContextGroup(props: {
 
   const workOnly = createMemo(() => events().length > 0 && props.parts.every((part) => part.type === "event"))
 
+  const phone = phoneQuery()
+
   const activity = createMemo(() => activityLabel(props.parts, i18n))
 
   const label = createMemo(() => activityText(activity()) ?? usedLabel(props.parts, i18n))
 
-  const items = createMemo(() =>
-    (props.open ? props.parts : []).reduce<
-      (
-        | SessionMessageAssistantTool[]
-        | Exclude<ActivityGroupPart, SessionMessageAssistantTool | { type: "event" }>
-        | WorkRun
-      )[]
-    >((groups, tool) => {
-      const previous = groups.at(-1)
+  const items = createMemo(() => grouped(props.open ? props.parts : []))
 
-      if (tool.type === "event") {
-        const event = tool.event
-        const run = previous && !Array.isArray(previous) && previous.type === "work" ? previous : undefined
+  const patchKeys = createMemo(() => patchKeysOf(items(), props.patchGroupKey))
 
-        if (run) {
-          run.events.push(event)
+  const owner = getOwner()
+  const dialog = useDialog()
+  const sheetID = `rlzx-steps-${createUniqueId()}`
+  onCleanup(() => dialog.close(sheetID))
 
-          return groups
-        }
+  // On a phone the group opens a sheet of its steps; on a larger screen it opens in place.
+  const openSheet = () =>
+    dialog.show(
+      () => (
+        <StepsSheet
+          owner={owner}
+          title={label().text}
+          render={() => {
+            const source = createMemo(() => grouped(props.parts))
+            const keys = createMemo(() => patchKeysOf(source(), props.patchGroupKey))
 
-        groups.push({ type: "work", id: tool.id, events: [event] })
-
-        return groups
-      }
-
-      if (tool.type !== "tool") {
-        groups.push(tool)
-
-        return groups
-      }
-
-      if (Array.isArray(previous) && previous[0] && joins(previous[0], tool)) {
-        previous.push(tool)
-
-        return groups
-      }
-
-      groups.push([tool])
-
-      return groups
-    }, []),
-  )
-
-  const patchKeys = createMemo(() => {
-    const keys = new Map<SessionMessageAssistantTool, string>()
-    items().forEach((item) => {
-      if (!Array.isArray(item) || !item[0] || !changesFiles(item[0])) return
-      const key = props.patchGroupKey?.(item) ?? item[0].id
-      item.forEach((tool) => keys.set(tool, key))
-    })
-
-    return keys
-  })
+            return list(source, keys)
+          }}
+        />
+      ),
+      undefined,
+      sheetID,
+    )
 
   let root: HTMLDivElement | undefined
 
@@ -135,6 +128,126 @@ export function ContextGroup(props: {
     props.onOpenChange(open)
     props.onSizeChange?.()
   }
+
+  const list = (source: () => GroupedItem[], keys: () => Map<SessionMessageAssistantTool, string>) => (
+    <div data-component="context-tool-group-list">
+      <Index each={source()}>
+        {(item) => {
+          const group = createMemo(() => {
+            const value = item()
+
+            return Array.isArray(value) ? value : undefined
+          })
+
+          const reasoning = createMemo(() => {
+            const value = item()
+
+            return !Array.isArray(value) && value.type === "reasoning" ? value : undefined
+          })
+
+          // A change keeps its card while progress reports rebuild the list around it.
+          const file = createMemo(
+            () => {
+              const value = item()
+
+              return !Array.isArray(value) && value.type === "file" ? value : undefined
+            },
+            undefined,
+            {
+              equals: (previous, next) =>
+                previous === next || (!!previous && !!next && sameFileFact(previous.file, next.file)),
+            },
+          )
+
+          const callback = createMemo(() => {
+            const value = item()
+
+            return !Array.isArray(value) && (value.type === "notice" || value.type === "shell" || value.type === "text")
+              ? value
+              : undefined
+          })
+
+          const work = createMemo(() => {
+            const value = item()
+
+            return !Array.isArray(value) && value.type === "work" ? value : undefined
+          })
+
+          return (
+            <Show
+              when={group()}
+              fallback={
+                <Show
+                  when={reasoning()}
+                  fallback={
+                    <Show
+                      when={work()}
+                      fallback={
+                        <Show
+                          when={file()}
+                          keyed
+                          fallback={
+                            <Show when={callback()}>
+                              {(part) => <div data-slot="context-tool-group-item">{part().render()}</div>}
+                            </Show>
+                          }
+                        >
+                          {(part) => <div data-slot="context-tool-group-item">{part.render()}</div>}
+                        </Show>
+                      }
+                    >
+                      {(work) => (
+                        <div data-slot="context-tool-group-item">
+                          <TimelineEventRow
+                            events={work().events}
+                            open={props.toolOpen?.(`events:${work().id}`) === true}
+                            onOpenChange={(open) => {
+                              props.onToolOpenChange?.(`events:${work().id}`, open)
+                              props.onSizeChange?.()
+                            }}
+                            onRevealShell={props.onRevealShell}
+                          />
+                        </div>
+                      )}
+                    </Show>
+                  }
+                >
+                  {(part) => (
+                    <div data-slot="context-tool-group-item">
+                      <AssistantReasoningContent
+                        id={part().id}
+                        content={part()}
+                        streaming={part().streaming ?? false}
+                        defaultOpen={props.reasoningDefaultOpen}
+                        open={props.reasoningOpen?.(part().id)}
+                        onOpenChange={(open) => props.onReasoningOpenChange?.(part().id, open)}
+                        onContentRendered={props.onSizeChange}
+                      />
+                    </div>
+                  )}
+                </Show>
+              }
+            >
+              {(group) => (
+                <div data-slot="context-tool-group-item">
+                  <GroupItem
+                    tools={group()}
+                    patchKey={keys().get(group()[0]!)}
+                    onSizeChange={props.onSizeChange}
+                    toolDefaultOpen={props.toolDefaultOpen}
+                    toolOpen={props.toolOpen}
+                    onToolOpenChange={props.onToolOpenChange}
+                    fileOpen={props.fileOpen}
+                    onFileOpenChange={props.onFileOpenChange}
+                  />
+                </div>
+              )}
+            </Show>
+          )
+        }}
+      </Index>
+    </div>
+  )
 
   return (
     <Show
@@ -181,8 +294,8 @@ export function ContextGroup(props: {
             compact
             hasContent
             allowOpenWhilePending
-            open={props.open}
-            onOpenChange={change}
+            open={phone() ? false : props.open}
+            onOpenChange={(open) => (phone() ? openSheet() : change(open))}
             trigger={
               <div data-component="context-tool-group-trigger" aria-label={label().text}>
                 <Show when={activity()} fallback={<UsedTitle label={usedLabel(props.parts, i18n)} />}>
@@ -204,128 +317,101 @@ export function ContextGroup(props: {
               </div>
             }
           >
-            <div data-component="context-tool-group-list">
-              <Index each={items()}>
-                {(item) => {
-                  const group = createMemo(() => {
-                    const value = item()
-
-                    return Array.isArray(value) ? value : undefined
-                  })
-
-                  const reasoning = createMemo(() => {
-                    const value = item()
-
-                    return !Array.isArray(value) && value.type === "reasoning" ? value : undefined
-                  })
-
-                  // A change keeps its card while progress reports rebuild the list around it.
-                  const file = createMemo(
-                    () => {
-                      const value = item()
-
-                      return !Array.isArray(value) && value.type === "file" ? value : undefined
-                    },
-                    undefined,
-                    {
-                      equals: (previous, next) =>
-                        previous === next || (!!previous && !!next && sameFileFact(previous.file, next.file)),
-                    },
-                  )
-
-                  const callback = createMemo(() => {
-                    const value = item()
-
-                    return !Array.isArray(value) &&
-                      (value.type === "notice" || value.type === "shell" || value.type === "text")
-                      ? value
-                      : undefined
-                  })
-
-                  const work = createMemo(() => {
-                    const value = item()
-
-                    return !Array.isArray(value) && value.type === "work" ? value : undefined
-                  })
-
-                  return (
-                    <Show
-                      when={group()}
-                      fallback={
-                        <Show
-                          when={reasoning()}
-                          fallback={
-                            <Show
-                              when={work()}
-                              fallback={
-                                <Show
-                                  when={file()}
-                                  keyed
-                                  fallback={
-                                    <Show when={callback()}>
-                                      {(part) => <div data-slot="context-tool-group-item">{part().render()}</div>}
-                                    </Show>
-                                  }
-                                >
-                                  {(part) => <div data-slot="context-tool-group-item">{part.render()}</div>}
-                                </Show>
-                              }
-                            >
-                              {(work) => (
-                                <div data-slot="context-tool-group-item">
-                                  <TimelineEventRow
-                                    events={work().events}
-                                    open={props.toolOpen?.(`events:${work().id}`) === true}
-                                    onOpenChange={(open) => {
-                                      props.onToolOpenChange?.(`events:${work().id}`, open)
-                                      props.onSizeChange?.()
-                                    }}
-                                    onRevealShell={props.onRevealShell}
-                                  />
-                                </div>
-                              )}
-                            </Show>
-                          }
-                        >
-                          {(part) => (
-                            <div data-slot="context-tool-group-item">
-                              <AssistantReasoningContent
-                                id={part().id}
-                                content={part()}
-                                streaming={part().streaming ?? false}
-                                defaultOpen={props.reasoningDefaultOpen}
-                                open={props.reasoningOpen?.(part().id)}
-                                onOpenChange={(open) => props.onReasoningOpenChange?.(part().id, open)}
-                                onContentRendered={props.onSizeChange}
-                              />
-                            </div>
-                          )}
-                        </Show>
-                      }
-                    >
-                      {(group) => (
-                        <div data-slot="context-tool-group-item">
-                          <GroupItem
-                            tools={group()}
-                            patchKey={patchKeys().get(group()[0]!)}
-                            onSizeChange={props.onSizeChange}
-                            toolDefaultOpen={props.toolDefaultOpen}
-                            toolOpen={props.toolOpen}
-                            onToolOpenChange={props.onToolOpenChange}
-                            fileOpen={props.fileOpen}
-                            onFileOpenChange={props.onFileOpenChange}
-                          />
-                        </div>
-                      )}
-                    </Show>
-                  )
-                }}
-              </Index>
-            </div>
+            {list(items, patchKeys)}
           </BasicTool>
         </div>
       </Show>
     </Show>
+  )
+}
+
+type GroupedItem =
+  | SessionMessageAssistantTool[]
+  | Exclude<ActivityGroupPart, SessionMessageAssistantTool | { type: "event" }>
+  | WorkRun
+
+/** The parts of a group as the items its list draws: calls that belong together, thoughts, files and runs of background work. */
+function grouped(parts: readonly ActivityGroupPart[]) {
+  return parts.reduce<GroupedItem[]>((groups, tool) => {
+    const previous = groups.at(-1)
+
+    if (tool.type === "event") {
+      const event = tool.event
+      const run = previous && !Array.isArray(previous) && previous.type === "work" ? previous : undefined
+
+      if (run) {
+        run.events.push(event)
+
+        return groups
+      }
+
+      groups.push({ type: "work", id: tool.id, events: [event] })
+
+      return groups
+    }
+
+    if (tool.type !== "tool") {
+      groups.push(tool)
+
+      return groups
+    }
+
+    if (Array.isArray(previous) && previous[0] && joins(previous[0], tool)) {
+      previous.push(tool)
+
+      return groups
+    }
+
+    groups.push([tool])
+
+    return groups
+  }, [])
+}
+
+function patchKeysOf(items: readonly GroupedItem[], patchGroupKey?: (tools: SessionMessageAssistantTool[]) => string) {
+  const keys = new Map<SessionMessageAssistantTool, string>()
+  items.forEach((item) => {
+    if (!Array.isArray(item) || !item[0] || !changesFiles(item[0])) return
+    const key = patchGroupKey?.(item) ?? item[0].id
+    item.forEach((tool) => keys.set(tool, key))
+  })
+
+  return keys
+}
+
+// One media query for every group, made when the first group asks for it.
+let shared: (() => boolean) | undefined
+
+function phoneQuery() {
+  shared ??= createRoot(() => createMediaQuery("(max-width: 767px)"))
+
+  return shared
+}
+
+/**
+ * A group's steps in a sheet, for a phone. The list is built under the group's owner, so its rows read the same
+ * context as in the timeline, and it is disposed with the sheet. The timeline's styles are scoped to its own
+ * attribute, which the sheet carries for them.
+ */
+function StepsSheet(props: { owner: Owner | null; title: string; render: () => JSX.Element }) {
+  let dispose = () => {}
+  onCleanup(() => dispose())
+  const body = createRoot((done) => {
+    dispose = done
+
+    return props.render()
+  }, props.owner ?? undefined)
+
+  return (
+    <Dialog size="large" variant="sheet" sheetSize="compact" containerClass="rlzx-shell-sheet">
+      <div class="rlzx-shell-sheet-handle" aria-hidden="true" />
+      <DialogHeader>
+        <DialogTitle>{props.title}</DialogTitle>
+      </DialogHeader>
+      <div data-timeline="next" class="rlzx-shell-sheet-body" data-scrollable>
+        {body}
+      </div>
+    </Dialog>
   )
 }
 

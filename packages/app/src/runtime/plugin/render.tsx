@@ -24,6 +24,8 @@ import {
 } from "@opencode/session-ui/context/markdown"
 import { SourcesProvider } from "@opencode/session-ui/context/sources"
 import { sourcesExperiment } from "@opencode/session-ui/sources/experiment"
+import { TokenUsageProvider } from "@opencode/session-ui/context/token-usage"
+import { useSettings } from "@/settings/model"
 import { useTheme } from "@opencode/ui/theme/context"
 import type { DesktopTheme } from "@opencode/ui/theme/types"
 import {
@@ -161,6 +163,7 @@ export function PluginLinks(props: ParentProps<{ session: MountedSession; active
   const host = usePluginHost()
   const markdown = useMarkdown()
   const desktop = usePlatform().platform === "desktop"
+  const settings = useSettings()
 
   // Checks untracked: markdown calls this inside its render effect, which must not follow the routed session.
   const localFileExists = createLinkCheck(
@@ -189,7 +192,7 @@ export function PluginLinks(props: ParentProps<{ session: MountedSession; active
         icons={sourcesExperiment.icons}
         onOpen={(from) => void host.links.open({ href: from, origin: "sources", session: props.session })}
       >
-        {props.children}
+        <TokenUsageProvider enabled={settings.general.showTokenUsage()}>{props.children}</TokenUsageProvider>
       </SourcesProvider>
     </Links>
   )

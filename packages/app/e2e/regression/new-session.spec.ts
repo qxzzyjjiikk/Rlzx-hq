@@ -4,6 +4,8 @@ import { timelinePresets } from "@opencode/session-ui/timeline/detail"
 import { draftHref, expectPath, holdRoute, NO_PROVIDER, project, provider, seed, sessionHref, T0 } from "../utils/app"
 import { mockOpenCodeServer } from "../utils/mock-server"
 import {
+  fileNode,
+  mockWorkspace,
   newSessionBaseBranch,
   newSessionLocation,
   newSessionWorktree,
@@ -698,6 +700,7 @@ test("the dark new session panel exposes no lighter background at its rounded co
     {
       source: `data:image/png;base64,${screenshot.toString("base64")}`,
       points: [
+        { x: Math.floor(box.x) + 4, y: Math.floor(box.y + box.height / 2) },
         { x: Math.floor(box.x), y: Math.floor(box.y) },
         { x: Math.ceil(box.x + box.width) - 1, y: Math.floor(box.y) },
         { x: Math.floor(box.x), y: Math.ceil(box.y + box.height) - 1 },
@@ -706,7 +709,10 @@ test("the dark new session panel exposes no lighter background at its rounded co
     },
   )
 
-  expect(corners.filter(([red, green, blue, alpha]) => red > 8 || green > 8 || blue > 8 || alpha !== 255)).toEqual([])
+  // The RLZX shell paints this panel flat, so its corners show the panel itself. Whatever shade the theme gives that
+  // surface, a corner must not differ from it: a lighter layer behind the panel would show there.
+  const [beside, ...edge] = corners
+  expect(edge.filter((corner) => corner.some((channel, index) => channel !== beside[index]))).toEqual([])
 })
 
 test("a pending worktree session shows immediately, keeps its draft, and hands off to the created session", async ({
@@ -1651,3 +1657,31 @@ async function expectToken(element: Locator, property: string, token: string) {
 
   await expect(element).toHaveCSS(property, color)
 }
+
+test("Code IDE creates a session for the chosen folder and opens its file tree and terminal", async ({ page }) => {
+  const folder = "C:/OpenCode/CodeIde"
+  const created: unknown[] = []
+
+  await mockWorkspace(page, {
+    name: "CodeIde",
+    seed: { tabs: [] },
+    sessions: [],
+    fileList: (path) => (path === folder ? [fileNode(folder, "src", "directory")] : []),
+    onSessionCreate: (payload) => {
+      created.push(payload)
+
+      return undefined
+    },
+  })
+  await page.goto("/")
+
+  await page.getByRole("button", { name: "Code IDE", exact: true }).click()
+  const picker = page.getByRole("dialog", { name: "Choose a folder to code in", exact: true })
+  await expect(picker.getByRole("button", { name: "Select folder", exact: true })).toBeEnabled()
+  await picker.getByRole("button", { name: "Select folder", exact: true }).click()
+
+  await expect.poll(() => created.length).toBe(1)
+  await expect(page).toHaveURL(/\/session\/ses_/)
+  await expect(page.getByRole("tab", { name: "Open file", exact: true })).toBeVisible()
+  await expect(page.getByRole("tab", { name: /^Terminal/ })).toBeVisible()
+})

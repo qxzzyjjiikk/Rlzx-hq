@@ -6,6 +6,7 @@ import { useLanguage } from "@/runtime/i18n/language"
 import { ExternalLink } from "@/runtime/platform/external-link"
 import { SettingsList } from "@/settings/list"
 import { SettingsRow } from "@/settings/row"
+import { LookPicker } from "@/settings/appearance/look-picker"
 import { createAppearanceSettingsController, type AppearanceSettingsController } from "@/settings/general/controllers"
 import { mobileZoomLevels, useSettings } from "@/settings/model"
 import { usePlatform } from "@/runtime/platform/platform"
@@ -93,6 +94,7 @@ export const SettingsAppearance: Component = () => {
       <div class="settings-tab-body">
         <div class="settings-section">
           <SettingsList>
+            <LookPicker appearance={appearance} />
             <SettingsRow
               title={language.t("settings.general.row.colorScheme.title")}
               description={language.t("settings.general.row.colorScheme.description")}

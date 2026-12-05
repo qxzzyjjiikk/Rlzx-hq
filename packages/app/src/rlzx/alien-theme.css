@@ -1,0 +1,250 @@
+/* Decoration for the RLZX Alien theme: a faint starfield and a green glow on the brand mark. Colors and surfaces come
+   from the theme's tokens (packages/ui/src/theme/themes/rlzx-alien.json); only what a token cannot carry lives here. */
+
+:root[data-theme="rlzx-alien"] .rlzx-mark {
+  box-shadow: 0 0 18px color-mix(in srgb, var(--v2-text-text-accent) 55%, transparent);
+}
+
+/* One fixed, static layer of stars: sparse and tiny so it never competes with text, and it takes no input. */
+:root[data-theme="rlzx-alien"][data-color-scheme="dark"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-size: 640px 640px;
+  background-image:
+    radial-gradient(1.4px 1.4px at 48px 40px, #fff, transparent), radial-gradient(1px 1px at 410px 96px, #c6ff4d, transparent),
+    radial-gradient(1.2px 1.2px at 560px 360px, #fff, transparent), radial-gradient(1px 1px at 190px 300px, #7cf7e4, transparent),
+    radial-gradient(1px 1px at 330px 520px, #fff, transparent), radial-gradient(1.3px 1.3px at 90px 590px, #fff, transparent);
+}
+
+/* The alien on the new-session screen (alien.tsx). One SVG and four glyphs: the mood on `data-mood` picks what shows and
+   moves. Everything animates transform or opacity only. */
+.rlzx-alien {
+  position: relative;
+  display: block;
+  width: 168px;
+  aspect-ratio: 512 / 600;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--v2-text-text-accent);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rlzx-alien:focus-visible {
+  outline: 2px solid var(--v2-border-border-focus);
+  outline-offset: 6px;
+  border-radius: 24px;
+}
+
+.rlzx-alien svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Only the groups that are animated, and not the eyes' own rotated children: a transform-origin on those would move
+   their rotate(angle cx cy) attribute transforms. */
+.rlzx-al-body,
+.rlzx-al-ring,
+.rlzx-al-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.rlzx-al-ufo {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.rlzx-al-lids {
+  opacity: 0;
+}
+
+.rlzx-al-mark {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.rlzx-al-wave {
+  inset-block-start: 22%;
+  inset-inline-end: -10%;
+}
+
+.rlzx-al-bang {
+  inset-block-start: -4%;
+  inset-inline-start: 46%;
+  font-size: 34px;
+  color: var(--v2-text-text-accent);
+}
+
+.rlzx-al-note {
+  inset-block-start: 14%;
+  inset-inline-end: -8%;
+  color: var(--v2-text-text-accent);
+}
+
+.rlzx-al-zzz {
+  inset-block-start: 12%;
+  inset-inline-end: -4%;
+  font-size: 22px;
+  color: var(--v2-text-text-muted);
+}
+
+.rlzx-alien[data-mood="arrive"] .rlzx-al-ufo {
+  opacity: 1;
+}
+
+.rlzx-alien[data-mood="arrive"] .rlzx-al-body {
+  animation: rlzx-alien-land 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rlzx-alien[data-mood="greet"] .rlzx-al-wave,
+.rlzx-alien[data-mood="dance"] .rlzx-al-note,
+.rlzx-alien[data-mood="listen"] .rlzx-al-bang,
+.rlzx-alien[data-mood="sleepy"] .rlzx-al-zzz {
+  opacity: 1;
+}
+
+.rlzx-alien[data-mood="greet"] .rlzx-al-wave {
+  transform-origin: 70% 80%;
+  animation: rlzx-alien-wave 0.7s ease-in-out infinite alternate;
+}
+
+.rlzx-alien[data-mood="idle"] .rlzx-al-body,
+.rlzx-alien[data-mood="greet"] .rlzx-al-body {
+  animation: rlzx-alien-bob 3.2s ease-in-out infinite;
+}
+
+.rlzx-alien[data-mood="dance"] .rlzx-al-body {
+  animation: rlzx-alien-dance 0.8s ease-in-out infinite alternate;
+}
+
+.rlzx-alien[data-mood="dance"] .rlzx-al-ring {
+  animation: rlzx-alien-ring 0.8s ease-in-out infinite alternate;
+}
+
+.rlzx-alien[data-mood="dance"] .rlzx-al-note {
+  animation: rlzx-alien-float 1.2s ease-in-out infinite;
+}
+
+.rlzx-alien[data-mood="listen"] .rlzx-al-eyes {
+  transform: scale(1.12);
+}
+
+.rlzx-alien[data-mood="listen"] .rlzx-al-bang {
+  animation: rlzx-alien-pop 0.4s ease-out both;
+}
+
+.rlzx-alien[data-mood="sleepy"] .rlzx-al-eyes {
+  opacity: 0;
+}
+
+.rlzx-alien[data-mood="sleepy"] .rlzx-al-lids {
+  opacity: 1;
+}
+
+.rlzx-alien[data-mood="sleepy"] .rlzx-al-body {
+  animation: rlzx-alien-bob 5s ease-in-out infinite;
+}
+
+.rlzx-alien[data-mood="sleepy"] .rlzx-al-zzz {
+  animation: rlzx-alien-float 2.4s ease-in-out infinite;
+}
+
+@keyframes rlzx-alien-land {
+  from {
+    opacity: 0;
+    transform: translateY(-46%) scale(0.6);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rlzx-alien-bob {
+  50% {
+    transform: translateY(-3%);
+  }
+}
+
+@keyframes rlzx-alien-wave {
+  from {
+    transform: rotate(-14deg);
+  }
+
+  to {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes rlzx-alien-dance {
+  from {
+    transform: translateY(0) rotate(-7deg);
+  }
+
+  to {
+    transform: translateY(-5%) rotate(7deg);
+  }
+}
+
+@keyframes rlzx-alien-ring {
+  from {
+    transform: scaleX(0.92) rotate(-3deg);
+  }
+
+  to {
+    transform: scaleX(1.04) rotate(3deg);
+  }
+}
+
+@keyframes rlzx-alien-float {
+  50% {
+    transform: translateY(-30%);
+  }
+}
+
+@keyframes rlzx-alien-pop {
+  from {
+    transform: scale(0.4);
+  }
+
+  70% {
+    transform: scale(1.25);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rlzx-alien *,
+  .rlzx-alien [class*="rlzx-al-"] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+:root[data-motion="reduce"] .rlzx-alien *,
+:root[data-motion="reduce"] .rlzx-alien [class*="rlzx-al-"] {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (max-width: 767px) {
+  .rlzx-alien {
+    width: 140px;
+  }
+}

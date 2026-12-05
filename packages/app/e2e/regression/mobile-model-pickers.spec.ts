@@ -13,27 +13,8 @@ for (const direction of ["ltr", "rtl"] as const) {
       await page.setViewportSize({ width: 390, height: 844 })
       await openPickerSession(page, direction, paid)
       const composer = page.locator('[data-component="composer"]')
-      const variant = composer.getByRole("button", { name: "Choose model variant", exact: true })
-      await expect(variant).toHaveText("balanced")
-      await variant.click()
-      const variants = page.getByRole("dialog", { name: "Choose model variant", exact: true })
-      await expect(variants.getByRole("button", { name: "balanced", exact: true })).toHaveAttribute(
-        "aria-pressed",
-        "true",
-      )
-      await expect(variants.getByRole("button", { name: "Close", exact: true })).toHaveCount(0)
-      await expect(variants).toBeInViewport({ ratio: 1 })
-      await expect(variants).not.toHaveAttribute("data-transitioning")
-      await variants.screenshot({ path: testInfo.outputPath("variants.png") })
-      await page.keyboard.press("Escape")
-      await expect(variants).toBeHidden()
-      await expect(variant).toBeFocused()
-      await variant.click()
-      await variants.getByRole("button", { name: "high", exact: true }).click()
-      await expect(variants).toBeHidden()
-      await expect(variant).toHaveText("high")
-      await expect(variant).toBeFocused()
-
+      // One chip stands for model and effort on a phone: the effort levels live inside the model sheet.
+      await expect(composer.getByRole("button", { name: "Choose model variant", exact: true })).toHaveCount(0)
       const model = composer.locator('[data-action="composer-model"]')
       await expect(model).toHaveText("Mobile Model A")
       await expect(model).toHaveAttribute("data-control-type", "drawer")
@@ -79,6 +60,20 @@ for (const direction of ["ltr", "rtl"] as const) {
         })
       await expect(models.getByRole("button", { name: /Mobile Model A/ })).toHaveCSS("padding-inline-start", "12px")
       await expect(models.getByRole("button", { name: /Mobile Model A/ })).toHaveCSS("padding-block-start", "16px")
+      const effort = models.getByRole("button", { name: /^Effort/ })
+      await expect(effort).toContainText("balanced")
+      await effort.click()
+      const levels = models.locator('[data-slot="model-effort-view"]')
+      await expect(levels.getByRole("button", { name: "balanced", exact: true })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      )
+      await expect(models).toBeInViewport({ ratio: 1 })
+      await models.screenshot({ path: testInfo.outputPath("effort.png") })
+      await levels.getByRole("button", { name: "high", exact: true }).click()
+      await expect(levels).toHaveCount(0)
+      await expect(models.getByRole("button", { name: /^Effort/ })).toContainText("high")
+      await expect(models).toBeVisible()
       await models.screenshot({ path: testInfo.outputPath("models.png") })
       await search.click()
       await expect(search).toBeFocused()
@@ -335,29 +330,33 @@ test("model dialog opens Manage models from its search row with Enter", async ({
 test.describe("touch composer pickers", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
 
-  test("model and default variant open with one tap", async ({ page }) => {
+  test("model sheet and its effort levels open with one tap", async ({ page }) => {
     await openPickerSession(page, "ltr", true)
     expect(await page.evaluate(() => matchMedia("(hover: none)").matches)).toBe(true)
     const composer = page.locator('[data-component="composer"]')
-    const variant = composer.getByRole("button", { name: "Choose model variant", exact: true })
-    await variant.tap()
-    const variants = page.getByRole("dialog", { name: "Choose model variant", exact: true })
-    await variants.getByRole("button", { name: "default", exact: true }).tap()
-    await expect(variants).toBeHidden()
-    await expect(variant).toHaveText("default")
-    await page.touchscreen.tap(5, 300)
-    await expect(variant).toHaveCSS("pointer-events", "auto")
-    await expect(variant).toHaveCSS("opacity", "1")
-    await variant.tap()
-    await expect(variants).toBeVisible()
-    await expect
-      .poll(() => variants.evaluate((element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).m42))
-      .toBe(0)
-    await page.locator('[data-slot="mobile-drawer-overlay"]').tap({ position: { x: 10, y: 10 } })
-    await expect(variants).toBeHidden()
-
-    await composer.locator('[data-action="composer-model"]').tap()
+    const model = composer.locator('[data-action="composer-model"]')
+    await model.tap()
     const models = page.getByRole("dialog", { name: "Select model", exact: true })
+    await models.getByRole("button", { name: /^Effort/ }).tap()
+    const levels = models.locator('[data-slot="model-effort-view"]')
+    await levels.getByRole("button", { name: "default", exact: true }).tap()
+    await expect(levels).toHaveCount(0)
+    await expect(models.getByRole("button", { name: /^Effort/ })).toContainText("default")
+    await page.locator('[data-slot="mobile-drawer-overlay"]').tap({ position: { x: 10, y: 10 } })
+    await expect(models).toBeHidden()
+
+    // Reopening starts on the model list, not on the effort levels left open before.
+    await model.tap()
+    await models.getByRole("button", { name: /^Effort/ }).tap()
+    await page.locator('[data-slot="mobile-drawer-overlay"]').tap({ position: { x: 10, y: 10 } })
+    await expect(models).toBeHidden()
+    await model.tap()
+    await expect(models.locator('[data-slot="model-effort-view"]')).toHaveCount(0)
+    await expect(models.getByRole("searchbox", { name: "Search models", exact: true })).toBeVisible()
+    await page.locator('[data-slot="mobile-drawer-overlay"]').tap({ position: { x: 10, y: 10 } })
+    await expect(models).toBeHidden()
+
+    await model.tap()
     await expect(models.locator('[data-slot="model-selector-drawer"]')).toBeFocused()
     const search = models.getByRole("searchbox", { name: "Search models", exact: true })
     await expect(search).not.toBeFocused()

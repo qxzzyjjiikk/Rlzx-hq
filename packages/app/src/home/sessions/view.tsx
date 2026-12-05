@@ -81,6 +81,9 @@ function isBackgroundOpen(event: MouseEvent) {
   })
 }
 
+/** What an empty Home offers beside a new session. */
+export type HomeStarters = { project: () => void; code: () => void }
+
 export type HomeSessionsViewProps = {
   language: ReturnType<typeof useLanguage>
   groups: HomeSessionGroup[]
@@ -101,6 +104,8 @@ export type HomeSessionsViewProps = {
   titleOpacity: (id: HomeSessionGroup["id"]) => number
   isOpenTab: (record: HomeSessionRecord) => boolean
   onCreateSession: () => void
+  /** Extra ways to begin on an empty Home: open a project, or start the Code IDE. */
+  starters?: HomeStarters
   onRetry: () => void
   onOpenSession: (session: SessionInfo, options?: OpenSessionOptions) => void
   onArchiveSession: (session: SessionInfo) => Promise<void>
@@ -320,6 +325,7 @@ export function HomeSessionsView(props: HomeSessionsViewProps) {
           <Match when={props.listView.status === "ready" && props.groups.length === 0}>
             <HomeSessionsEmpty
               onNewSession={props.canCreateSession ? props.onCreateSession : undefined}
+              starters={props.starters}
               language={props.language}
             />
           </Match>
@@ -1030,33 +1036,70 @@ function HomeSessionProjectName(props: { name: string; search?: boolean }) {
   )
 }
 
-function HomeSessionsEmpty(props: { onNewSession?: () => void; language: ReturnType<typeof useLanguage> }) {
+function HomeSessionsEmpty(props: {
+  onNewSession?: () => void
+  starters?: HomeStarters
+  language: ReturnType<typeof useLanguage>
+}) {
   return (
-    <div class="flex min-h-full flex-col items-center gap-4 px-6 pt-[52px] text-center">
-      <div
-        class={`
-          shrink-0 text-[13px] leading-text-compact tracking-[-0.04px]
-          text-v2-text-text-base [font-weight:530]
-        `}
-      >
-        {props.language.t("home.sessions.empty")}
-      </div>
-      <p
-        class={`
-          mb-1 text-center text-[13px] leading-5 tracking-[-0.04px]
-          text-v2-text-text-muted [font-weight:440]
-        `}
-      >
-        {props.language.t("home.sessions.empty.description")}
-      </p>
-      <Show when={props.onNewSession}>
-        {(onNewSession) => (
-          <Button data-action="home-new-session" variant="neutral" size="normal" icon="edit" onClick={onNewSession()}>
-            {props.language.t("command.session.new")}
-          </Button>
-        )}
-      </Show>
-    </div>
+    <Show
+      when={props.starters}
+      fallback={
+        <div class="flex min-h-full flex-col items-center gap-4 px-6 pt-[52px] text-center">
+          <div
+            class={`
+              shrink-0 text-[13px] leading-text-compact tracking-[-0.04px]
+              text-v2-text-text-base [font-weight:530]
+            `}
+          >
+            {props.language.t("home.sessions.empty")}
+          </div>
+          <p
+            class={`
+              mb-1 text-center text-[13px] leading-5 tracking-[-0.04px]
+              text-v2-text-text-muted [font-weight:440]
+            `}
+          >
+            {props.language.t("home.sessions.empty.description")}
+          </p>
+          <Show when={props.onNewSession}>
+            {(onNewSession) => (
+              <Button data-action="home-new-session" variant="neutral" size="normal" icon="edit" onClick={onNewSession()}>
+                {props.language.t("command.session.new")}
+              </Button>
+            )}
+          </Show>
+        </div>
+      }
+    >
+      {(starters) => (
+        <div class="rlzx-home-start" data-component="home-start">
+          <h2>{props.language.t("rlzx.home.start.title")}</h2>
+          <p>{props.language.t("rlzx.home.start.description")}</p>
+          <div class="rlzx-home-start-cards">
+            <button type="button" data-action="home-start-project" onClick={starters().project}>
+              <Icon name="folder" />
+              <strong>{props.language.t("rlzx.home.start.project")}</strong>
+              <span>{props.language.t("rlzx.home.start.project.description")}</span>
+            </button>
+            <button type="button" data-action="home-start-code" onClick={starters().code}>
+              <Icon name="code" />
+              <strong>{props.language.t("rlzx.nav.code")}</strong>
+              <span>{props.language.t("rlzx.home.start.code.description")}</span>
+            </button>
+            <Show when={props.onNewSession}>
+              {(onNewSession) => (
+                <button type="button" data-action="home-new-session" onClick={onNewSession()}>
+                  <Icon name="edit" />
+                  <strong>{props.language.t("rlzx.home.start.ask")}</strong>
+                  <span>{props.language.t("rlzx.home.start.ask.description")}</span>
+                </button>
+              )}
+            </Show>
+          </div>
+        </div>
+      )}
+    </Show>
   )
 }
 

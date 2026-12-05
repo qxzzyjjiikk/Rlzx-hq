@@ -219,6 +219,7 @@ export function SettingsNavigation(props: {
                       {(item) => (
                         <Tabs.Trigger
                           value={item.value}
+                          data-nav={item.value}
                           disabled={item.disabled}
                           onPointerEnter={(event: PointerEvent) => {
                             if (item.disabled || event.pointerType === "touch") return

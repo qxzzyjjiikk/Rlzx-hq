@@ -298,71 +298,76 @@ export function SessionActivityChips(props: {
               <Show
                 when={view().shell}
                 fallback={
-                  <MenuScroll>
-                    <Key each={props.subagents} by="key">
-                      {(item) => {
-                        const handlers = row(item, true)
+                  <>
+                    <div data-slot="session-activity-title">{language.t("session.activity.title")}</div>
+                    <MenuScroll>
+                      <Key each={props.subagents} by="key">
+                        {(item) => {
+                          const handlers = row(item, true)
 
-                        return (
-                          <Menu.Item {...handlers}>
-                            <SessionProgressIndicatorV2 class="shrink-0 text-v2-icon-icon-muted" />
-                            <span class="shrink-0 font-[530]">
-                              <bdi>
-                                {(() => {
-                                  const agent = item().agent
+                          return (
+                            <Menu.Item {...handlers}>
+                              <SessionProgressIndicatorV2 class="shrink-0 text-v2-icon-icon-muted" />
+                              <span class="shrink-0 font-[530]">
+                                <bdi>
+                                  {(() => {
+                                    const agent = item().agent
 
-                                  return agent
-                                    ? `${agent[0].toUpperCase()}${agent.slice(1)}`
-                                    : language.t("ui.tool.agent.default")
-                                })()}
-                              </bdi>
-                            </span>
-                            <span dir="auto" class="min-w-0 flex-1 truncate text-v2-text-text-muted">
-                              {item().label}
-                            </span>
-                            {end(item)}
-                          </Menu.Item>
-                        )
-                      }}
-                    </Key>
-                    <Key each={props.scripts} by="key">
-                      {(item) => {
-                        const handlers = row(item, false)
-                        const key = untrack(() => item().key)
+                                    return agent
+                                      ? `${agent[0].toUpperCase()}${agent.slice(1)}`
+                                      : language.t("ui.tool.agent.default")
+                                  })()}
+                                </bdi>
+                              </span>
+                              <span dir="auto" class="min-w-0 flex-1 truncate text-v2-text-text-muted">
+                                {item().label}
+                              </span>
+                              {end(item)}
+                            </Menu.Item>
+                          )
+                        }}
+                      </Key>
+                      <Key each={props.scripts} by="key">
+                        {(item) => {
+                          const handlers = row(item, false)
+                          const key = untrack(() => item().key)
 
-                        return (
-                          <Menu.Item {...handlers} ref={registerRow(key)}>
-                            <Icon name="code" class="shrink-0 text-v2-icon-icon-muted" />
-                            <span
-                              dir="ltr"
-                              class="min-w-0 flex-1 truncate font-mono text-[13px] tracking-[-0.04px] text-v2-text-text-base"
-                            >
-                              {item().label}
-                            </span>
-                            {end(item)}
-                          </Menu.Item>
-                        )
-                      }}
-                    </Key>
-                    <Key each={props.shells} by="key">
-                      {(item) => {
-                        const handlers = row(item, false)
-                        const key = untrack(() => item().key)
+                          return (
+                            <Menu.Item {...handlers} ref={registerRow(key)}>
+                              <Icon name="code" class="shrink-0 text-v2-icon-icon-muted" />
+                              <span
+                                dir="ltr"
+                                class="min-w-0 flex-1 truncate font-mono text-[13px] tracking-[-0.04px] text-v2-text-text-base"
+                              >
+                                {item().label}
+                              </span>
+                              {end(item)}
+                            </Menu.Item>
+                          )
+                        }}
+                      </Key>
+                      <Key each={props.shells} by="key">
+                        {(item) => {
+                          const handlers = row(item, false)
+                          const key = untrack(() => item().key)
 
-                        return (
-                          <Menu.Item {...handlers} ref={registerRow(key)}>
-                            <ToolActivityIcon name="terminal" active />
-                            <span class="min-w-0 flex-1 truncate text-[13px] text-v2-text-text-base">
-                              <span class="font-[530]">{i18n.t("ui.tool.shell.runningCommand")}</span>
-                              <span class="ms-2 text-v2-text-text-muted">{i18n.t(shellPurposeKey(item().label ?? ""))}</span>
-                            </span>
-                            <ToolActivityDots />
-                            {end(item)}
-                          </Menu.Item>
-                        )
-                      }}
-                    </Key>
-                  </MenuScroll>
+                          return (
+                            <Menu.Item {...handlers} ref={registerRow(key)}>
+                              <ToolActivityIcon name="terminal" active />
+                              <span class="min-w-0 flex-1 truncate text-[13px] text-v2-text-text-base">
+                                <span class="font-[530]">{i18n.t("ui.tool.shell.runningCommand")}</span>
+                                <span class="ms-2 text-v2-text-text-muted">
+                                  {i18n.t(shellPurposeKey(item().label ?? ""))}
+                                </span>
+                              </span>
+                              <ToolActivityDots />
+                              {end(item)}
+                            </Menu.Item>
+                          )
+                        }}
+                      </Key>
+                    </MenuScroll>
+                  </>
                 }
               >
                 {(shell) => (

@@ -118,6 +118,8 @@ export function ComposerEditor(props: ComposerEditorProps) {
   const historyHeight = createMemo(() => composerHistoryPreviewHeight(state))
   // Phones and tablets, whatever their width: a narrow desktop window keeps the desktop composer.
   const touch = createMediaQuery("(hover: none) and (pointer: coarse)")
+  // The width at which the model control becomes a sheet (the same query as the composer's).
+  const compact = createMediaQuery("(max-width: 767px)")
   // The shell's slot at the bottom of the screen; without one (a story), the touch bar stays under the composer.
   const [dock, setDock] = createSignal<HTMLElement>()
 
@@ -513,12 +515,14 @@ export function ComposerEditor(props: ComposerEditorProps) {
                 {props.modelControl}
                 <Show when={view.variant} keyed>
                   {(control) => (
-                    <Show when={control.options().length > 1}>
+                    // On a phone the effort levels live in the model sheet, so one chip stands for both.
+                    <Show when={control.options().length > 1 && !compact()}>
                       <ComposerEditorConfiguredSelect
                         mobileDrawer
                         title={i18n.t("ui.promptInput.chooseVariant")}
                         keybind={["Shift", "Mod", "D"]}
                         control={control}
+                        hint={i18n.t("ui.promptInput.variantHint")}
                         class={control.current() === "default" ? "composer-variant-default" : undefined}
                       />
                     </Show>
@@ -1102,6 +1106,8 @@ function ComposerEditorConfiguredSelect(props: {
   control: ComposerSelectControl
   model?: boolean
   class?: string
+  /** A sentence under the options in the mobile drawer. */
+  hint?: string
 }) {
   const current = () => props.control.current()
   const providerID = () => props.control.options().find((option) => option.id === current())?.providerID
@@ -1112,6 +1118,7 @@ function ComposerEditorConfiguredSelect(props: {
       fitMenuToOptions={props.fitMenuToOptions}
       title={props.title}
       class={props.class}
+      hint={props.hint}
       keybind={props.control.keybind?.() ?? props.keybind}
       options={props.control.options()}
       current={current()}
@@ -1135,6 +1142,7 @@ function ComposerEditorSelect(props: {
   current: string
   currentIcon?: JSX.Element
   class?: string
+  hint?: string
   onOpenChange?: (open: boolean) => void
   onSelect: (id: string) => void
 }) {
@@ -1237,12 +1245,15 @@ function ComposerEditorSelect(props: {
               onOpenChange={setOpen}
               returnFocus={() => trigger}
             >
-              <div class="flex flex-col overflow-hidden rounded-lg border border-v2-border-border-base bg-v2-background-bg-layer-02 divide-y divide-v2-border-border-base">
+              <div
+                data-slot="composer-option-sheet"
+                class="flex flex-col overflow-hidden rounded-lg border border-v2-border-border-base bg-v2-background-bg-layer-02 divide-y divide-v2-border-border-base"
+              >
                 <For each={props.options}>
                   {(option) => (
                     <Button
                       variant="ghost"
-                      class="w-full !h-10 !justify-start !rounded-none !px-3 !font-[440] capitalize focus-visible:!outline-offset-[-2px]"
+                      class="w-full !h-13 !justify-start !rounded-none !px-4 !text-[15px] !font-[440] capitalize focus-visible:!outline-offset-[-2px]"
                       aria-pressed={props.current === option.id}
                       data-state={props.current === option.id ? "pressed" : undefined}
                       onClick={() => {
@@ -1258,6 +1269,13 @@ function ComposerEditorSelect(props: {
                   )}
                 </For>
               </div>
+              <Show when={props.hint}>
+                {(hint) => (
+                  <p data-slot="composer-option-hint" class="m-0 px-1 pt-3 text-[13px] text-v2-text-text-muted">
+                    {hint()}
+                  </p>
+                )}
+              </Show>
             </MobilePanelDrawer>
           </Suspense>
         </Show>

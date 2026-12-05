@@ -112,6 +112,8 @@ export type WindowTabActivity = {
   readonly needsYou: number
   readonly failed: boolean
   readonly busy: boolean
+  /** Tabs whose session is running: the number beside the mobile menu's activity ring. */
+  readonly busyCount: number
 }
 
 /** Summarizes the open session tabs in the current window for OS taskbar status indicators. */
@@ -141,9 +143,10 @@ export function useWindowTabActivity(): Accessor<WindowTabActivity> {
             needsYou: summary.needsYou + (isWaiting || isUnread ? 1 : 0),
             failed: summary.failed || isFailed,
             busy: summary.busy || isBusy,
+            busyCount: summary.busyCount + (isBusy ? 1 : 0),
           }
         },
-        { waiting: 0, needsYou: 0, failed: false, busy: false },
+        { waiting: 0, needsYou: 0, failed: false, busy: false, busyCount: 0 },
       ),
   )
 }

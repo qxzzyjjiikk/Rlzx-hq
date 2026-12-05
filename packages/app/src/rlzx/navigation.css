@@ -125,6 +125,13 @@
   font-size: 8px;
   letter-spacing: 0.12em;
 }
+.rlzx-mobile-running {
+  flex: none;
+  margin-inline-start: -6px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--v2-text-text-muted);
+}
 .rlzx-mobile-compose {
   display: inline-flex;
   flex: none;
@@ -289,4 +296,78 @@
   .rlzx-shell .settings-screen .settings-tab-header {
     padding-top: 20px;
   }
+}
+
+/* Settings pages in the side list: each icon sits on a tinted tile, coloured by the kind of page. The hues match the
+   tool-kind colours in session-ui, with the same darker values on light backgrounds. */
+:root {
+  --rlzx-nav-web: #5cb8ff;
+  --rlzx-nav-shell: #4fd6a8;
+  --rlzx-nav-read: #a991ff;
+  --rlzx-nav-edit: #ff8f7e;
+  --rlzx-nav-mcp: #f6bd5a;
+  --rlzx-nav-agent: #f493d0;
+}
+
+:root[data-color-scheme="light"] {
+  --rlzx-nav-web: #0b6bb0;
+  --rlzx-nav-shell: #0b7a5a;
+  --rlzx-nav-read: #6446d4;
+  --rlzx-nav-edit: #bf3b27;
+  --rlzx-nav-mcp: #8f5f00;
+  --rlzx-nav-agent: #ad2e7c;
+}
+.settings .settings-nav-groups [data-slot="tabs-v2-trigger-wrapper"] {
+  height: 40px;
+  border-radius: 12px;
+}
+
+.settings .settings-nav-groups [data-slot="tabs-v2-trigger"] {
+  gap: 10px;
+  padding-inline: 8px;
+}
+
+.settings .settings-nav-groups [data-slot="tabs-v2-trigger"] [data-slot="icon-svg"] {
+  box-sizing: content-box;
+  width: 16px;
+  height: 16px;
+  padding: 5px;
+  border-radius: 8px;
+  color: var(--nav-hue, var(--v2-text-text-muted));
+  background: color-mix(in srgb, var(--nav-hue, var(--v2-text-text-muted)) 16%, transparent);
+}
+
+.settings .settings-nav-groups [data-nav="general"],
+.settings .settings-nav-groups [data-nav="models"] {
+  --nav-hue: var(--rlzx-nav-read);
+}
+
+.settings .settings-nav-groups [data-nav="appearance"],
+.settings .settings-nav-groups [data-nav="workspaces"] {
+  --nav-hue: var(--rlzx-nav-shell);
+}
+
+.settings .settings-nav-groups [data-nav="notifications"],
+.settings .settings-nav-groups [data-nav="projects"],
+.settings .settings-nav-groups [data-nav="extensions"] {
+  --nav-hue: var(--rlzx-nav-mcp);
+}
+
+.settings .settings-nav-groups [data-nav="shortcuts"],
+.settings .settings-nav-groups [data-nav="servers"],
+.settings .settings-nav-groups [data-nav="about"] {
+  --nav-hue: var(--rlzx-nav-web);
+}
+
+.settings .settings-nav-groups [data-nav="providers"] {
+  --nav-hue: var(--rlzx-nav-agent);
+}
+
+.settings .settings-nav-groups [data-nav="experimental"] {
+  --nav-hue: var(--rlzx-nav-edit);
+}
+
+.settings .settings-tab-title {
+  font-size: 20px;
+  line-height: 28px;
 }

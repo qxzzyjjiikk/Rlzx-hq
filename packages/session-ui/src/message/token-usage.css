@@ -1,0 +1,90 @@
+[data-component="step-usage"] {
+  margin-top: 4px;
+  font-size: var(--font-size-small);
+  line-height: 1.4;
+  color: var(--v2-text-text-faint);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+[data-component="turn-usage-chip"] {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--v2-background-bg-layer-02);
+  color: var(--v2-text-text-muted);
+  font: inherit;
+  font-size: var(--font-size-small);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+
+  &:hover,
+  &[data-open] {
+    color: var(--v2-text-text-base);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--v2-border-border-focus);
+  }
+}
+
+[data-component="turn-usage-table"] {
+  margin-top: 8px;
+  border-collapse: collapse;
+  font-size: var(--font-size-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--v2-text-text-muted);
+
+  caption {
+    padding-bottom: 4px;
+    text-align: start;
+    color: var(--v2-text-text-faint);
+  }
+
+  th,
+  td {
+    padding: 2px 16px 2px 0;
+    text-align: end;
+    font-weight: normal;
+  }
+
+  th[scope="row"],
+  thead th:first-child {
+    text-align: start;
+  }
+
+  tbody th[data-kind]::before {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-inline-end: 6px;
+    border-radius: 50%;
+    background: var(--v2-text-text-faint);
+    content: "";
+  }
+
+  tbody th[data-kind="thinking"]::before {
+    background: var(--v2-text-text-accent);
+  }
+
+  tbody th[data-kind="tool"]::before {
+    background: var(--v2-state-fg-success);
+  }
+
+  tfoot th,
+  tfoot td {
+    border-top: 1px solid var(--v2-border-border-muted);
+    color: var(--v2-text-text-base);
+  }
+}
+
+/* What the RLZX harness trimmed, as plain notes under the steps rather than numbers in the In/Out columns. */
+[data-component="turn-usage-table"] [data-slot="harness-savings"] td {
+  padding-block-start: 6px;
+  text-align: start;
+  color: var(--v2-text-text-muted);
+}

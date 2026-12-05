@@ -1,5 +1,5 @@
 import type { SessionMessageAssistant } from "@opencode/client/promise"
-import { Match, Switch } from "solid-js"
+import { Match, Show, Switch } from "solid-js"
 import { AssistantTextContent } from "../../message/message-content"
 import {
   currentToolError,
@@ -8,6 +8,8 @@ import {
   currentToolOutput,
 } from "../../message/current-tool-state"
 import type { TurnSources } from "../../sources/sources"
+import { StepUsageLabel } from "../../message/token-usage-view"
+import type { TurnUsage } from "../../message/token-usage"
 import { toolRule } from "../rules"
 import { toolStopped } from "../../timeline/facts"
 import { ThoughtRow } from "./thought"
@@ -23,6 +25,7 @@ export function AssistantContent(props: {
   turnDurationMs?: number | null
   turnTokensPerSecond?: number
   sources?: TurnSources
+  turnUsage?: TurnUsage
   onOpenSources?: () => void
   defaultOpen?: boolean
   reasoningDefaultOpen?: boolean
@@ -30,6 +33,17 @@ export function AssistantContent(props: {
   onToolOpenChange?: (open: boolean) => void
   onContentRendered?: () => void
 }) {
+  return (
+    <>
+      <AssistantPart {...props} />
+      <Show when={props.message.content.at(-1) === props.content}>
+        <StepUsageLabel message={props.message} />
+      </Show>
+    </>
+  )
+}
+
+function AssistantPart(props: Parameters<typeof AssistantContent>[0]) {
   return (
     <Switch>
       <Match when={props.content.type === "text" ? props.content : undefined}>
@@ -43,6 +57,7 @@ export function AssistantContent(props: {
             turnDurationMs={props.turnDurationMs}
             turnTokensPerSecond={props.turnTokensPerSecond}
             sources={props.sources}
+            turnUsage={props.turnUsage}
             onOpenSources={props.onOpenSources}
           />
         )}

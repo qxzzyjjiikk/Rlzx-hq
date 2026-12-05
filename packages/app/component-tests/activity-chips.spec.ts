@@ -52,3 +52,33 @@ story("opens a background shell's output in the menu and returns focus on the wa
   await chip.click()
   await expect(panel).toHaveAttribute("data-view", "list")
 })
+
+story.describe("on a touch screen", () => {
+  story.use({ viewport: { width: 390, height: 760 }, hasTouch: true, isMobile: true })
+
+  story(
+    "the background work panel is a bottom sheet with a title, for the list and for one shell",
+    async ({ mount, page }) => {
+      await mount("session-activity-chips--subagents-and-shells")
+
+      await page.locator('[data-slot="session-activity-chip"]').tap()
+      const panel = page.locator('[data-slot="session-activity-panel"]')
+      await expect(panel.locator('[data-slot="session-activity-title"]')).toHaveText("Background work")
+
+      const sheet = async () =>
+        panel.evaluate((node) => {
+          const box = node.getBoundingClientRect()
+          return { width: Math.round(box.width), bottom: Math.round(box.bottom), viewport: [innerWidth, innerHeight] }
+        })
+      const list = await sheet()
+      expect(list.width).toBe(list.viewport[0])
+      expect(list.bottom).toBe(list.viewport[1])
+
+      await panel.getByRole("menuitem", { name: /Running command.*Testing the code/ }).tap()
+      await expect(panel).toHaveAttribute("data-view", "shell")
+      const shell = await sheet()
+      expect(shell.width).toBe(shell.viewport[0])
+      expect(shell.bottom).toBe(shell.viewport[1])
+    },
+  )
+})
