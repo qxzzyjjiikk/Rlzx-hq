@@ -10,6 +10,8 @@ const defaults = {
   RLZX_THINK_LANGUAGE: true,
   RLZX_STEP_DESCRIPTIONS: true,
   RLZX_VERIFY_GATE: true,
+  RLZX_EDIT_DIAGNOSTICS: true,
+  RLZX_EDIT_SEMANTIC: false,
 } as const
 
 export function readFlags(env: Record<string, string | undefined> = process.env, warn: (message: string) => void = console.warn) {

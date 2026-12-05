@@ -136,69 +136,30 @@ test("the plugin reminds after a code edit and not after a docs edit, through th
   const { tmpdir } = await import("node:os")
   const { join } = await import("node:path")
   const { default: harness } = await import("./index")
+  const { createHost } = await import("./testing")
   const directory = await mkdtemp(join(tmpdir(), "rlzx-gate-"))
-  const controller = new AbortController()
   await writeFile(join(directory, "package.json"), JSON.stringify({ name: "fixture", packageManager: "bun@1.4.4", scripts: { test: "bun test" } }))
   await writeFile(join(directory, "a.ts"), "export const a = 1\n")
-  const hooks: Record<string, (event: any) => unknown> = {}
-  const sent: { sessionID: string; text: string }[] = []
-  const store = new Map<string, unknown>()
-  const noop = async () => undefined
-  const ctx: any = {
-    location: { directory, workspaceID: undefined },
-    storage: {
-      get: async (key: string) => store.get(key),
-      set: async (key: string, value: unknown) => void store.set(key, value),
-      remove: async (key: string) => void store.delete(key),
-      scan: async () => ({ entries: [] }),
-    },
-    event: {
-      subscribe: () =>
-        (async function* () {
-          await new Promise<void>((resolve) => controller.signal.addEventListener("abort", () => resolve()))
-        })(),
-    },
-    tool: { transform: noop, hook: async (name: string, callback: (event: any) => unknown) => void (hooks[`tool.${name}`] = callback) },
-    session: {
-      hook: async (name: string, callback: (event: any) => unknown) => void (hooks[name] = callback),
-      synthetic: async (input: { sessionID: string; text: string }) => void sent.push(input),
-      get: noop,
-    },
-    permission: { assert: noop },
-    model: { list: async () => ({ data: [] }) },
-    skill: { list: async () => ({ data: [] }) },
-  }
+  const host = createHost(directory)
+  const stop = await host.start(harness)
   try {
-    const cleanup = await harness.setup(ctx)
-    const turn = (id: string, text = "make the change") =>
-      hooks.context!({
-        sessionID: "s1", agent: "build", model: { providerID: "p", id: "m" }, system: [], tools: {}, options: {},
-        messages: [{ role: "user", id, content: [{ type: "text", text }] }],
-      })
-    const edited = (tool: string, input: unknown) =>
-      hooks["tool.execute.after"]!({ tool, sessionID: "s1", id: `call-${Math.random()}`, input, codemode: false, status: "completed", result: { content: "ok", output: {}, metadata: {} } })
-    const idle = () => hooks["experimental.idle"]!({ sessionID: "s1", background: [] })
+    await host.turn("u1")
+    await host.call("edit", { path: "README.md", oldString: "a", newString: "b" })
+    await host.idle()
+    expect(host.sent).toEqual([])
 
-    await turn("u1")
-    await edited("edit", { path: "README.md", oldString: "a", newString: "b" })
-    await idle()
-    expect(sent).toEqual([])
+    await host.call("edit", { path: "a.ts", oldString: "1", newString: "2" })
+    await host.idle()
+    expect(host.sent).toHaveLength(1)
+    expect(host.sent[0]!.sessionID).toBe("s1")
+    expect(host.sent[0]!.text).toContain("bun run test")
 
-    await edited("edit", { path: "a.ts", oldString: "1", newString: "2" })
-    await idle()
-    expect(sent).toHaveLength(1)
-    expect(sent[0]!.sessionID).toBe("s1")
-    expect(sent[0]!.text).toContain("bun run test")
-
-    await turn("u2", "fix it but don't run the tests")
-    await edited("write", { path: "b.ts", content: "export {}\n" })
-    await idle()
-    expect(sent).toHaveLength(1)
-
-    controller.abort()
-    if (typeof cleanup === "function") await cleanup()
+    await host.turn("u2", "fix it but don't run the tests")
+    await host.call("write", { path: "b.ts", content: "export {}\n" })
+    await host.idle()
+    expect(host.sent).toHaveLength(1)
   } finally {
-    controller.abort()
+    await stop()
     await rm(directory, { recursive: true, force: true })
   }
 })

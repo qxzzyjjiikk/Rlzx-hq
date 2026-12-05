@@ -12,6 +12,9 @@ import { shapeShellResult, shapesCommand } from "./shape"
 import { createReadDedup } from "./dedup"
 import { changedPaths, createVerifyGate, declinesChecks, latestUserText, runGate } from "./gate"
 import { checks } from "./checks"
+import { attachText } from "./attach"
+import { readSource } from "./source"
+import type { createSemantic, Diagnostic } from "./diagnostics"
 import { buildGuidance } from "./guidance"
 import {
   descriptions,
@@ -107,6 +110,28 @@ export default Plugin.define({
     }
     const reads = createReadDedup()
     const gate = createVerifyGate()
+    // Diagnostics of each file as it was before an edit call ran, keyed by call id; the matching after-hook consumes it.
+    type Snapshot = { syntax: Diagnostic[]; semantic?: Diagnostic[] }
+    const before = new Map<string, Map<string, Snapshot | undefined>>()
+    let semantic: ReturnType<typeof createSemantic> | undefined
+    const editedScripts = async (tool: string, input: unknown) => {
+      const { diagnosable } = await import("./diagnostics")
+      return changedPaths(tool, input).filter(diagnosable).slice(0, 5)
+    }
+    // Undefined means "could not be checked": the file is then left out rather than reported as clean or as all new.
+    const snapshotFile = async (file: string): Promise<Snapshot | undefined> => {
+      try {
+        const { createSemantic, syntaxDiagnostics } = await import("./diagnostics")
+        if (!(await Bun.file(resolve(root, file)).exists())) return { syntax: [], semantic: [] }
+        const source = await readSource(root, file)
+        const syntax = syntaxDiagnostics(file, source.text)
+        if (!flags.RLZX_EDIT_SEMANTIC) return { syntax }
+        semantic ??= createSemantic(root)
+        return { syntax, semantic: await semantic.diagnostics(file) }
+      } catch {
+        return undefined
+      }
+    }
     const unhealthy = new Set<string>()
     const exited = new Map<string, { exit?: number; status: string }>()
     const controller = new AbortController()
@@ -355,6 +380,17 @@ export default Plugin.define({
         fail(event.sessionID)
       }
     })
+    await ctx.tool.hook("execute.before", async (event) => {
+      if (!flags.RLZX_EDIT_DIAGNOSTICS || event.codemode) return
+      try {
+        const files = await editedScripts(event.tool, event.input)
+        if (!files.length) return
+        before.set(event.id, new Map(await Promise.all(files.map(async (file) => [file, await snapshotFile(file)] as const))))
+        if (before.size > 64) before.delete(before.keys().next().value!)
+      } catch {
+        before.delete(event.id)
+      }
+    })
     type After = Parameters<Parameters<typeof ctx.tool.hook<"execute.after">>[1]>[0]
     const recordShellEvidence = async (event: After) => {
       if (event.tool !== "shell") return
@@ -433,6 +469,33 @@ export default Plugin.define({
         if (event.status === "completed") event.result = attachLoopWarning(event.result)
         else event.error = attachLoopWarningToError(event.error)
     })
+    // Registered after the loop notice so the loop detector sees the result untouched; errors are appended last.
+    await ctx.tool.hook("execute.after", async (event) => {
+      const snapshots = before.get(event.id)
+      if (!snapshots) return
+      before.delete(event.id)
+      if (event.status !== "completed" || event.codemode) return
+      try {
+        const { formatDiagnostics, newDiagnostics } = await import("./diagnostics")
+        const found = await Promise.all(
+          [...snapshots].map(async ([file, previous]) => {
+            const after = previous ? await snapshotFile(file) : undefined
+            if (!previous || !after) return { file, items: [] as Diagnostic[] }
+            return {
+              file,
+              items: [
+                ...newDiagnostics(previous.syntax, after.syntax),
+                ...(previous.semantic && after.semantic ? newDiagnostics(previous.semantic, after.semantic) : []),
+              ],
+            }
+          }),
+        )
+        const note = formatDiagnostics(found)
+        if (note) event.result = attachText(event.result, note)
+      } catch {
+        console.warn("[RLZX] Edit diagnostics skipped for one result; native tool output is unchanged")
+      }
+    })
     await ctx.session.hook("context", (event) => {
       const user = event.messages.filter((message) => message.role === "user").at(-1)
       active.set(event.sessionID, {
@@ -476,6 +539,7 @@ export default Plugin.define({
       })
     return async () => {
       controller.abort()
+      semantic?.dispose()
       await Promise.all([observing, memoryCleanup])
     }
   },
