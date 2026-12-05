@@ -157,3 +157,88 @@ describe("shapesCommand", () => {
     expect(shapesCommand(undefined)).toBe(true)
   })
 })
+
+describe("runners of other languages", () => {
+  const passing = (count: number, make: (index: number) => string) => Array.from({ length: count }, (_, index) => make(index))
+
+  test("go test keeps the failing test, its message and the package verdict", () => {
+    const lines = [
+      ...passing(500, (index) => `=== RUN   TestCase${index}\n--- PASS: TestCase${index} (0.00s)`),
+      "=== RUN   TestBroken",
+      "    broken_test.go:42: got 3, want 4",
+      "--- FAIL: TestBroken (0.00s)",
+      ...passing(500, (index) => `=== RUN   TestLater${index}\n--- PASS: TestLater${index} (0.00s)`),
+      "FAIL",
+      "FAIL\texample.com/x/pkg\t0.012s",
+    ].join("\n").split("\n")
+    const text = shapeText(big(lines)).text
+    expect(text).toContain("--- FAIL: TestBroken (0.00s)")
+    expect(text).toContain("broken_test.go:42: got 3, want 4")
+    expect(text).toContain("FAIL\texample.com/x/pkg\t0.012s")
+    expect(text).toContain("[RLZX:")
+  })
+
+  test("cargo test keeps the panic and the failures summary", () => {
+    const lines = [
+      ...passing(800, (index) => `test module::case_${index} ... ok`),
+      "test module::broken ... FAILED",
+      ...passing(200, (index) => `test module::more_${index} ... ok`),
+      "",
+      "failures:",
+      "",
+      "---- module::broken stdout ----",
+      "thread 'module::broken' panicked at src/lib.rs:10:5:",
+      "assertion `left == right` failed",
+      "  left: 1",
+      " right: 2",
+      "",
+      "failures:",
+      "    module::broken",
+      "",
+      "test result: FAILED. 999 passed; 1 failed; 0 ignored",
+    ]
+    const text = shapeText(big(lines)).text
+    expect(text).toContain("test module::broken ... FAILED")
+    expect(text).toContain("panicked at src/lib.rs:10:5:")
+    expect(text).toContain("  left: 1")
+    expect(text).toContain(" right: 2")
+    expect(text).toContain("test result: FAILED. 999 passed; 1 failed; 0 ignored")
+  })
+
+  test("pytest keeps the failing test's traceback and the short summary", () => {
+    const lines = [
+      "============================= test session starts ==============================",
+      ...passing(900, (index) => `tests/test_case_${index}.py .`),
+      "=================================== FAILURES ===================================",
+      "_______________________________ test_total ________________________________",
+      "",
+      "    def test_total():",
+      ">       assert total([1, 2]) == 4",
+      "E       assert 3 == 4",
+      "",
+      "tests/test_math.py:7: AssertionError",
+      "=========================== short test summary info ============================",
+      "FAILED tests/test_math.py::test_total - assert 3 == 4",
+      "========================= 1 failed, 900 passed in 3.21s ========================",
+    ]
+    const text = shapeText(big(lines)).text
+    expect(text).toContain("E       assert 3 == 4")
+    expect(text).toContain("tests/test_math.py:7: AssertionError")
+    expect(text).toContain("FAILED tests/test_math.py::test_total - assert 3 == 4")
+    expect(text).toContain("1 failed, 900 passed in 3.21s")
+  })
+
+  test("tsc keeps every error line and the count", () => {
+    const lines = [
+      ...passing(600, (index) => `src/ok${index}.ts checked`),
+      "src/a.ts(3,5): error TS2322: Type 'string' is not assignable to type 'number'.",
+      "src/b.ts(9,1): error TS2304: Cannot find name 'x'.",
+      ...passing(600, (index) => `src/later${index}.ts checked`),
+      "Found 2 errors in 2 files.",
+    ]
+    const text = shapeText(big(lines)).text
+    expect(text).toContain("src/a.ts(3,5): error TS2322")
+    expect(text).toContain("src/b.ts(9,1): error TS2304")
+    expect(text).toContain("Found 2 errors in 2 files.")
+  })
+})

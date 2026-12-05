@@ -16,7 +16,8 @@ export const loopWarning = "The last tool call returned the same result three ti
 
 /**
  * Session-local, bounded no-progress signal. Only hashes are retained; native tools are never blocked.
- * `observe` returns true exactly once per streak, on the call that makes the third identical outcome in a row.
+ * `observe` returns true on the call that makes the third identical outcome in a row, and again on every third one after
+ * that (sixth, ninth, ...) while the streak continues; a changed outcome or a new user turn starts it over.
  * The caller attaches the warning to that call's result, never to the system prompt, which must stay byte-stable
  * so the provider's prompt cache keeps matching.
  */
@@ -59,11 +60,12 @@ export function createLoopDetector() {
         return false
       }
       const signature = digest(serialized)
-      const count = prior?.signature === signature ? Math.min(prior.count + 1, 3) : 1
+      const count = prior?.signature === signature ? prior.count + 1 : 1
       sessions.delete(event.session)
       if (sessions.size >= maxSessions) sessions.delete(sessions.keys().next().value!)
       sessions.set(event.session, { signature, count, id: event.id })
-      return count === 3 && prior?.signature === signature && prior.count === 2
+      // Third identical outcome, then again every third one, so a model that ignored the notice is told again.
+      return count % 3 === 0 && prior?.signature === signature
     },
   }
 }

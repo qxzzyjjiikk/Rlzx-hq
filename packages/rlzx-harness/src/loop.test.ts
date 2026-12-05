@@ -16,8 +16,17 @@ test("the third identical outcome signals once, without blocking and without lea
   expect(detector.observe(call({ id: "call-0" }))).toBe(false)
   expect(detector.observe(call({ id: "call-1" }))).toBe(false)
   expect(detector.observe(call({ id: "call-2" }))).toBe(true)
-  // The streak stays at three: it is reported once, not on every further identical call.
+  // Not on every further identical call: the next notice comes three outcomes later, if the streak is still going.
   expect(detector.observe(call({ id: "call-3" }))).toBe(false)
+  expect(detector.observe(call({ id: "call-4" }))).toBe(false)
+  expect(detector.observe(call({ id: "call-5" }))).toBe(true)
+  expect(detector.observe(call({ id: "call-6" }))).toBe(false)
+  expect(detector.observe(call({ id: "call-7" }))).toBe(false)
+  expect(detector.observe(call({ id: "call-8" }))).toBe(true)
+  // A different outcome ends the streak, so the next one needs three again.
+  expect(detector.observe(call({ id: "call-9", output: "changed" }))).toBe(false)
+  expect(detector.observe(call({ id: "call-10", output: "changed" }))).toBe(false)
+  expect(detector.observe(call({ id: "call-11", output: "changed" }))).toBe(true)
   expect(loopWarning).toContain("same result three times")
   expect(loopWarning).not.toContain("sensitive")
 })
