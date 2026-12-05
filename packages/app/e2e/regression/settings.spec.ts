@@ -23,6 +23,9 @@ const contributors = "https://api.github.com/repos/anomalyco/opencode/contributo
 
 test.use({ serviceWorkers: "block" })
 
+// This fork opens with side tabs; these tests cover the layout that upstream opens with.
+const topTabs = { settings: { appearance: { tabLayout: "horizontal" } } }
+
 // One project with 12 worktrees, each with one session, and a configured zsh shell.
 function open(page: Page, input: Partial<WorkspaceInput> = {}) {
   return openSettings(page, {
@@ -2757,7 +2760,7 @@ test("a pairing code with several addresses keeps the first one that works with 
 })
 
 test("the Side tabs interface mode switches to vertical tabs and survives reload", async ({ page }) => {
-  const { settings } = await open(page)
+  const { settings } = await open(page, { seed: topTabs })
   const layout = settings.getByRole("group", { name: "Interface layout", exact: true })
   await expect(layout.getByRole("radio", { name: "Top tabs", exact: true })).toBeChecked()
   await layout.getByText("Side tabs", { exact: true }).click()
@@ -2772,7 +2775,7 @@ test("the Side tabs interface mode switches to vertical tabs and survives reload
 })
 
 test("settings lines its sidebar and content up with Home's columns", async ({ page }) => {
-  await mockWorkspace(page, { name: "SettingsAlign", sessions: [] })
+  await mockWorkspace(page, { name: "SettingsAlign", sessions: [], seed: topTabs })
   await page.goto("/")
 
   const entry = page
@@ -2809,7 +2812,7 @@ for (const viewport of [
     await page.route("https://api.github.com/repos/anomalyco/opencode/contributors?*", (route) =>
       route.fulfill({ json: [] }),
     )
-    const { settings } = await open(page)
+    const { settings } = await open(page, { seed: topTabs })
     await page.setViewportSize(viewport)
     const panel = settings.locator(".settings-content > .settings-panel:visible")
     // The wide layout scrolls the whole view beside a sticky sidebar; the narrow one scrolls the page's own panel.
