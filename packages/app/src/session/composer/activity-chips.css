@@ -194,7 +194,9 @@
     color: var(--v2-text-text-muted);
     font-size: 12px;
 
-    summary { cursor: pointer; }
+    summary {
+      cursor: pointer;
+    }
     code {
       display: block;
       overflow-wrap: anywhere;
@@ -253,5 +255,52 @@
 
   :root[data-motion="reduce"] & {
     animation: none;
+  }
+}
+
+/*
+ * On a touch device the open panel is a bottom sheet instead of a popover beside the capsule: full width, its top
+ * corners rounded, a title above the rows. Only the positioner's placement is overridden; the menu behaves as before.
+ */
+[data-slot="session-activity-title"] {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  [data-popper-positioner]:has(> [data-slot="session-activity-panel"]) {
+    position: fixed !important;
+    inset: auto 0 0 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  [data-component="menu-v2-content"][data-slot="session-activity-panel"] {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    max-height: min(60dvh, 440px);
+    border-radius: 16px 16px 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+
+    [data-slot="session-activity-title"] {
+      display: block;
+      padding: 14px 16px 6px;
+      font-size: 15px;
+      font-weight: 560;
+      color: var(--v2-text-text-base);
+      text-align: center;
+    }
+
+    [data-component="menu-v2-item"] {
+      min-height: 48px;
+    }
+
+    /* One shell fills the sheet too; the list's own width and height rules give way. */
+    &[data-view="shell"] {
+      width: 100%;
+      max-height: min(70dvh, 520px);
+      padding: 4px 4px env(safe-area-inset-bottom, 0px);
+    }
   }
 }

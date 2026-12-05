@@ -771,6 +771,7 @@ export const dict = {
 
   "session.messages.loading": "Loading messages…",
   "session.messages.jumpToLatest": "Jump to latest",
+  "session.activity.title": "Background work",
   "session.activity.subagents.one": "{{count}} subagent",
   "session.activity.subagents.other": "{{count}} subagents",
   "session.activity.shells.one": "{{count}} shell",
