@@ -34,6 +34,7 @@ import { TextInput } from "@opencode/ui/text-input"
 import { ModelTooltip } from "./tooltip"
 import { ModelDetails } from "./details"
 import { useLanguage } from "@/runtime/i18n/language"
+import { variantLabel } from "@/composer/model"
 import { ExternalLink } from "@/runtime/platform/external-link"
 import { useData } from "@/runtime/server/current"
 import { useWorkspaceLocation } from "@/workspaces/location"
@@ -362,6 +363,11 @@ function ModelDrawer(props: {
 }) {
   const language = useLanguage()
   const [drawer, setDrawer] = createSignal(createModelDrawerState())
+  // The sheet shows the model list, or the effort levels of the chosen model after "Effort" is tapped.
+  const [view, setView] = createSignal<"models" | "effort">("models")
+  const selection = props.model ?? useLocal().model
+  const effort = createMemo(() => ["default", ...selection.variant.list()])
+  const effortCurrent = () => selection.variant.current() ?? "default"
   let closeTimer: ReturnType<typeof setTimeout> | undefined
 
   const dispatch = (event: ModelDrawerEvent) => {
@@ -416,7 +422,9 @@ function ModelDrawer(props: {
               if (!selectDrawerRestoreTrigger(drawer())) event.preventDefault()
             }}
             onContentPresentChange={(present) => {
-              if (!present) dispatch({ type: "hidden" })
+              if (present) return
+              setView("models")
+              dispatch({ type: "hidden" })
             }}
           >
             <div
@@ -425,48 +433,107 @@ function ModelDrawer(props: {
               data-slot="model-selector-drawer"
               class="flex min-h-0 flex-col gap-2 outline-none"
             >
-              <div class="flex min-h-0 flex-col">
-                <ModelList
-                  mobile
-                  open={selectDrawerOpen(drawer())}
-                  model={props.model}
-                  provider={props.provider}
-                  onSelect={() => dispatch({ type: "action.selected", action: "select" })}
-                />
-              </div>
-              <div data-slot="model-selector-actions" class="flex flex-col gap-2">
-                <Button
-                  variant="ghost"
-                  class="w-full !h-10 !justify-start"
-                  icon="sliders"
-                  onClick={() => dispatch({ type: "action.selected", action: "manage" })}
-                >
-                  {language.t("dialog.model.manage")}
-                </Button>
-                <Show when={props.onConnect}>
+              <Show
+                when={view() === "effort"}
+                fallback={
+                  <div class="flex min-h-0 flex-col">
+                    <ModelList
+                      mobile
+                      open={selectDrawerOpen(drawer())}
+                      model={props.model}
+                      provider={props.provider}
+                      onSelect={() => dispatch({ type: "action.selected", action: "select" })}
+                    />
+                  </div>
+                }
+              >
+                <div class="flex min-h-0 flex-col gap-2" data-slot="model-effort-view">
                   <Button
                     variant="ghost"
                     class="w-full !h-10 !justify-start"
-                    icon="plus"
-                    onClick={() => dispatch({ type: "action.selected", action: "connect" })}
+                    icon="chevron-left"
+                    onClick={() => setView("models")}
                   >
-                    {language.t("command.provider.connect")}
+                    {language.t("ui.common.back")}
                   </Button>
-                </Show>
-                <Show when={props.chatgptPlan}>
-                  <div class="flex min-h-10 items-center gap-2 border-t border-v2-border-border-muted px-3 py-2 text-[13px] leading-5 text-v2-text-text-base">
-                    <ProviderModelIcon provider={{ id: "openai", name: "OpenAI" }} class="shrink-0" />
-                    <span class="min-w-0 flex-1 truncate">{language.t("dialog.model.chatgptPlan")}</span>
-                    <ExternalLink
-                      href="https://chatgpt.com/settings/usage"
-                      class="flex shrink-0 items-center gap-1 rounded-sm text-v2-text-text-muted no-underline hover:text-v2-text-text-base focus-visible:outline focus-visible:outline-2"
-                    >
-                      {language.t("dialog.model.chatgptManageUsage")}
-                      <Icon name="arrow-up-right" size="small" />
-                    </ExternalLink>
+                  <div
+                    data-slot="composer-option-sheet"
+                    class="flex flex-col overflow-hidden rounded-lg border border-v2-border-border-base bg-v2-background-bg-layer-02 divide-y divide-v2-border-border-base"
+                  >
+                    <For each={effort()}>
+                      {(value) => (
+                        <Button
+                          variant="ghost"
+                          class="w-full !h-13 !justify-start !rounded-none !px-4 !text-[15px] !font-[440] capitalize focus-visible:!outline-offset-[-2px]"
+                          aria-pressed={effortCurrent() === value}
+                          data-state={effortCurrent() === value ? "pressed" : undefined}
+                          onClick={() => {
+                            selection.variant.set(value === "default" ? undefined : value)
+                            setView("models")
+                          }}
+                        >
+                          {variantLabel(language, value)}
+                          <Show when={effortCurrent() === value}>
+                            <Icon name="check" class="ms-auto" />
+                          </Show>
+                        </Button>
+                      )}
+                    </For>
                   </div>
-                </Show>
-              </div>
+                  <p data-slot="composer-option-hint" class="m-0 px-1 text-[13px] text-v2-text-text-muted">
+                    {language.t("ui.promptInput.variantHint")}
+                  </p>
+                </div>
+              </Show>
+              <Show when={view() === "models"}>
+                <div data-slot="model-selector-actions" class="flex flex-col gap-2">
+                  <Show when={effort().length > 1}>
+                    <Button
+                      variant="ghost"
+                      class="w-full !h-10 !justify-start"
+                      icon="sliders"
+                      onClick={() => setView("effort")}
+                    >
+                      {language.t("composer.effort.title")}
+                      <span class="ms-auto flex items-center gap-1 text-v2-text-text-muted capitalize">
+                        {variantLabel(language, effortCurrent())}
+                        <Icon name="chevron-right" size="small" />
+                      </span>
+                    </Button>
+                  </Show>
+                  <Button
+                    variant="ghost"
+                    class="w-full !h-10 !justify-start"
+                    icon="sliders"
+                    onClick={() => dispatch({ type: "action.selected", action: "manage" })}
+                  >
+                    {language.t("dialog.model.manage")}
+                  </Button>
+                  <Show when={props.onConnect}>
+                    <Button
+                      variant="ghost"
+                      class="w-full !h-10 !justify-start"
+                      icon="plus"
+                      onClick={() => dispatch({ type: "action.selected", action: "connect" })}
+                    >
+                      {language.t("command.provider.connect")}
+                    </Button>
+                  </Show>
+                  <Show when={props.chatgptPlan}>
+                    <div class="flex min-h-10 items-center gap-2 border-t border-v2-border-border-muted px-3 py-2 text-[13px] leading-5 text-v2-text-text-base">
+                      <ProviderModelIcon provider={{ id: "openai", name: "OpenAI" }} class="shrink-0" />
+                      <span class="min-w-0 flex-1 truncate">{language.t("dialog.model.chatgptPlan")}</span>
+                      <ExternalLink
+                        href="https://chatgpt.com/settings/usage"
+                        class="flex shrink-0 items-center gap-1 rounded-sm text-v2-text-text-muted no-underline hover:text-v2-text-text-base focus-visible:outline focus-visible:outline-2"
+                      >
+                        {language.t("dialog.model.chatgptManageUsage")}
+                        <Icon name="arrow-up-right" size="small" />
+                      </ExternalLink>
+                    </div>
+                  </Show>
+                </div>
+              </Show>
             </div>
           </MobilePanelDrawer>
         </Suspense>

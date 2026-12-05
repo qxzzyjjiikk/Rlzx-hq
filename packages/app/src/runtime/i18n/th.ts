@@ -23,6 +23,7 @@ export const dict = {
   "composer.variant.high": "สูง",
   "composer.variant.xhigh": "สูงมาก",
   "composer.variant.max": "สูงสุด",
+  "composer.effort.title": "ความพยายาม",
   "rlzx.alien.poke": "โบกมือให้เอเลี่ยน",
   "rlzx.alien.morning": "อรุณสวัสดิ์ชาว RLZX",
   "rlzx.alien.afternoon": "สวัสดีตอนบ่ายชาว RLZX",

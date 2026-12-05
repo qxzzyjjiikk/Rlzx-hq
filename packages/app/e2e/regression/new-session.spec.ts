@@ -700,6 +700,7 @@ test("the dark new session panel exposes no lighter background at its rounded co
     {
       source: `data:image/png;base64,${screenshot.toString("base64")}`,
       points: [
+        { x: Math.floor(box.x) + 4, y: Math.floor(box.y + box.height / 2) },
         { x: Math.floor(box.x), y: Math.floor(box.y) },
         { x: Math.ceil(box.x + box.width) - 1, y: Math.floor(box.y) },
         { x: Math.floor(box.x), y: Math.ceil(box.y + box.height) - 1 },
@@ -708,7 +709,10 @@ test("the dark new session panel exposes no lighter background at its rounded co
     },
   )
 
-  expect(corners.filter(([red, green, blue, alpha]) => red > 8 || green > 8 || blue > 8 || alpha !== 255)).toEqual([])
+  // The RLZX shell paints this panel flat, so its corners show the panel itself. Whatever shade the theme gives that
+  // surface, a corner must not differ from it: a lighter layer behind the panel would show there.
+  const [beside, ...edge] = corners
+  expect(edge.filter((corner) => corner.some((channel, index) => channel !== beside[index]))).toEqual([])
 })
 
 test("a pending worktree session shows immediately, keeps its draft, and hands off to the created session", async ({

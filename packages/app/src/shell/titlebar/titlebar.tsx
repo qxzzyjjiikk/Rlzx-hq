@@ -801,7 +801,7 @@ export function Titlebar(props: { verticalTabs?: { mount?: HTMLElement } }) {
                                 >
                                   <Icon name="layout-left" />
                                   <RlzxBrand compact />
-                                  <span class="sr-only">{currentTitle()}</span>
+                                  <span class="sr-only" data-slot="mobile-tab-title">{currentTitle()}</span>
                                   <Show when={preparing() || currentStatus.loading()}>
                                     <ActivityRing />
                                   </Show>

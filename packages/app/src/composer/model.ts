@@ -701,6 +701,6 @@ const variantKeys = {
 } as const
 
 /** The effort levels providers commonly report have a translation; any other id shows as the provider named it. */
-function variantLabel(language: ReturnType<typeof useLanguage>, id: string) {
+export function variantLabel(language: ReturnType<typeof useLanguage>, id: string) {
   return Object.hasOwn(variantKeys, id) ? language.t(variantKeys[id as keyof typeof variantKeys]) : id
 }

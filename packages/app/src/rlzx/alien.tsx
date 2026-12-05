@@ -74,7 +74,7 @@ export function RlzxAlien(props: { mood: AlienMood; onPoke: () => void }) {
       aria-label={language.t("rlzx.alien.poke")}
       onClick={props.onPoke}
     >
-      <svg viewBox="0 -60 512 600" aria-hidden="true" focusable="false">
+      <svg viewBox="0 -60 512 600" aria-hidden="true">
         <defs>
           <linearGradient id="rlzx-al-fill" x1=".15" y1="0" x2=".85" y2="1">
             <stop offset="0" stop-color="#c6ff4d" />

@@ -118,6 +118,8 @@ export function ComposerEditor(props: ComposerEditorProps) {
   const historyHeight = createMemo(() => composerHistoryPreviewHeight(state))
   // Phones and tablets, whatever their width: a narrow desktop window keeps the desktop composer.
   const touch = createMediaQuery("(hover: none) and (pointer: coarse)")
+  // The width at which the model control becomes a sheet (the same query as the composer's).
+  const compact = createMediaQuery("(max-width: 767px)")
   // The shell's slot at the bottom of the screen; without one (a story), the touch bar stays under the composer.
   const [dock, setDock] = createSignal<HTMLElement>()
 
@@ -513,7 +515,8 @@ export function ComposerEditor(props: ComposerEditorProps) {
                 {props.modelControl}
                 <Show when={view.variant} keyed>
                   {(control) => (
-                    <Show when={control.options().length > 1}>
+                    // On a phone the effort levels live in the model sheet, so one chip stands for both.
+                    <Show when={control.options().length > 1 && !compact()}>
                       <ComposerEditorConfiguredSelect
                         mobileDrawer
                         title={i18n.t("ui.promptInput.chooseVariant")}

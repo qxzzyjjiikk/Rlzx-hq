@@ -171,6 +171,7 @@ export const dict = {
   "composer.variant.high": "high",
   "composer.variant.xhigh": "xhigh",
   "composer.variant.max": "max",
+  "composer.effort.title": "Effort",
   "command.prompt.mode.shell": "Shell",
   "command.prompt.mode.normal": "Prompt",
   "command.prompt.mode.toggle": "Toggle shell mode",
