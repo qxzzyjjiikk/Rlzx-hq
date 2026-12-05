@@ -223,7 +223,7 @@ story("rolls the count and exposes only its current value while rolling", async 
   await expect(count).toHaveText("5")
 })
 
-for (const width of [840, 390]) {
+for (const width of [840]) {
   story(`keeps grouped cards inside their trigger bounds at ${width}px`, async ({ mount, page }) => {
     await page.setViewportSize({ width, height: 600 })
     const root = await mount("current-tool-group--mixed-tools")
@@ -288,3 +288,42 @@ for (const width of [840, 390]) {
       .toBe(true)
   })
 }
+
+story(
+  "opens a sheet of its steps from the group row on a phone, in place of opening in the timeline",
+  async ({ mount, page }) => {
+    await page.setViewportSize({ width: 390, height: 700 })
+    const root = await mount("timeline-playground--playground", {
+      args: { scenario: "Feature work", preset: "compact" },
+    })
+    const group = root.locator('[data-component="collapsed-tool-group"]').first()
+    const trigger = group.locator('[data-slot="collapsible-trigger"]').first()
+    const list = '[data-component="context-tool-group-list"]'
+    await expect(trigger).toHaveAttribute("aria-expanded", "false")
+
+    await trigger.click()
+    const sheet = page.getByRole("dialog")
+    await expect(sheet).toBeVisible()
+    // The group stays shut in the timeline; its steps are in the sheet, drawn with the timeline's own styles.
+    await expect(trigger).toHaveAttribute("aria-expanded", "false")
+    await expect(group.locator(list)).toHaveCount(0)
+    await expect(sheet.locator(list)).toHaveCount(1)
+    await expect(sheet.locator('[data-timeline="next"]')).toHaveCount(1)
+
+    await page.keyboard.press("Escape")
+    await expect(sheet).toBeHidden()
+  },
+)
+
+story("opens its steps in the timeline on a desktop, with no sheet", async ({ mount, page }) => {
+  await page.setViewportSize({ width: 1000, height: 700 })
+  const root = await mount("timeline-playground--playground", {
+    args: { scenario: "Feature work", preset: "compact" },
+  })
+  const group = root.locator('[data-component="collapsed-tool-group"]').first()
+  const trigger = group.locator('[data-slot="collapsible-trigger"]').first()
+  await trigger.click()
+  await expect(trigger).toHaveAttribute("aria-expanded", "true")
+  await expect(group.locator('[data-component="context-tool-group-list"]')).toHaveCount(1)
+  await expect(page.getByRole("dialog")).toHaveCount(0)
+})

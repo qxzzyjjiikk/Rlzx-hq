@@ -35,7 +35,7 @@ import type { ComposerState } from "@/composer/persistence"
 import "./titlebar.css"
 import { MobileDrawer, MobileDrawerContent, MobileDrawerLabel, MobileDrawerTrigger } from "@/shell/mobile-drawer"
 import { sessionTabTitle } from "./tab-title"
-import { useSessionTabAvatarState } from "@/shell/layout/project-avatar-state"
+import { useSessionTabAvatarState, useWindowTabActivity } from "@/shell/layout/project-avatar-state"
 import { ActivityRing } from "@opencode/ui/activity-ring"
 import { RecentlyClosedTabsMenu } from "./recently-closed-tabs-menu"
 import { useSettingsCommand, useSettingsDialog } from "@/settings/command"
@@ -642,6 +642,9 @@ export function Titlebar(props: { verticalTabs?: { mount?: HTMLElement } }) {
               () => true,
             )
 
+            // Running sessions across the open tabs, counted beside the ring.
+            const tabActivity = useWindowTabActivity()
+
             const currentTitle = () => {
               const tab = currentTab()
 
@@ -802,8 +805,16 @@ export function Titlebar(props: { verticalTabs?: { mount?: HTMLElement } }) {
                                   <Icon name="layout-left" />
                                   <RlzxBrand compact />
                                   <span class="sr-only" data-slot="mobile-tab-title">{currentTitle()}</span>
-                                  <Show when={preparing() || currentStatus.loading()}>
+                                  <Show when={preparing() || currentStatus.loading() || tabActivity().busyCount > 0}>
                                     <ActivityRing />
+                                  </Show>
+                                  <Show when={tabActivity().busyCount > 0}>
+                                    <span class="rlzx-mobile-running" data-slot="mobile-running-count">
+                                      <span aria-hidden="true">{tabActivity().busyCount}</span>
+                                      <span class="sr-only">
+                                        {language.plural("rlzx.nav.running", tabActivity().busyCount)}
+                                      </span>
+                                    </span>
                                   </Show>
                                 </MobileDrawerTrigger>
                                 <MobileDrawerContent side="left">

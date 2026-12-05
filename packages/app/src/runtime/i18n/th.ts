@@ -1,5 +1,7 @@
 export const dict = {
   "rlzx.nav.open": "เปิดเมนู",
+  "rlzx.nav.running.one": "กำลังรัน {{count}} เซสชัน",
+  "rlzx.nav.running.other": "กำลังรัน {{count}} เซสชัน",
   "rlzx.home.start.title": "อยากทำอะไร",
   "rlzx.home.start.description": "เลือกวิธีเริ่มงาน",
   "rlzx.home.start.project": "เปิดโปรเจกต์",

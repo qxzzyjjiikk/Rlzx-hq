@@ -14,6 +14,8 @@ export const dict = {
   "rlzx.server.status.checking": "Connecting…",
   "rlzx.server.status.failed": "Not reachable",
   "rlzx.nav.open": "Open navigation",
+  "rlzx.nav.running.one": "{{count}} session running",
+  "rlzx.nav.running.other": "{{count}} sessions running",
   "rlzx.home.start.title": "What do you want to do?",
   "rlzx.home.start.description": "Pick a way to begin.",
   "rlzx.home.start.project": "Open a project",
