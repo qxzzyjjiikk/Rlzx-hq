@@ -1063,14 +1063,16 @@ it.live("RLZX loop notice also reaches repeated identical errors without replaci
         ? ({ ...base, status: "error", error: new Tool.Error({ message: "ENOENT: missing.ts" }) } as const)
         : ({ ...base, status: "completed", result: { content: "same" } } as const)
     }
-    const errors = [0, 1, 2, 3].map((index) => after(`err_${index}`, false, true))
+    const errors = [0, 1, 2, 3].map((index) => after(`err_${index}`, false, true)) as unknown as ReadonlyArray<{ error: Error }>
     for (const event of errors) yield* hooks.trigger("tool", "execute.after", event as never)
     expect(errors.map((event) => event.error.message.includes("same result three times"))).toEqual([false, false, true, false])
     expect(errors[2]!.error.message.startsWith("ENOENT: missing.ts")).toBe(true)
     expect(errors[2]!.error).toBeInstanceOf(Tool.Error)
 
     // Code Mode programs read raw results: they are never annotated and never counted.
-    const scripted = [0, 1, 2, 3].map((index) => after(`code_${index}`, true, false))
+    const scripted = [0, 1, 2, 3].map((index) => after(`code_${index}`, true, false)) as unknown as ReadonlyArray<{
+      result: { content: string }
+    }>
     for (const event of scripted) yield* hooks.trigger("tool", "execute.after", event as never)
     expect(scripted.map((event) => event.result.content)).toEqual(["same", "same", "same", "same"])
   }),
@@ -1130,11 +1132,13 @@ it.live("RLZX_SHAPE_OUTPUT=0 and Code Mode leave shell results untouched", () =>
   }),
 )
 
+type ReadEvent = { result: { content: ReadonlyArray<{ type: "text"; text: string }> } } & Record<string, unknown>
+
 // RLZX_READ_DEDUP: a repeated identical read becomes a pointer only while the earlier result is still in context.
 const readDedup = (flag: string | undefined, run: (api: {
-  read: (id: string, text: string, path?: string) => ReturnType<typeof readEvent>
+  read: (id: string, text: string, path?: string) => ReadEvent
   verify: (history: ReadonlyArray<{ id: string; text: string }>) => Effect.Effect<any, any, any>
-  after: (event: ReturnType<typeof readEvent>) => Effect.Effect<void, any, any>
+  after: (event: ReadEvent) => Effect.Effect<void, any, any>
 }) => Effect.Effect<void, any, any>) =>
   Effect.gen(function* () {
     const previous = process.env.RLZX_READ_DEDUP
@@ -1161,7 +1165,7 @@ const readDedup = (flag: string | undefined, run: (api: {
           input: { path },
           status: "completed",
           result: { output: { type: "text", content: text }, content: [{ type: "text", text }], metadata: { truncated: false } },
-        }) as { result: { content: ReadonlyArray<{ type: "text"; text: string }> } } & Record<string, unknown>
+        }) as ReadEvent
       yield* run({
         read: readEvent,
         after: (event) => hooks.trigger("tool", "execute.after", event as never),
