@@ -69,9 +69,11 @@ story.describe("touch timeline", () => {
     expect(overlaps).toBe(0)
   })
 
-  story("keeps shell copy visible without hover", async ({ mount }) => {
+  story("keeps shell copy visible without hover", async ({ mount, page }) => {
     const timeline = await mount("current-session-terminal-work--expanded-shell")
-    const copy = timeline.locator('[data-slot="bash-copy"]')
+    // On a phone the shell row opens its command and output in a sheet.
+    await timeline.locator('[data-slot="collapsible-trigger"]').first().tap()
+    const copy = page.getByRole("dialog").locator('[data-slot="bash-copy"]')
     await expect(copy).toHaveCount(2)
 
     for (const button of await copy.all()) {

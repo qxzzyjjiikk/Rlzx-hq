@@ -2,7 +2,7 @@ import { expect, story } from "../../stories/playwright/story"
 
 for (const mode of ["hidden", "compact", "full"] as const) {
   for (const reasoning of ["blank", "heading"] as const) {
-    story(`projects ${mode} mode with ${reasoning} active reasoning`, async ({ mount }) => {
+    story(`projects ${mode} mode with ${reasoning} active reasoning`, async ({ mount, page }) => {
       const timeline = await mount("current-session-timeline-rows--conversation", {
         args: { scenario: "reasoning", mode, reasoning },
       })
@@ -26,11 +26,22 @@ for (const mode of ["hidden", "compact", "full"] as const) {
       await expect(trigger).toHaveAttribute("aria-expanded", String(mode === "full"))
       await expect(part.locator('[data-component="text-shimmer"]')).toHaveAttribute("data-active", "true")
 
+      // A compact row opens its reasoning in a sheet and stays shut in the timeline.
       if (mode === "compact") {
         await expect(trigger).toContainText("Inspecting stability")
         await expect(body).toBeHidden()
         await trigger.click()
-        await expect(trigger).toHaveAttribute("aria-expanded", "true")
+        const sheet = page.getByRole("dialog")
+        await expect(
+          sheet.getByText("I will inspect the timeline before changing its state.", { exact: true }),
+        ).toBeVisible()
+        await page.keyboard.press("Escape")
+        await expect(sheet).toBeHidden()
+        await expect(trigger).toHaveAttribute("aria-expanded", "false")
+        await expect(body).toBeHidden()
+        await expect(trigger).toContainText("Inspecting stability")
+
+        return
       }
 
       await expect(body).toBeVisible()
@@ -42,7 +53,7 @@ for (const mode of ["hidden", "compact", "full"] as const) {
   }
 
   for (const following of ["tool", "text"] as const) {
-    story(`stops Thinking before ${following} in ${mode} mode`, async ({ mount }) => {
+    story(`stops Thinking before ${following} in ${mode} mode`, async ({ mount, page }) => {
       const timeline = await mount("current-session-timeline-rows--conversation", {
         args: {
           scenario: "reasoning",
@@ -89,7 +100,10 @@ for (const mode of ["hidden", "compact", "full"] as const) {
 
       if (mode === "compact") await thought.click()
       await expect(
-        part.getByText("I will inspect the timeline before changing its state.", { exact: true }),
+        (mode === "compact" ? page.getByRole("dialog") : part).getByText(
+          "I will inspect the timeline before changing its state.",
+          { exact: true },
+        ),
       ).toBeVisible()
     })
   }

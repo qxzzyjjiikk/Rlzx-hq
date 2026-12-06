@@ -29,7 +29,7 @@ const shown = (count: Locator) =>
 for (const reasoningDefaultOpen of [false, true]) {
   story(
     `keeps ordered thoughts and tool-only counts with reasoning ${reasoningDefaultOpen ? "expanded" : "collapsed"}`,
-    async ({ mount }) => {
+    async ({ mount, page }) => {
       const root = await mount("current-tool-group--mixed-reasoning", { args: { reasoningDefaultOpen } })
       const group = root.locator('[data-component="collapsed-tool-group"]')
       const used = group.getByRole("button", { name: /^Used \d+ Read, Skill$/ })
@@ -60,6 +60,16 @@ for (const reasoningDefaultOpen of [false, true]) {
         String(reasoningDefaultOpen),
       )
       await first.getByRole("button", { name: "Thought", exact: true }).click()
+      if (!reasoningDefaultOpen) {
+        // A collapsed thought opens in a sheet instead of expanding in the row.
+        await expect(
+          page
+            .getByRole("dialog")
+            .getByText("The renderer groups adjacent tools. Check the relevant skills before changing it."),
+        ).toBeVisible()
+        await page.keyboard.press("Escape")
+        await expect(page.getByRole("dialog")).toHaveCount(0)
+      }
       await root.getByRole("button", { name: "Append follow-up read", exact: true }).click()
       await expect(used).toHaveAccessibleName("Used 5 Read, Skill")
       await expect(group.locator('[data-component="context-tool-group-trigger"]')).toHaveAttribute(
@@ -76,24 +86,15 @@ for (const reasoningDefaultOpen of [false, true]) {
       ])
       await expect(first.getByRole("button", { name: "Thought", exact: true })).toHaveAttribute(
         "aria-expanded",
-        String(!reasoningDefaultOpen),
+        "false",
       )
       await expect(second.getByRole("button", { name: "Thought", exact: true })).toHaveAttribute(
         "aria-expanded",
         String(reasoningDefaultOpen),
       )
-
-      if (reasoningDefaultOpen) {
-        await expect(
-          first.getByText("The renderer groups adjacent tools. Check the relevant skills before changing it."),
-        ).toBeHidden()
-
-        return
-      }
-
       await expect(
         first.getByText("The renderer groups adjacent tools. Check the relevant skills before changing it."),
-      ).toBeVisible()
+      ).toBeHidden()
     },
   )
 }
