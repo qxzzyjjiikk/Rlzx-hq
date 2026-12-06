@@ -84,6 +84,47 @@ it.live(
 )
 
 it.live(
+  "staged uploads keep their bytes and name, and a name over the filesystem limit is refused with its reason",
+  () =>
+    Effect.gen(function* () {
+      const tmp = yield* tmpdirScoped()
+      const staging = path.join(tmp.path, "uploads")
+      const server = yield* startServer(path.join(tmp.path, "config"))
+      const upload = (name: string, bytes: Uint8Array<ArrayBuffer>) =>
+        Effect.promise(() => {
+          const url = new URL("/api/experimental/fs/write", server.base)
+          url.searchParams.set("location[directory]", tmp.path)
+          url.searchParams.set("path", path.join(staging, name))
+          return fetch(url, {
+            method: "POST",
+            headers: { ...server.headers, "content-type": "application/octet-stream" },
+            body: bytes,
+          })
+        })
+      const bytes = new Uint8Array([0, 127, 255])
+      // Thai letters take three bytes each: 83 plus ".png" fills the 255 bytes a name may have, 84 does not.
+      const fits = `${"ก".repeat(83)}.png`
+      const tooLong = `${"ก".repeat(84)}.png`
+
+      const kept = yield* upload(fits, bytes)
+      expect(kept.status).toBe(200)
+      expect((yield* Effect.promise(() => kept.json())).data.path).toBe(path.join(staging, fits))
+      expect(new Uint8Array(yield* Effect.promise(() => fs.readFile(path.join(staging, fits))))).toEqual(bytes)
+
+      const refused = yield* upload(tooLong, bytes)
+      expect(refused.status).toBe(400)
+      expect(yield* Effect.promise(() => refused.json())).toMatchObject({
+        _tag: "InvalidRequestError",
+        kind: "name_too_long",
+        field: "path",
+        message: expect.stringContaining(tooLong),
+      })
+    }),
+  // Starts a real server and performs two uploads.
+  15_000,
+)
+
+it.live(
   "browsing parents and siblings reuses the current Location and its MCP process",
   () =>
     Effect.gen(function* () {

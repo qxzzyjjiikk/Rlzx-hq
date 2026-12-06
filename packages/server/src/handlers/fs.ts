@@ -5,6 +5,7 @@ import { RelativePath } from "@opencode/core/schema"
 import {
   ConflictError,
   FileNotFoundError,
+  ForbiddenError,
   InvalidRequestError,
   ServiceUnavailableError,
 } from "@opencode/protocol/errors"
@@ -105,7 +106,26 @@ export const FileSystemHandler = HttpApiBuilder.group(Api, "server.fs", (handler
         response(
           Effect.gen(function* () {
             const fs = yield* FileSystem.Service
-            return yield* fs.write({ path: ctx.query.path, data: ctx.payload })
+            return yield* fs.write({ path: ctx.query.path, data: ctx.payload }).pipe(
+              Effect.catchTag("FileSystem.WriteError", (error) =>
+                Effect.fail(
+                  error.kind === "name-too-long"
+                    ? new InvalidRequestError({
+                        message: `The file name is too long for the server's filesystem: ${path.basename(error.path)}`,
+                        kind: "name_too_long",
+                        field: "path",
+                      })
+                    : error.kind === "no-space"
+                      ? new ServiceUnavailableError({
+                          message: "The server has no space left to store the file.",
+                          service: "filesystem",
+                        })
+                      : new ForbiddenError({
+                          message: `The server is not allowed to write to ${path.dirname(error.path)}.`,
+                        }),
+                ),
+              ),
+            )
           }),
         ),
       )

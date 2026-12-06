@@ -2,7 +2,7 @@ export * as FileSystem from "./filesystem.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
 import path from "path"
-import { Context, Effect, Layer, type Option, type PlatformError, Schema, type Stream } from "effect"
+import { Context, Effect, Layer, type Option, type PlatformError, Predicate, Schema, type Stream } from "effect"
 import { FSUtil } from "@opencode/util/fs-util"
 import { Environment } from "./environment/index.js"
 import { Location } from "./location.js"
@@ -34,6 +34,12 @@ export class DocumentConflict extends Schema.TaggedError<DocumentConflict>()("Fi
 
 export class DocumentUnsupported extends Schema.TaggedError<DocumentUnsupported>()("FileSystem.DocumentUnsupported", {
   path: RelativePath,
+}) {}
+
+/** A write the server could not make for a reason the client can act on; any other failure is a defect. */
+export class WriteError extends Schema.TaggedError<WriteError>()("FileSystem.WriteError", {
+  path: AbsolutePath,
+  kind: Schema.Literals(["name-too-long", "no-space", "access-denied"]),
 }) {}
 
 export class DirectoryNotFoundError extends Schema.TaggedError<DirectoryNotFoundError>()(
@@ -112,7 +118,7 @@ export interface Interface {
   readonly list: (input?: ListInput) => Effect.Effect<Entry[], NotFoundError>
   readonly find: (input: FindInput) => Effect.Effect<Entry[]>
   /** Writes a file at an absolute path or one relative to the location; not confined to it. */
-  readonly write: (input: WriteInput) => Effect.Effect<Write>
+  readonly write: (input: WriteInput) => Effect.Effect<Write, WriteError>
   readonly document: (input: ReadInput) => Effect.Effect<FileSystem.Document, NotFoundError | DocumentUnsupported>
   readonly saveDocument: (
     input: FileSystem.SaveDocument,
@@ -275,7 +281,15 @@ const baseLayer = Layer.effect(
       // server tmp directory, which the model is already told to prefer and permitted to access.
       write: Effect.fn("FileSystem.write")(function* (input) {
         const target = path.resolve(location.directory, input.path)
-        yield* mutations.withLock([target])(fs.writeWithDirs(target, input.data)).pipe(Effect.orDie)
+        // Locking resolves the path first, so a name over the limit can fail there as a defect, not as a PlatformError.
+        const refuse = (error: unknown) => {
+          const kind = writeFailureKind(error)
+
+          return kind ? Effect.fail(new WriteError({ path: AbsolutePath.make(target), kind })) : Effect.die(error)
+        }
+        yield* mutations
+          .withLock([target])(fs.writeWithDirs(target, input.data))
+          .pipe(Effect.catch(refuse), Effect.catchDefect(refuse))
         return Write.make({ path: AbsolutePath.make(target) })
       }),
     })
@@ -287,3 +301,18 @@ export const node = makeLocationNode({
   layer: baseLayer,
   deps: [Environment.node, FSUtil.node, Location.node, FileSystemSearch.node, FileMutation.node],
 })
+
+// Node reports a name over the filesystem's limit as an unclassified error, so the errno code decides.
+function writeFailureKind(error: unknown): WriteError["kind"] | undefined {
+  if (isPlatformError(error) && FSUtil.isAccessDenied(error)) return "access-denied"
+  const cause = isPlatformError(error) ? error.reason.cause : error
+  const code = Predicate.hasProperty(cause, "code") ? cause.code : undefined
+
+  if (code === "EACCES") return "access-denied"
+  if (code === "ENAMETOOLONG") return "name-too-long"
+  if (code === "ENOSPC" || code === "EDQUOT") return "no-space"
+}
+
+function isPlatformError(error: unknown): error is PlatformError.PlatformError {
+  return Predicate.isTagged(error, "PlatformError")
+}
