@@ -120,9 +120,11 @@ function createComposerFocus() {
     // The user already put the caret in this composer.
     if (active && element.contains(active)) return "focused"
 
-    // A control in a dialog keeps focus, even the one that opened the session: the mobile tabs drawer reopened while the
-    // session loads focuses that control again, and taking focus from it would close the drawer.
-    if (active?.closest('[role="dialog"]')) return "claimed"
+    // A control in a dialog or menu, or a tab title being renamed, keeps focus even when it holds focus as the session's
+    // composer mounts and so counts as the opener: the mobile tabs drawer reopened while the session loads focuses its
+    // control again, and taking focus would close the drawer or menu, or end the rename.
+    if (active?.closest('[role="dialog"], [role="menu"], [data-slot="tab-title"][contenteditable="plaintext-only"]'))
+      return "claimed"
 
     // A control chosen while the session was loading owns focus now.
     if (active && active !== document.body && active !== opener && !isTitlebarTabLink(active)) return "claimed"
