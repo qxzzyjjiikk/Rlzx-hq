@@ -1,0 +1,52 @@
+name: rlzx-check
+
+# The fork's own gate. Upstream's workflows target dev and beta on Blacksmith runners, so none of them runs for
+# rlzx-upload; this one runs lint, type checks and the unit suites of the packages the fork changes.
+on:
+  push:
+    branches: [rlzx-upload]
+  pull_request:
+    branches: [rlzx-upload]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: lint, typecheck and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Setup Bun
+        uses: ./.github/actions/setup-bun
+
+      - name: Lint and typecheck
+        run: bun run check
+
+      - name: Harness unit tests
+        working-directory: packages/rlzx-harness
+        run: bun test src
+
+      - name: Harness host tests
+        working-directory: packages/core
+        run: bun test test/plugin/rlzx-harness.test.ts
+
+      - name: Benchmark tasks are fair
+        run: bun packages/rlzx-harness/bench/run.ts --check
+
+      - name: Session UI unit tests
+        working-directory: packages/session-ui
+        run: bun test src
+
+      - name: App unit tests
+        working-directory: packages/app
+        run: bun test --conditions=solid --isolate --preload ../ui/test/solid-jsx.ts --preload ./happydom.ts ./src
