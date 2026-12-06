@@ -1,0 +1,1 @@
+`slugify` in src/slug.ts produces bad slugs: "Héllo   Wörld!" should become "hello-world", but it keeps accents, repeats dashes and leaves dashes at the ends. Fix it. The existing tests in test/ must keep passing.

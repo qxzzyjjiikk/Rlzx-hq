@@ -1,0 +1,1 @@
+`stats.Median` returns wrong answers for even-length input and changes the caller's slice. Fix it so it returns the mean of the two middle values for even lengths, returns an error for empty input, and leaves the input slice unchanged.

@@ -1,0 +1,1 @@
+Users report that the last page of results is missing items and that page numbers past the end raise an error. Fix `paginate` in app/pages.py so pages are 1-based, the last partial page is returned, and a page past the end returns an empty list. Run the tests in tests/.

@@ -1,0 +1,1 @@
+{ "category": "refactor", "language": "typescript", "hidden": "hidden", "verify": "bun test && ! grep -rn \"calcTotal\" src test" }

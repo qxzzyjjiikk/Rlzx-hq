@@ -1,0 +1,1 @@
+Rename the function `calcTotal` to `orderTotal` everywhere in this project, and give it an optional third parameter `taxRate` (a fraction, default 0) that is applied to the subtotal after the discount. Keep the behaviour the same when no tax rate is given. Make sure the existing tests still pass.

@@ -1,0 +1,1 @@
+{ "category": "build-recovery", "language": "python", "hidden": "hidden", "verify": "python3 -m pytest -q" }
