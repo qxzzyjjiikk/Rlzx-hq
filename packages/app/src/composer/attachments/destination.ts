@@ -5,6 +5,7 @@ import { createApiForServer } from "@/runtime/server/api"
 import { uuid } from "@opencode/util/uuid"
 import { useWorkspaceLocation } from "@/workspaces/location"
 import type { ComposerControls } from "../adapter"
+import { uploadFileName } from "./upload-name"
 
 // Where a prompt is headed: the model that reads it and the server that runs its tools.
 export type AttachmentDestination = {
@@ -28,12 +29,12 @@ export function useAttachmentDestination(controls: Accessor<ComposerControls>) {
       const info = await sdk.api.server.info({ signal })
       const api = createApiForServer({ server: sdk.http, fetch: progressFetch(report) })
 
-      // One directory per upload keeps the original filename without collisions; the server
-      // normalizes the separators and returns the resolved path.
+      // One directory per upload keeps the original filename without collisions, shortened only when the
+      // server's filesystem would refuse it; the server normalizes the separators and returns the resolved path.
       const written = await api.experimental.file.write(
         {
           location: { directory: location().directory },
-          path: `${info.paths.tmp}/uploads/${uuid()}/${file.name}`,
+          path: `${info.paths.tmp}/uploads/${uuid()}/${uploadFileName(file.name)}`,
           payload: file,
         },
         { signal },
