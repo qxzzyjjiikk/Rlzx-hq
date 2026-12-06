@@ -327,8 +327,6 @@ test.describe("touch", () => {
     await expect(drawer).toBeHidden()
     await expect(trigger).toContainText(fixture.expected.sourceTitle)
     await expect(trigger).toBeFocused()
-    // The composer takes focus once the session opens, and focus leaving the drawer closes it.
-    await expect(page.locator('[data-component="composer-editor"]')).toBeFocused()
     await trigger.click()
     await drawer.getByRole("button", { name: "Home", exact: true }).click()
     await expect(page).toHaveURL("/")

@@ -120,6 +120,10 @@ function createComposerFocus() {
     // The user already put the caret in this composer.
     if (active && element.contains(active)) return "focused"
 
+    // A control in a dialog keeps focus, even the one that opened the session: the mobile tabs drawer reopened while the
+    // session loads focuses that control again, and taking focus from it would close the drawer.
+    if (active?.closest('[role="dialog"]')) return "claimed"
+
     // A control chosen while the session was loading owns focus now.
     if (active && active !== document.body && active !== opener && !isTitlebarTabLink(active)) return "claimed"
     element.focus({ preventScroll: true })
