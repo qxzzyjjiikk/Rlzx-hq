@@ -99,8 +99,10 @@ story("labels completed searches with result counts", async ({ mount }) => {
   const group = timeline.locator('[data-timeline-part-ids="tool_label_glob,tool_label_grep,tool_label_read"]')
   await group.locator('[data-slot="collapsible-trigger"]').click()
   const rows = group.locator('[data-component="context-tool-group-list"] [data-component="tool-trigger"]')
-  await expect(rows.filter({ hasText: "Glob" })).toContainText("(1 match)")
-  await expect(rows.filter({ hasText: "Grep" })).toContainText("(12 matches)")
+  // Glob and Grep both read as "Search project"; their patterns tell the rows apart.
+  await expect(rows.filter({ hasText: "pattern=**/*.ts" })).toContainText("Search project")
+  await expect(rows.filter({ hasText: "pattern=**/*.ts" })).toContainText("(1 match)")
+  await expect(rows.filter({ hasText: "pattern=value" })).toContainText("(12 matches)")
 })
 
 // Moved from packages/app/e2e/regression/session-timeline-tool-projection.spec.ts

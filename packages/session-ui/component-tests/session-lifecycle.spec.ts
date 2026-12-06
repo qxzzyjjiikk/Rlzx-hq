@@ -68,11 +68,10 @@ story("transitions a streaming shell from writing through command execution", as
   const title = tool.locator('[data-slot="basic-tool-tool-title"]')
   const shimmer = title.locator('[data-component="text-shimmer"]')
   const subtitle = tool.locator('[data-slot="basic-tool-tool-subtitle"]')
-  await expect(shimmer).toHaveAttribute("aria-label", "Shell")
+  await expect(shimmer).toHaveAttribute("aria-label", "Running command")
   await expect(shimmer).toHaveAttribute("data-active", "true")
   await expect(subtitle).toHaveText("Writing command…")
   await expect(subtitle.locator('[data-component="text-shimmer"]')).toHaveCount(0)
-  await expect(tool.locator('[data-component="shell-submessage"]')).toHaveCount(0)
   await expect(tool.locator('[data-slot="collapsible-trigger"]')).toHaveCSS("height", "28px")
   await expect(tool.locator('[data-component="tool-trigger"]')).toHaveCSS("gap", "6px")
   await expect(title).toHaveCSS("font-size", "13px")
@@ -83,19 +82,20 @@ story("transitions a streaming shell from writing through command execution", as
   await expect(subtitle).toHaveCSS("font-family", /^Inter,/)
   await expect(subtitle).toHaveCSS("font-weight", "440")
   await expect(subtitle).toHaveCSS("line-height", "16px")
+  // Once the command is written the collapsed row says what it is for; the command itself shows when opened.
   await timeline.getByRole("button", { name: "Complete input" }).click()
   await expect(shimmer).toHaveAttribute("data-active", "true")
-  await expect(subtitle).toHaveText("printf ready")
-  await expect(tool).not.toContainText("Writing command…")
+  await expect(subtitle).toHaveText("Working in the terminal")
   await timeline.getByRole("button", { name: "Run command" }).click()
   await expect(shimmer).toHaveAttribute("data-active", "true")
-  await expect(subtitle).toHaveText("printf ready")
+  await expect(subtitle).toHaveText("Working in the terminal")
   await expect(tool).not.toContainText("Writing command…")
   await timeline.getByRole("button", { name: "Complete command" }).click()
   const summary = timeline.getByRole("button", { name: "Used 1 Shell", exact: true })
   await expect(summary).toHaveAttribute("aria-expanded", "false")
   await summary.click()
-  await expect(subtitle).toHaveText("printf ready")
+  await expect(shimmer).toHaveAttribute("aria-label", "Ran command")
+  await expect(subtitle).toHaveText("Working in the terminal")
 })
 
 // Moved from packages/app/e2e/regression/session-timeline-lifecycle-state.spec.ts
@@ -106,69 +106,58 @@ story("shimmers and expands a running shell command", async ({ mount }) => {
   const trigger = tool.locator('[data-slot="collapsible-trigger"]')
   await expect(tool.locator('[data-component="text-shimmer"]')).toHaveAttribute("data-active", "true")
   await expect(tool).not.toContainText("Writing command…")
-  await expect(tool.locator('[data-component="shell-submessage"]')).toHaveText("printf ready")
-  await expect(tool.locator('[data-component="shell-submessage"] [data-component="text-shimmer"]')).toHaveCount(0)
+  await expect(tool.locator('[data-slot="basic-tool-tool-subtitle"]')).toHaveText("Working in the terminal")
   await expect(trigger).toHaveCSS("height", "28px")
   await expect(trigger).toHaveAttribute("aria-expanded", "false")
   await trigger.click()
   await expect(trigger).toHaveAttribute("aria-expanded", "true")
+  await expect(tool).toContainText("printf ready")
   await expect(tool.locator('[data-slot="bash-result"]')).toContainText("still running")
 })
 
 // Moved from packages/app/e2e/regression/session-timeline-lifecycle-state.spec.ts
-for (const open of [false, true]) {
-  story(
-    `keeps ${open ? "expanded" : "collapsed"} reasoning intent from Thinking through standalone shell into Used`,
-    async ({ mount }) => {
-      const timeline = await mount("current-session-timeline-rows--conversation", { args: { scenario: "hidden" } })
-      const reasoning = timeline.locator('[data-timeline-part-id="msg_hidden_reasoning_lifecycle:reasoning:0"]')
-      await expect(timeline.locator('[data-timeline-row="Thinking"]')).toBeVisible()
-      await expect(timeline.getByText("Inspecting stability", { exact: true })).toBeVisible()
-      const thought = reasoning.locator('[data-slot="collapsible-trigger"]')
-      await expect(thought).toHaveAttribute("aria-expanded", "false")
-      await thought.click()
-      await expect(thought).toHaveAttribute("aria-expanded", "true")
-
-      if (!open) await thought.click()
-      await expect(thought).toHaveAttribute("aria-expanded", String(open))
-      await timeline.getByRole("button", { name: "Start shell" }).click()
-      const group = timeline.locator('[data-component="collapsed-tool-group"]')
-      await expect(timeline.locator('[data-timeline-part-id="tool_hidden_reasoning_shell"]')).toBeVisible()
-      await expect(group).toHaveCount(0)
-      await expect(timeline.locator('[data-timeline-row="Thinking"]')).toHaveCount(0)
-      await expect(thought).toContainText("Thought")
-      await expect(thought).not.toContainText("Inspecting stability")
-      await expect(thought).toHaveAttribute("aria-expanded", String(open))
-      await timeline.getByRole("button", { name: "Finish session" }).click()
-      const used = group.getByRole("button", { name: "Used 1 Shell", exact: true })
-      await expect(used).toHaveAttribute("aria-expanded", "false")
-      await used.click()
-      await expect(used).toHaveAttribute("aria-expanded", "true")
-      await expect(group.locator('[data-timeline-part-id="tool_hidden_reasoning_shell"]')).toBeVisible()
-      await expect(group.getByRole("button", { name: "Thought", exact: true })).toHaveAttribute(
-        "aria-expanded",
-        String(open),
-      )
-      await expect(group.locator('[data-component="context-tool-group-trigger"]')).toHaveAttribute(
-        "aria-label",
-        "Used 1 Shell",
-      )
-      await expect(timeline.locator('[data-timeline-row="Thinking"]')).toHaveCount(0)
-      await expect(used).toHaveAttribute("aria-expanded", "true")
-
-      if (!open) await thought.click()
-      await expect(reasoning.getByRole("heading", { name: "Inspecting stability", exact: true })).toBeVisible()
-      await used.click()
-      await expect(used).toHaveAttribute("aria-expanded", "false")
-      await used.click()
-      await expect(reasoning.getByRole("button", { name: "Thought", exact: true })).toHaveAttribute(
-        "aria-expanded",
-        "true",
-      )
-      await expect(reasoning.getByRole("heading", { name: "Inspecting stability", exact: true })).toBeVisible()
-    },
-  )
-}
+story(
+  "keeps a collapsed thought opening in a sheet from Thinking through standalone shell into Used",
+  async ({ mount, page }) => {
+    const timeline = await mount("current-session-timeline-rows--conversation", { args: { scenario: "hidden" } })
+    const reasoning = timeline.locator('[data-timeline-part-id="msg_hidden_reasoning_lifecycle:reasoning:0"]')
+    const sheet = page.getByRole("dialog")
+    await expect(timeline.locator('[data-timeline-row="Thinking"]')).toBeVisible()
+    await expect(timeline.getByText("Inspecting stability", { exact: true })).toBeVisible()
+    const thought = reasoning.locator('[data-slot="collapsible-trigger"]')
+    await expect(thought).toHaveAttribute("aria-expanded", "false")
+    await thought.click()
+    await expect(sheet.getByRole("heading", { name: "Inspecting stability", exact: true })).toBeVisible()
+    await page.keyboard.press("Escape")
+    await expect(sheet).toHaveCount(0)
+    await expect(thought).toHaveAttribute("aria-expanded", "false")
+    await timeline.getByRole("button", { name: "Start shell" }).click()
+    const group = timeline.locator('[data-component="collapsed-tool-group"]')
+    await expect(timeline.locator('[data-timeline-part-id="tool_hidden_reasoning_shell"]')).toBeVisible()
+    await expect(group).toHaveCount(0)
+    await expect(timeline.locator('[data-timeline-row="Thinking"]')).toHaveCount(0)
+    await expect(thought).toContainText("Thought")
+    await expect(thought).not.toContainText("Inspecting stability")
+    await timeline.getByRole("button", { name: "Finish session" }).click()
+    const used = group.getByRole("button", { name: "Used 1 Shell", exact: true })
+    await expect(used).toHaveAttribute("aria-expanded", "false")
+    await used.click()
+    await expect(used).toHaveAttribute("aria-expanded", "true")
+    await expect(group.locator('[data-timeline-part-id="tool_hidden_reasoning_shell"]')).toBeVisible()
+    await expect(group.locator('[data-component="context-tool-group-trigger"]')).toHaveAttribute(
+      "aria-label",
+      "Used 1 Shell",
+    )
+    await expect(timeline.locator('[data-timeline-row="Thinking"]')).toHaveCount(0)
+    const grouped = group.getByRole("button", { name: "Thought", exact: true })
+    await expect(grouped).toHaveAttribute("aria-expanded", "false")
+    await grouped.click()
+    await expect(sheet.getByRole("heading", { name: "Inspecting stability", exact: true })).toBeVisible()
+    await page.keyboard.press("Escape")
+    await expect(sheet).toHaveCount(0)
+    await expect(used).toHaveAttribute("aria-expanded", "true")
+  },
+)
 
 // Moved from packages/app/e2e/regression/session-timeline-lifecycle-state.spec.ts
 story("does not infer Thinking from busy, retry, or recovery without reasoning", async ({ mount }) => {
