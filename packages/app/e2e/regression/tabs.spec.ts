@@ -267,16 +267,16 @@ test("inactive session attention dots share the close control without marking th
 test("the browser title names the open session and resets after leaving it", async ({ page }) => {
   await mockWorkspace(page, { name: "Tabs", sessions: [a, b] })
   await page.goto(sessionHref(a.id))
-  await expect(page).toHaveTitle(`${a.title} · OpenCode`)
+  await expect(page).toHaveTitle(`${a.title} · RLZX HQ`)
 
   const tabB = page.locator(`[data-titlebar-tab-slot]:has(a[href="${sessionHref(b.id)}"])`)
   await tabB.locator("[data-titlebar-tab-link]").click()
   await expectPath(page, sessionHref(b.id))
-  await expect(page).toHaveTitle(`${b.title} · OpenCode`)
+  await expect(page).toHaveTitle(`${b.title} · RLZX HQ`)
 
   await page.getByRole("button", { name: "Home", exact: true }).click()
   await expectPath(page, "/")
-  await expect(page).toHaveTitle("OpenCode")
+  await expect(page).toHaveTitle("RLZX HQ")
 })
 
 for (const [tabLayout, direction, label] of [
@@ -685,6 +685,8 @@ test("icon-only inactive tabs retain their avatar and attention badge instead of
         },
       ],
     },
+    // Only top tabs shrink to icons; RLZX opens on side tabs.
+    seed: { settings: { appearance: { tabLayout: "horizontal" } } },
   })
   await page.goto(sessionHref(a.id))
   const tabB = page.locator(`[data-titlebar-tab-slot]:has(a[href="${sessionHref(b.id)}"])`)
@@ -726,7 +728,8 @@ test("an unread tab whose run failed shows the failed dot, as the inbox does", a
     "Mark as unread",
     "Close tab",
     "Close other tabs",
-    "Close tabs to the right",
+    // RLZX opens on side tabs.
+    "Close tabs below",
     "Delete…",
   ])
   await page.getByRole("menuitem", { name: "Mark as unread", exact: true }).click()
@@ -991,7 +994,8 @@ test("an unfocused window preserves a restored manual unread reminder", async ({
 })
 
 test("vertical tabs resize, scroll, show shortcut hints, and navigate", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 480 })
+  // RLZX's sidebar actions leave the list no room at 480px; at 720px the 26 tabs still overflow it.
+  await page.setViewportSize({ width: 1280, height: 720 })
   const directory = "C:/OpenCode/Tabs"
   await mockWorkspace(page, {
     name: "Tabs",
@@ -1013,7 +1017,7 @@ test("vertical tabs resize, scroll, show shortcut hints, and navigate", async ({
   const sidebar = page.locator('[data-slot="vertical-tabs-sidebar"]')
   const tabB = sidebar.locator(`[data-titlebar-tab-link][href="${sessionHref(b.id)}"]`)
   await expect(sidebar.locator("[data-titlebar-tab-slot]")).toHaveCount(26)
-  await expect(sidebar).toHaveCSS("width", "240px")
+  await expect(sidebar).toHaveCSS("width", "264px")
   await expect(page.locator('[data-slot="titlebar-tabs"]')).toHaveCount(0)
 
   // Actions and session rows share one icon lane, and the resize handle fills only the gap after the rows.
@@ -1027,11 +1031,13 @@ test("vertical tabs resize, scroll, show shortcut hints, and navigate", async ({
 
   if (!homeIcon || !avatar || !row || !gutter || !chat) throw new Error("vertical tabs layout is not rendered")
   expect(avatar.x).toBe(homeIcon.x)
-  expect(gutter.x).toBe(row.x + row.width)
+  // RLZX's 1px hairline divider sits between the rows and the handle.
+  expect(gutter.x).toBe(row.x + row.width + 1)
   expect(gutter.x + gutter.width).toBe(chat.x)
 
   const actions = await Promise.all(
-    ["vertical-tabs-home", "vertical-tabs-search", "vertical-tabs-new-session"].map(async (action) => {
+    // RLZX puts its brand between Home and the other actions.
+    ["vertical-tabs-search", "vertical-tabs-new-session"].map(async (action) => {
       const box = await sidebar.locator(`[data-action="${action}"]`).boundingBox()
 
       if (!box) throw new Error(`${action} is not rendered`)
@@ -1041,7 +1047,7 @@ test("vertical tabs resize, scroll, show shortcut hints, and navigate", async ({
   )
 
   const gaps = actions.slice(1).map((box, index) => box.y - (actions[index].y + actions[index].height))
-  expect(gaps).toEqual([3, 3])
+  expect(gaps).toEqual([3])
 
   const handle = sidebar.locator('[data-component="resize-handle"]')
 
@@ -1056,8 +1062,8 @@ test("vertical tabs resize, scroll, show shortcut hints, and navigate", async ({
     await expect(sidebar).toHaveCSS("width", width)
   }
 
-  await resize(-44, "196px")
-  await resize(-40, "156px")
+  await resize(-44, "220px")
+  await resize(-40, "180px")
 
   for (const name of ["Home", "New session"]) {
     const label = sidebar.getByRole("button", { name, exact: true }).getByText(name, { exact: true })
@@ -1616,7 +1622,8 @@ test("inactive tabs load attention and inbox, but read the transcript only on se
   await expectPath(page, sessionHref(fixture.sourceID))
 
   state.text = "Latest fixture answer after tab restoration"
-  await page.locator(`[data-slot="titlebar-tabs"] a[href="${sessionHref(fixture.targetID)}"]`).click()
+  // Side tabs or top tabs: RLZX opens on side tabs.
+  await page.locator(`a[data-titlebar-tab-link][href="${sessionHref(fixture.targetID)}"]`).click()
   await expectSessionTitle(page, fixture.expected.targetTitle)
   await expect(page.locator(`[data-timeline-part-id="msg_${fixture.targetID}_assistant:text:0"]`)).toContainText(
     state.text,
@@ -2283,7 +2290,8 @@ async function emptySidePanel(page: Page, beforeLastClose?: () => Promise<void>)
 }
 
 test("opening a session from the inbox keeps the list's scroll position and rows", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 480 })
+  // RLZX's sidebar actions leave the list no room at 480px; at 720px the 24 sessions still overflow it.
+  await page.setViewportSize({ width: 1280, height: 720 })
 
   const sessions = Array.from({ length: 24 }, (_, index) => ({
     id: `ses_inbox_${String(index).padStart(2, "0")}`,
